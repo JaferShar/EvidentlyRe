@@ -154,7 +154,8 @@ def _build_cross_check_flags(
         )
 
     if (
-        transcript_reqs.requested_brand is None
+        scene.target_unit_role in ("outdoor", "indoor")
+        and transcript_reqs.requested_brand is None
         and "brand" not in existing_titles_lower
         and "manufacturer" not in existing_titles_lower
     ):
@@ -169,6 +170,37 @@ def _build_cross_check_flags(
                 severity="medium",
                 title="Exact heat pump brand/model unnamed in transcript",
                 detail=f"No explicit manufacturer/model commitment in conversation{comp_note}; listing closest catalog matches for user confirmation.",
+                evidence=[f"Transcript: {transcript_reqs.transcript_filename}"],
+            )
+        )
+
+    if (
+        scene.target_unit_role in ("roof_pv", "pv_inverter")
+        and transcript_reqs.target_pv_kwp is None
+        and "kwp" not in existing_titles_lower
+    ):
+        flags.append(
+            CopilotFlag(
+                flag_type="missing",
+                severity="medium",
+                title="Target PV system capacity (kWp) not stated in transcript",
+                detail="Listing physically feasible solar PV options ranked by maximum roof yield and efficiency.",
+                evidence=[f"Transcript: {transcript_reqs.transcript_filename}"],
+            )
+        )
+
+    if (
+        scene.target_unit_role == "pv_battery"
+        and transcript_reqs.target_battery_kwh is None
+        and "battery" not in existing_titles_lower
+        and "kwh" not in existing_titles_lower
+    ):
+        flags.append(
+            CopilotFlag(
+                flag_type="missing",
+                severity="medium",
+                title="Target PV battery capacity (kWh) not stated in transcript",
+                detail="Listing physically compatible home battery storage systems for user confirmation.",
                 evidence=[f"Transcript: {transcript_reqs.transcript_filename}"],
             )
         )
@@ -262,20 +294,458 @@ def _build_cross_check_flags(
     return unique_flags
 
 
+def _rects_overlap(
+    ax0: float, ay0: float, ax1: float, ay1: float,
+    bx0: float, by0: float, bx1: float, by1: float,
+) -> bool:
+    return (ax0 < bx1 - 1e-4) and (ax1 > bx0 + 1e-4) and (ay0 < by1 - 1e-4) and (ay1 > by0 + 1e-4)
+
+
+def _layout_solar_array_in_zone(
+    zone: CandidateZone,
+    panel: dict[str, Any],
+    obstacles: list[Any],
+) -> dict[str, Any]:
+    """
+    Pack solar panels in portrait and landscape orientations inside `zone`, enforcing
+    perimeter setbacks (ridge/eave/gable), inter-module gaps, and obstacle exclusion zones
+    (skylights, chimneys, dormers, vent pipes, hatches, satellite dishes, solar thermal).
+    Returns the highest-kWp compliant layout.
+    """
+    dims = panel["dimensions_mm"]
+    clr = panel.get("mounting_clearances_mm") or {}
+    ridge_m = clr.get("ridge_setback", 300) / 1000.0
+    eave_m = clr.get("eave_setback", 300) / 1000.0
+    gable_m = clr.get("gable_edge_setback", 300) / 1000.0
+    obs_pad_m = clr.get("obstacle_setback", 400) / 1000.0
+    gap_m = clr.get("module_gap", 20) / 1000.0
+
+    is_flat = zone.surface_type == "flat_roof_gravel"
+    # Flat roofs use east-west ballast row spacing (~0.35 m maintenance aisle between pairs)
+    row_gap_m = 0.35 if is_flat else gap_m
+
+    ux0 = zone.x_m + gable_m
+    uy0 = zone.y_m + ridge_m
+    ux1 = zone.x_m + zone.width_m - gable_m
+    uy1 = zone.y_m + zone.depth_m - eave_m
+
+    roof_obstacles = [
+        o for o in obstacles
+        if o.obstacle_type in (
+            "skylight",
+            "chimney",
+            "dormer",
+            "vent_pipe",
+            "roof_hatch",
+            "satellite_dish",
+            "solar_thermal",
+            "tree_shading",
+            "other",
+        )
+    ]
+
+    mod_len_m = dims["length"] / 1000.0
+    mod_wid_m = dims["width"] / 1000.0
+    orientations = (
+        [("landscape", mod_len_m, mod_wid_m), ("portrait", mod_wid_m, mod_len_m)]
+        if is_flat
+        else [("portrait", mod_wid_m, mod_len_m), ("landscape", mod_len_m, mod_wid_m)]
+    )
+
+    best_layout: dict[str, Any] = {
+        "orientation": orientations[0][0],
+        "module_w_m": orientations[0][1],
+        "module_h_m": orientations[0][2],
+        "modules": [],
+        "rows": 0,
+        "cols": 0,
+        "usable_rect": {"x": round(ux0, 3), "y": round(uy0, 3), "w": round(max(0.0, ux1 - ux0), 3), "h": round(max(0.0, uy1 - uy0), 3)},
+    }
+
+    if ux1 <= ux0 or uy1 <= uy0:
+        return best_layout
+
+    for orient_name, mw, mh in orientations:
+        cols = int((ux1 - ux0 + gap_m) // (mw + gap_m))
+        rows = int((uy1 - uy0 + row_gap_m) // (mh + row_gap_m))
+        if cols <= 0 or rows <= 0:
+            continue
+
+        grid_w = cols * mw + (cols - 1) * gap_m
+        grid_h = rows * mh + (rows - 1) * row_gap_m
+        start_x = ux0 + (ux1 - ux0 - grid_w) / 2.0
+        start_y = uy0 + (uy1 - uy0 - grid_h) / 2.0
+
+        placed: list[dict[str, float]] = []
+        for r in range(rows):
+            my = start_y + r * (mh + row_gap_m)
+            for c in range(cols):
+                mx = start_x + c * (mw + gap_m)
+                blocked = False
+                for o in roof_obstacles:
+                    if _rects_overlap(
+                        mx, my, mx + mw, my + mh,
+                        o.x_m - obs_pad_m, o.y_m - obs_pad_m,
+                        o.x_m + o.width_m + obs_pad_m, o.y_m + o.depth_m + obs_pad_m,
+                    ):
+                        blocked = True
+                        break
+                if not blocked:
+                    placed.append({"x": round(mx, 3), "y": round(my, 3), "w": round(mw, 3), "h": round(mh, 3)})
+
+        if len(placed) > len(best_layout["modules"]):
+            best_layout = {
+                "orientation": orient_name,
+                "module_w_m": round(mw, 3),
+                "module_h_m": round(mh, 3),
+                "modules": placed,
+                "rows": rows,
+                "cols": cols,
+                "usable_rect": {
+                    "x": round(ux0, 3),
+                    "y": round(uy0, 3),
+                    "w": round(ux1 - ux0, 3),
+                    "h": round(uy1 - uy0, 3),
+                },
+            }
+
+    return best_layout
+
+
+def _evaluate_roof_pv_site(
+    scene: SceneAnalysis,
+    catalog: dict[str, Any],
+    transcript_reqs: TranscriptRequirements | None,
+    copilot_flags: list[dict[str, Any]],
+) -> dict[str, Any]:
+    """Evaluate every curated solar panel model on a roof scene with exact obstacle-avoiding array packing."""
+    panels = catalog.get("curated_solar_panels", [])
+    is_asbestos = (scene.roof_material or "").lower() in ("fiber_cement_asbestos", "asbestos", "welleternit")
+    heavy_shade = (scene.shading_pct or 0.0) >= 50.0
+
+    if not scene.candidate_zones or is_asbestos or heavy_shade:
+        checks: list[dict[str, str]] = []
+        if is_asbestos:
+            checks.append({
+                "rule": "Roof Material & Asbestos Check (TRGS 519)",
+                "status": "fail",
+                "detail": "Suspected fiber-cement / asbestos roof covering (Welleternit) — PV mounting prohibited by German TRGS 519 without full roof remediation.",
+            })
+        if heavy_shade:
+            checks.append({
+                "rule": "Solar Irradiance & Shading",
+                "status": "fail",
+                "detail": f"Estimated ~{scene.shading_pct:.0f}% severe roof shading degrades PV yield below economic viability.",
+            })
+        if not scene.candidate_zones:
+            checks.append({
+                "rule": "Usable Roof Plane",
+                "status": "fail",
+                "detail": "No structurally safe, unshaded roof mounting zone detected.",
+            })
+        for blocker in scene.hard_blockers:
+            checks.append({"rule": "Site Constraint", "status": "fail", "detail": blocker})
+
+        return {
+            "site_id": scene.site_id,
+            "verdict": "not_possible",
+            "verdict_label": "Not Possible",
+            "selection_mode": "blocked",
+            "selection_reason": "Hard roof safety or shading blockers prevent compliant solar PV installation.",
+            "verdict_headline": (
+                scene.hard_blockers[0]
+                if scene.hard_blockers
+                else "No compliant roof solar PV placement zone available here."
+            ),
+            "checks": checks,
+            "copilot_flags": copilot_flags,
+            "recommended_models": [],
+            "primary_recommendation": None,
+        }
+
+    evaluated_models: list[dict[str, Any]] = []
+    for panel in panels:
+        dims = panel["dimensions_mm"]
+        clr = panel.get("mounting_clearances_mm") or {}
+        best_eval: dict[str, Any] | None = None
+
+        for zone in scene.candidate_zones:
+            layout = _layout_solar_array_in_zone(zone, panel, scene.obstacles)
+            mods = layout["modules"]
+            mod_count = len(mods)
+            array_kwp = round((mod_count * panel["rated_power_wp"]) / 1000.0, 2)
+            array_area_m2 = round(mod_count * panel["area_m2"], 2)
+            total_weight_kg = round(mod_count * panel["weight_kg"], 1)
+            is_flat = zone.surface_type == "flat_roof_gravel"
+            load_kg_m2 = round(panel.get("weight_per_m2_kg", 11.0) + (4.5 if is_flat else 2.5), 1)
+
+            checks = []
+            hard_fail = False
+            needs_prep = False
+            score = 80.0 + array_kwp * 4.0 + (panel["efficiency_pct"] - 21.5) * 6.0
+            transcript_match_notes: list[str] = []
+
+            # 1. Array Fit & Module Count
+            if mod_count >= 4:
+                checks.append({
+                    "rule": "Solar Array Layout & Capacity",
+                    "status": "pass",
+                    "detail": (
+                        f"{mod_count}× {panel['manufacturer']} modules ({layout['orientation']}) = {array_kwp:.2f} kWp "
+                        f"({array_area_m2:.1f} m² active glass) fit inside '{zone.label}'."
+                    ),
+                })
+            elif mod_count >= 1:
+                needs_prep = True
+                score -= 20.0
+                checks.append({
+                    "rule": "Solar Array Layout & Capacity",
+                    "status": "warn",
+                    "detail": f"Only {mod_count} module(s) ({array_kwp:.2f} kWp) fit — verify minimum inverter MPPT start voltage.",
+                })
+            else:
+                hard_fail = True
+                score -= 60.0
+                checks.append({
+                    "rule": "Solar Array Layout & Capacity",
+                    "status": "fail",
+                    "detail": f"Module size ({dims['length']}×{dims['width']} mm) cannot fit inside usable roof plane after edge/obstacle setbacks.",
+                })
+
+            # 2. Edge, Ridge & Obstacle Setbacks
+            ridge_mm = clr.get("ridge_setback", 300)
+            obs_mm = clr.get("obstacle_setback", 400)
+            checks.append({
+                "rule": "Roof Edge & Obstacle Setbacks",
+                "status": "pass" if mod_count > 0 else "fail",
+                "detail": (
+                    f"Enforced {ridge_mm} mm ridge/eave/gable edge margin, {clr.get('module_gap', 20)} mm module clamp gap, "
+                    f"and {obs_mm} mm clearance around roof obstacles ({len(scene.obstacles)} mapped)."
+                ),
+            })
+
+            # 3. Structural & Snow/Wind Load
+            snow_pa = panel.get("snow_load_pa", 5400)
+            if is_flat:
+                needs_prep = True
+                checks.append({
+                    "rule": "Flat-Roof Ballast & Structural Reserve",
+                    "status": "warn",
+                    "detail": (
+                        f"Total array {total_weight_kg:.0f} kg (~{load_kg_m2:.1f} kg/m² incl. racks, {snow_pa} Pa snow rating); "
+                        "verify roof slab ballast load reserve & EPDM protection mats."
+                    ),
+                })
+            else:
+                checks.append({
+                    "rule": "Roof Dead Load & Snow Rating",
+                    "status": "pass",
+                    "detail": f"Total array {total_weight_kg:.0f} kg (~{load_kg_m2:.1f} kg/m² incl. aluminum rails), rated to {snow_pa} Pa snow / {panel.get('wind_load_pa', 2400)} Pa wind.",
+                })
+
+            # 4. Pitch & Shading check
+            pitch = scene.roof_pitch_deg
+            shade = scene.shading_pct or 0.0
+            if shade >= 20.0:
+                needs_prep = True
+                score -= 8.0
+                checks.append({
+                    "rule": "Shading & Pitch Suitability",
+                    "status": "warn",
+                    "detail": f"Partial shading (~{shade:.0f}%) detected; use MPPT shadow management or module optimizers.",
+                })
+            elif is_flat:
+                checks.append({
+                    "rule": "Shading & Pitch Suitability",
+                    "status": "pass",
+                    "detail": "Flat roof (0°): aerodynamic 10°–15° east-west ballast mounting minimizes self-shading.",
+                })
+            else:
+                checks.append({
+                    "rule": "Shading & Pitch Suitability",
+                    "status": "pass",
+                    "detail": f"Roof pitch ~{pitch:.0f}° with low shading (~{shade:.0f}%) is ideal for residential PV yield." if pitch is not None else "Unshaded pitched roof plane suitable for standard roof-hook mounting.",
+                })
+
+            # 5. Transcript PV Sizing & Brand Match
+            if transcript_reqs is not None:
+                if transcript_reqs.target_pv_kwp is not None and mod_count > 0:
+                    req_kwp = transcript_reqs.target_pv_kwp
+                    rel_diff = abs(array_kwp - req_kwp) / max(req_kwp, 1.0)
+                    if rel_diff <= 0.25:
+                        score += 24.0 - rel_diff * 30.0
+                        transcript_match_notes.append(f"Matches transcript PV target (~{req_kwp:g} kWp vs {array_kwp:.2f} kWp array)")
+                        checks.append({
+                            "rule": "Transcript PV Capacity Match",
+                            "status": "pass",
+                            "detail": f"Layout delivers {array_kwp:.2f} kWp ({mod_count} panels) matching ~{req_kwp:g} kWp target.",
+                        })
+                    else:
+                        checks.append({
+                            "rule": "Transcript PV Capacity Match",
+                            "status": "warn",
+                            "detail": f"Single roof plane fits {array_kwp:.2f} kWp vs ~{req_kwp:g} kWp target (combine opposite roof slope if needed).",
+                        })
+                if transcript_reqs.requested_pv_brand:
+                    if transcript_reqs.requested_pv_brand.lower() in panel["manufacturer"].lower():
+                        score += 22.0
+                        transcript_match_notes.append(f"Matches requested PV brand ({transcript_reqs.requested_pv_brand})")
+
+            # 6. Site Prep
+            prep_steps = list(zone.prep_required)
+            if prep_steps:
+                needs_prep = True
+                checks.append({
+                    "rule": "Site Preparation",
+                    "status": "warn",
+                    "detail": "; ".join(prep_steps) + ".",
+                })
+            else:
+                checks.append({
+                    "rule": "Site Preparation",
+                    "status": "pass",
+                    "detail": f"Roof surface '{zone.surface_type}' ready for standard aluminum mounting rail installation.",
+                })
+
+            fit_status = "not_possible" if hard_fail else ("possible_with_prep" if needs_prep else "possible")
+            if mods:
+                ax0 = min(m["x"] for m in mods)
+                ay0 = min(m["y"] for m in mods)
+                ax1 = max(m["x"] + m["w"] for m in mods)
+                ay1 = max(m["y"] + m["h"] for m in mods)
+                placed_rect = {"x": round(ax0, 3), "y": round(ay0, 3), "w": round(ax1 - ax0, 3), "h": round(ay1 - ay0, 3)}
+            else:
+                placed_rect = {"x": zone.x_m, "y": zone.y_m, "w": 0.0, "h": 0.0}
+
+            zone_eval = {
+                "model_id": panel["id"],
+                "manufacturer": panel["manufacturer"],
+                "model": panel["model"],
+                "system_type": panel.get("system_type", "PV Solar Module"),
+                "unit_role": "roof_pv",
+                "rated_power_kw": array_kwp,
+                "rated_power_wp": panel["rated_power_wp"],
+                "efficiency_pct": panel["efficiency_pct"],
+                "module_count": mod_count,
+                "array_kwp": array_kwp,
+                "array_area_m2": array_area_m2,
+                "orientation": layout["orientation"],
+                "placed_modules": mods,
+                "refrigerant": panel.get("technology", "N-Type PV"),
+                "scop_35c": None,
+                "sound_power_dba": 0.0,
+                "dimensions_mm": {"width": dims["width"], "depth": dims["length"], "height": dims["depth"]},
+                "module_dimensions_mm": dims,
+                "footprint_shape": "pv_array",
+                "footprint_components": [],
+                "clearances_mm": clr,
+                "weight_kg": total_weight_kg,
+                "module_weight_kg": panel["weight_kg"],
+                "roof_load_kg_per_m2": load_kg_m2,
+                "snow_load_pa": snow_pa,
+                "wind_load_pa": panel.get("wind_load_pa", 2400),
+                "voc_v": panel.get("voc_v"),
+                "isc_a": panel.get("isc_a"),
+                "fit_status": fit_status,
+                "score": round(score, 1),
+                "transcript_match_notes": transcript_match_notes,
+                "zone_label": zone.label,
+                "placed_rect_m": placed_rect,
+                "clearance_envelope_m": layout["usable_rect"],
+                "unit_facing_deg": zone.unit_facing_deg,
+                "r290_radius_m": 0.0,
+                "min_r290_opening_distance_m": None,
+                "prep_steps": prep_steps,
+                "photo_placement_description": zone.photo_placement_description,
+                "visual_description": panel.get("visual_description", "black monocrystalline solar panels on roof rails"),
+                "notes": panel.get("notes", ""),
+                "checks": checks,
+            }
+
+            if best_eval is None or zone_eval["score"] > best_eval["score"]:
+                best_eval = zone_eval
+
+        if best_eval is not None:
+            evaluated_models.append(best_eval)
+
+    rank_order = {"possible": 3, "possible_with_prep": 2, "not_possible": 0}
+    evaluated_models.sort(key=lambda m: (rank_order.get(m["fit_status"], 0), m["score"]), reverse=True)
+    feasible = [m for m in evaluated_models if m["fit_status"] != "not_possible"]
+
+    if not feasible:
+        top = evaluated_models[0] if evaluated_models else None
+        return {
+            "site_id": scene.site_id,
+            "verdict": "not_possible",
+            "verdict_label": "Not Possible",
+            "selection_mode": "blocked",
+            "selection_reason": "No curated solar module fits inside the roof setback envelope.",
+            "verdict_headline": "No curated solar module fits inside the roof setback envelope.",
+            "checks": top["checks"] if top else [],
+            "copilot_flags": copilot_flags,
+            "recommended_models": evaluated_models,
+            "primary_recommendation": None,
+        }
+
+    primary = feasible[0]
+    verdict = "possible" if primary["fit_status"] == "possible" else "possible_with_prep"
+    verdict_label = "Possible" if verdict == "possible" else "Possible with Prep"
+
+    if transcript_reqs and (transcript_reqs.requested_pv_brand or transcript_reqs.target_pv_kwp is not None):
+        selection_mode = "matched_from_transcript" if transcript_reqs.requested_pv_brand else "needs_user_choice"
+        selection_reason = (
+            f"Best layout: {primary['module_count']}× {primary['manufacturer']} {primary['model']} "
+            f"({primary['array_kwp']:.2f} kWp, {primary['orientation']}) on '{primary['zone_label']}'."
+        )
+    else:
+        selection_mode = "needs_user_choice"
+        selection_reason = (
+            f"{len(feasible)} solar panel models fit '{primary['zone_label']}' — top layout packs "
+            f"{primary['module_count']}× {primary['manufacturer']} ({primary['array_kwp']:.2f} kWp, {primary['orientation']})."
+        )
+
+    headline = (
+        f"Roof fits {primary['module_count']}× {primary['manufacturer']} {primary['model']} "
+        f"({primary['array_kwp']:.2f} kWp, {primary['orientation']}) on '{primary['zone_label']}'."
+    )
+    return {
+        "site_id": scene.site_id,
+        "verdict": verdict,
+        "verdict_label": verdict_label,
+        "selection_mode": selection_mode,
+        "selection_reason": selection_reason,
+        "verdict_headline": headline,
+        "checks": primary["checks"],
+        "copilot_flags": copilot_flags,
+        "recommended_models": evaluated_models,
+        "primary_recommendation": primary,
+    }
+
+
 def evaluate_site(
     scene: SceneAnalysis,
     catalog: dict[str, Any],
     transcript_reqs: TranscriptRequirements | None = None,
 ) -> dict[str, Any]:
     """
-    Evaluate catalog heat pumps against site geometry AND optional transcript requirements.
+    Evaluate catalog equipment (heat pumps, solar panels, PV inverters, PV batteries) against
+    site geometry AND optional transcript requirements.
     Never silently guesses when transcript sizing/brand is missing — flags missing/conflicting/overlooked
     items and exposes compatible options for user choice.
     """
     role = scene.target_unit_role
-    all_hps = catalog.get("curated_heat_pumps", [])
-    candidates = [hp for hp in all_hps if hp["unit_role"] == role]
     copilot_flags = _build_cross_check_flags(scene, transcript_reqs)
+
+    if role == "roof_pv":
+        return _evaluate_roof_pv_site(scene, catalog, transcript_reqs, copilot_flags)
+
+    if role == "pv_inverter":
+        candidates = list(catalog.get("curated_pv_inverters", []))
+    elif role == "pv_battery":
+        candidates = list(catalog.get("curated_pv_batteries", []))
+    else:
+        all_hps = catalog.get("curated_heat_pumps", [])
+        candidates = [hp for hp in all_hps if hp["unit_role"] == role]
 
     # Case 1: Scene is not suitable for heat pump placement at all or has hard terrain blockers
     if role == "none" or not scene.candidate_zones or scene.ground_slope_deg > 12.0:
@@ -450,13 +920,13 @@ def evaluate_site(
                             "detail": f"~{eff_neighbor_m:.1f} m to neighbor (< {min_nb:.1f} m target for {hp['sound_power_dba']:.0f} dB(A)); verify BWP Schallrechner / silent mode.",
                         })
 
-            # 4. Indoor-specific physical rules (Ceiling height + Carry-in Passage Check!)
-            if role == "indoor":
-                min_ceil_m = hp.get("min_ceiling_height_mm", 2000) / 1000.0
+            # 4. Indoor-specific physical rules (Ceiling height + Carry-in Passage + PV Inverter/Battery Cooling)
+            if role in ("indoor", "pv_inverter", "pv_battery"):
+                min_ceil_m = hp.get("min_ceiling_height_mm", 1900) / 1000.0
                 if scene.ceiling_height_m is not None:
                     if scene.ceiling_height_m >= min_ceil_m:
                         checks.append({
-                            "rule": "Ceiling Height & Top Pipe Access",
+                            "rule": "Ceiling Height & Top Clearance",
                             "status": "pass",
                             "detail": f"Estimated ceiling ~{scene.ceiling_height_m:.2f} m meets >= {min_ceil_m:.2f} m requirement (unit {h_m:.2f} m tall).",
                         })
@@ -464,10 +934,36 @@ def evaluate_site(
                         hard_fail = True
                         score -= 40
                         checks.append({
-                            "rule": "Ceiling Height & Top Pipe Access",
+                            "rule": "Ceiling Height & Top Clearance",
                             "status": "fail",
-                            "detail": f"Estimated ceiling ~{scene.ceiling_height_m:.2f} m is below {min_ceil_m:.2f} m required for this tower.",
+                            "detail": f"Estimated ceiling ~{scene.ceiling_height_m:.2f} m is below {min_ceil_m:.2f} m required for this unit.",
                         })
+
+                if role == "pv_inverter":
+                    top_c = clr.get("top", 300)
+                    bot_c = clr.get("bottom", 300)
+                    checks.append({
+                        "rule": "Inverter Thermal Convection & IP Rating",
+                        "status": "pass",
+                        "detail": (
+                            f"{hp.get('ip_rating', 'IP65')} rated ({hp.get('mppt_count', 2)} MPPT, max {hp.get('max_pv_power_kwp', 15.0)} kWp DC); "
+                            f"requires {top_c} mm top / {bot_c} mm bottom cooling clearance."
+                        ),
+                    })
+                    score += max(0.0, (48.0 - hp.get("sound_power_dba", 35.0)) * 0.25)
+                elif role == "pv_battery":
+                    cap = hp.get("usable_capacity_kwh", 10.0)
+                    checks.append({
+                        "rule": "Battery Capacity, Chemistry & Floor Load",
+                        "status": "pass" if hp["weight_kg"] <= 200 else "warn",
+                        "detail": (
+                            f"{cap:g} kWh {hp.get('chemistry', 'LFP')} ({hp.get('ip_rating', 'IP55')}), "
+                            f"{hp['weight_kg']:.0f} kg floor load"
+                            + (" — verify screed/floor bearing capacity." if hp["weight_kg"] > 200 else " — standard basement floor compliant.")
+                        ),
+                    })
+                    if hp["weight_kg"] > 200:
+                        needs_prep = True
 
                 if transcript_reqs and (
                     transcript_reqs.narrowest_passage_width_cm is not None
@@ -475,7 +971,6 @@ def evaluate_site(
                 ):
                     pw_mm = (transcript_reqs.narrowest_passage_width_cm or 999) * 10.0
                     ph_mm = (transcript_reqs.narrowest_passage_height_cm or 999) * 10.0
-                    # Wall hydrobox + separate tank is delivered in separate pieces (~600 mm cylinder diameter)
                     carry_min_dim = 600 if "separate" in hp["system_type"].lower() else min(dims["width"], dims["depth"])
                     if carry_min_dim > pw_mm - 20:
                         hard_fail = True
@@ -501,9 +996,9 @@ def evaluate_site(
                             "detail": f"Clears measured {pw_mm:.0f} × {ph_mm:.0f} mm narrowest access passage upright without tilting.",
                         })
 
-            # 5. TRANSCRIPT-GROUNDED MATCHING (Sizing, Refrigerant, Brand, Low-Tank, Depth)
+            # 5. TRANSCRIPT-GROUNDED MATCHING (Sizing, Refrigerant, Brand, Low-Tank, PV kWp / kWh)
             if transcript_reqs is not None:
-                # 5a. Thermal capacity (kW) match — critical for outdoor units!
+                # 5a. Thermal capacity (kW) match — critical for outdoor heat pumps!
                 if role == "outdoor" and transcript_reqs.target_power_kw is not None:
                     req_kw = transcript_reqs.target_power_kw
                     unit_kw = float(hp["rated_power_kw"])
@@ -531,10 +1026,49 @@ def evaluate_site(
                             "detail": f"Capacity mismatch: unit is {unit_kw:g} kW, but transcript requires ~{req_kw:g} kW.",
                         })
 
+                # 5a-pv. PV inverter / battery sizing match
+                if role == "pv_inverter" and transcript_reqs.target_pv_kwp is not None:
+                    req_kwp = transcript_reqs.target_pv_kwp
+                    max_dc = float(hp.get("max_pv_power_kwp", hp["rated_power_kw"] * 1.5))
+                    if req_kwp <= max_dc and req_kwp >= hp["rated_power_kw"] * 0.6:
+                        score += 24.0
+                        transcript_match_notes.append(f"Supports {req_kwp:g} kWp PV array (max {max_dc:g} kWp DC)")
+                        checks.append({
+                            "rule": "Transcript PV Array Match",
+                            "status": "pass",
+                            "detail": f"Inverter ({hp['rated_power_kw']:g} kW AC / {max_dc:g} kWp max DC) cleanly handles ~{req_kwp:g} kWp PV array.",
+                        })
+                    else:
+                        score -= 15.0
+                        checks.append({
+                            "rule": "Transcript PV Array Match",
+                            "status": "warn",
+                            "detail": f"Planned ~{req_kwp:g} kWp array vs inverter limit {max_dc:g} kWp DC — verify DC/AC ratio.",
+                        })
+
+                if role == "pv_battery" and transcript_reqs.target_battery_kwh is not None:
+                    req_kwh = transcript_reqs.target_battery_kwh
+                    unit_kwh = float(hp.get("usable_capacity_kwh", 10.0))
+                    rel_diff = abs(unit_kwh - req_kwh) / max(req_kwh, 1.0)
+                    if rel_diff <= 0.20:
+                        score += 26.0 - rel_diff * 30.0
+                        transcript_match_notes.append(f"Matches transcript battery target ({req_kwh:g} kWh vs {unit_kwh:g} kWh)")
+                        checks.append({
+                            "rule": "Transcript Battery Storage Match",
+                            "status": "pass",
+                            "detail": f"Usable capacity {unit_kwh:g} kWh matches transcript target (~{req_kwh:g} kWh).",
+                        })
+                    else:
+                        checks.append({
+                            "rule": "Transcript Battery Storage Match",
+                            "status": "warn",
+                            "detail": f"Battery holds {unit_kwh:g} kWh vs transcript target (~{req_kwh:g} kWh).",
+                        })
+
                 # 5b. Refrigerant preference (e.g. R290 explicitly discussed)
                 if role == "outdoor" and transcript_reqs.requested_refrigerant:
                     req_ref = transcript_reqs.requested_refrigerant.upper()
-                    if hp["refrigerant"].upper() == req_ref:
+                    if hp.get("refrigerant", "").upper() == req_ref:
                         score += 12.0
                         transcript_match_notes.append(f"Matches transcript refrigerant ({req_ref})")
                     else:
@@ -542,14 +1076,15 @@ def evaluate_site(
                         checks.append({
                             "rule": "Transcript Refrigerant Match",
                             "status": "warn",
-                            "detail": f"Transcript specified {req_ref}, whereas this model uses {hp['refrigerant']}.",
+                            "detail": f"Transcript specified {req_ref}, whereas this model uses {hp.get('refrigerant', 'N/A')}.",
                         })
 
                 # 5c. Explicit brand match (ONLY if transcript named a brand!)
-                if transcript_reqs.requested_brand:
-                    if transcript_reqs.requested_brand.lower() in hp["manufacturer"].lower():
+                brand_pref = transcript_reqs.requested_pv_brand if role in ("pv_inverter", "pv_battery") else transcript_reqs.requested_brand
+                if brand_pref:
+                    if brand_pref.lower() in hp["manufacturer"].lower():
                         score += 25.0
-                        transcript_match_notes.append(f"Matches requested brand ({transcript_reqs.requested_brand})")
+                        transcript_match_notes.append(f"Matches requested brand ({brand_pref})")
                     else:
                         score -= 10.0
 
@@ -605,16 +1140,26 @@ def evaluate_site(
                 else ("capacity_mismatch" if cap_failed else ("possible_with_prep" if needs_prep else "possible"))
             )
 
+            default_ref = (
+                f"{hp.get('ip_rating', 'IP65')} · {hp.get('mppt_count', 2)} MPPT"
+                if role == "pv_inverter"
+                else (f"{hp.get('usable_capacity_kwh', 10):g} kWh {hp.get('chemistry', 'LFP')}" if role == "pv_battery" else "N/A")
+            )
             zone_eval = {
                 "model_id": hp["id"],
                 "manufacturer": hp["manufacturer"],
                 "model": hp["model"],
                 "system_type": hp["system_type"],
                 "unit_role": hp["unit_role"],
+                "mount_type": hp.get("mount_type", "floor"),
+                "elevation_base_mm": hp.get("elevation_base_mm", 0),
                 "rated_power_kw": hp["rated_power_kw"],
-                "refrigerant": hp["refrigerant"],
+                "usable_capacity_kwh": hp.get("usable_capacity_kwh"),
+                "max_pv_power_kwp": hp.get("max_pv_power_kwp"),
+                "ip_rating": hp.get("ip_rating"),
+                "refrigerant": hp.get("refrigerant", default_ref),
                 "scop_35c": hp.get("scop_35c"),
-                "sound_power_dba": hp["sound_power_dba"],
+                "sound_power_dba": hp.get("sound_power_dba", 30.0),
                 "dimensions_mm": dims,
                 "footprint_shape": hp.get("footprint_shape", "rectangle"),
                 "footprint_components": hp.get("footprint_components", []),
@@ -693,11 +1238,13 @@ def evaluate_site(
         has_sizing_signal = (
             (role == "outdoor" and transcript_reqs.target_power_kw is not None)
             or (role == "indoor" and (transcript_reqs.needs_low_height_indoor_tank or transcript_reqs.narrowest_passage_width_cm is not None))
+            or (role == "pv_inverter" and (transcript_reqs.target_pv_kwp is not None or bool(transcript_reqs.requested_pv_brand)))
+            or (role == "pv_battery" and (transcript_reqs.target_battery_kwh is not None or bool(transcript_reqs.requested_pv_brand)))
         )
         has_clear_winner = (
             len(spec_matched) == 1
             or (primary["score"] - spec_matched[1]["score"] >= 10.0)
-            or bool(transcript_reqs.requested_brand)
+            or bool(transcript_reqs.requested_pv_brand if role in ("pv_inverter", "pv_battery") else transcript_reqs.requested_brand)
         )
         if has_sizing_signal and has_clear_winner:
             selection_mode = "matched_from_transcript"

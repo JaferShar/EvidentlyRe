@@ -18,7 +18,16 @@ class WallSegment(BaseModel):
     y1_m: float
     x2_m: float
     y2_m: float
-    wall_type: Literal["exterior_house", "interior", "fence_boundary", "glass_conservatory"] = "exterior_house"
+    wall_type: Literal[
+        "exterior_house",
+        "interior",
+        "fence_boundary",
+        "glass_conservatory",
+        "roof_ridge",
+        "roof_eave",
+        "roof_gable",
+        "roof_parapet",
+    ] = "exterior_house"
 
 
 class Opening(BaseModel):
@@ -45,6 +54,15 @@ class Obstacle(BaseModel):
         "expansion_tank",
         "stairs",
         "downspout",
+        "skylight",
+        "chimney",
+        "dormer",
+        "vent_pipe",
+        "roof_hatch",
+        "satellite_dish",
+        "tree_shading",
+        "meter_cabinet",
+        "solar_thermal",
         "other",
     ]
     x_m: float = Field(description="Top-left X coordinate in meters.")
@@ -61,7 +79,17 @@ class CandidateZone(BaseModel):
     y_m: float = Field(description="Top-left Y coordinate of candidate zone in meters.")
     width_m: float = Field(description="Available width along X in meters.")
     depth_m: float = Field(description="Available depth along Y in meters.")
-    surface_type: Literal["grass", "paving", "concrete_slab", "tiled_floor", "gravel", "uneven_slope"]
+    surface_type: Literal[
+        "grass",
+        "paving",
+        "concrete_slab",
+        "tiled_floor",
+        "gravel",
+        "uneven_slope",
+        "pitched_roof_tiles",
+        "flat_roof_gravel",
+        "masonry_wall",
+    ]
     unit_facing_deg: int = Field(
         default=0,
         description="Direction the front (air discharge/service face) points in top-down SVG coords: 0=right(+X), 90=down(+Y), 180=left(-X), 270=up(-Y).",
@@ -102,12 +130,25 @@ class SceneAnalysis(BaseModel):
         "electrical_cabinet",
         "not_applicable",
     ]
-    target_unit_role: Literal["outdoor", "indoor", "none"]
+    target_unit_role: Literal["outdoor", "indoor", "roof_pv", "pv_inverter", "pv_battery", "none"]
     summary: str
     area_width_m: float = Field(description="Approximate mapped width (X axis) in meters.")
     area_depth_m: float = Field(description="Approximate mapped depth (Y axis) in meters.")
     ceiling_height_m: Optional[float] = Field(
         default=None, description="Approximate ceiling height in meters (indoor rooms only)."
+    )
+    roof_pitch_deg: Optional[float] = Field(
+        default=None, description="Approximate roof pitch angle in degrees (roof PV scenes only; 0 for flat roof)."
+    )
+    roof_azimuth_deg: Optional[float] = Field(
+        default=None, description="Roof compass azimuth in degrees (180=South, 90=East, 270=West)."
+    )
+    roof_material: Optional[str] = Field(
+        default=None,
+        description="Roof covering material (e.g. 'concrete_tiles', 'clay_tiles', 'gravel_flat', 'fiber_cement_asbestos').",
+    )
+    shading_pct: Optional[float] = Field(
+        default=None, description="Estimated percentage of roof area affected by heavy shading (0-100)."
     )
     measurement_confidence: Literal["high", "medium", "low"] = "medium"
     measurement_uncertainty_pct: int = Field(default=20, description="Estimated +/- percentage error.")
@@ -157,6 +198,15 @@ class TranscriptRequirements(BaseModel):
     )
     requested_brand: Optional[str] = Field(
         default=None, description="Explicitly requested or proposed heat pump brand (null if unnamed/not decided)."
+    )
+    target_pv_kwp: Optional[float] = Field(
+        default=None, description="Requested or planned solar PV system capacity in kWp, if stated."
+    )
+    target_battery_kwh: Optional[float] = Field(
+        default=None, description="Requested or planned PV home battery storage capacity in kWh, if stated."
+    )
+    requested_pv_brand: Optional[str] = Field(
+        default=None, description="Explicitly requested solar panel, inverter, or battery brand, if stated."
     )
     competitor_brand_mentioned: Optional[str] = None
     requested_refrigerant: Optional[str] = Field(
