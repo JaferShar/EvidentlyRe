@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HackBerlin26 · Reonic Data Explorer</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon">R</div>
+        <span>HackBerlin26 · Reonic Data Explorer</span>
+        <span class="brand-sub">Temporary Dataset Viewer</span>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Dataset Sections">
+        <button class="nav-tab active" data-tab="overview">Overview</button>
+        <button class="nav-tab" data-tab="photos">Site Photos <span class="nav-count">48</span></button>
+        <button class="nav-tab" data-tab="transcripts">Transcripts <span class="nav-count">3</span></button>
+        <button class="nav-tab" data-tab="checklist">Checklist &amp; Schema <span class="nav-count">76</span></button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button class="icon-btn" id="theme-toggle" title="Toggle light/dark mode">☾ Dark Mode</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <section id="view-overview" class="view active"></section>
+    <section id="view-photos" class="view"></section>
+    <section id="view-transcripts" class="view"></section>
+    <section id="view-checklist" class="view"></section>
+  </main>
+
+  <!-- Full-screen Lightbox Modal -->
+  <div id="lightbox-backdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Image Inspector">
+    <div class="lightbox">
+      <div class="lb-media">
+        <button class="lb-nav lb-prev" id="lb-prev" title="Previous photo (←)">‹</button>
+        <img id="lb-img" src="" alt="" />
+        <button class="lb-nav lb-next" id="lb-next" title="Next photo (→)">›</button>
+        <div class="lb-counter" id="lb-counter">1 / 48</div>
+      </div>
+      <div class="lb-panel">
+        <div class="lb-panel-head">
+          <div>
+            <h2 id="lb-title" style="margin:0 0 6px;font-size:17px;line-height:1.25"></h2>
+            <div id="lb-sub" style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"></div>
+          </div>
+          <button class="lb-close" id="lb-close" title="Close (Esc)">✕</button>
+        </div>
+        <div class="lb-panel-body" id="lb-body"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="dataset.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
