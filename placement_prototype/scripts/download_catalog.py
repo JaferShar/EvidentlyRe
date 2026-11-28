@@ -1,8 +1,8 @@
 """
-Download real open datasets (hplib European KEYMARK heat pumps + NREL SAM CEC PV modules)
-and build an enriched `data/catalog.json` combining raw performance records with verified
-physical housing dimensions, airflow clearances, and R290 protection-zone rules needed for
-room/site placement feasibility and blueprint rendering.
+Download real open datasets (hplib European KEYMARK heat pumps + NREL SAM CEC PV modules +
+NREL SAM CEC PV inverters) and build an enriched `data/catalog.json` combining raw performance
+records with verified physical housing dimensions, airflow/cooling clearances, roof mounting
+setbacks, and R290 protection-zone rules needed for site placement feasibility and blueprint rendering.
 """
 
 from __future__ import annotations
@@ -27,6 +27,11 @@ HPLIB_URLS = [
 CEC_URLS = [
     "https://raw.githubusercontent.com/NREL/SAM/develop/deploy/libraries/CEC%20Modules.csv",
     "https://raw.githubusercontent.com/NREL/SAM/main/deploy/libraries/CEC%20Modules.csv",
+]
+
+CEC_INVERTER_URLS = [
+    "https://raw.githubusercontent.com/NREL/SAM/develop/deploy/libraries/CEC%20Inverters.csv",
+    "https://raw.githubusercontent.com/NREL/SAM/main/deploy/libraries/CEC%20Inverters.csv",
 ]
 
 # Verified real-world dimensions, weights, clearances, and R290 safety zones for top
@@ -403,76 +408,740 @@ CURATED_SOLAR_PANELS: list[dict[str, Any]] = [
         "id": "trina-vertex-s-plus-445",
         "manufacturer": "Trina Solar",
         "model": "Vertex S+ TSM-445NEG9R.28",
+        "unit_role": "roof_pv",
+        "system_type": "PV Solar Module",
         "technology": "N-Type i-TOPCon Dual-Glass",
+        "cell_count": 144,
+        "frame_color": "Black anodized aluminum",
         "rated_power_wp": 445,
         "efficiency_pct": 22.3,
         "dimensions_mm": {"length": 1762, "width": 1134, "depth": 30},
         "area_m2": 1.998,
         "weight_kg": 21.0,
+        "weight_per_m2_kg": 10.5,
         "voc_v": 52.6,
         "isc_a": 10.71,
+        "vmp_v": 44.3,
+        "imp_a": 10.05,
+        "temp_coeff_pmax_pct_per_c": -0.30,
+        "snow_load_pa": 5400,
+        "wind_load_pa": 4000,
+        "mounting_clearances_mm": {
+            "ridge_setback": 300,
+            "eave_setback": 300,
+            "gable_edge_setback": 300,
+            "obstacle_setback": 400,
+            "module_gap": 20,
+            "rail_standoff": 110,
+            "fire_wall_setback_lbo": 500,
+        },
         "warranty_product_years": 25,
         "warranty_performance_years": 30,
+        "visual_description": (
+            "sleek full-black Trina Vertex S+ dual-glass monocrystalline solar panels (1762 × 1134 mm) "
+            "mounted flush on anodized dark aluminum roof rails with minimal 20 mm inter-module clamps"
+        ),
+        "notes": "High-voltage 144-cell dual-glass module; ideal for shorter strings and German LBO 0.5 m fire-wall setback.",
     },
     {
         "id": "jinko-tiger-neo-440",
         "manufacturer": "JinkoSolar",
         "model": "Tiger Neo N-Type JKM440N-54HL4R",
+        "unit_role": "roof_pv",
+        "system_type": "PV Solar Module",
         "technology": "N-Type TOPCon",
+        "cell_count": 108,
+        "frame_color": "Black anodized aluminum",
         "rated_power_wp": 440,
         "efficiency_pct": 22.02,
         "dimensions_mm": {"length": 1762, "width": 1134, "depth": 30},
         "area_m2": 1.998,
         "weight_kg": 22.0,
+        "weight_per_m2_kg": 11.0,
         "voc_v": 39.38,
         "isc_a": 13.86,
+        "vmp_v": 32.81,
+        "imp_a": 13.41,
+        "temp_coeff_pmax_pct_per_c": -0.29,
+        "snow_load_pa": 6000,
+        "wind_load_pa": 4000,
+        "mounting_clearances_mm": {
+            "ridge_setback": 300,
+            "eave_setback": 300,
+            "gable_edge_setback": 300,
+            "obstacle_setback": 400,
+            "module_gap": 20,
+            "rail_standoff": 110,
+            "fire_wall_setback_lbo": 500,
+        },
         "warranty_product_years": 25,
         "warranty_performance_years": 30,
+        "visual_description": (
+            "matte black Jinko Tiger Neo N-Type solar panels (1762 × 1134 mm) with subtle dark silver busbars "
+            "mounted cleanly in uniform rows on black roof hooks and rails"
+        ),
+        "notes": "Heavy-duty 6000 Pa snow load rating; widely deployed across German pitched residential roofs.",
     },
     {
         "id": "aiko-neostar-2s-455",
         "manufacturer": "AIKO Solar",
         "model": "Neostar 2S A455-MAH54Mb",
+        "unit_role": "roof_pv",
+        "system_type": "PV Solar Module",
         "technology": "N-Type ABC (All Back Contact)",
+        "cell_count": 108,
+        "frame_color": "Full-black anodized aluminum",
         "rated_power_wp": 455,
         "efficiency_pct": 22.8,
         "dimensions_mm": {"length": 1757, "width": 1134, "depth": 30},
         "area_m2": 1.992,
         "weight_kg": 21.5,
+        "weight_per_m2_kg": 10.8,
         "voc_v": 41.0,
         "isc_a": 14.15,
+        "vmp_v": 34.4,
+        "imp_a": 13.23,
+        "temp_coeff_pmax_pct_per_c": -0.26,
+        "snow_load_pa": 5400,
+        "wind_load_pa": 2400,
+        "mounting_clearances_mm": {
+            "ridge_setback": 300,
+            "eave_setback": 300,
+            "gable_edge_setback": 300,
+            "obstacle_setback": 400,
+            "module_gap": 20,
+            "rail_standoff": 110,
+            "fire_wall_setback_lbo": 500,
+        },
         "warranty_product_years": 25,
         "warranty_performance_years": 30,
+        "visual_description": (
+            "ultra-uniform obsidian full-black AIKO Neostar 2S All-Back-Contact solar panels (1757 × 1134 mm) "
+            "with zero visible front gridlines or busbars, flush-mounted on black aluminum rails"
+        ),
+        "notes": "Top residential efficiency (22.8%) with partial-shading optimization and pure-black aesthetics.",
     },
     {
         "id": "ja-solar-deepblue-4-pro-445",
         "manufacturer": "JA Solar",
         "model": "DeepBlue 4.0 Pro JAM54D40-445/LB",
+        "unit_role": "roof_pv",
+        "system_type": "PV Solar Module",
         "technology": "N-Type Bifacial Dual-Glass",
+        "cell_count": 108,
+        "frame_color": "Black anodized aluminum",
         "rated_power_wp": 445,
         "efficiency_pct": 22.3,
         "dimensions_mm": {"length": 1762, "width": 1134, "depth": 30},
         "area_m2": 1.998,
         "weight_kg": 22.0,
+        "weight_per_m2_kg": 11.0,
         "voc_v": 39.1,
         "isc_a": 14.4,
+        "vmp_v": 32.65,
+        "imp_a": 13.63,
+        "temp_coeff_pmax_pct_per_c": -0.29,
+        "snow_load_pa": 5400,
+        "wind_load_pa": 2400,
+        "mounting_clearances_mm": {
+            "ridge_setback": 300,
+            "eave_setback": 300,
+            "gable_edge_setback": 300,
+            "obstacle_setback": 400,
+            "module_gap": 20,
+            "rail_standoff": 110,
+            "fire_wall_setback_lbo": 500,
+        },
         "warranty_product_years": 25,
         "warranty_performance_years": 30,
+        "visual_description": (
+            "black-framed JA Solar DeepBlue 4.0 Pro bifacial dual-glass PV modules (1762 × 1134 mm) "
+            "mounted on dark roof rails or low-tilt aerodynamic flat-roof ballast racks"
+        ),
+        "notes": "Bifacial gain (+5–15% on bright gravel flat roofs); strong cost-performance residential benchmark.",
     },
     {
         "id": "qcells-qtron-blk-m-g2-440",
         "manufacturer": "Qcells",
         "model": "Q.TRON BLK M-G2+ 440",
+        "unit_role": "roof_pv",
+        "system_type": "PV Solar Module",
         "technology": "N-Type Q.ANTUM NEO",
+        "cell_count": 108,
+        "frame_color": "Black anodized aluminum",
         "rated_power_wp": 440,
         "efficiency_pct": 22.5,
         "dimensions_mm": {"length": 1722, "width": 1134, "depth": 30},
         "area_m2": 1.953,
         "weight_kg": 21.2,
+        "weight_per_m2_kg": 10.9,
         "voc_v": 39.5,
         "isc_a": 13.9,
+        "vmp_v": 33.1,
+        "imp_a": 13.29,
+        "temp_coeff_pmax_pct_per_c": -0.30,
+        "snow_load_pa": 5400,
+        "wind_load_pa": 4000,
+        "mounting_clearances_mm": {
+            "ridge_setback": 300,
+            "eave_setback": 300,
+            "gable_edge_setback": 300,
+            "obstacle_setback": 400,
+            "module_gap": 20,
+            "rail_standoff": 110,
+            "fire_wall_setback_lbo": 500,
+        },
         "warranty_product_years": 25,
         "warranty_performance_years": 25,
+        "visual_description": (
+            "compact all-black Qcells Q.TRON BLK M-G2+ solar panels (1722 × 1134 mm) with anti-reflective glass "
+            "arranged neatly on dark anodized mounting rails"
+        ),
+        "notes": "40 mm shorter length (1722 mm) fits roofs where 1762 mm modules squeeze eave/ridge clearances.",
+    },
+    {
+        "id": "longi-himo-x6-scientist-445",
+        "manufacturer": "LONGi",
+        "model": "Hi-MO X6 Scientist LR5-54HTH-445M",
+        "unit_role": "roof_pv",
+        "system_type": "PV Solar Module",
+        "technology": "HPBC (Hybrid Passivated Back Contact)",
+        "cell_count": 108,
+        "frame_color": "Black anodized aluminum",
+        "rated_power_wp": 445,
+        "efficiency_pct": 22.8,
+        "dimensions_mm": {"length": 1722, "width": 1134, "depth": 30},
+        "area_m2": 1.953,
+        "weight_kg": 20.8,
+        "weight_per_m2_kg": 10.7,
+        "voc_v": 39.93,
+        "isc_a": 14.37,
+        "vmp_v": 33.64,
+        "imp_a": 13.23,
+        "temp_coeff_pmax_pct_per_c": -0.29,
+        "snow_load_pa": 5400,
+        "wind_load_pa": 2400,
+        "mounting_clearances_mm": {
+            "ridge_setback": 300,
+            "eave_setback": 300,
+            "gable_edge_setback": 300,
+            "obstacle_setback": 400,
+            "module_gap": 20,
+            "rail_standoff": 110,
+            "fire_wall_setback_lbo": 500,
+        },
+        "warranty_product_years": 25,
+        "warranty_performance_years": 25,
+        "visual_description": (
+            "clean gridless dark LONGi Hi-MO X6 back-contact solar panels (1722 × 1134 mm) "
+            "with uniform black surface and slim anodized frame"
+        ),
+        "notes": "Compact 1722 mm format at 20.8 kg — lowest roof dead load per Wp among 445 Wp modules.",
+    },
+    {
+        "id": "meyer-burger-glass-420",
+        "manufacturer": "Meyer Burger",
+        "model": "Meyer Burger Glass 420",
+        "unit_role": "roof_pv",
+        "system_type": "PV Solar Module",
+        "technology": "Heterojunction (HJT) Glass-Glass",
+        "cell_count": 120,
+        "frame_color": "Black anodized aluminum",
+        "rated_power_wp": 420,
+        "efficiency_pct": 23.4,
+        "dimensions_mm": {"length": 1722, "width": 1041, "depth": 35},
+        "area_m2": 1.793,
+        "weight_kg": 24.4,
+        "weight_per_m2_kg": 13.6,
+        "voc_v": 44.6,
+        "isc_a": 11.4,
+        "vmp_v": 38.0,
+        "imp_a": 11.05,
+        "temp_coeff_pmax_pct_per_c": -0.259,
+        "snow_load_pa": 5400,
+        "wind_load_pa": 2400,
+        "mounting_clearances_mm": {
+            "ridge_setback": 300,
+            "eave_setback": 300,
+            "gable_edge_setback": 300,
+            "obstacle_setback": 350,
+            "module_gap": 20,
+            "rail_standoff": 110,
+            "fire_wall_setback_lbo": 500,
+        },
+        "warranty_product_years": 30,
+        "warranty_performance_years": 30,
+        "visual_description": (
+            "compact narrow-format Meyer Burger Glass 420 HJT glass-glass solar panels (1722 × 1041 mm) "
+            "with deep black cell grid and 35 mm sturdy frame"
+        ),
+        "notes": "93 mm narrower than standard 1134 mm panels — unlocks an extra column on roofs with dormers or skylights.",
+    },
+    {
+        "id": "solarwatt-panel-vision-gm-3-440",
+        "manufacturer": "Solarwatt",
+        "model": "Panel vision GM 3.0 construct 440",
+        "unit_role": "roof_pv",
+        "system_type": "PV Solar Module",
+        "technology": "N-Type TOPCon Glass-Glass (German DIBt)",
+        "cell_count": 108,
+        "frame_color": "Black anodized aluminum",
+        "rated_power_wp": 440,
+        "efficiency_pct": 22.0,
+        "dimensions_mm": {"length": 1762, "width": 1134, "depth": 30},
+        "area_m2": 1.998,
+        "weight_kg": 21.5,
+        "weight_per_m2_kg": 10.8,
+        "voc_v": 39.2,
+        "isc_a": 14.3,
+        "vmp_v": 32.8,
+        "imp_a": 13.42,
+        "temp_coeff_pmax_pct_per_c": -0.29,
+        "snow_load_pa": 8100,
+        "wind_load_pa": 4000,
+        "mounting_clearances_mm": {
+            "ridge_setback": 300,
+            "eave_setback": 300,
+            "gable_edge_setback": 300,
+            "obstacle_setback": 400,
+            "module_gap": 20,
+            "rail_standoff": 110,
+            "fire_wall_setback_lbo": 500,
+        },
+        "warranty_product_years": 30,
+        "warranty_performance_years": 30,
+        "visual_description": (
+            "German-engineered black-framed Solarwatt Panel vision GM 3.0 glass-glass modules (1762 × 1134 mm) "
+            "with high-durability tempered dual glass"
+        ),
+        "notes": "Extreme 8100 Pa snow load rating + 30-year product warranty; certified for alpine/snow-zone German roofs.",
+    },
+    {
+        "id": "bauer-bs-445-108m10hbb-gg",
+        "manufacturer": "Bauer Solar",
+        "model": "BS-445-108M10HBB-GG",
+        "unit_role": "roof_pv",
+        "system_type": "PV Solar Module",
+        "technology": "N-Type Bifacial Glass-Glass (Fire Class A)",
+        "cell_count": 108,
+        "frame_color": "Black anodized aluminum",
+        "rated_power_wp": 445,
+        "efficiency_pct": 22.27,
+        "dimensions_mm": {"length": 1762, "width": 1134, "depth": 30},
+        "area_m2": 1.998,
+        "weight_kg": 24.0,
+        "weight_per_m2_kg": 12.0,
+        "voc_v": 39.1,
+        "isc_a": 14.4,
+        "vmp_v": 32.7,
+        "imp_a": 13.61,
+        "temp_coeff_pmax_pct_per_c": -0.29,
+        "snow_load_pa": 5400,
+        "wind_load_pa": 2400,
+        "mounting_clearances_mm": {
+            "ridge_setback": 300,
+            "eave_setback": 300,
+            "gable_edge_setback": 300,
+            "obstacle_setback": 400,
+            "module_gap": 20,
+            "rail_standoff": 110,
+            "fire_wall_setback_lbo": 500,
+        },
+        "warranty_product_years": 30,
+        "warranty_performance_years": 30,
+        "visual_description": (
+            "black-framed Bauer Solar bifacial dual-glass PV panels (1762 × 1134 mm) with transparent inter-cell spacing "
+            "and Class-A fire-certified tempered glass"
+        ),
+        "notes": "IEC 61730 Fire Class A glass-glass certified for German row houses (Reihenhäuser) with 0.5 m party-wall setback.",
+    },
+    {
+        "id": "rec-alpha-pure-rx-460",
+        "manufacturer": "REC Solar",
+        "model": "Alpha Pure-RX 460",
+        "unit_role": "roof_pv",
+        "system_type": "PV Solar Module",
+        "technology": "Gapless Heterojunction (HJT)",
+        "cell_count": 88,
+        "frame_color": "Black anodized aluminum",
+        "rated_power_wp": 460,
+        "efficiency_pct": 22.1,
+        "dimensions_mm": {"length": 1728, "width": 1205, "depth": 30},
+        "area_m2": 2.082,
+        "weight_kg": 22.7,
+        "weight_per_m2_kg": 10.9,
+        "voc_v": 64.9,
+        "isc_a": 8.85,
+        "vmp_v": 54.6,
+        "imp_a": 8.43,
+        "temp_coeff_pmax_pct_per_c": -0.24,
+        "snow_load_pa": 7000,
+        "wind_load_pa": 4000,
+        "mounting_clearances_mm": {
+            "ridge_setback": 300,
+            "eave_setback": 300,
+            "gable_edge_setback": 300,
+            "obstacle_setback": 400,
+            "module_gap": 20,
+            "rail_standoff": 110,
+            "fire_wall_setback_lbo": 500,
+        },
+        "warranty_product_years": 25,
+        "warranty_performance_years": 25,
+        "visual_description": (
+            "wide high-output full-black REC Alpha Pure-RX HJT solar modules (1728 × 1205 mm) "
+            "with gapless dark cell layout and black perimeter frame"
+        ),
+        "notes": "Industry-leading -0.24%/°C heat coefficient and 7000 Pa snow load; slightly wider (1205 mm) footprint.",
+    },
+]
+
+# Verified real-world dimensions, weights, and thermal/service clearances for top
+# German/European residential PV hybrid inverters (wall-mounted in basement/utility rooms or covered exterior).
+CURATED_PV_INVERTERS: list[dict[str, Any]] = [
+    {
+        "id": "fronius-symo-gen24-10-plus",
+        "manufacturer": "Fronius",
+        "model": "Symo GEN24 10.0 Plus",
+        "unit_role": "pv_inverter",
+        "system_type": "3-Phase Hybrid PV Inverter",
+        "rated_power_kw": 10.0,
+        "max_pv_power_kwp": 15.0,
+        "mppt_count": 2,
+        "phases": 3,
+        "max_efficiency_pct": 98.2,
+        "ip_rating": "IP66",
+        "sound_power_dba": 47.0,
+        "mount_type": "wall",
+        "dimensions_mm": {"width": 595, "depth": 180, "height": 529},
+        "weight_kg": 23.4,
+        "clearances_mm": {
+            "front_service": 800,
+            "rear_wall": 0,
+            "left_side": 200,
+            "right_side": 200,
+            "top": 300,
+            "bottom": 300,
+        },
+        "min_ceiling_height_mm": 1900,
+        "elevation_base_mm": 1150,
+        "backup_power": "PV Point + Full Backup (with switchover)",
+        "visual_description": (
+            "modern red-and-silver wall-mounted Fronius Symo GEN24 Plus hybrid PV inverter "
+            "(595 × 529 × 180 mm) with clean beveled housing, DC isolator dial below, and neat black/red solar conduits"
+        ),
+        "notes": "Active-cooled Austrian hybrid inverter; pairs natively with BYD Battery-Box HVS/HVM.",
+    },
+    {
+        "id": "sma-sunny-tripower-se-10",
+        "manufacturer": "SMA",
+        "model": "Sunny Tripower Smart Energy 10.0",
+        "unit_role": "pv_inverter",
+        "system_type": "3-Phase Hybrid PV Inverter",
+        "rated_power_kw": 10.0,
+        "max_pv_power_kwp": 15.0,
+        "mppt_count": 2,
+        "phases": 3,
+        "max_efficiency_pct": 98.2,
+        "ip_rating": "IP65",
+        "sound_power_dba": 30.0,
+        "mount_type": "wall",
+        "dimensions_mm": {"width": 500, "depth": 236, "height": 598},
+        "weight_kg": 30.0,
+        "clearances_mm": {
+            "front_service": 800,
+            "rear_wall": 0,
+            "left_side": 300,
+            "right_side": 300,
+            "top": 500,
+            "bottom": 500,
+        },
+        "min_ceiling_height_mm": 2000,
+        "elevation_base_mm": 1100,
+        "backup_power": "Integrated 3-phase automatic backup output",
+        "visual_description": (
+            "sleek matte-white and dark-blue wall-mounted SMA Sunny Tripower Smart Energy hybrid inverter "
+            "(500 × 598 × 236 mm) with subtle LED status strip and clean grey conduit routing below"
+        ),
+        "notes": "Whisper-quiet passive convection cooling (30 dB(A)); requires 500 mm vertical convection clearance.",
+    },
+    {
+        "id": "sungrow-sh10rt-20",
+        "manufacturer": "Sungrow",
+        "model": "SH10RT-20",
+        "unit_role": "pv_inverter",
+        "system_type": "3-Phase Hybrid PV Inverter",
+        "rated_power_kw": 10.0,
+        "max_pv_power_kwp": 15.0,
+        "mppt_count": 2,
+        "phases": 3,
+        "max_efficiency_pct": 98.4,
+        "ip_rating": "IP65",
+        "sound_power_dba": 30.0,
+        "mount_type": "wall",
+        "dimensions_mm": {"width": 460, "depth": 170, "height": 540},
+        "weight_kg": 27.0,
+        "clearances_mm": {
+            "front_service": 800,
+            "rear_wall": 0,
+            "left_side": 200,
+            "right_side": 200,
+            "top": 300,
+            "bottom": 500,
+        },
+        "min_ceiling_height_mm": 1950,
+        "elevation_base_mm": 1150,
+        "backup_power": "Seamless <20 ms 3-phase backup port",
+        "visual_description": (
+            "compact white wall-mounted Sungrow SH10RT hybrid PV inverter (460 × 540 × 170 mm) "
+            "with orange-accented status bar and neat bottom MC4 DC connectors"
+        ),
+        "notes": "Slim 460 mm width fits narrow basement utility walls; native match for Sungrow SBR battery stacks.",
+    },
+    {
+        "id": "huawei-sun2000-10ktl-m1",
+        "manufacturer": "Huawei",
+        "model": "SUN2000-10KTL-M1",
+        "unit_role": "pv_inverter",
+        "system_type": "3-Phase Hybrid PV Inverter",
+        "rated_power_kw": 10.0,
+        "max_pv_power_kwp": 15.0,
+        "mppt_count": 2,
+        "phases": 3,
+        "max_efficiency_pct": 98.6,
+        "ip_rating": "IP65",
+        "sound_power_dba": 29.0,
+        "mount_type": "wall",
+        "dimensions_mm": {"width": 525, "depth": 147, "height": 470},
+        "weight_kg": 17.0,
+        "clearances_mm": {
+            "front_service": 800,
+            "rear_wall": 0,
+            "left_side": 200,
+            "right_side": 200,
+            "top": 300,
+            "bottom": 500,
+        },
+        "min_ceiling_height_mm": 1900,
+        "elevation_base_mm": 1200,
+        "backup_power": "Backup Box-B1 optional",
+        "visual_description": (
+            "ultra-slim matte-white wall-mounted Huawei SUN2000-10KTL-M1 hybrid inverter (525 × 470 × 147 mm) "
+            "with black front LED strip and minimal depth profile against the basement masonry wall"
+        ),
+        "notes": "Lightest (17 kg) and slimmest (147 mm deep) 10 kW 3-phase hybrid inverter; ideal for tight corridors.",
+    },
+    {
+        "id": "kostal-plenticore-g3-m-10",
+        "manufacturer": "KOSTAL",
+        "model": "PLENTICORE G3 M 10",
+        "unit_role": "pv_inverter",
+        "system_type": "3-Phase Hybrid PV Inverter",
+        "rated_power_kw": 10.0,
+        "max_pv_power_kwp": 15.0,
+        "mppt_count": 3,
+        "phases": 3,
+        "max_efficiency_pct": 97.9,
+        "ip_rating": "IP65",
+        "sound_power_dba": 39.0,
+        "mount_type": "wall",
+        "dimensions_mm": {"width": 405, "depth": 233, "height": 561},
+        "weight_kg": 21.6,
+        "clearances_mm": {
+            "front_service": 800,
+            "rear_wall": 0,
+            "left_side": 200,
+            "right_side": 200,
+            "top": 300,
+            "bottom": 300,
+        },
+        "min_ceiling_height_mm": 1900,
+        "elevation_base_mm": 1150,
+        "backup_power": "Manual/Auto Backup Switch ready",
+        "visual_description": (
+            "narrow German-built white-and-black KOSTAL PLENTICORE G3 wall-mounted PV inverter (405 × 561 × 233 mm) "
+            "with integrated display and DC surge protection"
+        ),
+        "notes": "3 independent MPP trackers (ideal for complex east/west + dormer roofs) in a 405 mm narrow cabinet.",
+    },
+    {
+        "id": "viessmann-vitocharge-vx3-8a10",
+        "manufacturer": "Viessmann",
+        "model": "Vitocharge VX3 8.0A10 (Hybrid + 10 kWh)",
+        "unit_role": "pv_inverter",
+        "system_type": "All-in-One Hybrid Inverter + 10 kWh LFP Tower",
+        "rated_power_kw": 8.0,
+        "max_pv_power_kwp": 12.0,
+        "mppt_count": 3,
+        "phases": 3,
+        "max_efficiency_pct": 97.5,
+        "ip_rating": "IP22",
+        "sound_power_dba": 35.0,
+        "mount_type": "floor",
+        "dimensions_mm": {"width": 600, "depth": 250, "height": 1500},
+        "weight_kg": 134.0,
+        "clearances_mm": {
+            "front_service": 800,
+            "rear_wall": 50,
+            "left_side": 200,
+            "right_side": 200,
+            "top": 300,
+            "bottom": 0,
+        },
+        "min_ceiling_height_mm": 1850,
+        "elevation_base_mm": 0,
+        "battery_capacity_kwh": 10.0,
+        "backup_power": "Integrated 3-phase backup switchover ready",
+        "visual_description": (
+            "slim floor-standing white-and-vitographite Viessmann Vitocharge VX3 all-in-one PV inverter and "
+            "10 kWh battery tower (600 × 250 × 1500 mm) standing flush against the basement wall"
+        ),
+        "notes": "Single-footprint hybrid inverter + 10 kWh battery tower; integrates with Vitocal heat pumps via Viessmann One Base.",
+    },
+]
+
+# Verified real-world dimensions, weights, and clearances for top German residential
+# PV home battery storage systems (Heimspeicher / LFP stacks).
+CURATED_PV_BATTERIES: list[dict[str, Any]] = [
+    {
+        "id": "byd-hvs-10-2",
+        "manufacturer": "BYD",
+        "model": "Battery-Box Premium HVS 10.2",
+        "unit_role": "pv_battery",
+        "system_type": "High-Voltage LFP Home Battery (4 Modules)",
+        "usable_capacity_kwh": 10.24,
+        "rated_power_kw": 10.24,
+        "chemistry": "LiFePO4 (LFP)",
+        "ip_rating": "IP55",
+        "sound_power_dba": 25.0,
+        "mount_type": "floor",
+        "dimensions_mm": {"width": 585, "depth": 298, "height": 1178},
+        "weight_kg": 167.0,
+        "clearances_mm": {
+            "front_service": 700,
+            "rear_wall": 50,
+            "left_side": 200,
+            "right_side": 200,
+            "top": 300,
+        },
+        "min_ceiling_height_mm": 1600,
+        "visual_description": (
+            "clean stacked white-and-black BYD Battery-Box Premium HVS 10.2 floor-standing modular battery tower "
+            "(585 × 298 × 1178 mm) with dark top BCU controller unit sitting level on the basement floor"
+        ),
+        "notes": "Germany's #1 HV battery tower; modular 38 kg blocks simplify carry-in through narrow cellar stairs.",
+    },
+    {
+        "id": "byd-hvm-16-6",
+        "manufacturer": "BYD",
+        "model": "Battery-Box Premium HVM 16.6",
+        "unit_role": "pv_battery",
+        "system_type": "High-Voltage LFP Home Battery (6 Modules)",
+        "usable_capacity_kwh": 16.56,
+        "rated_power_kw": 12.2,
+        "chemistry": "LiFePO4 (LFP)",
+        "ip_rating": "IP55",
+        "sound_power_dba": 25.0,
+        "mount_type": "floor",
+        "dimensions_mm": {"width": 585, "depth": 298, "height": 1644},
+        "weight_kg": 242.0,
+        "clearances_mm": {
+            "front_service": 700,
+            "rear_wall": 50,
+            "left_side": 200,
+            "right_side": 200,
+            "top": 300,
+        },
+        "min_ceiling_height_mm": 1950,
+        "visual_description": (
+            "tall 6-module white-and-black BYD Battery-Box Premium HVM 16.6 floor-standing storage stack "
+            "(585 × 298 × 1644 mm) with top controller cap positioned neatly against the utility room wall"
+        ),
+        "notes": "High-capacity 16.6 kWh stack for heat pump + EV homes; verify floor load (~242 kg on 0.17 m²).",
+    },
+    {
+        "id": "huawei-luna2000-10-s0",
+        "manufacturer": "Huawei",
+        "model": "LUNA2000-10-S0",
+        "unit_role": "pv_battery",
+        "system_type": "Modular LFP Home Battery (2 × 5 kWh)",
+        "usable_capacity_kwh": 10.0,
+        "rated_power_kw": 5.0,
+        "chemistry": "LiFePO4 (LFP)",
+        "ip_rating": "IP66",
+        "sound_power_dba": 29.0,
+        "mount_type": "floor",
+        "dimensions_mm": {"width": 670, "depth": 150, "height": 960},
+        "weight_kg": 113.8,
+        "clearances_mm": {
+            "front_service": 700,
+            "rear_wall": 20,
+            "left_side": 200,
+            "right_side": 200,
+            "top": 300,
+        },
+        "min_ceiling_height_mm": 1400,
+        "visual_description": (
+            "ultra-slim matte-white Huawei LUNA2000-10-S0 battery tower (670 × 150 × 960 mm) "
+            "with glowing blue circular ring indicator on the top power module, standing flush against the wall"
+        ),
+        "notes": "Only 150 mm deep — leaves corridors and tight basement rooms clear while holding 10 kWh.",
+    },
+    {
+        "id": "sungrow-sbr096",
+        "manufacturer": "Sungrow",
+        "model": "SBR096",
+        "unit_role": "pv_battery",
+        "system_type": "High-Voltage LFP Home Battery (3 Modules)",
+        "usable_capacity_kwh": 9.6,
+        "rated_power_kw": 5.76,
+        "chemistry": "LiFePO4 (LFP)",
+        "ip_rating": "IP55",
+        "sound_power_dba": 25.0,
+        "mount_type": "floor",
+        "dimensions_mm": {"width": 625, "depth": 330, "height": 545},
+        "weight_kg": 114.0,
+        "clearances_mm": {
+            "front_service": 700,
+            "rear_wall": 50,
+            "left_side": 200,
+            "right_side": 200,
+            "top": 300,
+        },
+        "min_ceiling_height_mm": 1200,
+        "visual_description": (
+            "low-profile matte-white Sungrow SBR096 floor-standing LFP battery stack (625 × 330 × 545 mm) "
+            "tucked cleanly beneath a wall-mounted hybrid inverter"
+        ),
+        "notes": "Ultra-low 545 mm height allows mounting the hybrid inverter directly above it on low basement walls.",
+    },
+    {
+        "id": "sonnenbatterie-10-11",
+        "manufacturer": "sonnen",
+        "model": "sonnenBatterie 10 (11 kWh)",
+        "unit_role": "pv_battery",
+        "system_type": "AC-Coupled All-in-One LFP Battery Cabinet",
+        "usable_capacity_kwh": 11.0,
+        "rated_power_kw": 4.6,
+        "chemistry": "LiFePO4 (LFP)",
+        "ip_rating": "IP30",
+        "sound_power_dba": 35.0,
+        "mount_type": "floor",
+        "dimensions_mm": {"width": 670, "depth": 230, "height": 1840},
+        "weight_kg": 148.0,
+        "clearances_mm": {
+            "front_service": 800,
+            "rear_wall": 50,
+            "left_side": 200,
+            "right_side": 200,
+            "top": 200,
+        },
+        "min_ceiling_height_mm": 2050,
+        "visual_description": (
+            "tall minimalist German white-glass sonnenBatterie 10 floor cabinet (670 × 230 × 1840 mm) "
+            "with signature circular ambient status light ring, standing flush against the utility room wall"
+        ),
+        "notes": "AC-coupled retrofit storage compatible with any existing PV inverter; requires >=2.05 m ceiling.",
     },
 ]
 
@@ -580,35 +1249,76 @@ def summarize_cec(csv_path: Path) -> dict[str, Any]:
     }
 
 
+def summarize_cec_inverters(csv_path: Path) -> dict[str, Any]:
+    if not csv_path.exists():
+        return {"downloaded": False, "record_count": 0, "sample_records": []}
+
+    df = pd.read_csv(csv_path, skiprows=[1, 2], low_memory=False)
+    name_col = df.columns[0]
+    target_brands = ("Fronius", "SMA", "SolarEdge", "Huawei", "Sungrow", "GoodWe", "Enphase", "Kostal")
+    mask = df[name_col].astype(str).apply(lambda x: any(b.lower() in x.lower() for b in target_brands))
+    subset = df[mask].copy()
+
+    if "Paco" in subset.columns:
+        subset["Paco_num"] = pd.to_numeric(subset["Paco"], errors="coerce")
+        subset = subset.sort_values("Paco_num", ascending=False)
+
+    keep_cols = [
+        c
+        for c in [name_col, "Vac", "Paco", "Pdco", "Vdco", "Mppt_low", "Mppt_high", "Vdcmax"]
+        if c in subset.columns
+    ]
+    top_rows = subset[keep_cols].head(30)
+    sample_records = top_rows.where(pd.notnull(top_rows), None).to_dict(orient="records")
+
+    return {
+        "downloaded": True,
+        "file": str(csv_path.relative_to(ROOT)).replace("\\", "/"),
+        "record_count": int(len(df)),
+        "columns": list(df.columns)[:20],
+        "key_brand_records": int(len(subset)),
+        "sample_records": sample_records,
+    }
+
+
 def main() -> None:
     hplib_path = RAW_DIR / "hplib_database.csv"
     cec_path = RAW_DIR / "cec_modules.csv"
+    cec_inv_path = RAW_DIR / "cec_inverters.csv"
 
     hplib_src = download_first_working(HPLIB_URLS, hplib_path) if not hplib_path.exists() else "cached"
     cec_src = download_first_working(CEC_URLS, cec_path) if not cec_path.exists() else "cached"
+    cec_inv_src = download_first_working(CEC_INVERTER_URLS, cec_inv_path) if not cec_inv_path.exists() else "cached"
 
     catalog = {
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "sources": {
             "hplib_keymark": hplib_src,
             "nrel_sam_cec_modules": cec_src,
+            "nrel_sam_cec_inverters": cec_inv_src,
             "physical_dimensions": "Manufacturer German/EU planning datasheets (2025/2026)",
         },
         "curated_heat_pumps": CURATED_HEAT_PUMPS,
         "curated_solar_panels": CURATED_SOLAR_PANELS,
+        "curated_pv_inverters": CURATED_PV_INVERTERS,
+        "curated_pv_batteries": CURATED_PV_BATTERIES,
         "raw_datasets": {
             "hplib_keymark": summarize_hplib(hplib_path),
             "nrel_cec_modules": summarize_cec(cec_path),
+            "nrel_cec_inverters": summarize_cec_inverters(cec_inv_path),
         },
     }
 
     CATALOG_PATH.parent.mkdir(parents=True, exist_ok=True)
     CATALOG_PATH.write_text(json.dumps(catalog, indent=2, ensure_ascii=False), encoding="utf-8")
     print(f"[OK] Wrote {CATALOG_PATH}")
-    print(f"     Curated heat pumps: {len(CURATED_HEAT_PUMPS)} (outdoor + indoor)")
+    print(f"     Curated heat pumps:   {len(CURATED_HEAT_PUMPS)} (outdoor + indoor)")
     print(f"     Curated solar panels: {len(CURATED_SOLAR_PANELS)}")
-    print(f"     Raw hplib rows: {catalog['raw_datasets']['hplib_keymark']['record_count']}")
-    print(f"     Raw CEC PV rows: {catalog['raw_datasets']['nrel_cec_modules']['record_count']}")
+    print(f"     Curated PV inverters: {len(CURATED_PV_INVERTERS)}")
+    print(f"     Curated PV batteries: {len(CURATED_PV_BATTERIES)}")
+    print(f"     Raw hplib rows:       {catalog['raw_datasets']['hplib_keymark']['record_count']}")
+    print(f"     Raw CEC PV rows:      {catalog['raw_datasets']['nrel_cec_modules']['record_count']}")
+    print(f"     Raw CEC Inv rows:     {catalog['raw_datasets']['nrel_cec_inverters']['record_count']}")
 
 
 if __name__ == "__main__":
