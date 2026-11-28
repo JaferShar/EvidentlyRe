@@ -80,27 +80,28 @@ DEMO_TRANSCRIPT_MAP: dict[str, str | None] = {
 ANALYSIS_MODEL = "gemini-4-hydrogen"
 NANO_BANANA_MODEL = "gemini-nano-banana-2.1"
 
-VISION_ANALYSIS_PROMPT = """You are a senior German HVAC & heat pump site survey engineer.
+VISION_ANALYSIS_PROMPT = """You are a senior German HVAC, heat pump & solar PV site survey engineer.
 Analyze the uploaded site photograph and estimate an approximate top-down 2D metric map (in meters)
-for evaluating heat pump installation feasibility.
+for evaluating heat pump OR solar PV (roof panels / hybrid inverter / battery storage) installation feasibility.
 
 Coordinate frame convention (CRITICAL):
-- Top of map (Y = 0) = far background of the photo.
-- Bottom of map (Y = area_depth_m) = foreground / camera side.
+- Top of map (Y = 0) = far background of the photo (or roof ridge for pitched roofs).
+- Bottom of map (Y = area_depth_m) = foreground / camera side (or roof eave for pitched roofs).
 - Left of map (X = 0) = left side of photo; Right (X = area_width_m) = right side of photo.
 
 Instructions:
 1. Classify `scene_category` and `target_unit_role`:
    - Outdoor yard / house exterior wall -> `outdoor_yard`, role `outdoor`
-   - Basement boiler room / utility room -> `indoor_technical_room`, role `indoor`
-   - Electrical meter cabinet, roof close-up, bathroom sink, etc. -> appropriate category, role `none`
-2. Identify 2–3 visible standard-size `scale_anchors` (floor tiles, paving slabs, doors, windows,
-   boilers, sockets, fences) and use them to estimate `area_width_m`, `area_depth_m`, and `ceiling_height_m` (indoor only).
-3. Detect all exterior/interior `walls`, `openings` (flag `triggers_r290_exclusion=true` for every
-   ground-level basement window / Kellerfenster, light well, door, or drain/vent outdoors!), and `obstacles`.
+   - Pitched or flat roof surface -> `roof`, role `roof_pv` (also estimate `roof_pitch_deg`, `roof_azimuth_deg`, `roof_material`, and `shading_pct`)
+   - Basement boiler room / utility room -> `indoor_technical_room`, role `indoor` (or `pv_inverter` beside meter cabinet / `pv_battery` in clear dry corner)
+   - Close-up meter reading or non-placement shot -> appropriate category, role `none`
+2. Identify 2–3 visible standard-size `scale_anchors` (roof tiles, skylights, floor tiles, paving slabs, doors, windows,
+   boilers, meter cabinets, sockets, fences) and use them to estimate `area_width_m`, `area_depth_m`, and `ceiling_height_m` (indoor only).
+3. Detect all exterior/interior `walls` (or `roof_ridge`/`roof_eave`/`roof_gable`/`roof_parapet`), `openings` (flag `triggers_r290_exclusion=true` for every
+   ground-level basement window / Kellerfenster, light well, door, or drain/vent outdoors!), and `obstacles` (including `skylight`, `chimney`, `dormer`, `vent_pipe`, `roof_hatch`, `meter_cabinet`).
 4. Estimate `ground_slope_deg` (0 for flat floors/lawns; >15 for steep embankments) and `neighbor_boundary_distance_m` outdoors.
-5. Propose 0–2 realistic `candidate_zones` where a heat pump could physically sit while avoiding walkways,
-   slopes, and R290 window zones. If the site is unbuildable (e.g. steep embankment, dense thicket, electrical cabinet),
+5. Propose 0–2 realistic `candidate_zones` where equipment could physically sit while avoiding walkways,
+   slopes, skylights, and R290 window zones. If the site is unbuildable (e.g. steep embankment, suspected asbestos Welleternit roof, severe shading),
    return an empty `candidate_zones` list and clear `hard_blockers`.
 6. For `unit_facing_deg`: 0 = front faces right (+X), 90 = front faces down (+Y toward camera), 180 = left (-X), 270 = up (-Y).
 7. Populate `photo_boxes` with normalized [0..1] bounding boxes (`x, y, w, h`) inside the photo for the target placement zone (`kind="target_placement"`), any R290-sensitive openings (`kind="r290_hazard"`), and major blockers (`kind="blocker"`).
@@ -148,7 +149,33 @@ def build_nano_banana_prompt(scene: SceneAnalysis, primary: dict[str, Any]) -> s
     """Create a grounded, scale-aware Nano Banana edit prompt for photorealistic unit placement."""
     dims = primary["dimensions_mm"]
     role = primary["unit_role"]
-    if role == "outdoor":
+    if role == "roof_pv":
+        mod_dims = primary.get("module_dimensions_mm") or dims
+        mod_count = primary.get("module_count", 12)
+        array_kwp = primary.get("array_kwp", primary.get("rated_power_kw", 5.0))
+        orient = primary.get("orientation", "portrait")
+        return (
+            f"Edit this photograph photorealistically to show an installed {mod_count}-module ({array_kwp:.2f} kWp) "
+            f"{primary['manufacturer']} {primary['model']} solar PV array in {orient} orientation "
+            f"(each panel {mod_dims.get('length', 1762)} mm × {mod_dims.get('width', 1134)} mm × {mod_dims.get('depth', 30)} mm). "
+            f"Panel appearance: {primary['visual_description']}. "
+            f"Exact placement location: {primary['photo_placement_description']}. "
+            "Maintain exact physical scale relative to roof tiles, skylights, chimneys, and parapet walls, "
+            "keeping 300 mm edge margins and 400 mm clearances around every skylight, vent, and chimney. "
+            "Match natural daylight reflections, roof perspective angle, and subtle rail shadows seamlessly. "
+            "Do NOT alter the house facade, windows, trees, sky, or background scenery."
+        )
+    if role == "pv_inverter":
+        base_note = (
+            "mounted cleanly on the plastered utility wall at eye level (~1.15 m above floor) with neat "
+            "surface-mounted grey PVC electrical conduit routing straight to the adjacent meter cabinet"
+        )
+    elif role == "pv_battery":
+        base_note = (
+            "standing level on the tiled basement floor flush against the masonry wall with neat "
+            "surface-mounted DC conduit and clear front maintenance access"
+        )
+    elif role == "outdoor":
         base_note = (
             "sitting level on dark anti-vibration feet atop a neat low light-grey concrete strip foundation, "
             "with hydronic pipes routed cleanly straight down underground beneath the concrete pad "

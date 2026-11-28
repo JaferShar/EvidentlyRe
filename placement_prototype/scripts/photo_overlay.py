@@ -74,8 +74,15 @@ def generate_photo_overlay(
 
         label_text = box.label
         if box.kind == "target_placement" and primary:
-            dims = primary["dimensions_mm"]
-            label_text = f"{box.label}: {primary['manufacturer']} {primary['model'].split(' ')[0]} ({dims['width']}×{dims['depth']}×{dims['height']} mm)"
+            if primary.get("unit_role") == "roof_pv":
+                md = primary.get("module_dimensions_mm") or primary["dimensions_mm"]
+                label_text = (
+                    f"{box.label}: {primary.get('module_count', 0)}× {primary['manufacturer']} "
+                    f"({primary.get('array_kwp', primary['rated_power_kw'])} kWp · {md.get('length', md.get('depth', 1762))}×{md['width']} mm)"
+                )
+            else:
+                dims = primary["dimensions_mm"]
+                label_text = f"{box.label}: {primary['manufacturer']} {primary['model'].split(' ')[0]} ({dims['width']}×{dims['depth']}×{dims['height']} mm)"
 
         tb = draw.textbbox((0, 0), label_text, font=font_sm)
         tw, th = tb[2] - tb[0], tb[3] - tb[1]

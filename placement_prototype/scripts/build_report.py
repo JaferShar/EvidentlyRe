@@ -19,7 +19,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Heat Pump Site Placement &amp; Feasibility Collection</title>
+  <title>Heat Pump &amp; Solar PV Site Placement &amp; Feasibility Collection</title>
   <style>
     :root {
       --bg: #0b1120;
@@ -506,9 +506,9 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   <div class="container">
     <header>
       <div>
-        <h1>Heat Pump Site Placement &amp; Feasibility Collection</h1>
+        <h1>Heat Pump &amp; Solar PV Site Placement Collection</h1>
         <p class="subtitle">
-          Single-photo approximate metric mapping · Deterministic R290/clearance engineering checks · Scaled top-down SVG blueprints · Nano Banana photorealistic renders
+          Single-photo approximate metric mapping · Deterministic R290, roof-setback &amp; cooling checks · Scaled top-down SVG blueprints · Nano Banana photorealistic renders
         </p>
       </div>
       <div class="site-meta" id="dataset-meta"></div>
@@ -521,8 +521,9 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       <button class="tab-btn" data-filter="possible">Possible</button>
       <button class="tab-btn" data-filter="possible_with_prep">Possible with Prep</button>
       <button class="tab-btn" data-filter="not_possible">Not Possible</button>
-      <button class="tab-btn" data-filter="outdoor">Outdoor Units</button>
-      <button class="tab-btn" data-filter="indoor">Indoor Rooms</button>
+      <button class="tab-btn" data-filter="heat_pump">Heat Pumps</button>
+      <button class="tab-btn" data-filter="roof_pv">Solar Roofs (PV)</button>
+      <button class="tab-btn" data-filter="pv_indoor">PV Inverters &amp; Batteries</button>
       <button class="tab-btn" data-filter="catalog">Equipment Catalog</button>
     </div>
 
@@ -551,17 +552,23 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       const needsChoice = COLLECTION.filter(r => r.feasibility.selection_mode === "needs_user_choice").length;
       const hplibRows = CATALOG.raw_datasets?.hplib_keymark?.record_count ?? 0;
       const cecRows = CATALOG.raw_datasets?.nrel_cec_modules?.record_count ?? 0;
+      const cecInvRows = CATALOG.raw_datasets?.nrel_cec_inverters?.record_count ?? 0;
+      const hpCount = (CATALOG.curated_heat_pumps || []).length;
+      const pvCount = (CATALOG.curated_solar_panels || []).length;
+      const invCount = (CATALOG.curated_pv_inverters || []).length;
+      const batCount = (CATALOG.curated_pv_batteries || []).length;
 
       document.getElementById("dataset-meta").innerHTML =
         `<span>Raw KEYMARK heat pumps: <strong>${hplibRows.toLocaleString()}</strong></span>` +
-        `<span>Raw CEC PV modules: <strong>${cecRows.toLocaleString()}</strong></span>`;
+        `<span>Raw CEC PV modules: <strong>${cecRows.toLocaleString()}</strong></span>` +
+        `<span>Raw CEC PV inverters: <strong>${cecInvRows.toLocaleString()}</strong></span>`;
 
       const kpis = [
         { label: "Locations Analyzed", val: total, sub: `${possible + prep} feasible · ${nope} blocked` },
         { label: "Copilot Flags Raised", val: totalFlags, sub: "Missing · Conflicting · Overlooked", color: "#fbbf24" },
         { label: "User Choice Required", val: needsChoice, sub: "Ambiguous/missing specs (no guessing)", color: "#d8b4fe" },
-        { label: "Not Possible", val: nope, sub: "Hard terrain or safety block", color: "#f87171" },
-        { label: "Curated Placement Models", val: `${CATALOG.curated_heat_pumps.length} HP · ${CATALOG.curated_solar_panels.length} PV`, sub: "5–19 kW outdoor + indoor units", color: "#38bdf8" },
+        { label: "Not Possible", val: nope, sub: "Hard terrain, asbestos or safety block", color: "#f87171" },
+        { label: "Curated Placement Models", val: `${hpCount} HP · ${pvCount} Solar · ${invCount + batCount} PV`, sub: "Heat pumps, solar panels, inverters & batteries", color: "#38bdf8" },
       ];
       document.getElementById("kpi-grid").innerHTML = kpis.map(k => `
         <div class="kpi">
@@ -590,9 +597,12 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       const feasibleModels = (f.recommended_models || []).filter(m => m.fit_status !== "not_possible");
       const mode = f.selection_mode || "needs_user_choice";
 
-      const modelOptions = feasibleModels.map((m, i) =>
-        `<option value="${esc(m.model_id)}" ${i === 0 ? "selected" : ""}>${esc(m.manufacturer)} ${esc(m.model)} (${m.rated_power_kw} kW · ${esc(m.fit_status.replaceAll('_',' '))})</option>`
-      ).join("");
+      const modelOptions = feasibleModels.map((m, i) => {
+        const capLabel = m.unit_role === "roof_pv"
+          ? `${m.module_count}× · ${m.array_kwp} kWp`
+          : (m.unit_role === "pv_battery" ? `${m.usable_capacity_kwh} kWh` : `${m.rated_power_kw} kW`);
+        return `<option value="${esc(m.model_id)}" ${i === 0 ? "selected" : ""}>${esc(m.manufacturer)} ${esc(m.model)} (${capLabel} · ${esc(m.fit_status.replaceAll('_',' '))})</option>`;
+      }).join("");
 
       const hasPlacedRender = Boolean(a.placed_render);
       const afterSrc = a.placed_render || a.overlay_image;
@@ -667,17 +677,32 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         return `<div class="quote-chip"><strong>[${ts}${q.speaker ? " " + esc(q.speaker) : ""}] (${esc(q.field)}):</strong> “${esc(q.quote)}”</div>`;
       }).join("");
 
+      const isRoofPv = s.target_unit_role === "roof_pv";
+      const isPvBattery = s.target_unit_role === "pv_battery";
+      const isPvInverter = s.target_unit_role === "pv_inverter";
       const modelsTableRows = (f.recommended_models || []).map((m, i) => {
         const clickable = m.fit_status !== "not_possible";
         const statusClass = m.fit_status === "possible" ? "pass" : (m.fit_status === "possible_with_prep" ? "warn" : "fail");
         const has3dRender = Boolean(a.model_renders?.[m.model_id]);
         const renderTag = has3dRender ? `<span class="render-tag" data-render-tag="${esc(m.model_id)}">Nano Banana Ready</span>` : "";
+        const md = m.module_dimensions_mm || m.dimensions_mm;
+        const dimsCell = isRoofPv
+          ? `${md.length || md.depth}×${md.width}×${md.depth || md.height}`
+          : `${m.dimensions_mm.width}×${m.dimensions_mm.depth}×${m.dimensions_mm.height}`;
+        const powerCell = isRoofPv
+          ? `<strong>${m.module_count}× = ${m.array_kwp} kWp</strong><br/><span style="color:var(--muted)">${m.rated_power_wp} Wp · ${esc(m.orientation)}</span>`
+          : (isPvBattery
+            ? `<strong>${m.usable_capacity_kwh} kWh</strong><br/><span style="color:var(--muted)">${m.rated_power_kw} kW · ${esc(m.ip_rating || "IP55")}</span>`
+            : `${m.rated_power_kw} kW<br/><span style="color:var(--muted)">${esc(m.refrigerant)}</span>`);
+        const metric4Cell = isRoofPv
+          ? `${m.efficiency_pct}%<br/><span style="color:var(--muted)">${m.weight_kg} kg</span>`
+          : `${m.sound_power_dba} dB(A)`;
         return `
         <tr class="${i === 0 && clickable ? 'selected-model' : ''} ${clickable ? 'clickable-model' : ''}" data-model-row="${esc(m.model_id)}" data-site-idx="${idx}">
           <td><strong>${esc(m.manufacturer)}</strong>${renderTag}<br/><span style="color:var(--muted)">${esc(m.model)}</span></td>
-          <td>${m.dimensions_mm.width}×${m.dimensions_mm.depth}×${m.dimensions_mm.height}</td>
-          <td>${m.rated_power_kw} kW<br/><span style="color:var(--muted)">${esc(m.refrigerant)}</span></td>
-          <td>${m.sound_power_dba} dB(A)</td>
+          <td>${dimsCell}</td>
+          <td>${powerCell}</td>
+          <td>${metric4Cell}</td>
           <td><span class="dot dot-${statusClass}">${esc(m.fit_status.replaceAll('_', ' '))}</span></td>
         </tr>`;
       }).join("");
@@ -688,6 +713,16 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
       const ceilInfo = s.ceiling_height_m ? ` · Ceiling ~${s.ceiling_height_m} m` : "";
       const slopeInfo = s.ground_slope_deg > 2 ? ` · Slope ~${s.ground_slope_deg}°` : "";
+      const pitchInfo = s.roof_pitch_deg != null ? ` · Pitch ~${s.roof_pitch_deg}°` : "";
+      const roleLabelMap = {
+        outdoor: "outdoor HP",
+        indoor: "indoor HP",
+        roof_pv: "solar PV roof",
+        pv_inverter: "PV inverter",
+        pv_battery: "PV battery",
+        none: "site",
+      };
+      const roleBadgeText = roleLabelMap[s.target_unit_role] || s.target_unit_role;
 
       return `
         <article class="site-card" data-verdict="${esc(f.verdict)}" data-role="${esc(s.target_unit_role)}" data-site-idx="${idx}">
@@ -696,11 +731,11 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
               <h2>${esc(s.title)}</h2>
               <div class="site-meta">
                 <span>Source: <code>${esc(s.image_filename)}</code></span>
-                <span>Approx. area: <strong>${s.area_width_m} m × ${s.area_depth_m} m${ceilInfo}${slopeInfo}</strong> (±${s.measurement_uncertainty_pct}%)</span>
+                <span>Approx. area: <strong>${s.area_width_m} m × ${s.area_depth_m} m${ceilInfo}${slopeInfo}${pitchInfo}</strong> (±${s.measurement_uncertainty_pct}%)</span>
               </div>
             </div>
             <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-              <span class="badge badge-role">${esc(s.target_unit_role)} unit</span>
+              <span class="badge badge-role">${esc(roleBadgeText)}</span>
               ${modeBadge}
               <span class="badge badge-${esc(f.verdict)}">${esc(f.verdict_label)}</span>
             </div>
@@ -782,7 +817,13 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
               ${modelsTableRows ? `
                 <table>
                   <thead>
-                    <tr><th>Model</th><th>W×D×H (mm)</th><th>Power / Ref.</th><th>Noise</th><th>Status</th></tr>
+                    <tr>
+                      <th>Model</th>
+                      <th>${isRoofPv ? "L×W×D (mm)" : "W×D×H (mm)"}</th>
+                      <th>${isRoofPv ? "Array / Orient." : (isPvBattery ? "Capacity / IP" : (isPvInverter ? "AC / Specs" : "Power / Ref."))}</th>
+                      <th>${isRoofPv ? "Eff. / Mass" : "Noise"}</th>
+                      <th>Status</th>
+                    </tr>
                   </thead>
                   <tbody id="models-tbody-${idx}">${modelsTableRows}</tbody>
                 </table>
@@ -811,22 +852,92 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         </tr>
       `).join("");
 
-      const pvRows = CATALOG.curated_solar_panels.map(pv => `
+      const pvRows = (CATALOG.curated_solar_panels || []).map(pv => {
+        const mc = pv.mounting_clearances_mm || {};
+        return `
         <tr>
           <td><strong>${esc(pv.manufacturer)}</strong> ${esc(pv.model)}</td>
           <td>${esc(pv.technology)}</td>
           <td>${pv.dimensions_mm.length} × ${pv.dimensions_mm.width} × ${pv.dimensions_mm.depth} mm</td>
-          <td>${pv.weight_kg} kg</td>
-          <td>${pv.rated_power_wp} Wp</td>
-          <td>${pv.efficiency_pct}%</td>
-          <td>${pv.area_m2} m²</td>
-        </tr>
-      `).join("");
+          <td>${pv.weight_kg} kg (${pv.weight_per_m2_kg || "—"} kg/m²)</td>
+          <td>${pv.rated_power_wp} Wp · ${pv.efficiency_pct}%</td>
+          <td>${pv.snow_load_pa || 5400} / ${pv.wind_load_pa || 2400} Pa</td>
+          <td>Edge ${mc.ridge_setback || 300} · Obs ${mc.obstacle_setback || 400} · Gap ${mc.module_gap || 20} mm</td>
+        </tr>`;
+      }).join("");
+
+      const invRows = (CATALOG.curated_pv_inverters || []).map(inv => {
+        const c = inv.clearances_mm || {};
+        return `
+        <tr>
+          <td><strong>${esc(inv.manufacturer)}</strong> ${esc(inv.model)}</td>
+          <td><span class="badge badge-role" style="padding:2px 8px;font-size:0.7rem;">${esc(inv.mount_type || "wall")}</span></td>
+          <td>${inv.dimensions_mm.width} × ${inv.dimensions_mm.depth} × ${inv.dimensions_mm.height} mm</td>
+          <td>${inv.weight_kg} kg</td>
+          <td>${inv.rated_power_kw} kW AC / ${inv.max_pv_power_kwp} kWp DC (${inv.mppt_count} MPPT)</td>
+          <td>${esc(inv.ip_rating)} · ${inv.sound_power_dba} dB(A)</td>
+          <td>Top ${c.top || 300} · Bot ${c.bottom || 300} · Side ${c.left_side || 200} · Front ${c.front_service || 800} mm</td>
+        </tr>`;
+      }).join("");
+
+      const batRows = (CATALOG.curated_pv_batteries || []).map(bat => {
+        const c = bat.clearances_mm || {};
+        return `
+        <tr>
+          <td><strong>${esc(bat.manufacturer)}</strong> ${esc(bat.model)}</td>
+          <td>${esc(bat.chemistry || "LFP")} · ${esc(bat.ip_rating || "IP55")}</td>
+          <td>${bat.dimensions_mm.width} × ${bat.dimensions_mm.depth} × ${bat.dimensions_mm.height} mm</td>
+          <td>${bat.weight_kg} kg</td>
+          <td>${bat.usable_capacity_kwh} kWh (${bat.rated_power_kw} kW)</td>
+          <td>&ge; ${((bat.min_ceiling_height_mm || 1600) / 1000).toFixed(2)} m</td>
+          <td>Front ${c.front_service || 700} · Side ${c.left_side || 200} · Top ${c.top || 300} mm</td>
+        </tr>`;
+      }).join("");
 
       const hplib = CATALOG.raw_datasets?.hplib_keymark || {};
       const cec = CATALOG.raw_datasets?.nrel_cec_modules || {};
+      const cecInv = CATALOG.raw_datasets?.nrel_cec_inverters || {};
 
       document.getElementById("catalog-container").innerHTML = `
+        <div class="catalog-card">
+          <h2>Curated Residential Solar Panels (PV Modules &amp; Roof Setbacks)</h2>
+          <p class="subtitle" style="margin-bottom:14px;">
+            Supplemented by <strong>${(cec.record_count || 0).toLocaleString()}</strong> real NREL SAM CEC PV modules downloaded to <code>data/raw/cec_modules.csv</code>.
+          </p>
+          <table>
+            <thead>
+              <tr><th>Manufacturer &amp; Model</th><th>Technology</th><th>L × W × D</th><th>Weight (Load)</th><th>Power &amp; Eff.</th><th>Snow / Wind</th><th>Mounting Clearances</th></tr>
+            </thead>
+            <tbody>${pvRows}</tbody>
+          </table>
+        </div>
+
+        <div class="catalog-card">
+          <h2>Curated PV Hybrid Inverters (Dimensions &amp; Cooling Clearances)</h2>
+          <p class="subtitle" style="margin-bottom:14px;">
+            Supplemented by <strong>${(cecInv.record_count || 0).toLocaleString()}</strong> real NREL SAM CEC inverters downloaded to <code>data/raw/cec_inverters.csv</code>.
+          </p>
+          <table>
+            <thead>
+              <tr><th>Manufacturer &amp; Model</th><th>Mount</th><th>W × D × H</th><th>Weight</th><th>AC / Max DC (MPPT)</th><th>IP / Noise</th><th>Cooling &amp; Service Clearances</th></tr>
+            </thead>
+            <tbody>${invRows}</tbody>
+          </table>
+        </div>
+
+        <div class="catalog-card">
+          <h2>Curated PV Home Battery Storage Systems (Heimspeicher)</h2>
+          <p class="subtitle" style="margin-bottom:14px;">
+            Verified German residential LFP battery stacks with floor footprint, carry-in weights, minimum ceiling heights, and service clearances.
+          </p>
+          <table>
+            <thead>
+              <tr><th>Manufacturer &amp; Model</th><th>Chemistry / IP</th><th>W × D × H</th><th>Weight</th><th>Capacity (Power)</th><th>Min Ceiling</th><th>Service Clearances</th></tr>
+            </thead>
+            <tbody>${batRows}</tbody>
+          </table>
+        </div>
+
         <div class="catalog-card">
           <h2>Curated German Residential Heat Pumps (Exact Dimensions &amp; Clearances)</h2>
           <p class="subtitle" style="margin-bottom:14px;">
@@ -837,19 +948,6 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
               <tr><th>Manufacturer &amp; Model</th><th>Role</th><th>W × D × H</th><th>Weight</th><th>Power</th><th>Refrigerant</th><th>Noise</th><th>R290 Zone</th></tr>
             </thead>
             <tbody>${hpRows}</tbody>
-          </table>
-        </div>
-
-        <div class="catalog-card">
-          <h2>Curated Residential Solar Panels (PV Modules)</h2>
-          <p class="subtitle" style="margin-bottom:14px;">
-            Supplemented by <strong>${(cec.record_count || 0).toLocaleString()}</strong> real CEC modules downloaded to <code>data/raw/cec_modules.csv</code>.
-          </p>
-          <table>
-            <thead>
-              <tr><th>Manufacturer &amp; Model</th><th>Technology</th><th>L × W × D</th><th>Weight</th><th>Power</th><th>Efficiency</th><th>Area</th></tr>
-            </thead>
-            <tbody>${pvRows}</tbody>
           </table>
         </div>
       `;
@@ -1104,7 +1202,9 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
             const show =
               filter === "all" ||
               filter === v ||
-              filter === r;
+              filter === r ||
+              (filter === "heat_pump" && (r === "outdoor" || r === "indoor")) ||
+              (filter === "pv_indoor" && (r === "pv_inverter" || r === "pv_battery"));
             card.classList.toggle("hidden", !show);
           });
         });
@@ -1128,6 +1228,8 @@ def build_html_report(
     compact_catalog = {
         "curated_heat_pumps": catalog.get("curated_heat_pumps", []),
         "curated_solar_panels": catalog.get("curated_solar_panels", []),
+        "curated_pv_inverters": catalog.get("curated_pv_inverters", []),
+        "curated_pv_batteries": catalog.get("curated_pv_batteries", []),
         "raw_datasets": {
             "hplib_keymark": {
                 "record_count": catalog.get("raw_datasets", {})
@@ -1137,6 +1239,11 @@ def build_html_report(
             "nrel_cec_modules": {
                 "record_count": catalog.get("raw_datasets", {})
                 .get("nrel_cec_modules", {})
+                .get("record_count", 0)
+            },
+            "nrel_cec_inverters": {
+                "record_count": catalog.get("raw_datasets", {})
+                .get("nrel_cec_inverters", {})
                 .get("record_count", 0)
             },
         },
