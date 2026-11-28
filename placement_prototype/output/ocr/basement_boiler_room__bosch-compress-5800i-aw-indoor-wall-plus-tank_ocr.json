@@ -1,0 +1,113 @@
+{
+  "image": "basement_boiler_room__bosch-compress-5800i-aw-indoor-wall-plus-tank_technical.jpg",
+  "locale": "en",
+  "engine": "gemini (gemini-4-hydrogen)",
+  "status": "warn",
+  "passed": false,
+  "score_pct": 93.3,
+  "matched_count": 14,
+  "total_expected": 15,
+  "matched": [
+    {
+      "key": "room_depth",
+      "expected": "~3.20 m"
+    },
+    {
+      "key": "ceiling_height",
+      "expected": "~2.10 m"
+    },
+    {
+      "key": "manufacturer",
+      "expected": "Bosch"
+    },
+    {
+      "key": "device-dhw_cylinder_diameter",
+      "expected": "Ø 600 mm"
+    },
+    {
+      "key": "device-dhw_cylinder_height",
+      "expected": "1490 mm"
+    },
+    {
+      "key": "device-wall_hydrobox_width",
+      "expected": "485 mm"
+    },
+    {
+      "key": "device-wall_hydrobox_depth",
+      "expected": "398 mm"
+    },
+    {
+      "key": "device-wall_hydrobox_height",
+      "expected": "700 mm"
+    },
+    {
+      "key": "device-dhw_cylinder_label",
+      "expected": "200L Tank"
+    },
+    {
+      "key": "device-wall_hydrobox_label",
+      "expected": "Hydrobox"
+    },
+    {
+      "key": "front_clearance",
+      "expected": "0.80 m"
+    },
+    {
+      "key": "obstacle-1_label",
+      "expected": "Existing boiler"
+    },
+    {
+      "key": "obstacle-2_label",
+      "expected": "Expansion vessel (red)"
+    },
+    {
+      "key": "verdict",
+      "expected": "FITS WITH PREP"
+    }
+  ],
+  "missing": [
+    {
+      "key": "room_width",
+      "expected": "~3.80 m",
+      "critical": true
+    }
+  ],
+  "locale_warnings": [],
+  "extracted_lines_count": 85,
+  "extracted_measurements": [
+    "~3.30 m",
+    "~3.20 m",
+    "~2.10 m",
+    "±10 %",
+    "1 m",
+    "88 px",
+    "1.00 m",
+    "~3.00 m",
+    "485 mm",
+    "Ø 600 mm",
+    "6.06 m",
+    "0 m",
+    "2 m",
+    "3 m",
+    "0.60×0.60 m",
+    "~2.28 m",
+    "0.80 m",
+    "0.05 m",
+    "~0.61 m",
+    "0.30 m",
+    "~0.70 m",
+    "0.50 m",
+    "~2.1 m",
+    "Ø600×1490",
+    "485×398×700",
+    "12.0 kW",
+    "118 kg",
+    "36.0 dB(A)",
+    "1490 mm",
+    "0.00 m",
+    "~0.25 m",
+    "~0.75 m",
+    "~0.35 m",
+    "±15 %"
+  ]
+}

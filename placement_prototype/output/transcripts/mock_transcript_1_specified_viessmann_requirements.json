@@ -1,0 +1,110 @@
+{
+  "transcript_filename": "mock_transcript_1_specified_viessmann.json",
+  "meeting_name": "Site Visit 1 - Side Yard Outdoor Unit (Viessmann Vitocal 250-A 10 kW Specified)",
+  "customer_name": "Mr. Weber",
+  "target_power_kw": 10.0,
+  "power_range_kw": [],
+  "requested_brand": "Viessmann",
+  "competitor_brand_mentioned": null,
+  "requested_refrigerant": "R290",
+  "heating_distribution": "radiators_only",
+  "living_area_sqm": 180.0,
+  "annual_heating_kwh": null,
+  "stated_noise_max_dba": null,
+  "noise_sensitivity_high": false,
+  "stated_neighbor_distance_m": 6.0,
+  "stated_outdoor_depth_cm": null,
+  "stated_indoor_width_cm": null,
+  "needs_low_height_indoor_tank": false,
+  "narrowest_passage_width_cm": null,
+  "narrowest_passage_height_cm": null,
+  "outdoor_location_notes": "Side yard on flat grass lawn next to concrete footpath along the house wall; proposed placement further back toward the corner downspout on a poured concrete strip foundation, blowing across the open lawn, keeping at least 1.0 m from the basement window and small wall vent, with footpath kept clear and core drill behind the downspout.",
+  "indoor_location_notes": null,
+  "mentioned_outdoor_hazards": [
+    "little white basement window",
+    "small wall vent",
+    "corner downspout",
+    "wooden fence"
+  ],
+  "evidence_quotes": [
+    {
+      "time_seconds": 5.0,
+      "speaker": "Consultant",
+      "quote": "Good morning Mr. Weber. Thanks for sending the house dimensions ahead of time — 180 square metres living space, radiators throughout, built in 1978.",
+      "field": "customer_name, living_area_sqm, heating_distribution"
+    },
+    {
+      "time_seconds": 18.4,
+      "speaker": "Customer",
+      "quote": "We already got a rough heat load calculation from our energy advisor: right around 9.8 kilowatts.",
+      "field": "target_power_kw"
+    },
+    {
+      "time_seconds": 29.2,
+      "speaker": "Consultant",
+      "quote": "Perfect, 9.8 kilowatts is right in the sweet spot for the Viessmann Vitocal 250-A 10 kW with R290 propane refrigerant.",
+      "field": "target_power_kw, requested_brand, requested_refrigerant"
+    },
+    {
+      "time_seconds": 44.5,
+      "speaker": "Customer",
+      "quote": "Great, we specifically want Viessmann — our current heating technician services Viessmann and recommended the Vitocal 250-A 10 kW.",
+      "field": "requested_brand, target_power_kw"
+    },
+    {
+      "time_seconds": 67.8,
+      "speaker": "Customer",
+      "quote": "Could we put it right near the front here, next to the little white basement window, to keep the pipes short?",
+      "field": "mentioned_outdoor_hazards"
+    },
+    {
+      "time_seconds": 76.3,
+      "speaker": "Consultant",
+      "quote": "Because the Vitocal 250-A uses R290 propane, we must stay at least 1.0 metre away from that basement window and the small wall vent. Let's place it further back on the flat lawn toward the corner downspout, on a poured concrete strip foundation, blowing right across the open lawn.",
+      "field": "outdoor_location_notes, mentioned_outdoor_hazards, requested_refrigerant"
+    },
+    {
+      "time_seconds": 108.2,
+      "speaker": "Customer",
+      "quote": "Oh, it's easily six or seven metres to the fence, plenty of room.",
+      "field": "stated_neighbor_distance_m"
+    },
+    {
+      "time_seconds": 115.6,
+      "speaker": "Consultant",
+      "quote": "Let me take a photo of the side yard so our planners can verify the exact distance to the wooden fence and plan the concrete pad and core drill behind the downspout.",
+      "field": "outdoor_location_notes"
+    }
+  ],
+  "transcript_flags": [
+    {
+      "flag_type": "missing",
+      "severity": "high",
+      "title": "Indoor boiler room and carry-in passage dimensions not inspected or measured",
+      "detail": "No indoor site survey was recorded in the transcript: indoor unit/tank room width, ceiling height, and narrowest door/corridor carry-in dimensions were never discussed or measured.",
+      "evidence": [
+        "Transcript ends at 115.6s after inspecting only the outdoor side yard."
+      ]
+    },
+    {
+      "flag_type": "missing",
+      "severity": "medium",
+      "title": "Neighbor distance and R290 clearance zones not physically measured",
+      "detail": "The consultant relied on the customer's visual estimate of 6 to 7 metres to the wooden fence (without verifying the actual distance to the neighbor's house) and did not measure exact distances from the proposed unit location to the basement window, wall vent, or property boundary.",
+      "evidence": [
+        "[103.5s] Consultant: How far is that wooden fence to the neighbour's house?",
+        "[108.2s] Customer: Oh, it's easily six or seven metres to the fence, plenty of room.",
+        "[115.6s] Consultant: Let me take a photo of the side yard so our planners can verify the exact distance to the wooden fence"
+      ]
+    },
+    {
+      "flag_type": "missing",
+      "severity": "low",
+      "title": "Annual heating consumption and detailed noise assessment missing",
+      "detail": "Annual heating demand in kWh and acoustic/noise expectations near the neighbor's boundary were not discussed, and the heat load of 9.8 kW was described as a rough calculation.",
+      "evidence": [
+        "[18.4s] Customer: We already got a rough heat load calculation from our energy advisor: right around 9.8 kilowatts."
+      ]
+    }
+  ]
+}

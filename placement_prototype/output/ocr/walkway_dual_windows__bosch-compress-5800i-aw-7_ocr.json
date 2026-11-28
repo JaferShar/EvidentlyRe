@@ -1,0 +1,85 @@
+{
+  "image": "walkway_dual_windows__bosch-compress-5800i-aw-7_technical.jpg",
+  "locale": "en",
+  "engine": "gemini (gemini-4-hydrogen)",
+  "status": "pass",
+  "passed": true,
+  "score_pct": 100.0,
+  "matched_count": 9,
+  "total_expected": 9,
+  "matched": [
+    {
+      "key": "room_width",
+      "expected": "~7.00 m"
+    },
+    {
+      "key": "room_depth",
+      "expected": "~12.00 m"
+    },
+    {
+      "key": "manufacturer",
+      "expected": "Bosch"
+    },
+    {
+      "key": "device_width_mm",
+      "expected": "1100 mm"
+    },
+    {
+      "key": "device_depth_mm",
+      "expected": "540 mm"
+    },
+    {
+      "key": "device_height_mm",
+      "expected": "800 mm"
+    },
+    {
+      "key": "device-primary_label",
+      "expected": "Bosch Heat pump"
+    },
+    {
+      "key": "front_clearance",
+      "expected": "1.50 m"
+    },
+    {
+      "key": "verdict",
+      "expected": "FITS WITH PREP"
+    }
+  ],
+  "missing": [],
+  "locale_warnings": [],
+  "extracted_lines_count": 87,
+  "extracted_measurements": [
+    "~7.00 m",
+    "~12.00 m",
+    "1 m",
+    "59 px",
+    "0 m",
+    "2 m",
+    "4 m",
+    "6 m",
+    "8 m",
+    "10 m",
+    "12 m",
+    "3 m",
+    "5 m",
+    "7 m",
+    "540 mm",
+    "1100 mm",
+    "1.50 m",
+    "R 1.00 m",
+    "1.00 m",
+    "~1.60×1.80 vs 0.54×1.10 m",
+    "~3.96 m",
+    "0.40 m",
+    "±0.15 m",
+    "~2.80 m",
+    "~6.30 m",
+    "3.00 m",
+    "7.0 kW",
+    "146 kg",
+    "42.0 dB(A)",
+    "800 mm",
+    "0.00 m",
+    "0.10 m"
+  ]
+}

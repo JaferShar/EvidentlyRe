@@ -1,0 +1,86 @@
+{
+  "image": "side_yard_lawn__viessmann-vitocal-250-a-10_technical.jpg",
+  "locale": "en",
+  "engine": "gemini (gemini-4-hydrogen)",
+  "status": "pass",
+  "passed": true,
+  "score_pct": 100.0,
+  "matched_count": 9,
+  "total_expected": 9,
+  "matched": [
+    {
+      "key": "room_width",
+      "expected": "~5.00 m"
+    },
+    {
+      "key": "room_depth",
+      "expected": "~12.00 m"
+    },
+    {
+      "key": "manufacturer",
+      "expected": "Viessmann"
+    },
+    {
+      "key": "device_width_mm",
+      "expected": "1144 mm"
+    },
+    {
+      "key": "device_depth_mm",
+      "expected": "600 mm"
+    },
+    {
+      "key": "device_height_mm",
+      "expected": "1382 mm"
+    },
+    {
+      "key": "device-primary_label",
+      "expected": "Viessmann Heat pump"
+    },
+    {
+      "key": "front_clearance",
+      "expected": "2.00 m"
+    },
+    {
+      "key": "verdict",
+      "expected": "FITS WITH PREP"
+    }
+  ],
+  "missing": [],
+  "locale_warnings": [],
+  "extracted_lines_count": 83,
+  "extracted_measurements": [
+    "~5.00 m",
+    "~12.00 m",
+    "1 m",
+    "59 px",
+    "0 m",
+    "2 m",
+    "4 m",
+    "6 m",
+    "8 m",
+    "10 m",
+    "12 m",
+    "3 m",
+    "5 m",
+    "600 pnn",
+    "1144 mm",
+    "2.00 m",
+    "R 1.00 m",
+    "1.00 m",
+    "0.60×1.14 m",
+    "~3.10 m",
+    "0.35 m",
+    "±0.15 m",
+    "~3.20 m",
+    "~4.50 m",
+    "3.00 m",
+    "10.0 kW",
+    "212 kg",
+    "53.0 dB(A)",
+    "1382 mm",
+    "0.00 m",
+    "~1.00 m",
+    "~0.00 m",
+    "~1.80 m"
+  ]
+}

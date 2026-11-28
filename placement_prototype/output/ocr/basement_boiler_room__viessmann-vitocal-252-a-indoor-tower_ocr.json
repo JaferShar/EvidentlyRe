@@ -1,0 +1,97 @@
+{
+  "image": "basement_boiler_room__viessmann-vitocal-252-a-indoor-tower_technical.jpg",
+  "locale": "en",
+  "engine": "gemini (gemini-4-hydrogen)",
+  "status": "pass",
+  "passed": true,
+  "score_pct": 100.0,
+  "matched_count": 12,
+  "total_expected": 12,
+  "matched": [
+    {
+      "key": "room_width",
+      "expected": "~3.80 m"
+    },
+    {
+      "key": "room_depth",
+      "expected": "~3.20 m"
+    },
+    {
+      "key": "ceiling_height",
+      "expected": "~2.10 m"
+    },
+    {
+      "key": "manufacturer",
+      "expected": "Viessmann"
+    },
+    {
+      "key": "device_width_mm",
+      "expected": "600 mm"
+    },
+    {
+      "key": "device_depth_mm",
+      "expected": "597 mm"
+    },
+    {
+      "key": "device_height_mm",
+      "expected": "1900 mm"
+    },
+    {
+      "key": "device-primary_label",
+      "expected": "Viessmann Heat pump"
+    },
+    {
+      "key": "front_clearance",
+      "expected": "0.70 m"
+    },
+    {
+      "key": "obstacle-1_label",
+      "expected": "Existing boiler"
+    },
+    {
+      "key": "obstacle-2_label",
+      "expected": "Expansion vessel (red)"
+    },
+    {
+      "key": "verdict",
+      "expected": "FITS WITH PREP"
+    }
+  ],
+  "missing": [],
+  "locale_warnings": [],
+  "extracted_lines_count": 85,
+  "extracted_measurements": [
+    "~3.80 m",
+    "~3.20 m",
+    "~2.10 m",
+    "±15 %",
+    "1 m",
+    "82 px",
+    "500 mm",
+    "597 mm",
+    "0.70 m",
+    "0 m",
+    "2 m",
+    "3 m",
+    "1.00 m",
+    "~1.75×1.40",
+    "0.60×0.60 m",
+    "~2.30 m",
+    "0.05 m",
+    "±0.15 m",
+    "~0.20 m",
+    "0.20 m",
+    "~0.58 m",
+    "0.50 m",
+    "~2.1 m",
+    "600×597×1900",
+    "13.0 kW",
+    "157 kg",
+    "38.0 dB(A)",
+    "1900 mm",
+    "0.00 m",
+    "~0.25 m",
+    "~0.75 m",
+    "~0.35 m"
+  ]
+}

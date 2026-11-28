@@ -1,0 +1,112 @@
+{
+  "transcript_filename": "mock_transcript_3_missing_device.json",
+  "meeting_name": "Site Visit 3 - Side Walkway Yard (Missing Heat Pump Model & kW Sizing)",
+  "customer_name": "Mr. Lindner",
+  "target_power_kw": null,
+  "power_range_kw": [],
+  "requested_brand": null,
+  "competitor_brand_mentioned": null,
+  "requested_refrigerant": null,
+  "heating_distribution": null,
+  "living_area_sqm": null,
+  "annual_heating_kwh": null,
+  "stated_noise_max_dba": null,
+  "noise_sensitivity_high": true,
+  "stated_neighbor_distance_m": null,
+  "stated_outdoor_depth_cm": null,
+  "stated_indoor_width_cm": null,
+  "needs_low_height_indoor_tank": false,
+  "narrowest_passage_width_cm": null,
+  "narrowest_passage_height_cm": null,
+  "outdoor_location_notes": "Freestanding on the flat grass lawn across the concrete slab walkway, just behind the foreground hedge, on a poured concrete foundation pad with insulated pipes trenched underneath the paving slabs. Cannot block the concrete slab path to the front door; wall placement along the white facade is awkward due to basement windows.",
+  "indoor_location_notes": null,
+  "mentioned_outdoor_hazards": [
+    "concrete slab walkway to front door (cannot block)",
+    "basement windows along white facade",
+    "foreground hedge",
+    "neighbour across garden (roughly 3-4 m away)"
+  ],
+  "evidence_quotes": [
+    {
+      "time_seconds": 6.5,
+      "speaker": "Consultant",
+      "quote": "Thanks for showing me around outside, Mr. Lindner.",
+      "field": "customer_name"
+    },
+    {
+      "time_seconds": 17.8,
+      "speaker": "Customer",
+      "quote": "This concrete slab path leads to our front door, so we definitely cannot block the walkway.",
+      "field": "mentioned_outdoor_hazards"
+    },
+    {
+      "time_seconds": 26.4,
+      "speaker": "Consultant",
+      "quote": "you have basement windows along the white facade as well, so putting a unit tight against the wall here is awkward. What about freestanding on the flat grass lawn across the walkway, just behind your foreground hedge?",
+      "field": "outdoor_location_notes"
+    },
+    {
+      "time_seconds": 42.1,
+      "speaker": "Customer",
+      "quote": "Behind the hedge on the lawn works well for us, as long as it's reasonably quiet for the neighbour across the garden — it's roughly three to four metres to their side.",
+      "field": "noise_sensitivity_high"
+    },
+    {
+      "time_seconds": 55.0,
+      "speaker": "Consultant",
+      "quote": "We'd trench insulated pipes underneath the paving slabs and pour a small concrete foundation pad on the lawn.",
+      "field": "outdoor_location_notes"
+    },
+    {
+      "time_seconds": 65.3,
+      "speaker": "Customer",
+      "quote": "Which exact brand and kilowatt size would you install? We haven't settled on a manufacturer yet — we're open to whatever fits best and is quiet.",
+      "field": "requested_brand"
+    },
+    {
+      "time_seconds": 78.2,
+      "speaker": "Consultant",
+      "quote": "I can't pick the model or kilowatt class today yet because we don't have your last three years of heating bills or room-by-room heat load numbers yet.",
+      "field": "target_power_kw"
+    }
+  ],
+  "transcript_flags": [
+    {
+      "flag_type": "missing",
+      "severity": "high",
+      "title": "Heat pump brand, model, and kW sizing not determined",
+      "detail": "Neither a heat pump manufacturer/model nor a target kilowatt class was selected because the last three years of heating bills and room-by-room heat load numbers are missing.",
+      "evidence": [
+        "We haven't settled on a manufacturer yet — we're open to whatever fits best and is quiet.",
+        "I can't pick the model or kilowatt class today yet because we don't have your last three years of heating bills or room-by-room heat load numbers yet."
+      ]
+    },
+    {
+      "flag_type": "missing",
+      "severity": "high",
+      "title": "Indoor site survey and building heating parameters missing",
+      "detail": "No indoor boiler room dimensions, carry-in passage widths/heights, living area, or heating distribution system details (radiators vs. underfloor) were discussed or measured.",
+      "evidence": [
+        "Thanks for showing me around outside, Mr. Lindner."
+      ]
+    },
+    {
+      "flag_type": "missing",
+      "severity": "medium",
+      "title": "Exact neighbor distance and dB(A) noise target not measured",
+      "detail": "Customer emphasized quiet operation for the neighbor, but the distance was only roughly estimated as 'three to four metres' and no explicit dB(A) limit or refrigerant type was specified.",
+      "evidence": [
+        "as long as it's reasonably quiet for the neighbour across the garden — it's roughly three to four metres to their side."
+      ]
+    },
+    {
+      "flag_type": "overlooked",
+      "severity": "medium",
+      "title": "Basement window clearance and exact lawn pad dimensions not measured",
+      "detail": "The consultant noted basement windows along the white facade make wall placement awkward and proposed placing the unit on the lawn across the walkway, but did not measure clearances from the windows/walkway or confirm protection zone distances.",
+      "evidence": [
+        "you have basement windows along the white facade as well, so putting a unit tight against the wall here is awkward."
+      ]
+    }
+  ]
+}

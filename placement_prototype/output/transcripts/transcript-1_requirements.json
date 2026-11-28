@@ -1,0 +1,230 @@
+{
+  "transcript_filename": "transcript-1.json",
+  "meeting_name": "First appointment - heat pump and PV",
+  "customer_name": "Peter Becker",
+  "target_power_kw": 19.0,
+  "power_range_kw": [
+    16.0,
+    19.0
+  ],
+  "requested_brand": null,
+  "competitor_brand_mentioned": null,
+  "requested_refrigerant": "R290",
+  "heating_distribution": "radiators_only",
+  "living_area_sqm": 250.0,
+  "annual_heating_kwh": 40000.0,
+  "stated_noise_max_dba": null,
+  "noise_sensitivity_high": false,
+  "stated_neighbor_distance_m": 14.0,
+  "stated_outdoor_depth_cm": null,
+  "stated_indoor_width_cm": null,
+  "needs_low_height_indoor_tank": true,
+  "narrowest_passage_width_cm": 72.0,
+  "narrowest_passage_height_cm": 192.0,
+  "outdoor_location_notes": "Ground-mounted on a small poured foundation on level garden ground behind the boiler room wall where the rhubarb is; ~7 m pipe run through a 15 cm core hole above the boiler room window; neighbor's house ~14 m away; light well nearby; 150 cm clearance between house wall and hedge.",
+  "indoor_location_notes": "Unheated basement boiler room (ceiling height 202 cm), replacing old Vaillant 24 kW gas boiler; access via 85 cm stairs and narrowest basement door 72 cm wide x 192 cm high; old meter cabinet under basement stairs to be replaced (3,500 EUR) and 2 active meters merged into 1.",
+  "mentioned_outdoor_hazards": [
+    "boiler room window",
+    "light well",
+    "lizard in light well",
+    "rhubarb bed",
+    "hedge 150 cm from wall"
+  ],
+  "evidence_quotes": [
+    {
+      "time_seconds": 55.0,
+      "speaker": "Speaker 2",
+      "quote": "Honestly, as soon as possible. The old boiler is really struggling.",
+      "field": "transcript_flags.conflicting.timeline"
+    },
+    {
+      "time_seconds": 255.8,
+      "speaker": "Speaker 1",
+      "quote": "Then cooking is maybe five, six, seven thousand of that. Let's say forty thousand for heating and hot water.",
+      "field": "annual_heating_kwh"
+    },
+    {
+      "time_seconds": 299.3,
+      "speaker": "Speaker 2",
+      "quote": "Only radiators.",
+      "field": "heating_distribution"
+    },
+    {
+      "time_seconds": 306.5,
+      "speaker": "Speaker 2",
+      "quote": "Two hundred fifty square metres. Plus the basement, that's about a hundred.",
+      "field": "living_area_sqm"
+    },
+    {
+      "time_seconds": 411.7,
+      "speaker": "Speaker 1",
+      "quote": "Roughly we'd need seventeen point eight kilowatts. That means either a sixteen or a nineteen kilowatt unit, and I'll calculate with the nineteen.",
+      "field": "target_power_kw"
+    },
+    {
+      "time_seconds": 494.0,
+      "speaker": "Speaker 1",
+      "quote": "The door at the bottom here, that's the tight spot. Seventy-two wide, and, um, one ninety-two high at the frame.",
+      "field": "narrowest_passage_width_cm"
+    },
+    {
+      "time_seconds": 519.6,
+      "speaker": "Speaker 1",
+      "quote": "A normal buffer tank needs about two ten to stand up, so here we'd need a special, lower tank. There's a small surcharge on that.",
+      "field": "needs_low_height_indoor_tank"
+    },
+    {
+      "time_seconds": 887.2,
+      "speaker": "Speaker 2",
+      "quote": "Yes, that's the boiler room window there.",
+      "field": "mentioned_outdoor_hazards"
+    },
+    {
+      "time_seconds": 952.2,
+      "speaker": "Speaker 1",
+      "quote": "About fourteen metres to their house.",
+      "field": "stated_neighbor_distance_m"
+    },
+    {
+      "time_seconds": 958.1,
+      "speaker": "Speaker 1",
+      "quote": "No. It's about as loud as a fridge. At fourteen metres they won't hear a thing.",
+      "field": "stated_noise_max_dba"
+    },
+    {
+      "time_seconds": 972.8,
+      "speaker": "Speaker 2",
+      "quote": "Lizard. There, in the light well. Just ran behind the pot.",
+      "field": "mentioned_outdoor_hazards"
+    },
+    {
+      "time_seconds": 992.9,
+      "speaker": "Speaker 1",
+      "quote": "Between wall and hedge, one fifty. That's enough.",
+      "field": "mentioned_outdoor_hazards"
+    },
+    {
+      "time_seconds": 1446.6,
+      "speaker": "Speaker 1",
+      "quote": "Refrigerant is R290, natural.",
+      "field": "requested_refrigerant"
+    },
+    {
+      "time_seconds": 1610.3,
+      "speaker": "Speaker 2",
+      "quote": "That's too soon. Realistically, beginning of next year. So four, five, six months from now. Not before.",
+      "field": "transcript_flags.conflicting.timeline"
+    }
+  ],
+  "transcript_flags": [
+    {
+      "flag_type": "missing",
+      "severity": "high",
+      "title": "Heat pump manufacturer and exact model unnamed",
+      "detail": "The consultant quoted a 19 kW R290 unit at 52,560 EUR (49,266 EUR special price) without ever naming the brand, exact model, dimensions, or acoustic rating in dB(A).",
+      "evidence": [
+        "Heat pump, nineteen kilowatts, turnkey, fifty-two thousand five hundred sixty.",
+        "Refrigerant is R290, natural."
+      ]
+    },
+    {
+      "flag_type": "missing",
+      "severity": "high",
+      "title": "R290 safety clearance to window and light well not measured",
+      "detail": "The outdoor unit uses flammable R290 refrigerant and is planned directly behind the boiler room wall near a boiler room window and a light well, yet no safety zone distances were measured.",
+      "evidence": [
+        "Yes, that's the boiler room window there.",
+        "Lizard. There, in the light well. Just ran behind the pot.",
+        "Refrigerant is R290, natural."
+      ]
+    },
+    {
+      "flag_type": "missing",
+      "severity": "medium",
+      "title": "Full room-by-room heat load calculation pending",
+      "detail": "Sizing of 17.8 kW (leading to 16 vs 19 kW options) is only a 95% rough estimate; radiator capacities and required flow temperatures on uninsulated 1958/1959 walls have not yet been surveyed.",
+      "evidence": [
+        "Roughly we'd need seventeen point eight kilowatts. That means either a sixteen or a nineteen kilowatt unit, and I'll calculate with the nineteen.",
+        "This is a rough number, maybe ninety-five percent. If you go ahead, we do a full heat load calculation."
+      ]
+    },
+    {
+      "flag_type": "missing",
+      "severity": "medium",
+      "title": "Boiler room floor footprint and outdoor unit clearance depth not measured",
+      "detail": "Only the basement ceiling height (202 cm) and door frame (72 x 192 cm) were measured indoors, and only the 150 cm hedge spacing was measured outdoors; exact boiler room width/depth and unit footprint depth were not stated.",
+      "evidence": [
+        "Seventy-two wide, and, um, one ninety-two high at the frame.",
+        "two oh two.",
+        "Between wall and hedge, one fifty."
+      ]
+    },
+    {
+      "flag_type": "conflicting",
+      "severity": "medium",
+      "title": "Installation timeline contradiction (ASAP vs 4-6 months)",
+      "detail": "At the start of the meeting the customer requested installation as soon as possible because the old boiler is struggling, but later rejected the late-August group installation and stated realistically 4 to 6 months from now (beginning of next year, not before Christmas).",
+      "evidence": [
+        "Honestly, as soon as possible. The old boiler is really struggling.",
+        "That's too soon. Realistically, beginning of next year. So four, five, six months from now. Not before."
+      ]
+    },
+    {
+      "flag_type": "conflicting",
+      "severity": "medium",
+      "title": "Operating cost calculated with dynamic tariff despite customer refusal",
+      "detail": "The consultant estimated heat pump electricity cost using 23 cents/kWh from a dynamic tariff even though the customer repeatedly refused a dynamic tariff and currently pays 37 cents/kWh.",
+      "evidence": [
+        "at twenty-three cents that's twenty-three hundred.",
+        "Twenty-three cents only if I take your dynamic tariff.",
+        "I don't want to be watching the stock market to heat my house.",
+        "That makes sense. Just not the stock exchange tariff."
+      ]
+    },
+    {
+      "flag_type": "conflicting",
+      "severity": "low",
+      "title": "Active electricity meter count discrepancy",
+      "detail": "The customer stated only one electricity meter is active, but inspection of the cabinet revealed a second active meter for the attic flat.",
+      "evidence": [
+        "Just the one.",
+        "Hm. This one here is running, though.",
+        "Ah. Right, that's the attic. That used to be the top flat, it's guest rooms now, but it's still on its own meter."
+      ]
+    },
+    {
+      "flag_type": "conflicting",
+      "severity": "low",
+      "title": "Roof pitch and tile type estimates corrected",
+      "detail": "The consultant initially estimated the roof pitch at ~25 degrees before the drone measured 28 degrees, and the customer thought the tiles were beaver tails before the consultant identified them as concrete Frankfurt pan tiles.",
+      "evidence": [
+        "Pitch. Earlier I said about twenty-five, didn't I?",
+        "The drone says twenty-eight degrees.",
+        "They're beaver tails, I think.",
+        "No, those aren't beaver tails. ... These are concrete, Frankfurt pan tiles."
+      ]
+    },
+    {
+      "flag_type": "overlooked",
+      "severity": "high",
+      "title": "R290 unit proposed next to light well and basement window",
+      "detail": "Placing an R290 (propane) heat pump directly beside a recessed light well and below/near the boiler room window creates a potential ignition/gas-accumulation hazard if R290 minimum clearance rules are violated, which the consultant did not check.",
+      "evidence": [
+        "Yes, that's the boiler room window there.",
+        "And the unit, I'd put it right there.",
+        "Lizard. There, in the light well. Just ran behind the pot.",
+        "Refrigerant is R290, natural."
+      ]
+    },
+    {
+      "flag_type": "overlooked",
+      "severity": "medium",
+      "title": "Lizard spotted in light well near proposed excavation/foundation",
+      "detail": "The customer pointed out a lizard in the light well right next to where the concrete foundation is to be poured, which the consultant ignored without checking for protected species or habitat disturbance.",
+      "evidence": [
+        "We'd pour a small foundation here.",
+        "Lizard. There, in the light well. Just ran behind the pot."
+      ]
+    }
+  ]
+}

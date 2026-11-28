@@ -1,0 +1,103 @@
+{
+  "transcript_filename": "mock_transcript_2_specified_bosch.json",
+  "meeting_name": "Site Visit 2 - Basement Boiler Room Indoor Unit (Bosch Compress 5800i AW Specified)",
+  "customer_name": "Mrs. Klein",
+  "target_power_kw": null,
+  "power_range_kw": [],
+  "requested_brand": "Bosch",
+  "competitor_brand_mentioned": null,
+  "requested_refrigerant": null,
+  "heating_distribution": null,
+  "living_area_sqm": null,
+  "annual_heating_kwh": null,
+  "stated_noise_max_dba": null,
+  "noise_sensitivity_high": false,
+  "stated_neighbor_distance_m": null,
+  "stated_outdoor_depth_cm": null,
+  "stated_indoor_width_cm": 200.0,
+  "needs_low_height_indoor_tank": true,
+  "narrowest_passage_width_cm": 72.0,
+  "narrowest_passage_height_cm": 182.0,
+  "outdoor_location_notes": null,
+  "indoor_location_notes": "Basement boiler room with ~2.10 m ceiling and overhead copper pipes. Flat grey speckled tiled floor pad (~2 m wide, former fuel storage area) to the left of the old yellow Buderus boiler, directly under the existing copper heating manifold and next to a power socket. Planned installation: Bosch Compress 5800i AW wall-hung hydrobox (AWE 12 E) and separate 149 cm tall low-profile 200 L hot water cylinder.",
+  "mentioned_outdoor_hazards": [],
+  "evidence_quotes": [
+    {
+      "time_seconds": 4.2,
+      "speaker": "Consultant",
+      "quote": "Alright Mrs. Klein, let's inspect the basement boiler room where the new indoor unit and hot water tank will go.",
+      "field": "customer_name"
+    },
+    {
+      "time_seconds": 22.8,
+      "speaker": "Consultant",
+      "quote": "The basement doorway is 72 centimetres clear width, and the lowest stair beam is 182 centimetres high.",
+      "field": "narrowest_passage_width_cm"
+    },
+    {
+      "time_seconds": 22.8,
+      "speaker": "Consultant",
+      "quote": "The basement doorway is 72 centimetres clear width, and the lowest stair beam is 182 centimetres high.",
+      "field": "narrowest_passage_height_cm"
+    },
+    {
+      "time_seconds": 38.5,
+      "speaker": "Customer",
+      "quote": "Plus our basement ceiling in here is only about 2.10 metres with copper pipes running along the top.",
+      "field": "needs_low_height_indoor_tank"
+    },
+    {
+      "time_seconds": 51.0,
+      "speaker": "Consultant",
+      "quote": "That's why we'll specify the Bosch Compress 5800i AW indoor wall-hung hydrobox (AWE 12 E) paired with a separate low-profile 200-litre hot water tank.",
+      "field": "requested_brand"
+    },
+    {
+      "time_seconds": 70.4,
+      "speaker": "Customer",
+      "quote": "Yes, we already decided on Bosch because we want everything in one Bosch system — outdoor unit and indoor hydrobox plus tank.",
+      "field": "requested_brand"
+    },
+    {
+      "time_seconds": 82.1,
+      "speaker": "Consultant",
+      "quote": "It's completely flat, about two metres wide, right under the existing copper heating manifold and next to the power socket.",
+      "field": "stated_indoor_width_cm"
+    },
+    {
+      "time_seconds": 106.0,
+      "speaker": "Consultant",
+      "quote": "The wall-mounted Bosch AWE 12 E hydrobox and the 149 cm tall 200L cylinder fit through the 72 by 182 cm passage upright in separate pieces and sit cleanly on that tiled pad with plenty of clearance below the ceiling pipes.",
+      "field": "indoor_location_notes"
+    }
+  ],
+  "transcript_flags": [
+    {
+      "flag_type": "missing",
+      "severity": "high",
+      "title": "Heat load, target kW, and exact outdoor unit model not stated",
+      "detail": "While the Bosch Compress 5800i AW indoor hydrobox (AWE 12 E) and 200 L cylinder are specified, no building heat load (kW), living area, annual heating consumption, heating distribution type, or specific outdoor unit output size was stated.",
+      "evidence": [
+        "That's why we'll specify the Bosch Compress 5800i AW indoor wall-hung hydrobox (AWE 12 E) paired with a separate low-profile 200-litre hot water tank."
+      ]
+    },
+    {
+      "flag_type": "missing",
+      "severity": "high",
+      "title": "Outdoor unit placement, clearances, and noise constraints not discussed",
+      "detail": "This transcript only covers the basement indoor boiler room inspection; outdoor unit placement, neighbor distance, noise limits, and refrigerant (e.g., R290) clearance hazards were not addressed.",
+      "evidence": [
+        "Alright Mrs. Klein, let's inspect the basement boiler room where the new indoor unit and hot water tank will go."
+      ]
+    },
+    {
+      "flag_type": "missing",
+      "severity": "low",
+      "title": "Exact height clearance under overhead ceiling pipes not measured",
+      "detail": "Ceiling height is estimated at ~2.10 m with overhead copper pipes running along the top, and the cylinder is 149 cm tall, but the exact remaining vertical clearance below the pipes was not measured.",
+      "evidence": [
+        "Plus our basement ceiling in here is only about 2.10 metres with copper pipes running along the top."
+      ]
+    }
+  ]
+}

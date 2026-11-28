@@ -1,0 +1,239 @@
+{
+  "transcript_filename": "transcript-3.json",
+  "meeting_name": "First appointment - replacing oil heating with a heat pump",
+  "customer_name": "Mr. Hoffmann",
+  "target_power_kw": 6.0,
+  "power_range_kw": [
+    6.0,
+    8.0
+  ],
+  "requested_brand": null,
+  "competitor_brand_mentioned": "Bosch",
+  "requested_refrigerant": "R290",
+  "heating_distribution": "underfloor_only",
+  "living_area_sqm": 150.0,
+  "annual_heating_kwh": null,
+  "stated_noise_max_dba": 31.0,
+  "noise_sensitivity_high": false,
+  "stated_neighbor_distance_m": 3.6,
+  "stated_outdoor_depth_cm": null,
+  "stated_indoor_width_cm": null,
+  "needs_low_height_indoor_tank": false,
+  "narrowest_passage_width_cm": 71.0,
+  "narrowest_passage_height_cm": 185.0,
+  "outdoor_location_notes": "Front of the house under the kitchen window (shortest core-drill path to boiler room; other side too narrow next to steps). Placed on a concrete slab with separate footings under the roof overhang, with condensate seeping away or piped to drain.",
+  "indoor_location_notes": "Boiler room at the front of the house beneath the kitchen; 215 cm ceiling height. New indoor unit, hot water tank, and buffer tank to go where the existing 22 kW Viessmann Vitola 200 boiler sits; three 1,000 L plastic oil tanks in the next room to be removed. Existing 10 cm ventilation hole or new 20 cm core hole through 30 cm concrete block wall plus exterior insulation.",
+  "mentioned_outdoor_hazards": [
+    "drainage shaft with pump (1.10 m from proposed unit, 1.0 m R290 minimum clearance needed unless sealed in a bag)"
+  ],
+  "evidence_quotes": [
+    {
+      "time_seconds": 4.4,
+      "speaker": "Speaker 1",
+      "quote": "Morning! Mr. Hoffmann?",
+      "field": "customer_name"
+    },
+    {
+      "time_seconds": 383.8,
+      "speaker": "Speaker 1",
+      "quote": "One eighty-five. To the underside of the beam.",
+      "field": "narrowest_passage_height_cm"
+    },
+    {
+      "time_seconds": 415.6,
+      "speaker": "Speaker 1",
+      "quote": "Seventy-one. Seventy-one wide, and one ninety-eight high.",
+      "field": "narrowest_passage_width_cm"
+    },
+    {
+      "time_seconds": 665.7,
+      "speaker": "Speaker 1",
+      "quote": "Two fifteen. That's fine.",
+      "field": "needs_low_height_indoor_tank"
+    },
+    {
+      "time_seconds": 812.8,
+      "speaker": "Speaker 1",
+      "quote": "Only underfloor heating. That's perfect for a heat pump.",
+      "field": "heating_distribution"
+    },
+    {
+      "time_seconds": 961.5,
+      "speaker": "Speaker 2",
+      "quote": "So it'd be here at the front, roughly under the kitchen window. That's what the neighbour did as well.",
+      "field": "outdoor_location_notes"
+    },
+    {
+      "time_seconds": 1025.9,
+      "speaker": "Speaker 1",
+      "quote": "No, in the heat pump. The refrigerant, R290. If it ever leaked, it mustn't run into a shaft or into the house.",
+      "field": "requested_refrigerant"
+    },
+    {
+      "time_seconds": 1050.8,
+      "speaker": "Speaker 1",
+      "quote": "From the shaft to where the unit would stand, one ten. Fine.",
+      "field": "mentioned_outdoor_hazards"
+    },
+    {
+      "time_seconds": 1084.4,
+      "speaker": "Speaker 1",
+      "quote": "Three sixty. To the neighbour's kitchen window.",
+      "field": "stated_neighbor_distance_m"
+    },
+    {
+      "time_seconds": 1329.7,
+      "speaker": "Speaker 2",
+      "quote": "Per floor we have about sixty, I think. Plus the attic, but that's sloped. Maybe thirty usable.",
+      "field": "living_area_sqm"
+    },
+    {
+      "time_seconds": 1401.0,
+      "speaker": "Speaker 1",
+      "quote": "The system shows us pretty exactly 5.91. We'd need a six-kilowatt unit here.",
+      "field": "target_power_kw"
+    },
+    {
+      "time_seconds": 1408.9,
+      "speaker": "Speaker 1",
+      "quote": "If anything it gets bigger, then the eight. That's about thirteen hundred euros extra.",
+      "field": "power_range_kw"
+    },
+    {
+      "time_seconds": 1524.7,
+      "speaker": "Speaker 2",
+      "quote": "Bosch, I think.",
+      "field": "competitor_brand_mentioned"
+    },
+    {
+      "time_seconds": 1526.9,
+      "speaker": "Speaker 1",
+      "quote": "The Bosch is at thirty-nine decibels, ours at thirty-one.",
+      "field": "stated_noise_max_dba"
+    }
+  ],
+  "transcript_flags": [
+    {
+      "flag_type": "missing",
+      "severity": "high",
+      "title": "Proposed heat pump brand and exact model unnamed",
+      "detail": "The consultant quoted a 6 kW R290 unit at 31 dB(A) and emailed a 20-page offer, but never stated the manufacturer or exact model name during the consultation.",
+      "evidence": [
+        "1401.0s: We'd need a six-kilowatt unit here.",
+        "1526.9s: The Bosch is at thirty-nine decibels, ours at thirty-one."
+      ]
+    },
+    {
+      "flag_type": "missing",
+      "severity": "high",
+      "title": "Room-by-room heat load calculation not yet performed",
+      "detail": "The 5.91 kW / 6 kW figure is only a preliminary estimate; detailed measurements of every window, wall, and room are deferred until a follow-up visit and could push the unit to 8 kW (+1,300 EUR).",
+      "evidence": [
+        "1401.0s: The system shows us pretty exactly 5.91.",
+        "1408.9s: When we come back for the heat load calculation, every window, every wall, every room gets measured... If anything it gets bigger, then the eight."
+      ]
+    },
+    {
+      "flag_type": "missing",
+      "severity": "high",
+      "title": "Outdoor unit footprint and R290 clearance to kitchen window unmeasured",
+      "detail": "No horizontal or vertical dimensions were measured for the space under the front kitchen window or for R290 protection-zone distances to the customer's own kitchen window and the new 20 cm core opening.",
+      "evidence": [
+        "961.5s: So it'd be here at the front, roughly under the kitchen window.",
+        "991.4s: And the core hole would come out about here, below the window, a little to the left."
+      ]
+    },
+    {
+      "flag_type": "missing",
+      "severity": "medium",
+      "title": "Boiler room width and staircase carry-in clearance not measured",
+      "detail": "While door width (71 cm), door height (198 cm), stair beam height (185 cm), and boiler room ceiling height (215 cm) were measured, the boiler room footprint and stair/corridor turning clearances were not measured.",
+      "evidence": [
+        "383.8s: One eighty-five. To the underside of the beam.",
+        "415.6s: Seventy-one wide, and one ninety-eight high.",
+        "665.7s: Two fifteen. That's fine."
+      ]
+    },
+    {
+      "flag_type": "missing",
+      "severity": "medium",
+      "title": "Meter cabinet upgrade requirement and cost unverified",
+      "detail": "The house still has its original 1980 meter cabinet and an old spinning-disc meter; the consultant stated an electrician must inspect it to determine if a costly cabinet replacement is needed.",
+      "evidence": [
+        "694.5s: From when the house was built, yes.",
+        "707.3s: Whether it has to be replaced, I honestly can't say. The electrician has to look at that."
+      ]
+    },
+    {
+      "flag_type": "conflicting",
+      "severity": "high",
+      "title": "Neighbor window distance overestimated by customer",
+      "detail": "The customer estimated at least 6 m to the neighbor's kitchen window, whereas the consultant measured 3.60 m.",
+      "evidence": [
+        "1070.6s: Six metres at least, I'd say.",
+        "1084.4s: Three sixty. To the neighbour's kitchen window."
+      ]
+    },
+    {
+      "flag_type": "conflicting",
+      "severity": "medium",
+      "title": "Boiler room door width overestimated by customer",
+      "detail": "The customer guessed the boiler room door was at least 80 cm wide, but the consultant measured 71 cm.",
+      "evidence": [
+        "397.1s: The door's about eighty, I'd say. At least.",
+        "415.6s: Seventy-one. Seventy-one wide, and one ninety-eight high."
+      ]
+    },
+    {
+      "flag_type": "conflicting",
+      "severity": "medium",
+      "title": "Living area estimate vs floor-by-floor breakdown",
+      "detail": "The consultant initially estimated 120 sqm, whereas the customer clarified about 60 sqm per floor on two main floors plus ~30 sqm usable in the attic (~150 sqm total).",
+      "evidence": [
+        "1325.7s: A hundred and twenty square metres probably, something like that?",
+        "1329.7s: Per floor we have about sixty, I think. Plus the attic, but that's sloped. Maybe thirty usable."
+      ]
+    },
+    {
+      "flag_type": "conflicting",
+      "severity": "low",
+      "title": "Roof pitch corrected from 40 degrees to 35 degrees",
+      "detail": "The customer initially stated the roofer said the pitch was roughly 40 degrees, then later checked the roofer's invoice and corrected it to 35 degrees.",
+      "evidence": [
+        "1189.1s: The roofer said forty degrees, I think. Roughly.",
+        "1750.6s: Here. Thirty-five degrees. Not forty."
+      ]
+    },
+    {
+      "flag_type": "overlooked",
+      "severity": "high",
+      "title": "R290 unit placed 1.10 m from drainage shaft and directly under kitchen window",
+      "detail": "The drainage shaft at 1.10 m barely clears the 1.0 m R290 safety distance (without accounting for exact unit footprint edges), and placing the propane unit directly below the customer's kitchen window and near the core hole was not checked against R290 opening clearance rules.",
+      "evidence": [
+        "991.4s: And the core hole would come out about here, below the window, a little to the left.",
+        "1015.5s: We have to stay one metre away from the shaft.",
+        "1050.8s: From the shaft to where the unit would stand, one ten. Fine."
+      ]
+    },
+    {
+      "flag_type": "overlooked",
+      "severity": "low",
+      "title": "Unused radiator in unheated cellar overlooked in distribution summary",
+      "detail": "The customer noted there is a radiator in one cellar room (never turned on), while the consultant concluded the house has only underfloor heating.",
+      "evidence": [
+        "648.1s: Is the cellar heated? No. There's a radiator in one room, but I've never had it on.",
+        "812.8s: Only underfloor heating. That's perfect for a heat pump."
+      ]
+    },
+    {
+      "flag_type": "overlooked",
+      "severity": "low",
+      "title": "Prior cellar groundwater flooding noted without checking sump/flood height",
+      "detail": "The customer mentioned the cellar was once underwater before perimeter drainage and a pump shaft were added; the consultant only noted placing units on a base without checking flood-height clearance or pump dependency.",
+      "evidence": [
+        "626.1s: In the early years we had groundwater problems. The cellar was under water once.",
+        "641.2s: We put everything up on a base anyway."
+      ]
+    }
+  ]
+}
