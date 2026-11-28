@@ -1,0 +1,3465 @@
+{
+  "locale": "en",
+  "scene": {
+    "site_id": "utility_room_pv_battery",
+    "image_filename": "Gemini_Generated_Image_3pcwxa3pcwxa3pcw.jpeg",
+    "title": "Tiled Utility Corner — PV Battery Storage",
+    "scene_category": "indoor_technical_room",
+    "target_unit_role": "pv_battery",
+    "summary": "Bright tiled basement utility room with an unobstructed level ceramic-tiled corner (~1.7 m × 1.3 m), dedicated 230V wall outlet, floor drain, and ~2.25 m ceiling height. Ideal cool, dry indoor footprint for a modular 10–16.6 kWh LFP home battery tower (BYD HVS/HVM, Huawei LUNA2000, Sungrow SBR, sonnen).",
+    "area_width_m": 3.8,
+    "area_depth_m": 3.0,
+    "ceiling_height_m": 2.25,
+    "roof_pitch_deg": null,
+    "roof_azimuth_deg": null,
+    "roof_material": null,
+    "shading_pct": null,
+    "measurement_confidence": "high",
+    "measurement_uncertainty_pct": 12,
+    "ground_slope_deg": 0.0,
+    "neighbor_boundary_distance_m": null,
+    "camera_pose_2d": {
+      "x_m": 1.9,
+      "y_m": 2.8,
+      "look_at_x_m": 2.0,
+      "look_at_y_m": 0.3
+    },
+    "scale_anchors": [
+      {
+        "object_name": "Ceramic floor tiles (30 × 30 cm)",
+        "estimated_size_m": 0.3,
+        "rationale": "Uniform 30 × 30 cm grey ceramic floor tiles calibrate the open 1.7 × 1.3 m installation pad."
+      },
+      {
+        "object_name": "Wall electrical socket & doorway",
+        "estimated_size_m": 0.9,
+        "rationale": "Standard ~90 cm basement doorway and socket height confirm ~2.25 m ceiling clearance."
+      }
+    ],
+    "walls": [
+      {
+        "label": "Back Utility Wall",
+        "x1_m": 0.0,
+        "y1_m": 0.0,
+        "x2_m": 3.8,
+        "y2_m": 0.0,
+        "wall_type": "interior"
+      },
+      {
+        "label": "Left Utility Wall",
+        "x1_m": 0.0,
+        "y1_m": 0.0,
+        "x2_m": 0.0,
+        "y2_m": 3.0,
+        "wall_type": "interior"
+      },
+      {
+        "label": "Right Utility Wall",
+        "x1_m": 3.8,
+        "y1_m": 0.0,
+        "x2_m": 3.8,
+        "y2_m": 3.0,
+        "wall_type": "interior"
+      }
+    ],
+    "openings": [
+      {
+        "label": "230V Socket",
+        "opening_type": "electrical_outlet",
+        "x_m": 2.45,
+        "y_m": 0.0,
+        "width_m": 0.18,
+        "wall_side": "top",
+        "triggers_r290_exclusion": false
+      }
+    ],
+    "obstacles": [
+      {
+        "label": "Existing Gas Boiler",
+        "obstacle_type": "existing_boiler",
+        "x_m": 0.15,
+        "y_m": 0.05,
+        "width_m": 0.65,
+        "depth_m": 0.45,
+        "removable": false,
+        "prep_note": ""
+      },
+      {
+        "label": "Red Expansion Vessel",
+        "obstacle_type": "expansion_tank",
+        "x_m": 0.85,
+        "y_m": 0.08,
+        "width_m": 0.38,
+        "depth_m": 0.38,
+        "removable": false,
+        "prep_note": ""
+      }
+    ],
+    "candidate_zones": [
+      {
+        "label": "Clear Tiled Battery Floor Corner",
+        "x_m": 1.45,
+        "y_m": 0.05,
+        "width_m": 1.7,
+        "depth_m": 1.3,
+        "surface_type": "tiled_floor",
+        "unit_facing_deg": 90,
+        "needs_concrete_pad": false,
+        "prep_required": [],
+        "photo_placement_description": "Standing squarely on the clean light-grey ceramic tiled floor flush against the blank white back masonry wall (to the right of the existing heating pipes and clear of the floor drain), facing directly into the utility room with neat grey DC cable conduit"
+      }
+    ],
+    "hard_blockers": [],
+    "photo_boxes": [
+      {
+        "label": "Target PV Battery Floor Zone",
+        "kind": "target_placement",
+        "x": 0.36,
+        "y": 0.22,
+        "w": 0.34,
+        "h": 0.56
+      },
+      {
+        "label": "Existing Boiler & Expansion Tank",
+        "kind": "reference",
+        "x": 0.02,
+        "y": 0.12,
+        "w": 0.22,
+        "h": 0.55
+      }
+    ]
+  },
+  "scene_spec": {
+    "schema_version": "1.0",
+    "locale": "en",
+    "project": "Reonic Solar PV Site Plan",
+    "date_iso": "2026-11-28",
+    "revision": "Rev 1.0",
+    "canvas_px": {
+      "width": 1600,
+      "height": 1000,
+      "plan_x0": 40,
+      "plan_x1": 1180,
+      "plan_y0": 40,
+      "plan_y1": 960,
+      "panel_x0": 1210,
+      "panel_x1": 1580
+    },
+    "px_per_m": 82.0,
+    "origin_px": {
+      "x": 472.2,
+      "y": 389.0
+    },
+    "print_scale_label": "1:25",
+    "room": {
+      "site_id": "utility_room_pv_battery",
+      "title": "Tiled Utility Corner — PV Battery Storage",
+      "unit_role": "pv_battery",
+      "width_m": 3.8,
+      "depth_m": 3.0,
+      "ceiling_m": 2.25,
+      "uncertainty_pct": 12,
+      "ground_slope_deg": 0.0,
+      "neighbor_boundary_distance_m": null
+    },
+    "verdict": "FITS",
+    "verdict_checks": [
+      {
+        "id": "chk-pad",
+        "rule_key": "check_pad_size",
+        "available_m": 1.3,
+        "required_m": 0.58,
+        "margin_m": 1.0,
+        "uncertainty_m": 0.2,
+        "status": "OK",
+        "detail": "~1.70×1.30 vs 0.58×0.30 m"
+      },
+      {
+        "id": "chk-service",
+        "rule_key": "check_service_clearance",
+        "available_m": 2.6,
+        "required_m": 0.7,
+        "margin_m": 1.9,
+        "uncertainty_m": 0.11,
+        "status": "OK",
+        "detail": "~2.60 m vs 0.70 m"
+      },
+      {
+        "id": "chk-wall",
+        "rule_key": "check_wall_distance",
+        "available_m": 0.05,
+        "required_m": 0.05,
+        "margin_m": 0.0,
+        "uncertainty_m": 0.12,
+        "status": "VERIFY",
+        "detail": "0.05 m req. (±0.12 m)"
+      },
+      {
+        "id": "chk-headroom",
+        "rule_key": "check_headroom",
+        "available_m": 1.07,
+        "required_m": 0.3,
+        "margin_m": 0.77,
+        "uncertainty_m": 0.27,
+        "status": "OK",
+        "detail": "~1.07 m vs 0.30 m"
+      },
+      {
+        "id": "chk-boiler",
+        "rule_key": "check_distance_boiler",
+        "available_m": 1.21,
+        "required_m": 0.5,
+        "margin_m": 0.71,
+        "uncertainty_m": 0.12,
+        "status": "OK",
+        "detail": "~1.21 m vs 0.50 m"
+      }
+    ],
+    "prep_steps": [],
+    "tape_measurements": [
+      "Verify load-bearing masonry wall, cooling clearances and DC cable route",
+      "Measure narrowest doorway width and lowest stair beam",
+      "Measure room width, depth and clear ceiling height"
+    ],
+    "hard_blockers": [],
+    "elements": [
+      {
+        "id": "wall-1",
+        "tag": null,
+        "type": "wall",
+        "shape": "line",
+        "x_m": 0.0,
+        "y_m": 0.0,
+        "x2_m": 3.8,
+        "y2_m": 0.0,
+        "w_m": null,
+        "d_m": null,
+        "diameter_m": null,
+        "h_m": null,
+        "elevation_base_m": 0.0,
+        "mount": "none",
+        "wall": null,
+        "source": "estimated",
+        "uncertainty_m": 0.12,
+        "label": "Back Utility Wall",
+        "label_key": null,
+        "real_color": null,
+        "unit_scope": "site",
+        "facing_deg": null,
+        "removable": false,
+        "meta": {
+          "wall_type": "interior"
+        }
+      },
+      {
+        "id": "wall-2",
+        "tag": null,
+        "type": "wall",
+        "shape": "line",
+        "x_m": 0.0,
+        "y_m": 0.0,
+        "x2_m": 0.0,
+        "y2_m": 3.0,
+        "w_m": null,
+        "d_m": null,
+        "diameter_m": null,
+        "h_m": null,
+        "elevation_base_m": 0.0,
+        "mount": "none",
+        "wall": null,
+        "source": "estimated",
+        "uncertainty_m": 0.12,
+        "label": "Left Utility Wall",
+        "label_key": null,
+        "real_color": null,
+        "unit_scope": "site",
+        "facing_deg": null,
+        "removable": false,
+        "meta": {
+          "wall_type": "interior"
+        }
+      },
+      {
+        "id": "wall-3",
+        "tag": null,
+        "type": "wall",
+        "shape": "line",
+        "x_m": 3.8,
+        "y_m": 0.0,
+        "x2_m": 3.8,
+        "y2_m": 3.0,
+        "w_m": null,
+        "d_m": null,
+        "diameter_m": null,
+        "h_m": null,
+        "elevation_base_m": 0.0,
+        "mount": "none",
+        "wall": null,
+        "source": "estimated",
+        "uncertainty_m": 0.12,
+        "label": "Right Utility Wall",
+        "label_key": null,
+        "real_color": null,
+        "unit_scope": "site",
+        "facing_deg": null,
+        "removable": false,
+        "meta": {
+          "wall_type": "interior"
+        }
+      },
+      {
+        "id": "pad-1",
+        "tag": null,
+        "type": "pad",
+        "shape": "rect",
+        "x_m": 1.45,
+        "y_m": 0.05,
+        "x2_m": null,
+        "y2_m": null,
+        "w_m": 1.7,
+        "d_m": 1.3,
+        "diameter_m": null,
+        "h_m": null,
+        "elevation_base_m": 0.0,
+        "mount": "floor",
+        "wall": null,
+        "source": "estimated",
+        "uncertainty_m": 0.2,
+        "label": "Tiled floor pad",
+        "label_key": "lbl_tiled_pad",
+        "real_color": null,
+        "unit_scope": "site",
+        "facing_deg": null,
+        "removable": false,
+        "meta": {
+          "surface_type": "tiled_floor",
+          "raw_label": "Clear Tiled Battery Floor Corner"
+        }
+      },
+      {
+        "id": "device-primary",
+        "tag": "①",
+        "type": "device",
+        "shape": "rect",
+        "x_m": 2.007,
+        "y_m": 0.1,
+        "x2_m": null,
+        "y2_m": null,
+        "w_m": 0.585,
+        "d_m": 0.298,
+        "diameter_m": null,
+        "h_m": 1.178,
+        "elevation_base_m": 0.0,
+        "mount": "floor",
+        "wall": null,
+        "source": "manufacturer",
+        "uncertainty_m": 0.0,
+        "label": "BYD PV battery",
+        "label_key": "lbl_pv_battery",
+        "real_color": null,
+        "unit_scope": "pv_battery",
+        "facing_deg": 90,
+        "removable": false,
+        "meta": {
+          "width_mm": 585,
+          "depth_mm": 298,
+          "height_mm": 1178,
+          "rear_clearance_m": 0.05,
+          "front_clearance_m": 0.7,
+          "min_headroom_m": 0.3
+        }
+      },
+      {
+        "id": "service-zone-1",
+        "tag": null,
+        "type": "service_zone",
+        "shape": "rect",
+        "x_m": 2.007,
+        "y_m": 0.1,
+        "x2_m": null,
+        "y2_m": null,
+        "w_m": 0.585,
+        "d_m": 0.998,
+        "diameter_m": null,
+        "h_m": null,
+        "elevation_base_m": 0.0,
+        "mount": "floor",
+        "wall": null,
+        "source": "manufacturer",
+        "uncertainty_m": 0.0,
+        "label": "Service zone",
+        "label_key": "lbl_service_zone",
+        "real_color": null,
+        "unit_scope": "pv_battery",
+        "facing_deg": 90,
+        "removable": false,
+        "meta": {
+          "front_clearance_m": 0.7,
+          "rear_clearance_m": 0.05
+        }
+      },
+      {
+        "id": "obstacle-1",
+        "tag": "②",
+        "type": "obstacle",
+        "shape": "rect",
+        "x_m": 0.15,
+        "y_m": 0.05,
+        "x2_m": null,
+        "y2_m": null,
+        "w_m": 0.65,
+        "d_m": 0.45,
+        "diameter_m": null,
+        "h_m": null,
+        "elevation_base_m": 0.0,
+        "mount": "floor",
+        "wall": null,
+        "source": "estimated",
+        "uncertainty_m": 0.12,
+        "label": "Existing boiler",
+        "label_key": "lbl_existing_boiler",
+        "real_color": null,
+        "unit_scope": "site",
+        "facing_deg": null,
+        "removable": false,
+        "meta": {
+          "obstacle_type": "existing_boiler"
+        }
+      },
+      {
+        "id": "obstacle-2",
+        "tag": "③",
+        "type": "obstacle",
+        "shape": "circle",
+        "x_m": 1.04,
+        "y_m": 0.27,
+        "x2_m": null,
+        "y2_m": null,
+        "w_m": 0.38,
+        "d_m": 0.38,
+        "diameter_m": 0.38,
+        "h_m": null,
+        "elevation_base_m": 0.0,
+        "mount": "wall",
+        "wall": "top",
+        "source": "estimated",
+        "uncertainty_m": 0.05,
+        "label": "Expansion vessel (red)",
+        "label_key": "lbl_expansion_vessel",
+        "real_color": "red",
+        "unit_scope": "site",
+        "facing_deg": null,
+        "removable": false,
+        "meta": {
+          "obstacle_type": "expansion_tank"
+        }
+      },
+      {
+        "id": "outlet-1",
+        "tag": null,
+        "type": "outlet",
+        "shape": "point",
+        "x_m": 2.45,
+        "y_m": 0.0,
+        "x2_m": null,
+        "y2_m": null,
+        "w_m": 0.18,
+        "d_m": null,
+        "diameter_m": null,
+        "h_m": null,
+        "elevation_base_m": 0.0,
+        "mount": "wall",
+        "wall": "top",
+        "source": "estimated",
+        "uncertainty_m": 0.05,
+        "label": "Power outlet",
+        "label_key": "lbl_outlet",
+        "real_color": null,
+        "unit_scope": "site",
+        "facing_deg": null,
+        "removable": false,
+        "meta": {
+          "opening_type": "electrical_outlet",
+          "triggers_r290_exclusion": false
+        }
+      },
+      {
+        "id": "viewpoint-1",
+        "tag": null,
+        "type": "viewpoint",
+        "shape": "point",
+        "x_m": 1.9,
+        "y_m": 2.8,
+        "x2_m": null,
+        "y2_m": null,
+        "w_m": null,
+        "d_m": null,
+        "diameter_m": null,
+        "h_m": null,
+        "elevation_base_m": 0.0,
+        "mount": "none",
+        "wall": null,
+        "source": "estimated",
+        "uncertainty_m": 0.12,
+        "label": "Viewpoint",
+        "label_key": "lbl_viewpoint",
+        "real_color": null,
+        "unit_scope": "site",
+        "facing_deg": null,
+        "removable": false,
+        "meta": {
+          "look_at_x_m": 2.0,
+          "look_at_y_m": 0.3
+        }
+      }
+    ],
+    "schedule_rows": [
+      {
+        "id": "device-primary",
+        "tag": "①",
+        "name": "BYD Battery-Box Premium HVS 10.2",
+        "dims_mm_text": "585×298×1178",
+        "mount": "floor",
+        "source": "manufacturer",
+        "unit_scope": "pv_battery"
+      }
+    ],
+    "device_spec_rows": [
+      {
+        "id": "spec-capacity",
+        "metric_key": "row_capacity",
+        "unit_scope": "pv_battery",
+        "value_text": "10.2 kWh LFP (IP55)",
+        "source": "manufacturer"
+      },
+      {
+        "id": "spec-weight",
+        "metric_key": "row_weight",
+        "unit_scope": "pv_battery",
+        "value_text": "167 kg",
+        "source": "manufacturer"
+      },
+      {
+        "id": "spec-sound",
+        "metric_key": "row_sound",
+        "unit_scope": "pv_battery",
+        "value_text": "25.0 dB(A)",
+        "source": "manufacturer"
+      }
+    ],
+    "scale_anchors": [
+      {
+        "id": "anchor-1",
+        "name": "Ceramic floor tiles (30 × 30 cm)",
+        "size_m": 0.3,
+        "rationale": "Uniform 30 × 30 cm grey ceramic floor tiles calibrate the open 1.7 × 1.3 m installation pad."
+      },
+      {
+        "id": "anchor-2",
+        "name": "Wall electrical socket & doorway",
+        "size_m": 0.9,
+        "rationale": "Standard ~90 cm basement doorway and socket height confirm ~2.25 m ceiling clearance."
+      }
+    ],
+    "device_summary": {
+      "model_id": "byd-hvs-10-2",
+      "manufacturer": "BYD",
+      "model": "Battery-Box Premium HVS 10.2",
+      "unit_role": "pv_battery",
+      "footprint_shape": "rectangle",
+      "dimensions_mm": {
+        "width": 585,
+        "depth": 298,
+        "height": 1178
+      },
+      "clearances_mm": {
+        "front_service": 700,
+        "rear_wall": 50,
+        "left_side": 200,
+        "right_side": 200,
+        "top": 300
+      },
+      "rated_power_kw": 10.24,
+      "refrigerant": "10.24 kWh LiFePO4 (LFP)",
+      "weight_kg": 167.0,
+      "sound_power_dba": 25.0,
+      "facing_deg": 90
+    }
+  },
+  "model_scene_specs": {
+    "byd-hvs-10-2": {
+      "schema_version": "1.0",
+      "locale": "en",
+      "project": "Reonic Solar PV Site Plan",
+      "date_iso": "2026-11-28",
+      "revision": "Rev 1.0",
+      "canvas_px": {
+        "width": 1600,
+        "height": 1000,
+        "plan_x0": 40,
+        "plan_x1": 1180,
+        "plan_y0": 40,
+        "plan_y1": 960,
+        "panel_x0": 1210,
+        "panel_x1": 1580
+      },
+      "px_per_m": 82.0,
+      "origin_px": {
+        "x": 472.2,
+        "y": 389.0
+      },
+      "print_scale_label": "1:25",
+      "room": {
+        "site_id": "utility_room_pv_battery",
+        "title": "Tiled Utility Corner — PV Battery Storage",
+        "unit_role": "pv_battery",
+        "width_m": 3.8,
+        "depth_m": 3.0,
+        "ceiling_m": 2.25,
+        "uncertainty_pct": 12,
+        "ground_slope_deg": 0.0,
+        "neighbor_boundary_distance_m": null
+      },
+      "verdict": "FITS",
+      "verdict_checks": [
+        {
+          "id": "chk-pad",
+          "rule_key": "check_pad_size",
+          "available_m": 1.3,
+          "required_m": 0.58,
+          "margin_m": 1.0,
+          "uncertainty_m": 0.2,
+          "status": "OK",
+          "detail": "~1.70×1.30 vs 0.58×0.30 m"
+        },
+        {
+          "id": "chk-service",
+          "rule_key": "check_service_clearance",
+          "available_m": 2.6,
+          "required_m": 0.7,
+          "margin_m": 1.9,
+          "uncertainty_m": 0.11,
+          "status": "OK",
+          "detail": "~2.60 m vs 0.70 m"
+        },
+        {
+          "id": "chk-wall",
+          "rule_key": "check_wall_distance",
+          "available_m": 0.05,
+          "required_m": 0.05,
+          "margin_m": 0.0,
+          "uncertainty_m": 0.12,
+          "status": "VERIFY",
+          "detail": "0.05 m req. (±0.12 m)"
+        },
+        {
+          "id": "chk-headroom",
+          "rule_key": "check_headroom",
+          "available_m": 1.07,
+          "required_m": 0.3,
+          "margin_m": 0.77,
+          "uncertainty_m": 0.27,
+          "status": "OK",
+          "detail": "~1.07 m vs 0.30 m"
+        },
+        {
+          "id": "chk-boiler",
+          "rule_key": "check_distance_boiler",
+          "available_m": 1.21,
+          "required_m": 0.5,
+          "margin_m": 0.71,
+          "uncertainty_m": 0.12,
+          "status": "OK",
+          "detail": "~1.21 m vs 0.50 m"
+        }
+      ],
+      "prep_steps": [],
+      "tape_measurements": [
+        "Verify load-bearing masonry wall, cooling clearances and DC cable route",
+        "Measure narrowest doorway width and lowest stair beam",
+        "Measure room width, depth and clear ceiling height"
+      ],
+      "hard_blockers": [],
+      "elements": [
+        {
+          "id": "wall-1",
+          "tag": null,
+          "type": "wall",
+          "shape": "line",
+          "x_m": 0.0,
+          "y_m": 0.0,
+          "x2_m": 3.8,
+          "y2_m": 0.0,
+          "w_m": null,
+          "d_m": null,
+          "diameter_m": null,
+          "h_m": null,
+          "elevation_base_m": 0.0,
+          "mount": "none",
+          "wall": null,
+          "source": "estimated",
+          "uncertainty_m": 0.12,
+          "label": "Back Utility Wall",
+          "label_key": null,
+          "real_color": null,
+          "unit_scope": "site",
+          "facing_deg": null,
+          "removable": false,
+          "meta": {
+            "wall_type": "interior"
+          }
+        },
+        {
+          "id": "wall-2",
+          "tag": null,
+          "type": "wall",
+          "shape": "line",
+          "x_m": 0.0,
+          "y_m": 0.0,
+          "x2_m": 0.0,
+          "y2_m": 3.0,
+          "w_m": null,
+          "d_m": null,
+          "diameter_m": null,
+          "h_m": null,
+          "elevation_base_m": 0.0,
+          "mount": "none",
+          "wall": null,
+          "source": "estimated",
+          "uncertainty_m": 0.12,
+          "label": "Left Utility Wall",
+          "label_key": null,
+          "real_color": null,
+          "unit_scope": "site",
+          "facing_deg": null,
+          "removable": false,
+          "meta": {
+            "wall_type": "interior"
+          }
+        },
+        {
+          "id": "wall-3",
+          "tag": null,
+          "type": "wall",
+          "shape": "line",
+          "x_m": 3.8,
+          "y_m": 0.0,
+          "x2_m": 3.8,
+          "y2_m": 3.0,
+          "w_m": null,
+          "d_m": null,
+          "diameter_m": null,
+          "h_m": null,
+          "elevation_base_m": 0.0,
+          "mount": "none",
+          "wall": null,
+          "source": "estimated",
+          "uncertainty_m": 0.12,
+          "label": "Right Utility Wall",
+          "label_key": null,
+          "real_color": null,
+          "unit_scope": "site",
+          "facing_deg": null,
+          "removable": false,
+          "meta": {
+            "wall_type": "interior"
+          }
+        },
+        {
+          "id": "pad-1",
+          "tag": null,
+          "type": "pad",
+          "shape": "rect",
+          "x_m": 1.45,
+          "y_m": 0.05,
+          "x2_m": null,
+          "y2_m": null,
+          "w_m": 1.7,
+          "d_m": 1.3,
+          "diameter_m": null,
+          "h_m": null,
+          "elevation_base_m": 0.0,
+          "mount": "floor",
+          "wall": null,
+          "source": "estimated",
+          "uncertainty_m": 0.2,
+          "label": "Tiled floor pad",
+          "label_key": "lbl_tiled_pad",
+          "real_color": null,
+          "unit_scope": "site",
+          "facing_deg": null,
+          "removable": false,
+          "meta": {
+            "surface_type": "tiled_floor",
+            "raw_label": "Clear Tiled Battery Floor Corner"
+          }
+        },
+        {
+          "id": "device-primary",
+          "tag": "①",
+          "type": "device",
+          "shape": "rect",
+          "x_m": 2.007,
+          "y_m": 0.1,
+          "x2_m": null,
+          "y2_m": null,
+          "w_m": 0.585,
+          "d_m": 0.298,
+          "diameter_m": null,
+          "h_m": 1.178,
+          "elevation_base_m": 0.0,
+          "mount": "floor",
+          "wall": null,
+          "source": "manufacturer",
+          "uncertainty_m": 0.0,
+          "label": "BYD PV battery",
+          "label_key": "lbl_pv_battery",
+          "real_color": null,
+          "unit_scope": "pv_battery",
+          "facing_deg": 90,
+          "removable": false,
+          "meta": {
+            "width_mm": 585,
+            "depth_mm": 298,
+            "height_mm": 1178,
+            "rear_clearance_m": 0.05,
+            "front_clearance_m": 0.7,
+            "min_headroom_m": 0.3
+          }
+        },
+        {
+          "id": "service-zone-1",
+          "tag": null,
+          "type": "service_zone",
+          "shape": "rect",
+          "x_m": 2.007,
+          "y_m": 0.1,
+          "x2_m": null,
+          "y2_m": null,
+          "w_m": 0.585,
+          "d_m": 0.998,
+          "diameter_m": null,
+          "h_m": null,
+          "elevation_base_m": 0.0,
+          "mount": "floor",
+          "wall": null,
+          "source": "manufacturer",
+          "uncertainty_m": 0.0,
+          "label": "Service zone",
+          "label_key": "lbl_service_zone",
+          "real_color": null,
+          "unit_scope": "pv_battery",
+          "facing_deg": 90,
+          "removable": false,
+          "meta": {
+            "front_clearance_m": 0.7,
+            "rear_clearance_m": 0.05
+          }
+        },
+        {
+          "id": "obstacle-1",
+          "tag": "②",
+          "type": "obstacle",
+          "shape": "rect",
+          "x_m": 0.15,
+          "y_m": 0.05,
+          "x2_m": null,
+          "y2_m": null,
+          "w_m": 0.65,
+          "d_m": 0.45,
+          "diameter_m": null,
+          "h_m": null,
+          "elevation_base_m": 0.0,
+          "mount": "floor",
+          "wall": null,
+          "source": "estimated",
+          "uncertainty_m": 0.12,
+          "label": "Existing boiler",
+          "label_key": "lbl_existing_boiler",
+          "real_color": null,
+          "unit_scope": "site",
+          "facing_deg": null,
+          "removable": false,
+          "meta": {
+            "obstacle_type": "existing_boiler"
+          }
+        },
+        {
+          "id": "obstacle-2",
+          "tag": "③",
+          "type": "obstacle",
+          "shape": "circle",
+          "x_m": 1.04,
+          "y_m": 0.27,
+          "x2_m": null,
+          "y2_m": null,
+          "w_m": 0.38,
+          "d_m": 0.38,
+          "diameter_m": 0.38,
+          "h_m": null,
+          "elevation_base_m": 0.0,
+          "mount": "wall",
+          "wall": "top",
+          "source": "estimated",
+          "uncertainty_m": 0.05,
+          "label": "Expansion vessel (red)",
+          "label_key": "lbl_expansion_vessel",
+          "real_color": "red",
+          "unit_scope": "site",
+          "facing_deg": null,
+          "removable": false,
+          "meta": {
+            "obstacle_type": "expansion_tank"
+          }
+        },
+        {
+          "id": "outlet-1",
+          "tag": null,
+          "type": "outlet",
+          "shape": "point",
+          "x_m": 2.45,
+          "y_m": 0.0,
+          "x2_m": null,
+          "y2_m": null,
+          "w_m": 0.18,
+          "d_m": null,
+          "diameter_m": null,
+          "h_m": null,
+          "elevation_base_m": 0.0,
+          "mount": "wall",
+          "wall": "top",
+          "source": "estimated",
+          "uncertainty_m": 0.05,
+          "label": "Power outlet",
+          "label_key": "lbl_outlet",
+          "real_color": null,
+          "unit_scope": "site",
+          "facing_deg": null,
+          "removable": false,
+          "meta": {
+            "opening_type": "electrical_outlet",
+            "triggers_r290_exclusion": false
+          }
+        },
+        {
+          "id": "viewpoint-1",
+          "tag": null,
+          "type": "viewpoint",
+          "shape": "point",
+          "x_m": 1.9,
+          "y_m": 2.8,
+          "x2_m": null,
+          "y2_m": null,
+          "w_m": null,
+          "d_m": null,
+          "diameter_m": null,
+          "h_m": null,
+          "elevation_base_m": 0.0,
+          "mount": "none",
+          "wall": null,
+          "source": "estimated",
+          "uncertainty_m": 0.12,
+          "label": "Viewpoint",
+          "label_key": "lbl_viewpoint",
+          "real_color": null,
+          "unit_scope": "site",
+          "facing_deg": null,
+          "removable": false,
+          "meta": {
+            "look_at_x_m": 2.0,
+            "look_at_y_m": 0.3
+          }
+        }
+      ],
+      "schedule_rows": [
+        {
+          "id": "device-primary",
+          "tag": "①",
+          "name": "BYD Battery-Box Premium HVS 10.2",
+          "dims_mm_text": "585×298×1178",
+          "mount": "floor",
+          "source": "manufacturer",
+          "unit_scope": "pv_battery"
+        }
+      ],
+      "device_spec_rows": [
+        {
+          "id": "spec-capacity",
+          "metric_key": "row_capacity",
+          "unit_scope": "pv_battery",
+          "value_text": "10.2 kWh LFP (IP55)",
+          "source": "manufacturer"
+        },
+        {
+          "id": "spec-weight",
+          "metric_key": "row_weight",
+          "unit_scope": "pv_battery",
+          "value_text": "167 kg",
+          "source": "manufacturer"
+        },
+        {
+          "id": "spec-sound",
+          "metric_key": "row_sound",
+          "unit_scope": "pv_battery",
+          "value_text": "25.0 dB(A)",
+          "source": "manufacturer"
+        }
+      ],
+      "scale_anchors": [
+        {
+          "id": "anchor-1",
+          "name": "Ceramic floor tiles (30 × 30 cm)",
+          "size_m": 0.3,
+          "rationale": "Uniform 30 × 30 cm grey ceramic floor tiles calibrate the open 1.7 × 1.3 m installation pad."
+        },
+        {
+          "id": "anchor-2",
+          "name": "Wall electrical socket & doorway",
+          "size_m": 0.9,
+          "rationale": "Standard ~90 cm basement doorway and socket height confirm ~2.25 m ceiling clearance."
+        }
+      ],
+      "device_summary": {
+        "model_id": "byd-hvs-10-2",
+        "manufacturer": "BYD",
+        "model": "Battery-Box Premium HVS 10.2",
+        "unit_role": "pv_battery",
+        "footprint_shape": "rectangle",
+        "dimensions_mm": {
+          "width": 585,
+          "depth": 298,
+          "height": 1178
+        },
+        "clearances_mm": {
+          "front_service": 700,
+          "rear_wall": 50,
+          "left_side": 200,
+          "right_side": 200,
+          "top": 300
+        },
+        "rated_power_kw": 10.24,
+        "refrigerant": "10.24 kWh LiFePO4 (LFP)",
+        "weight_kg": 167.0,
+        "sound_power_dba": 25.0,
+        "facing_deg": 90
+      }
+    },
+    "huawei-luna2000-10-s0": {
+      "schema_version": "1.0",
+      "locale": "en",
+      "project": "Reonic Solar PV Site Plan",
+      "date_iso": "2026-11-28",
+      "revision": "Rev 1.0",
+      "canvas_px": {
+        "width": 1600,
+        "height": 1000,
+        "plan_x0": 40,
+        "plan_x1": 1180,
+        "plan_y0": 40,
+        "plan_y1": 960,
+        "panel_x0": 1210,
+        "panel_x1": 1580
+      },
+      "px_per_m": 82.0,
+      "origin_px": {
+        "x": 472.2,
+        "y": 389.0
+      },
+      "print_scale_label": "1:25",
+      "room": {
+        "site_id": "utility_room_pv_battery",
+        "title": "Tiled Utility Corner — PV Battery Storage",
+        "unit_role": "pv_battery",
+        "width_m": 3.8,
+        "depth_m": 3.0,
+        "ceiling_m": 2.25,
+        "uncertainty_pct": 12,
+        "ground_slope_deg": 0.0,
+        "neighbor_boundary_distance_m": null
+      },
+      "verdict": "FITS",
+      "verdict_checks": [
+        {
+          "id": "chk-pad",
+          "rule_key": "check_pad_size",
+          "available_m": 1.3,
+          "required_m": 0.67,
+          "margin_m": 1.03,
+          "uncertainty_m": 0.2,
+          "status": "OK",
+          "detail": "~1.70×1.30 vs 0.67×0.15 m"
+        },
+        {
+          "id": "chk-service",
+          "rule_key": "check_service_clearance",
+          "available_m": 2.78,
+          "required_m": 0.7,
+          "margin_m": 2.08,
+          "uncertainty_m": 0.11,
+          "status": "OK",
+          "detail": "~2.78 m vs 0.70 m"
+        },
+        {
+          "id": "chk-wall",
+          "rule_key": "check_wall_distance",
+          "available_m": 0.02,
+          "required_m": 0.02,
+          "margin_m": 0.0,
+          "uncertainty_m": 0.12,
+          "status": "VERIFY",
+          "detail": "0.02 m req. (±0.12 m)"
+        },
+        {
+          "id": "chk-headroom",
+          "rule_key": "check_headroom",
+          "available_m": 1.29,
+          "required_m": 0.3,
+          "margin_m": 0.99,
+          "uncertainty_m": 0.27,
+          "status": "OK",
+          "detail": "~1.29 m vs 0.30 m"
+        },
+        {
+          "id": "chk-boiler",
+          "rule_key": "check_distance_boiler",
+          "available_m": 1.17,
+          "required_m": 0.5,
+          "margin_m": 0.67,
+          "uncertainty_m": 0.12,
+          "status": "OK",
+          "detail": "~1.17 m vs 0.50 m"
+        }
+      ],
+      "prep_steps": [],
+      "tape_measurements": [
+        "Verify load-bearing masonry wall, cooling clearances and DC cable route",
+        "Measure narrowest doorway width and lowest stair beam",
+        "Measure room width, depth and clear ceiling height"
+      ],
+      "hard_blockers": [],
+      "elements": [
+        {
+          "id": "wall-1",
+          "tag": null,
+          "type": "wall",
+          "shape": "line",
+          "x_m": 0.0,
+          "y_m": 0.0,
+          "x2_m": 3.8,
+          "y2_m": 0.0,
+          "w_m": null,
+          "d_m": null,
+          "diameter_m": null,
+          "h_m": null,
+          "elevation_base_m": 0.0,
+          "mount": "none",
+          "wall": null,
+          "source": "estimated",
+          "uncertainty_m": 0.12,
+          "label": "Back Utility Wall",
+          "label_key": null,
+          "real_color": null,
+          "unit_scope": "site",
+          "facing_deg": null,
+          "removable": false,
+          "meta": {
+            "wall_type": "interior"
+          }
+        },
+        {
+          "id": "wall-2",
+          "tag": null,
+          "type": "wall",
+          "shape": "line",
+          "x_m": 0.0,
+          "y_m": 0.0,
+          "x2_m": 0.0,
+          "y2_m": 3.0,
+          "w_m": null,
+          "d_m": null,
+          "diameter_m": null,
+          "h_m": null,
+          "elevation_base_m": 0.0,
+          "mount": "none",
+          "wall": null,
+          "source": "estimated",
+          "uncertainty_m": 0.12,
+          "label": "Left Utility Wall",
+          "label_key": null,
+          "real_color": null,
+          "unit_scope": "site",
+          "facing_deg": null,
+          "removable": false,
+          "meta": {
+            "wall_type": "interior"
+          }
+        },
+        {
+          "id": "wall-3",
+          "tag": null,
+          "type": "wall",
+          "shape": "line",
+          "x_m": 3.8,
+          "y_m": 0.0,
+          "x2_m": 3.8,
+          "y2_m": 3.0,
+          "w_m": null,
+          "d_m": null,
+          "diameter_m": null,
+          "h_m": null,
+          "elevation_base_m": 0.0,
+          "mount": "none",
+          "wall": null,
+          "source": "estimated",
+          "uncertainty_m": 0.12,
+          "label": "Right Utility Wall",
+          "label_key": null,
+          "real_color": null,
+          "unit_scope": "site",
+          "facing_deg": null,
+          "removable": false,
+          "meta": {
+            "wall_type": "interior"
+          }
+        },
+        {
+          "id": "pad-1",
+          "tag": null,
+          "type": "pad",
+          "shape": "rect",
+          "x_m": 1.45,
+          "y_m": 0.05,
+          "x2_m": null,
+          "y2_m": null,
+          "w_m": 1.7,
+          "d_m": 1.3,
+          "diameter_m": null,
+          "h_m": null,
+          "elevation_base_m": 0.0,
+          "mount": "floor",
+          "wall": null,
+          "source": "estimated",
+          "uncertainty_m": 0.2,
+          "label": "Tiled floor pad",
+          "label_key": "lbl_tiled_pad",
+          "real_color": null,
+          "unit_scope": "site",
+          "facing_deg": null,
+          "removable": false,
+          "meta": {
+            "surface_type": "tiled_floor",
+            "raw_label": "Clear Tiled Battery Floor Corner"
+          }
+        },
+        {
+          "id": "device-primary",
+          "tag": "①",
+          "type": "device",
+          "shape": "rect",
+          "x_m": 1.965,
+          "y_m": 0.07,
+          "x2_m": null,
+          "y2_m": null,
+          "w_m": 0.67,
+          "d_m": 0.15,
+          "diameter_m": null,
+          "h_m": 0.96,
+          "elevation_base_m": 0.0,
+          "mount": "floor",
+          "wall": null,
+          "source": "manufacturer",
+          "uncertainty_m": 0.0,
+          "label": "Huawei PV battery",
+          "label_key": "lbl_pv_battery",
+          "real_color": null,
+          "unit_scope": "pv_battery",
+          "facing_deg": 90,
+          "removable": false,
+          "meta": {
+            "width_mm": 670,
+            "depth_mm": 150,
+            "height_mm": 960,
+            "rear_clearance_m": 0.02,
+            "front_clearance_m": 0.7,
+            "min_headroom_m": 0.3
+          }
+        },
+        {
+          "id": "service-zone-1",
+          "tag": null,
+          "type": "service_zone",
+          "shape": "rect",
+          "x_m": 1.965,
+          "y_m": 0.07,
+          "x2_m": null,
+          "y2_m": null,
+          "w_m": 0.67,
+          "d_m": 0.85,
+          "diameter_m": null,
+          "h_m": null,
+          "elevation_base_m": 0.0,
+          "mount": "floor",
+          "wall": null,
+          "source": "manufacturer",
+          "uncertainty_m": 0.0,
+          "label": "Service zone",
+          "label_key": "lbl_service_zone",
+          "real_color": null,
+          "unit_scope": "pv_battery",
+          "facing_deg": 90,
+          "removable": false,
+          "meta": {
+            "front_clearance_m": 0.7,
+            "rear_clearance_m": 0.02
+          }
+        },
+        {
+          "id": "obstacle-1",
+          "tag": "②",
+          "type": "obstacle",
+          "shape": "rect",
+          "x_m": 0.15,
+          "y_m": 0.05,
+          "x2_m": null,
+          "y2_m": null,
+          "w_m": 0.65,
+          "d_m": 0.45,
+          "diameter_m": null,
+          "h_m": null,
+          "elevation_base_m": 0.0,
+          "mount": "floor",
+          "wall": null,
+          "source": "estimated",
+          "uncertainty_m": 0.12,
+          "label": "Existing boiler",
+          "label_key": "lbl_existing_boiler",
+          "real_color": null,
+          "unit_scope": "site",
+          "facing_deg": null,
+          "removable": false,
+          "meta": {
+            "obstacle_type": "existing_boiler"
+          }
+        },
+        {
+          "id": "obstacle-2",
+          "tag": "③",
+          "type": "obstacle",
+          "shape": "circle",
+          "x_m": 1.04,
+          "y_m": 0.27,
+          "x2_m": null,
+          "y2_m": null,
+          "w_m": 0.38,
+          "d_m": 0.38,
+          "diameter_m": 0.38,
+          "h_m": null,
+          "elevation_base_m": 0.0,
+          "mount": "wall",
+          "wall": "top",
+          "source": "estimated",
+          "uncertainty_m": 0.05,
+          "label": "Expansion vessel (red)",
+          "label_key": "lbl_expansion_vessel",
+          "real_color": "red",
+          "unit_scope": "site",
+          "facing_deg": null,
+          "removable": false,
+          "meta": {
+            "obstacle_type": "expansion_tank"
+          }
+        },
+        {
+          "id": "outlet-1",
+          "tag": null,
+          "type": "outlet",
+          "shape": "point",
+          "x_m": 2.45,
+          "y_m": 0.0,
+          "x2_m": null,
+          "y2_m": null,
+          "w_m": 0.18,
+          "d_m": null,
+          "diameter_m": null,
+          "h_m": null,
+          "elevation_base_m": 0.0,
+          "mount": "wall",
+          "wall": "top",
+          "source": "estimated",
+          "uncertainty_m": 0.05,
+          "label": "Power outlet",
+          "label_key": "lbl_outlet",
+          "real_color": null,
+          "unit_scope": "site",
+          "facing_deg": null,
+          "removable": false,
+          "meta": {
+            "opening_type": "electrical_outlet",
+            "triggers_r290_exclusion": false
+          }
+        },
+        {
+          "id": "viewpoint-1",
+          "tag": null,
+          "type": "viewpoint",
+          "shape": "point",
+          "x_m": 1.9,
+          "y_m": 2.8,
+          "x2_m": null,
+          "y2_m": null,
+          "w_m": null,
+          "d_m": null,
+          "diameter_m": null,
+          "h_m": null,
+          "elevation_base_m": 0.0,
+          "mount": "none",
+          "wall": null,
+          "source": "estimated",
+          "uncertainty_m": 0.12,
+          "label": "Viewpoint",
+          "label_key": "lbl_viewpoint",
+          "real_color": null,
+          "unit_scope": "site",
+          "facing_deg": null,
+          "removable": false,
+          "meta": {
+            "look_at_x_m": 2.0,
+            "look_at_y_m": 0.3
+          }
+        }
+      ],
+      "schedule_rows": [
+        {
+          "id": "device-primary",
+          "tag": "①",
+          "name": "Huawei LUNA2000-10-S0",
+          "dims_mm_text": "670×150×960",
+          "mount": "floor",
+          "source": "manufacturer",
+          "unit_scope": "pv_battery"
+        }
+      ],
+      "device_spec_rows": [
+        {
+          "id": "spec-capacity",
+          "metric_key": "row_capacity",
+          "unit_scope": "pv_battery",
+          "value_text": "10.0 kWh LFP (IP66)",
+          "source": "manufacturer"
+        },
+        {
+          "id": "spec-weight",
+          "metric_key": "row_weight",
+          "unit_scope": "pv_battery",
+          "value_text": "114 kg",
+          "source": "manufacturer"
+        },
+        {
+          "id": "spec-sound",
+          "metric_key": "row_sound",
+          "unit_scope": "pv_battery",
+          "value_text": "29.0 dB(A)",
+          "source": "manufacturer"
+        }
+      ],
+      "scale_anchors": [
+        {
+          "id": "anchor-1",
+          "name": "Ceramic floor tiles (30 × 30 cm)",
+          "size_m": 0.3,
+          "rationale": "Uniform 30 × 30 cm grey ceramic floor tiles calibrate the open 1.7 × 1.3 m installation pad."
+        },
+        {
+          "id": "anchor-2",
+          "name": "Wall electrical socket & doorway",
+          "size_m": 0.9,
+          "rationale": "Standard ~90 cm basement doorway and socket height confirm ~2.25 m ceiling clearance."
+        }
+      ],
+      "device_summary": {
+        "model_id": "huawei-luna2000-10-s0",
+        "manufacturer": "Huawei",
+        "model": "LUNA2000-10-S0",
+        "unit_role": "pv_battery",
+        "footprint_shape": "rectangle",
+        "dimensions_mm": {
+          "width": 670,
+          "depth": 150,
+          "height": 960
+        },
+        "clearances_mm": {
+          "front_service": 700,
+          "rear_wall": 20,
+          "left_side": 200,
+          "right_side": 200,
+          "top": 300
+        },
+        "rated_power_kw": 5.0,
+        "refrigerant": "10 kWh LiFePO4 (LFP)",
+        "weight_kg": 113.8,
+        "sound_power_dba": 29.0,
+        "facing_deg": 90
+      }
+    },
+    "sungrow-sbr096": {
+      "schema_version": "1.0",
+      "locale": "en",
+      "project": "Reonic Solar PV Site Plan",
+      "date_iso": "2026-11-28",
+      "revision": "Rev 1.0",
+      "canvas_px": {
+        "width": 1600,
+        "height": 1000,
+        "plan_x0": 40,
+        "plan_x1": 1180,
+        "plan_y0": 40,
+        "plan_y1": 960,
+        "panel_x0": 1210,
+        "panel_x1": 1580
+      },
+      "px_per_m": 82.0,
+      "origin_px": {
+        "x": 472.2,
+        "y": 389.0
+      },
+      "print_scale_label": "1:25",
+      "room": {
+        "site_id": "utility_room_pv_battery",
+        "title": "Tiled Utility Corner — PV Battery Storage",
+        "unit_role": "pv_battery",
+        "width_m": 3.8,
+        "depth_m": 3.0,
+        "ceiling_m": 2.25,
+        "uncertainty_pct": 12,
+        "ground_slope_deg": 0.0,
+        "neighbor_boundary_distance_m": null
+      },
+      "verdict": "FITS",
+      "verdict_checks": [
+        {
+          "id": "chk-pad",
+          "rule_key": "check_pad_size",
+          "available_m": 1.3,
+          "required_m": 0.62,
+          "margin_m": 0.97,
+          "uncertainty_m": 0.2,
+          "status": "OK",
+          "detail": "~1.70×1.30 vs 0.62×0.33 m"
+        },
+        {
+          "id": "chk-service",
+          "rule_key": "check_service_clearance",
+          "available_m": 2.57,
+          "required_m": 0.7,
+          "margin_m": 1.87,
+          "uncertainty_m": 0.11,
+          "status": "OK",
+          "detail": "~2.57 m vs 0.70 m"
+        },
+        {
+          "id": "chk-wall",
+          "rule_key": "check_wall_distance",
+          "available_m": 0.05,
+          "required_m": 0.05,
+          "margin_m": 0.0,
+          "uncertainty_m": 0.12,
+          "status": "VERIFY",
+          "detail": "0.05 m req. (±0.12 m)"
+        },
+        {
+          "id": "chk-headroom",
+          "rule_key": "check_headroom",
+          "available_m": 1.71,
+          "required_m": 0.3,
+          "margin_m": 1.41,
+          "uncertainty_m": 0.27,
+          "status": "OK",
+          "detail": "~1.71 m vs 0.30 m"
+        },
+        {
+          "id": "chk-boiler",
+          "rule_key": "check_distance_boiler",
+          "available_m": 1.19,
+          "required_m": 0.5,
+          "margin_m": 0.69,
+          "uncertainty_m": 0.12,
+          "status": "OK",
+          "detail": "~1.19 m vs 0.50 m"
+        }
+      ],
+      "prep_steps": [],
+      "tape_measurements": [
+        "Verify load-bearing masonry wall, cooling clearances and DC cable route",
+        "Measure narrowest doorway width and lowest stair beam",
+        "Measure room width, depth and clear ceiling height"
+      ],
+      "hard_blockers": [],
+      "elements": [
+        {
+          "id": "wall-1",
+          "tag": null,
+          "type": "wall",
+          "shape": "line",
+          "x_m": 0.0,
+          "y_m": 0.0,
+          "x2_m": 3.8,
+          "y2_m": 0.0,
+          "w_m": null,
+          "d_m": null,
+          "diameter_m": null,
+          "h_m": null,
+          "elevation_base_m": 0.0,
+          "mount": "none",
+          "wall": null,
+          "source": "estimated",
+          "uncertainty_m": 0.12,
+          "label": "Back Utility Wall",
+          "label_key": null,
+          "real_color": null,
+          "unit_scope": "site",
+          "facing_deg": null,
+          "removable": false,
+          "meta": {
+            "wall_type": "interior"
+          }
+        },
+        {
+          "id": "wall-2",
+          "tag": null,
+          "type": "wall",
+          "shape": "line",
+          "x_m": 0.0,
+          "y_m": 0.0,
+          "x2_m": 0.0,
+          "y2_m": 3.0,
+          "w_m": null,
+          "d_m": null,
+          "diameter_m": null,
+          "h_m": null,
+          "elevation_base_m": 0.0,
+          "mount": "none",
+          "wall": null,
+          "source": "estimated",
+          "uncertainty_m": 0.12,
+          "label": "Left Utility Wall",
+          "label_key": null,
+          "real_color": null,
+          "unit_scope": "site",
+          "facing_deg": null,
+          "removable": false,
+          "meta": {
+            "wall_type": "interior"
+          }
+        },
+        {
+          "id": "wall-3",
+          "tag": null,
+          "type": "wall",
+          "shape": "line",
+          "x_m": 3.8,
+          "y_m": 0.0,
+          "x2_m": 3.8,
+          "y2_m": 3.0,
+          "w_m": null,
+          "d_m": null,
+          "diameter_m": null,
+          "h_m": null,
+          "elevation_base_m": 0.0,
+          "mount": "none",
+          "wall": null,
+          "source": "estimated",
+          "uncertainty_m": 0.12,
+          "label": "Right Utility Wall",
+          "label_key": null,
+          "real_color": null,
+          "unit_scope": "site",
+          "facing_deg": null,
+          "removable": false,
+          "meta": {
+            "wall_type": "interior"
+          }
+        },
+        {
+          "id": "pad-1",
+          "tag": null,
+          "type": "pad",
+          "shape": "rect",
+          "x_m": 1.45,
+          "y_m": 0.05,
+          "x2_m": null,
+          "y2_m": null,
+          "w_m": 1.7,
+          "d_m": 1.3,
+          "diameter_m": null,
+          "h_m": null,
+          "elevation_base_m": 0.0,
+          "mount": "floor",
+          "wall": null,
+          "source": "estimated",
+          "uncertainty_m": 0.2,
+          "label": "Tiled floor pad",
+          "label_key": "lbl_tiled_pad",
+          "real_color": null,
+          "unit_scope": "site",
+          "facing_deg": null,
+          "removable": false,
+          "meta": {
+            "surface_type": "tiled_floor",
+            "raw_label": "Clear Tiled Battery Floor Corner"
+          }
+        },
+        {
+          "id": "device-primary",
+          "tag": "①",
+          "type": "device",
+          "shape": "rect",
+          "x_m": 1.987,
+          "y_m": 0.1,
+          "x2_m": null,
+          "y2_m": null,
+          "w_m": 0.625,
+          "d_m": 0.33,
+          "diameter_m": null,
+          "h_m": 0.545,
+          "elevation_base_m": 0.0,
+          "mount": "floor",
+          "wall": null,
+          "source": "manufacturer",
+          "uncertainty_m": 0.0,
+          "label": "Sungrow PV battery",
+          "label_key": "lbl_pv_battery",
+          "real_color": null,
+          "unit_scope": "pv_battery",
+          "facing_deg": 90,
+          "removable": false,
+          "meta": {
+            "width_mm": 625,
+            "depth_mm": 330,
+            "height_mm": 545,
+            "rear_clearance_m": 0.05,
+            "front_clearance_m": 0.7,
+            "min_headroom_m": 0.3
+          }
+        },
+        {
+          "id": "service-zone-1",
+          "tag": null,
+          "type": "service_zone",
+          "shape": "rect",
+          "x_m": 1.987,
+          "y_m": 0.1,
+          "x2_m": null,
+          "y2_m": null,
+          "w_m": 0.625,
+          "d_m": 1.03,
+          "diameter_m": null,
+          "h_m": null,
+          "elevation_base_m": 0.0,
+          "mount": "floor",
+          "wall": null,
+          "source": "manufacturer",
+          "uncertainty_m": 0.0,
+          "label": "Service zone",
+          "label_key": "lbl_service_zone",
+          "real_color": null,
+          "unit_scope": "pv_battery",
+          "facing_deg": 90,
+          "removable": false,
+          "meta": {
+            "front_clearance_m": 0.7,
+            "rear_clearance_m": 0.05
+          }
+        },
+        {
+          "id": "obstacle-1",
+          "tag": "②",
+          "type": "obstacle",
+          "shape": "rect",
+          "x_m": 0.15,
+          "y_m": 0.05,
+          "x2_m": null,
+          "y2_m": null,
+          "w_m": 0.65,
+          "d_m": 0.45,
+          "diameter_m": null,
+          "h_m": null,
+          "elevation_base_m": 0.0,
+          "mount": "floor",
+          "wall": null,
+          "source": "estimated",
+          "uncertainty_m": 0.12,
+          "label": "Existing boiler",
+          "label_key": "lbl_existing_boiler",
+          "real_color": null,
+          "unit_scope": "site",
+          "facing_deg": null,
+          "removable": false,
+          "meta": {
+            "obstacle_type": "existing_boiler"
+          }
+        },
+        {
+          "id": "obstacle-2",
+          "tag": "③",
+          "type": "obstacle",
+          "shape": "circle",
+          "x_m": 1.04,
+          "y_m": 0.27,
+          "x2_m": null,
+          "y2_m": null,
+          "w_m": 0.38,
+          "d_m": 0.38,
+          "diameter_m": 0.38,
+          "h_m": null,
+          "elevation_base_m": 0.0,
+          "mount": "wall",
+          "wall": "top",
+          "source": "estimated",
+          "uncertainty_m": 0.05,
+          "label": "Expansion vessel (red)",
+          "label_key": "lbl_expansion_vessel",
+          "real_color": "red",
+          "unit_scope": "site",
+          "facing_deg": null,
+          "removable": false,
+          "meta": {
+            "obstacle_type": "expansion_tank"
+          }
+        },
+        {
+          "id": "outlet-1",
+          "tag": null,
+          "type": "outlet",
+          "shape": "point",
+          "x_m": 2.45,
+          "y_m": 0.0,
+          "x2_m": null,
+          "y2_m": null,
+          "w_m": 0.18,
+          "d_m": null,
+          "diameter_m": null,
+          "h_m": null,
+          "elevation_base_m": 0.0,
+          "mount": "wall",
+          "wall": "top",
+          "source": "estimated",
+          "uncertainty_m": 0.05,
+          "label": "Power outlet",
+          "label_key": "lbl_outlet",
+          "real_color": null,
+          "unit_scope": "site",
+          "facing_deg": null,
+          "removable": false,
+          "meta": {
+            "opening_type": "electrical_outlet",
+            "triggers_r290_exclusion": false
+          }
+        },
+        {
+          "id": "viewpoint-1",
+          "tag": null,
+          "type": "viewpoint",
+          "shape": "point",
+          "x_m": 1.9,
+          "y_m": 2.8,
+          "x2_m": null,
+          "y2_m": null,
+          "w_m": null,
+          "d_m": null,
+          "diameter_m": null,
+          "h_m": null,
+          "elevation_base_m": 0.0,
+          "mount": "none",
+          "wall": null,
+          "source": "estimated",
+          "uncertainty_m": 0.12,
+          "label": "Viewpoint",
+          "label_key": "lbl_viewpoint",
+          "real_color": null,
+          "unit_scope": "site",
+          "facing_deg": null,
+          "removable": false,
+          "meta": {
+            "look_at_x_m": 2.0,
+            "look_at_y_m": 0.3
+          }
+        }
+      ],
+      "schedule_rows": [
+        {
+          "id": "device-primary",
+          "tag": "①",
+          "name": "Sungrow SBR096",
+          "dims_mm_text": "625×330×545",
+          "mount": "floor",
+          "source": "manufacturer",
+          "unit_scope": "pv_battery"
+        }
+      ],
+      "device_spec_rows": [
+        {
+          "id": "spec-capacity",
+          "metric_key": "row_capacity",
+          "unit_scope": "pv_battery",
+          "value_text": "9.6 kWh LFP (IP55)",
+          "source": "manufacturer"
+        },
+        {
+          "id": "spec-weight",
+          "metric_key": "row_weight",
+          "unit_scope": "pv_battery",
+          "value_text": "114 kg",
+          "source": "manufacturer"
+        },
+        {
+          "id": "spec-sound",
+          "metric_key": "row_sound",
+          "unit_scope": "pv_battery",
+          "value_text": "25.0 dB(A)",
+          "source": "manufacturer"
+        }
+      ],
+      "scale_anchors": [
+        {
+          "id": "anchor-1",
+          "name": "Ceramic floor tiles (30 × 30 cm)",
+          "size_m": 0.3,
+          "rationale": "Uniform 30 × 30 cm grey ceramic floor tiles calibrate the open 1.7 × 1.3 m installation pad."
+        },
+        {
+          "id": "anchor-2",
+          "name": "Wall electrical socket & doorway",
+          "size_m": 0.9,
+          "rationale": "Standard ~90 cm basement doorway and socket height confirm ~2.25 m ceiling clearance."
+        }
+      ],
+      "device_summary": {
+        "model_id": "sungrow-sbr096",
+        "manufacturer": "Sungrow",
+        "model": "SBR096",
+        "unit_role": "pv_battery",
+        "footprint_shape": "rectangle",
+        "dimensions_mm": {
+          "width": 625,
+          "depth": 330,
+          "height": 545
+        },
+        "clearances_mm": {
+          "front_service": 700,
+          "rear_wall": 50,
+          "left_side": 200,
+          "right_side": 200,
+          "top": 300
+        },
+        "rated_power_kw": 5.76,
+        "refrigerant": "9.6 kWh LiFePO4 (LFP)",
+        "weight_kg": 114.0,
+        "sound_power_dba": 25.0,
+        "facing_deg": 90
+      }
+    },
+    "sonnenbatterie-10-11": {
+      "schema_version": "1.0",
+      "locale": "en",
+      "project": "Reonic Solar PV Site Plan",
+      "date_iso": "2026-11-28",
+      "revision": "Rev 1.0",
+      "canvas_px": {
+        "width": 1600,
+        "height": 1000,
+        "plan_x0": 40,
+        "plan_x1": 1180,
+        "plan_y0": 40,
+        "plan_y1": 960,
+        "panel_x0": 1210,
+        "panel_x1": 1580
+      },
+      "px_per_m": 82.0,
+      "origin_px": {
+        "x": 472.2,
+        "y": 389.0
+      },
+      "print_scale_label": "1:25",
+      "room": {
+        "site_id": "utility_room_pv_battery",
+        "title": "Tiled Utility Corner — PV Battery Storage",
+        "unit_role": "pv_battery",
+        "width_m": 3.8,
+        "depth_m": 3.0,
+        "ceiling_m": 2.25,
+        "uncertainty_pct": 12,
+        "ground_slope_deg": 0.0,
+        "neighbor_boundary_distance_m": null
+      },
+      "verdict": "FITS",
+      "verdict_checks": [
+        {
+          "id": "chk-pad",
+          "rule_key": "check_pad_size",
+          "available_m": 1.3,
+          "required_m": 0.67,
+          "margin_m": 1.03,
+          "uncertainty_m": 0.2,
+          "status": "OK",
+          "detail": "~1.70×1.30 vs 0.67×0.23 m"
+        },
+        {
+          "id": "chk-service",
+          "rule_key": "check_service_clearance",
+          "available_m": 2.67,
+          "required_m": 0.8,
+          "margin_m": 1.87,
+          "uncertainty_m": 0.11,
+          "status": "OK",
+          "detail": "~2.67 m vs 0.80 m"
+        },
+        {
+          "id": "chk-wall",
+          "rule_key": "check_wall_distance",
+          "available_m": 0.05,
+          "required_m": 0.05,
+          "margin_m": 0.0,
+          "uncertainty_m": 0.12,
+          "status": "VERIFY",
+          "detail": "0.05 m req. (±0.12 m)"
+        },
+        {
+          "id": "chk-headroom",
+          "rule_key": "check_headroom",
+          "available_m": 0.41,
+          "required_m": 0.2,
+          "margin_m": 0.21,
+          "uncertainty_m": 0.27,
+          "status": "VERIFY",
+          "detail": "~0.41 m vs 0.20 m"
+        },
+        {
+          "id": "chk-boiler",
+          "rule_key": "check_distance_boiler",
+          "available_m": 1.17,
+          "required_m": 0.5,
+          "margin_m": 0.67,
+          "uncertainty_m": 0.12,
+          "status": "OK",
+          "detail": "~1.17 m vs 0.50 m"
+        }
+      ],
+      "prep_steps": [],
+      "tape_measurements": [
+        "Verify load-bearing masonry wall, cooling clearances and DC cable route",
+        "Measure narrowest doorway width and lowest stair beam",
+        "Measure room width, depth and clear ceiling height"
+      ],
+      "hard_blockers": [],
+      "elements": [
+        {
+          "id": "wall-1",
+          "tag": null,
+          "type": "wall",
+          "shape": "line",
+          "x_m": 0.0,
+          "y_m": 0.0,
+          "x2_m": 3.8,
+          "y2_m": 0.0,
+          "w_m": null,
+          "d_m": null,
+          "diameter_m": null,
+          "h_m": null,
+          "elevation_base_m": 0.0,
+          "mount": "none",
+          "wall": null,
+          "source": "estimated",
+          "uncertainty_m": 0.12,
+          "label": "Back Utility Wall",
+          "label_key": null,
+          "real_color": null,
+          "unit_scope": "site",
+          "facing_deg": null,
+          "removable": false,
+          "meta": {
+            "wall_type": "interior"
+          }
+        },
+        {
+          "id": "wall-2",
+          "tag": null,
+          "type": "wall",
+          "shape": "line",
+          "x_m": 0.0,
+          "y_m": 0.0,
+          "x2_m": 0.0,
+          "y2_m": 3.0,
+          "w_m": null,
+          "d_m": null,
+          "diameter_m": null,
+          "h_m": null,
+          "elevation_base_m": 0.0,
+          "mount": "none",
+          "wall": null,
+          "source": "estimated",
+          "uncertainty_m": 0.12,
+          "label": "Left Utility Wall",
+          "label_key": null,
+          "real_color": null,
+          "unit_scope": "site",
+          "facing_deg": null,
+          "removable": false,
+          "meta": {
+            "wall_type": "interior"
+          }
+        },
+        {
+          "id": "wall-3",
+          "tag": null,
+          "type": "wall",
+          "shape": "line",
+          "x_m": 3.8,
+          "y_m": 0.0,
+          "x2_m": 3.8,
+          "y2_m": 3.0,
+          "w_m": null,
+          "d_m": null,
+          "diameter_m": null,
+          "h_m": null,
+          "elevation_base_m": 0.0,
+          "mount": "none",
+          "wall": null,
+          "source": "estimated",
+          "uncertainty_m": 0.12,
+          "label": "Right Utility Wall",
+          "label_key": null,
+          "real_color": null,
+          "unit_scope": "site",
+          "facing_deg": null,
+          "removable": false,
+          "meta": {
+            "wall_type": "interior"
+          }
+        },
+        {
+          "id": "pad-1",
+          "tag": null,
+          "type": "pad",
+          "shape": "rect",
+          "x_m": 1.45,
+          "y_m": 0.05,
+          "x2_m": null,
+          "y2_m": null,
+          "w_m": 1.7,
+          "d_m": 1.3,
+          "diameter_m": null,
+          "h_m": null,
+          "elevation_base_m": 0.0,
+          "mount": "floor",
+          "wall": null,
+          "source": "estimated",
+          "uncertainty_m": 0.2,
+          "label": "Tiled floor pad",
+          "label_key": "lbl_tiled_pad",
+          "real_color": null,
+          "unit_scope": "site",
+          "facing_deg": null,
+          "removable": false,
+          "meta": {
+            "surface_type": "tiled_floor",
+            "raw_label": "Clear Tiled Battery Floor Corner"
+          }
+        },
+        {
+          "id": "device-primary",
+          "tag": "①",
+          "type": "device",
+          "shape": "rect",
+          "x_m": 1.965,
+          "y_m": 0.1,
+          "x2_m": null,
+          "y2_m": null,
+          "w_m": 0.67,
+          "d_m": 0.23,
+          "diameter_m": null,
+          "h_m": 1.84,
+          "elevation_base_m": 0.0,
+          "mount": "floor",
+          "wall": null,
+          "source": "manufacturer",
+          "uncertainty_m": 0.0,
+          "label": "sonnen PV battery",
+          "label_key": "lbl_pv_battery",
+          "real_color": null,
+          "unit_scope": "pv_battery",
+          "facing_deg": 90,
+          "removable": false,
+          "meta": {
+            "width_mm": 670,
+            "depth_mm": 230,
+            "height_mm": 1840,
+            "rear_clearance_m": 0.05,
+            "front_clearance_m": 0.8,
+            "min_headroom_m": 0.2
+          }
+        },
+        {
+          "id": "service-zone-1",
+          "tag": null,
+          "type": "service_zone",
+          "shape": "rect",
+          "x_m": 1.965,
+          "y_m": 0.1,
+          "x2_m": null,
+          "y2_m": null,
+          "w_m": 0.67,
+          "d_m": 1.03,
+          "diameter_m": null,
+          "h_m": null,
+          "elevation_base_m": 0.0,
+          "mount": "floor",
+          "wall": null,
+          "source": "manufacturer",
+          "uncertainty_m": 0.0,
+          "label": "Service zone",
+          "label_key": "lbl_service_zone",
+          "real_color": null,
+          "unit_scope": "pv_battery",
+          "facing_deg": 90,
+          "removable": false,
+          "meta": {
+            "front_clearance_m": 0.8,
+            "rear_clearance_m": 0.05
+          }
+        },
+        {
+          "id": "obstacle-1",
+          "tag": "②",
+          "type": "obstacle",
+          "shape": "rect",
+          "x_m": 0.15,
+          "y_m": 0.05,
+          "x2_m": null,
+          "y2_m": null,
+          "w_m": 0.65,
+          "d_m": 0.45,
+          "diameter_m": null,
+          "h_m": null,
+          "elevation_base_m": 0.0,
+          "mount": "floor",
+          "wall": null,
+          "source": "estimated",
+          "uncertainty_m": 0.12,
+          "label": "Existing boiler",
+          "label_key": "lbl_existing_boiler",
+          "real_color": null,
+          "unit_scope": "site",
+          "facing_deg": null,
+          "removable": false,
+          "meta": {
+            "obstacle_type": "existing_boiler"
+          }
+        },
+        {
+          "id": "obstacle-2",
+          "tag": "③",
+          "type": "obstacle",
+          "shape": "circle",
+          "x_m": 1.04,
+          "y_m": 0.27,
+          "x2_m": null,
+          "y2_m": null,
+          "w_m": 0.38,
+          "d_m": 0.38,
+          "diameter_m": 0.38,
+          "h_m": null,
+          "elevation_base_m": 0.0,
+          "mount": "wall",
+          "wall": "top",
+          "source": "estimated",
+          "uncertainty_m": 0.05,
+          "label": "Expansion vessel (red)",
+          "label_key": "lbl_expansion_vessel",
+          "real_color": "red",
+          "unit_scope": "site",
+          "facing_deg": null,
+          "removable": false,
+          "meta": {
+            "obstacle_type": "expansion_tank"
+          }
+        },
+        {
+          "id": "outlet-1",
+          "tag": null,
+          "type": "outlet",
+          "shape": "point",
+          "x_m": 2.45,
+          "y_m": 0.0,
+          "x2_m": null,
+          "y2_m": null,
+          "w_m": 0.18,
+          "d_m": null,
+          "diameter_m": null,
+          "h_m": null,
+          "elevation_base_m": 0.0,
+          "mount": "wall",
+          "wall": "top",
+          "source": "estimated",
+          "uncertainty_m": 0.05,
+          "label": "Power outlet",
+          "label_key": "lbl_outlet",
+          "real_color": null,
+          "unit_scope": "site",
+          "facing_deg": null,
+          "removable": false,
+          "meta": {
+            "opening_type": "electrical_outlet",
+            "triggers_r290_exclusion": false
+          }
+        },
+        {
+          "id": "viewpoint-1",
+          "tag": null,
+          "type": "viewpoint",
+          "shape": "point",
+          "x_m": 1.9,
+          "y_m": 2.8,
+          "x2_m": null,
+          "y2_m": null,
+          "w_m": null,
+          "d_m": null,
+          "diameter_m": null,
+          "h_m": null,
+          "elevation_base_m": 0.0,
+          "mount": "none",
+          "wall": null,
+          "source": "estimated",
+          "uncertainty_m": 0.12,
+          "label": "Viewpoint",
+          "label_key": "lbl_viewpoint",
+          "real_color": null,
+          "unit_scope": "site",
+          "facing_deg": null,
+          "removable": false,
+          "meta": {
+            "look_at_x_m": 2.0,
+            "look_at_y_m": 0.3
+          }
+        }
+      ],
+      "schedule_rows": [
+        {
+          "id": "device-primary",
+          "tag": "①",
+          "name": "sonnen sonnenBatterie 10",
+          "dims_mm_text": "670×230×1840",
+          "mount": "floor",
+          "source": "manufacturer",
+          "unit_scope": "pv_battery"
+        }
+      ],
+      "device_spec_rows": [
+        {
+          "id": "spec-capacity",
+          "metric_key": "row_capacity",
+          "unit_scope": "pv_battery",
+          "value_text": "11.0 kWh LFP (IP30)",
+          "source": "manufacturer"
+        },
+        {
+          "id": "spec-weight",
+          "metric_key": "row_weight",
+          "unit_scope": "pv_battery",
+          "value_text": "148 kg",
+          "source": "manufacturer"
+        },
+        {
+          "id": "spec-sound",
+          "metric_key": "row_sound",
+          "unit_scope": "pv_battery",
+          "value_text": "35.0 dB(A)",
+          "source": "manufacturer"
+        }
+      ],
+      "scale_anchors": [
+        {
+          "id": "anchor-1",
+          "name": "Ceramic floor tiles (30 × 30 cm)",
+          "size_m": 0.3,
+          "rationale": "Uniform 30 × 30 cm grey ceramic floor tiles calibrate the open 1.7 × 1.3 m installation pad."
+        },
+        {
+          "id": "anchor-2",
+          "name": "Wall electrical socket & doorway",
+          "size_m": 0.9,
+          "rationale": "Standard ~90 cm basement doorway and socket height confirm ~2.25 m ceiling clearance."
+        }
+      ],
+      "device_summary": {
+        "model_id": "sonnenbatterie-10-11",
+        "manufacturer": "sonnen",
+        "model": "sonnenBatterie 10 (11 kWh)",
+        "unit_role": "pv_battery",
+        "footprint_shape": "rectangle",
+        "dimensions_mm": {
+          "width": 670,
+          "depth": 230,
+          "height": 1840
+        },
+        "clearances_mm": {
+          "front_service": 800,
+          "rear_wall": 50,
+          "left_side": 200,
+          "right_side": 200,
+          "top": 200
+        },
+        "rated_power_kw": 4.6,
+        "refrigerant": "11 kWh LiFePO4 (LFP)",
+        "weight_kg": 148.0,
+        "sound_power_dba": 35.0,
+        "facing_deg": 90
+      }
+    },
+    "byd-hvm-16-6": {
+      "schema_version": "1.0",
+      "locale": "en",
+      "project": "Reonic Solar PV Site Plan",
+      "date_iso": "2026-11-28",
+      "revision": "Rev 1.0",
+      "canvas_px": {
+        "width": 1600,
+        "height": 1000,
+        "plan_x0": 40,
+        "plan_x1": 1180,
+        "plan_y0": 40,
+        "plan_y1": 960,
+        "panel_x0": 1210,
+        "panel_x1": 1580
+      },
+      "px_per_m": 82.0,
+      "origin_px": {
+        "x": 472.2,
+        "y": 389.0
+      },
+      "print_scale_label": "1:25",
+      "room": {
+        "site_id": "utility_room_pv_battery",
+        "title": "Tiled Utility Corner — PV Battery Storage",
+        "unit_role": "pv_battery",
+        "width_m": 3.8,
+        "depth_m": 3.0,
+        "ceiling_m": 2.25,
+        "uncertainty_pct": 12,
+        "ground_slope_deg": 0.0,
+        "neighbor_boundary_distance_m": null
+      },
+      "verdict": "FITS",
+      "verdict_checks": [
+        {
+          "id": "chk-pad",
+          "rule_key": "check_pad_size",
+          "available_m": 1.3,
+          "required_m": 0.58,
+          "margin_m": 1.0,
+          "uncertainty_m": 0.2,
+          "status": "OK",
+          "detail": "~1.70×1.30 vs 0.58×0.30 m"
+        },
+        {
+          "id": "chk-service",
+          "rule_key": "check_service_clearance",
+          "available_m": 2.6,
+          "required_m": 0.7,
+          "margin_m": 1.9,
+          "uncertainty_m": 0.11,
+          "status": "OK",
+          "detail": "~2.60 m vs 0.70 m"
+        },
+        {
+          "id": "chk-wall",
+          "rule_key": "check_wall_distance",
+          "available_m": 0.05,
+          "required_m": 0.05,
+          "margin_m": 0.0,
+          "uncertainty_m": 0.12,
+          "status": "VERIFY",
+          "detail": "0.05 m req. (±0.12 m)"
+        },
+        {
+          "id": "chk-headroom",
+          "rule_key": "check_headroom",
+          "available_m": 0.61,
+          "required_m": 0.3,
+          "margin_m": 0.31,
+          "uncertainty_m": 0.27,
+          "status": "OK",
+          "detail": "~0.61 m vs 0.30 m"
+        },
+        {
+          "id": "chk-boiler",
+          "rule_key": "check_distance_boiler",
+          "available_m": 1.21,
+          "required_m": 0.5,
+          "margin_m": 0.71,
+          "uncertainty_m": 0.12,
+          "status": "OK",
+          "detail": "~1.21 m vs 0.50 m"
+        }
+      ],
+      "prep_steps": [],
+      "tape_measurements": [
+        "Verify load-bearing masonry wall, cooling clearances and DC cable route",
+        "Measure narrowest doorway width and lowest stair beam",
+        "Measure room width, depth and clear ceiling height"
+      ],
+      "hard_blockers": [],
+      "elements": [
+        {
+          "id": "wall-1",
+          "tag": null,
+          "type": "wall",
+          "shape": "line",
+          "x_m": 0.0,
+          "y_m": 0.0,
+          "x2_m": 3.8,
+          "y2_m": 0.0,
+          "w_m": null,
+          "d_m": null,
+          "diameter_m": null,
+          "h_m": null,
+          "elevation_base_m": 0.0,
+          "mount": "none",
+          "wall": null,
+          "source": "estimated",
+          "uncertainty_m": 0.12,
+          "label": "Back Utility Wall",
+          "label_key": null,
+          "real_color": null,
+          "unit_scope": "site",
+          "facing_deg": null,
+          "removable": false,
+          "meta": {
+            "wall_type": "interior"
+          }
+        },
+        {
+          "id": "wall-2",
+          "tag": null,
+          "type": "wall",
+          "shape": "line",
+          "x_m": 0.0,
+          "y_m": 0.0,
+          "x2_m": 0.0,
+          "y2_m": 3.0,
+          "w_m": null,
+          "d_m": null,
+          "diameter_m": null,
+          "h_m": null,
+          "elevation_base_m": 0.0,
+          "mount": "none",
+          "wall": null,
+          "source": "estimated",
+          "uncertainty_m": 0.12,
+          "label": "Left Utility Wall",
+          "label_key": null,
+          "real_color": null,
+          "unit_scope": "site",
+          "facing_deg": null,
+          "removable": false,
+          "meta": {
+            "wall_type": "interior"
+          }
+        },
+        {
+          "id": "wall-3",
+          "tag": null,
+          "type": "wall",
+          "shape": "line",
+          "x_m": 3.8,
+          "y_m": 0.0,
+          "x2_m": 3.8,
+          "y2_m": 3.0,
+          "w_m": null,
+          "d_m": null,
+          "diameter_m": null,
+          "h_m": null,
+          "elevation_base_m": 0.0,
+          "mount": "none",
+          "wall": null,
+          "source": "estimated",
+          "uncertainty_m": 0.12,
+          "label": "Right Utility Wall",
+          "label_key": null,
+          "real_color": null,
+          "unit_scope": "site",
+          "facing_deg": null,
+          "removable": false,
+          "meta": {
+            "wall_type": "interior"
+          }
+        },
+        {
+          "id": "pad-1",
+          "tag": null,
+          "type": "pad",
+          "shape": "rect",
+          "x_m": 1.45,
+          "y_m": 0.05,
+          "x2_m": null,
+          "y2_m": null,
+          "w_m": 1.7,
+          "d_m": 1.3,
+          "diameter_m": null,
+          "h_m": null,
+          "elevation_base_m": 0.0,
+          "mount": "floor",
+          "wall": null,
+          "source": "estimated",
+          "uncertainty_m": 0.2,
+          "label": "Tiled floor pad",
+          "label_key": "lbl_tiled_pad",
+          "real_color": null,
+          "unit_scope": "site",
+          "facing_deg": null,
+          "removable": false,
+          "meta": {
+            "surface_type": "tiled_floor",
+            "raw_label": "Clear Tiled Battery Floor Corner"
+          }
+        },
+        {
+          "id": "device-primary",
+          "tag": "①",
+          "type": "device",
+          "shape": "rect",
+          "x_m": 2.007,
+          "y_m": 0.1,
+          "x2_m": null,
+          "y2_m": null,
+          "w_m": 0.585,
+          "d_m": 0.298,
+          "diameter_m": null,
+          "h_m": 1.644,
+          "elevation_base_m": 0.0,
+          "mount": "floor",
+          "wall": null,
+          "source": "manufacturer",
+          "uncertainty_m": 0.0,
+          "label": "BYD PV battery",
+          "label_key": "lbl_pv_battery",
+          "real_color": null,
+          "unit_scope": "pv_battery",
+          "facing_deg": 90,
+          "removable": false,
+          "meta": {
+            "width_mm": 585,
+            "depth_mm": 298,
+            "height_mm": 1644,
+            "rear_clearance_m": 0.05,
+            "front_clearance_m": 0.7,
+            "min_headroom_m": 0.3
+          }
+        },
+        {
+          "id": "service-zone-1",
+          "tag": null,
+          "type": "service_zone",
+          "shape": "rect",
+          "x_m": 2.007,
+          "y_m": 0.1,
+          "x2_m": null,
+          "y2_m": null,
+          "w_m": 0.585,
+          "d_m": 0.998,
+          "diameter_m": null,
+          "h_m": null,
+          "elevation_base_m": 0.0,
+          "mount": "floor",
+          "wall": null,
+          "source": "manufacturer",
+          "uncertainty_m": 0.0,
+          "label": "Service zone",
+          "label_key": "lbl_service_zone",
+          "real_color": null,
+          "unit_scope": "pv_battery",
+          "facing_deg": 90,
+          "removable": false,
+          "meta": {
+            "front_clearance_m": 0.7,
+            "rear_clearance_m": 0.05
+          }
+        },
+        {
+          "id": "obstacle-1",
+          "tag": "②",
+          "type": "obstacle",
+          "shape": "rect",
+          "x_m": 0.15,
+          "y_m": 0.05,
+          "x2_m": null,
+          "y2_m": null,
+          "w_m": 0.65,
+          "d_m": 0.45,
+          "diameter_m": null,
+          "h_m": null,
+          "elevation_base_m": 0.0,
+          "mount": "floor",
+          "wall": null,
+          "source": "estimated",
+          "uncertainty_m": 0.12,
+          "label": "Existing boiler",
+          "label_key": "lbl_existing_boiler",
+          "real_color": null,
+          "unit_scope": "site",
+          "facing_deg": null,
+          "removable": false,
+          "meta": {
+            "obstacle_type": "existing_boiler"
+          }
+        },
+        {
+          "id": "obstacle-2",
+          "tag": "③",
+          "type": "obstacle",
+          "shape": "circle",
+          "x_m": 1.04,
+          "y_m": 0.27,
+          "x2_m": null,
+          "y2_m": null,
+          "w_m": 0.38,
+          "d_m": 0.38,
+          "diameter_m": 0.38,
+          "h_m": null,
+          "elevation_base_m": 0.0,
+          "mount": "wall",
+          "wall": "top",
+          "source": "estimated",
+          "uncertainty_m": 0.05,
+          "label": "Expansion vessel (red)",
+          "label_key": "lbl_expansion_vessel",
+          "real_color": "red",
+          "unit_scope": "site",
+          "facing_deg": null,
+          "removable": false,
+          "meta": {
+            "obstacle_type": "expansion_tank"
+          }
+        },
+        {
+          "id": "outlet-1",
+          "tag": null,
+          "type": "outlet",
+          "shape": "point",
+          "x_m": 2.45,
+          "y_m": 0.0,
+          "x2_m": null,
+          "y2_m": null,
+          "w_m": 0.18,
+          "d_m": null,
+          "diameter_m": null,
+          "h_m": null,
+          "elevation_base_m": 0.0,
+          "mount": "wall",
+          "wall": "top",
+          "source": "estimated",
+          "uncertainty_m": 0.05,
+          "label": "Power outlet",
+          "label_key": "lbl_outlet",
+          "real_color": null,
+          "unit_scope": "site",
+          "facing_deg": null,
+          "removable": false,
+          "meta": {
+            "opening_type": "electrical_outlet",
+            "triggers_r290_exclusion": false
+          }
+        },
+        {
+          "id": "viewpoint-1",
+          "tag": null,
+          "type": "viewpoint",
+          "shape": "point",
+          "x_m": 1.9,
+          "y_m": 2.8,
+          "x2_m": null,
+          "y2_m": null,
+          "w_m": null,
+          "d_m": null,
+          "diameter_m": null,
+          "h_m": null,
+          "elevation_base_m": 0.0,
+          "mount": "none",
+          "wall": null,
+          "source": "estimated",
+          "uncertainty_m": 0.12,
+          "label": "Viewpoint",
+          "label_key": "lbl_viewpoint",
+          "real_color": null,
+          "unit_scope": "site",
+          "facing_deg": null,
+          "removable": false,
+          "meta": {
+            "look_at_x_m": 2.0,
+            "look_at_y_m": 0.3
+          }
+        }
+      ],
+      "schedule_rows": [
+        {
+          "id": "device-primary",
+          "tag": "①",
+          "name": "BYD Battery-Box Premium HVM 16.6",
+          "dims_mm_text": "585×298×1644",
+          "mount": "floor",
+          "source": "manufacturer",
+          "unit_scope": "pv_battery"
+        }
+      ],
+      "device_spec_rows": [
+        {
+          "id": "spec-capacity",
+          "metric_key": "row_capacity",
+          "unit_scope": "pv_battery",
+          "value_text": "16.6 kWh LFP (IP55)",
+          "source": "manufacturer"
+        },
+        {
+          "id": "spec-weight",
+          "metric_key": "row_weight",
+          "unit_scope": "pv_battery",
+          "value_text": "242 kg",
+          "source": "manufacturer"
+        },
+        {
+          "id": "spec-sound",
+          "metric_key": "row_sound",
+          "unit_scope": "pv_battery",
+          "value_text": "25.0 dB(A)",
+          "source": "manufacturer"
+        }
+      ],
+      "scale_anchors": [
+        {
+          "id": "anchor-1",
+          "name": "Ceramic floor tiles (30 × 30 cm)",
+          "size_m": 0.3,
+          "rationale": "Uniform 30 × 30 cm grey ceramic floor tiles calibrate the open 1.7 × 1.3 m installation pad."
+        },
+        {
+          "id": "anchor-2",
+          "name": "Wall electrical socket & doorway",
+          "size_m": 0.9,
+          "rationale": "Standard ~90 cm basement doorway and socket height confirm ~2.25 m ceiling clearance."
+        }
+      ],
+      "device_summary": {
+        "model_id": "byd-hvm-16-6",
+        "manufacturer": "BYD",
+        "model": "Battery-Box Premium HVM 16.6",
+        "unit_role": "pv_battery",
+        "footprint_shape": "rectangle",
+        "dimensions_mm": {
+          "width": 585,
+          "depth": 298,
+          "height": 1644
+        },
+        "clearances_mm": {
+          "front_service": 700,
+          "rear_wall": 50,
+          "left_side": 200,
+          "right_side": 200,
+          "top": 300
+        },
+        "rated_power_kw": 12.2,
+        "refrigerant": "16.56 kWh LiFePO4 (LFP)",
+        "weight_kg": 242.0,
+        "sound_power_dba": 25.0,
+        "facing_deg": 90
+      }
+    }
+  },
+  "validation_issues": [],
+  "model_validation_issues": {
+    "byd-hvs-10-2": [],
+    "huawei-luna2000-10-s0": [],
+    "sungrow-sbr096": [],
+    "sonnenbatterie-10-11": [],
+    "byd-hvm-16-6": []
+  },
+  "ocr_reports": {},
+  "transcript": null,
+  "feasibility": {
+    "site_id": "utility_room_pv_battery",
+    "verdict": "possible",
+    "verdict_label": "Possible",
+    "selection_mode": "needs_user_choice",
+    "selection_reason": "No transcript/sizing spec provided — refusing to guess a single model. 5 physically compatible options are listed below for user selection.",
+    "verdict_headline": "Site is possible (5 compatible options) — missing/ambiguous transcript spec; user confirmation required.",
+    "checks": [
+      {
+        "rule": "Physical Footprint",
+        "status": "pass",
+        "detail": "Unit (0.58 × 0.30 × 1.18 m) fits inside 'Clear Tiled Battery Floor Corner' (~1.7 × 1.3 m)."
+      },
+      {
+        "rule": "Airflow & Service Clearance",
+        "status": "pass",
+        "detail": "Front clearance (0.70 m), rear wall gap (0.05 m), and side access (0.20 m each) are clear."
+      },
+      {
+        "rule": "Ceiling Height & Top Clearance",
+        "status": "pass",
+        "detail": "Estimated ceiling ~2.25 m meets >= 1.60 m requirement (unit 1.18 m tall)."
+      },
+      {
+        "rule": "Battery Capacity, Chemistry & Floor Load",
+        "status": "pass",
+        "detail": "10.24 kWh LiFePO4 (LFP) (IP55), 167 kg floor load — standard basement floor compliant."
+      },
+      {
+        "rule": "Site Preparation",
+        "status": "pass",
+        "detail": "Existing 'tiled_floor' surface is ready with standard mounting rails."
+      }
+    ],
+    "copilot_flags": [
+      {
+        "flag_type": "missing",
+        "severity": "high",
+        "title": "No consultation transcript / sizing specs linked",
+        "detail": "Without a meeting transcript or heat-load calculation (kW, brand preference, radiator flow temp, or carry-in door width), the copilot will NOT guess a single final model — instead listing all physically compatible options for user selection.",
+        "evidence": [
+          "Photo only: Gemini_Generated_Image_3pcwxa3pcwxa3pcw.jpeg"
+        ]
+      }
+    ],
+    "recommended_models": [
+      {
+        "model_id": "byd-hvs-10-2",
+        "manufacturer": "BYD",
+        "model": "Battery-Box Premium HVS 10.2",
+        "system_type": "High-Voltage LFP Home Battery (4 Modules)",
+        "unit_role": "pv_battery",
+        "mount_type": "floor",
+        "elevation_base_mm": 0,
+        "rated_power_kw": 10.24,
+        "usable_capacity_kwh": 10.24,
+        "max_pv_power_kwp": null,
+        "ip_rating": "IP55",
+        "refrigerant": "10.24 kWh LiFePO4 (LFP)",
+        "scop_35c": null,
+        "sound_power_dba": 25.0,
+        "dimensions_mm": {
+          "width": 585,
+          "depth": 298,
+          "height": 1178
+        },
+        "footprint_shape": "rectangle",
+        "footprint_components": [],
+        "clearances_mm": {
+          "front_service": 700,
+          "rear_wall": 50,
+          "left_side": 200,
+          "right_side": 200,
+          "top": 300
+        },
+        "weight_kg": 167.0,
+        "fit_status": "possible",
+        "score": 100.0,
+        "transcript_match_notes": [],
+        "zone_label": "Clear Tiled Battery Floor Corner",
+        "placed_rect_m": {
+          "x": 2.007,
+          "y": 0.1,
+          "w": 0.585,
+          "h": 0.298
+        },
+        "clearance_envelope_m": {
+          "x": 1.807,
+          "y": 0.05,
+          "w": 0.985,
+          "h": 1.048
+        },
+        "unit_facing_deg": 90,
+        "r290_radius_m": 0.0,
+        "min_r290_opening_distance_m": null,
+        "prep_steps": [],
+        "photo_placement_description": "Standing squarely on the clean light-grey ceramic tiled floor flush against the blank white back masonry wall (to the right of the existing heating pipes and clear of the floor drain), facing directly into the utility room with neat grey DC cable conduit",
+        "visual_description": "clean stacked white-and-black BYD Battery-Box Premium HVS 10.2 floor-standing modular battery tower (585 × 298 × 1178 mm) with dark top BCU controller unit sitting level on the basement floor",
+        "notes": "Germany's #1 HV battery tower; modular 38 kg blocks simplify carry-in through narrow cellar stairs.",
+        "checks": [
+          {
+            "rule": "Physical Footprint",
+            "status": "pass",
+            "detail": "Unit (0.58 × 0.30 × 1.18 m) fits inside 'Clear Tiled Battery Floor Corner' (~1.7 × 1.3 m)."
+          },
+          {
+            "rule": "Airflow & Service Clearance",
+            "status": "pass",
+            "detail": "Front clearance (0.70 m), rear wall gap (0.05 m), and side access (0.20 m each) are clear."
+          },
+          {
+            "rule": "Ceiling Height & Top Clearance",
+            "status": "pass",
+            "detail": "Estimated ceiling ~2.25 m meets >= 1.60 m requirement (unit 1.18 m tall)."
+          },
+          {
+            "rule": "Battery Capacity, Chemistry & Floor Load",
+            "status": "pass",
+            "detail": "10.24 kWh LiFePO4 (LFP) (IP55), 167 kg floor load — standard basement floor compliant."
+          },
+          {
+            "rule": "Site Preparation",
+            "status": "pass",
+            "detail": "Existing 'tiled_floor' surface is ready with standard mounting rails."
+          }
+        ]
+      },
+      {
+        "model_id": "huawei-luna2000-10-s0",
+        "manufacturer": "Huawei",
+        "model": "LUNA2000-10-S0",
+        "system_type": "Modular LFP Home Battery (2 × 5 kWh)",
+        "unit_role": "pv_battery",
+        "mount_type": "floor",
+        "elevation_base_mm": 0,
+        "rated_power_kw": 5.0,
+        "usable_capacity_kwh": 10.0,
+        "max_pv_power_kwp": null,
+        "ip_rating": "IP66",
+        "refrigerant": "10 kWh LiFePO4 (LFP)",
+        "scop_35c": null,
+        "sound_power_dba": 29.0,
+        "dimensions_mm": {
+          "width": 670,
+          "depth": 150,
+          "height": 960
+        },
+        "footprint_shape": "rectangle",
+        "footprint_components": [],
+        "clearances_mm": {
+          "front_service": 700,
+          "rear_wall": 20,
+          "left_side": 200,
+          "right_side": 200,
+          "top": 300
+        },
+        "weight_kg": 113.8,
+        "fit_status": "possible",
+        "score": 100.0,
+        "transcript_match_notes": [],
+        "zone_label": "Clear Tiled Battery Floor Corner",
+        "placed_rect_m": {
+          "x": 1.965,
+          "y": 0.07,
+          "w": 0.67,
+          "h": 0.15
+        },
+        "clearance_envelope_m": {
+          "x": 1.765,
+          "y": 0.05,
+          "w": 1.07,
+          "h": 0.87
+        },
+        "unit_facing_deg": 90,
+        "r290_radius_m": 0.0,
+        "min_r290_opening_distance_m": null,
+        "prep_steps": [],
+        "photo_placement_description": "Standing squarely on the clean light-grey ceramic tiled floor flush against the blank white back masonry wall (to the right of the existing heating pipes and clear of the floor drain), facing directly into the utility room with neat grey DC cable conduit",
+        "visual_description": "ultra-slim matte-white Huawei LUNA2000-10-S0 battery tower (670 × 150 × 960 mm) with glowing blue circular ring indicator on the top power module, standing flush against the wall",
+        "notes": "Only 150 mm deep — leaves corridors and tight basement rooms clear while holding 10 kWh.",
+        "checks": [
+          {
+            "rule": "Physical Footprint",
+            "status": "pass",
+            "detail": "Unit (0.67 × 0.15 × 0.96 m) fits inside 'Clear Tiled Battery Floor Corner' (~1.7 × 1.3 m)."
+          },
+          {
+            "rule": "Airflow & Service Clearance",
+            "status": "pass",
+            "detail": "Front clearance (0.70 m), rear wall gap (0.02 m), and side access (0.20 m each) are clear."
+          },
+          {
+            "rule": "Ceiling Height & Top Clearance",
+            "status": "pass",
+            "detail": "Estimated ceiling ~2.25 m meets >= 1.40 m requirement (unit 0.96 m tall)."
+          },
+          {
+            "rule": "Battery Capacity, Chemistry & Floor Load",
+            "status": "pass",
+            "detail": "10 kWh LiFePO4 (LFP) (IP66), 114 kg floor load — standard basement floor compliant."
+          },
+          {
+            "rule": "Site Preparation",
+            "status": "pass",
+            "detail": "Existing 'tiled_floor' surface is ready with standard mounting rails."
+          }
+        ]
+      },
+      {
+        "model_id": "sungrow-sbr096",
+        "manufacturer": "Sungrow",
+        "model": "SBR096",
+        "system_type": "High-Voltage LFP Home Battery (3 Modules)",
+        "unit_role": "pv_battery",
+        "mount_type": "floor",
+        "elevation_base_mm": 0,
+        "rated_power_kw": 5.76,
+        "usable_capacity_kwh": 9.6,
+        "max_pv_power_kwp": null,
+        "ip_rating": "IP55",
+        "refrigerant": "9.6 kWh LiFePO4 (LFP)",
+        "scop_35c": null,
+        "sound_power_dba": 25.0,
+        "dimensions_mm": {
+          "width": 625,
+          "depth": 330,
+          "height": 545
+        },
+        "footprint_shape": "rectangle",
+        "footprint_components": [],
+        "clearances_mm": {
+          "front_service": 700,
+          "rear_wall": 50,
+          "left_side": 200,
+          "right_side": 200,
+          "top": 300
+        },
+        "weight_kg": 114.0,
+        "fit_status": "possible",
+        "score": 100.0,
+        "transcript_match_notes": [],
+        "zone_label": "Clear Tiled Battery Floor Corner",
+        "placed_rect_m": {
+          "x": 1.987,
+          "y": 0.1,
+          "w": 0.625,
+          "h": 0.33
+        },
+        "clearance_envelope_m": {
+          "x": 1.787,
+          "y": 0.05,
+          "w": 1.025,
+          "h": 1.08
+        },
+        "unit_facing_deg": 90,
+        "r290_radius_m": 0.0,
+        "min_r290_opening_distance_m": null,
+        "prep_steps": [],
+        "photo_placement_description": "Standing squarely on the clean light-grey ceramic tiled floor flush against the blank white back masonry wall (to the right of the existing heating pipes and clear of the floor drain), facing directly into the utility room with neat grey DC cable conduit",
+        "visual_description": "low-profile matte-white Sungrow SBR096 floor-standing LFP battery stack (625 × 330 × 545 mm) tucked cleanly beneath a wall-mounted hybrid inverter",
+        "notes": "Ultra-low 545 mm height allows mounting the hybrid inverter directly above it on low basement walls.",
+        "checks": [
+          {
+            "rule": "Physical Footprint",
+            "status": "pass",
+            "detail": "Unit (0.62 × 0.33 × 0.55 m) fits inside 'Clear Tiled Battery Floor Corner' (~1.7 × 1.3 m)."
+          },
+          {
+            "rule": "Airflow & Service Clearance",
+            "status": "pass",
+            "detail": "Front clearance (0.70 m), rear wall gap (0.05 m), and side access (0.20 m each) are clear."
+          },
+          {
+            "rule": "Ceiling Height & Top Clearance",
+            "status": "pass",
+            "detail": "Estimated ceiling ~2.25 m meets >= 1.20 m requirement (unit 0.55 m tall)."
+          },
+          {
+            "rule": "Battery Capacity, Chemistry & Floor Load",
+            "status": "pass",
+            "detail": "9.6 kWh LiFePO4 (LFP) (IP55), 114 kg floor load — standard basement floor compliant."
+          },
+          {
+            "rule": "Site Preparation",
+            "status": "pass",
+            "detail": "Existing 'tiled_floor' surface is ready with standard mounting rails."
+          }
+        ]
+      },
+      {
+        "model_id": "sonnenbatterie-10-11",
+        "manufacturer": "sonnen",
+        "model": "sonnenBatterie 10 (11 kWh)",
+        "system_type": "AC-Coupled All-in-One LFP Battery Cabinet",
+        "unit_role": "pv_battery",
+        "mount_type": "floor",
+        "elevation_base_mm": 0,
+        "rated_power_kw": 4.6,
+        "usable_capacity_kwh": 11.0,
+        "max_pv_power_kwp": null,
+        "ip_rating": "IP30",
+        "refrigerant": "11 kWh LiFePO4 (LFP)",
+        "scop_35c": null,
+        "sound_power_dba": 35.0,
+        "dimensions_mm": {
+          "width": 670,
+          "depth": 230,
+          "height": 1840
+        },
+        "footprint_shape": "rectangle",
+        "footprint_components": [],
+        "clearances_mm": {
+          "front_service": 800,
+          "rear_wall": 50,
+          "left_side": 200,
+          "right_side": 200,
+          "top": 200
+        },
+        "weight_kg": 148.0,
+        "fit_status": "possible",
+        "score": 100.0,
+        "transcript_match_notes": [],
+        "zone_label": "Clear Tiled Battery Floor Corner",
+        "placed_rect_m": {
+          "x": 1.965,
+          "y": 0.1,
+          "w": 0.67,
+          "h": 0.23
+        },
+        "clearance_envelope_m": {
+          "x": 1.765,
+          "y": 0.05,
+          "w": 1.07,
+          "h": 1.08
+        },
+        "unit_facing_deg": 90,
+        "r290_radius_m": 0.0,
+        "min_r290_opening_distance_m": null,
+        "prep_steps": [],
+        "photo_placement_description": "Standing squarely on the clean light-grey ceramic tiled floor flush against the blank white back masonry wall (to the right of the existing heating pipes and clear of the floor drain), facing directly into the utility room with neat grey DC cable conduit",
+        "visual_description": "tall minimalist German white-glass sonnenBatterie 10 floor cabinet (670 × 230 × 1840 mm) with signature circular ambient status light ring, standing flush against the utility room wall",
+        "notes": "AC-coupled retrofit storage compatible with any existing PV inverter; requires >=2.05 m ceiling.",
+        "checks": [
+          {
+            "rule": "Physical Footprint",
+            "status": "pass",
+            "detail": "Unit (0.67 × 0.23 × 1.84 m) fits inside 'Clear Tiled Battery Floor Corner' (~1.7 × 1.3 m)."
+          },
+          {
+            "rule": "Airflow & Service Clearance",
+            "status": "pass",
+            "detail": "Front clearance (0.80 m), rear wall gap (0.05 m), and side access (0.20 m each) are clear."
+          },
+          {
+            "rule": "Ceiling Height & Top Clearance",
+            "status": "pass",
+            "detail": "Estimated ceiling ~2.25 m meets >= 2.05 m requirement (unit 1.84 m tall)."
+          },
+          {
+            "rule": "Battery Capacity, Chemistry & Floor Load",
+            "status": "pass",
+            "detail": "11 kWh LiFePO4 (LFP) (IP30), 148 kg floor load — standard basement floor compliant."
+          },
+          {
+            "rule": "Site Preparation",
+            "status": "pass",
+            "detail": "Existing 'tiled_floor' surface is ready with standard mounting rails."
+          }
+        ]
+      },
+      {
+        "model_id": "byd-hvm-16-6",
+        "manufacturer": "BYD",
+        "model": "Battery-Box Premium HVM 16.6",
+        "system_type": "High-Voltage LFP Home Battery (6 Modules)",
+        "unit_role": "pv_battery",
+        "mount_type": "floor",
+        "elevation_base_mm": 0,
+        "rated_power_kw": 12.2,
+        "usable_capacity_kwh": 16.56,
+        "max_pv_power_kwp": null,
+        "ip_rating": "IP55",
+        "refrigerant": "16.56 kWh LiFePO4 (LFP)",
+        "scop_35c": null,
+        "sound_power_dba": 25.0,
+        "dimensions_mm": {
+          "width": 585,
+          "depth": 298,
+          "height": 1644
+        },
+        "footprint_shape": "rectangle",
+        "footprint_components": [],
+        "clearances_mm": {
+          "front_service": 700,
+          "rear_wall": 50,
+          "left_side": 200,
+          "right_side": 200,
+          "top": 300
+        },
+        "weight_kg": 242.0,
+        "fit_status": "possible_with_prep",
+        "score": 100.0,
+        "transcript_match_notes": [],
+        "zone_label": "Clear Tiled Battery Floor Corner",
+        "placed_rect_m": {
+          "x": 2.007,
+          "y": 0.1,
+          "w": 0.585,
+          "h": 0.298
+        },
+        "clearance_envelope_m": {
+          "x": 1.807,
+          "y": 0.05,
+          "w": 0.985,
+          "h": 1.048
+        },
+        "unit_facing_deg": 90,
+        "r290_radius_m": 0.0,
+        "min_r290_opening_distance_m": null,
+        "prep_steps": [],
+        "photo_placement_description": "Standing squarely on the clean light-grey ceramic tiled floor flush against the blank white back masonry wall (to the right of the existing heating pipes and clear of the floor drain), facing directly into the utility room with neat grey DC cable conduit",
+        "visual_description": "tall 6-module white-and-black BYD Battery-Box Premium HVM 16.6 floor-standing storage stack (585 × 298 × 1644 mm) with top controller cap positioned neatly against the utility room wall",
+        "notes": "High-capacity 16.6 kWh stack for heat pump + EV homes; verify floor load (~242 kg on 0.17 m²).",
+        "checks": [
+          {
+            "rule": "Physical Footprint",
+            "status": "pass",
+            "detail": "Unit (0.58 × 0.30 × 1.64 m) fits inside 'Clear Tiled Battery Floor Corner' (~1.7 × 1.3 m)."
+          },
+          {
+            "rule": "Airflow & Service Clearance",
+            "status": "pass",
+            "detail": "Front clearance (0.70 m), rear wall gap (0.05 m), and side access (0.20 m each) are clear."
+          },
+          {
+            "rule": "Ceiling Height & Top Clearance",
+            "status": "pass",
+            "detail": "Estimated ceiling ~2.25 m meets >= 1.95 m requirement (unit 1.64 m tall)."
+          },
+          {
+            "rule": "Battery Capacity, Chemistry & Floor Load",
+            "status": "warn",
+            "detail": "16.56 kWh LiFePO4 (LFP) (IP55), 242 kg floor load — verify screed/floor bearing capacity."
+          },
+          {
+            "rule": "Site Preparation",
+            "status": "pass",
+            "detail": "Existing 'tiled_floor' surface is ready with standard mounting rails."
+          }
+        ]
+      }
+    ],
+    "primary_recommendation": {
+      "model_id": "byd-hvs-10-2",
+      "manufacturer": "BYD",
+      "model": "Battery-Box Premium HVS 10.2",
+      "system_type": "High-Voltage LFP Home Battery (4 Modules)",
+      "unit_role": "pv_battery",
+      "mount_type": "floor",
+      "elevation_base_mm": 0,
+      "rated_power_kw": 10.24,
+      "usable_capacity_kwh": 10.24,
+      "max_pv_power_kwp": null,
+      "ip_rating": "IP55",
+      "refrigerant": "10.24 kWh LiFePO4 (LFP)",
+      "scop_35c": null,
+      "sound_power_dba": 25.0,
+      "dimensions_mm": {
+        "width": 585,
+        "depth": 298,
+        "height": 1178
+      },
+      "footprint_shape": "rectangle",
+      "footprint_components": [],
+      "clearances_mm": {
+        "front_service": 700,
+        "rear_wall": 50,
+        "left_side": 200,
+        "right_side": 200,
+        "top": 300
+      },
+      "weight_kg": 167.0,
+      "fit_status": "possible",
+      "score": 100.0,
+      "transcript_match_notes": [],
+      "zone_label": "Clear Tiled Battery Floor Corner",
+      "placed_rect_m": {
+        "x": 2.007,
+        "y": 0.1,
+        "w": 0.585,
+        "h": 0.298
+      },
+      "clearance_envelope_m": {
+        "x": 1.807,
+        "y": 0.05,
+        "w": 0.985,
+        "h": 1.048
+      },
+      "unit_facing_deg": 90,
+      "r290_radius_m": 0.0,
+      "min_r290_opening_distance_m": null,
+      "prep_steps": [],
+      "photo_placement_description": "Standing squarely on the clean light-grey ceramic tiled floor flush against the blank white back masonry wall (to the right of the existing heating pipes and clear of the floor drain), facing directly into the utility room with neat grey DC cable conduit",
+      "visual_description": "clean stacked white-and-black BYD Battery-Box Premium HVS 10.2 floor-standing modular battery tower (585 × 298 × 1178 mm) with dark top BCU controller unit sitting level on the basement floor",
+      "notes": "Germany's #1 HV battery tower; modular 38 kg blocks simplify carry-in through narrow cellar stairs.",
+      "checks": [
+        {
+          "rule": "Physical Footprint",
+          "status": "pass",
+          "detail": "Unit (0.58 × 0.30 × 1.18 m) fits inside 'Clear Tiled Battery Floor Corner' (~1.7 × 1.3 m)."
+        },
+        {
+          "rule": "Airflow & Service Clearance",
+          "status": "pass",
+          "detail": "Front clearance (0.70 m), rear wall gap (0.05 m), and side access (0.20 m each) are clear."
+        },
+        {
+          "rule": "Ceiling Height & Top Clearance",
+          "status": "pass",
+          "detail": "Estimated ceiling ~2.25 m meets >= 1.60 m requirement (unit 1.18 m tall)."
+        },
+        {
+          "rule": "Battery Capacity, Chemistry & Floor Load",
+          "status": "pass",
+          "detail": "10.24 kWh LiFePO4 (LFP) (IP55), 167 kg floor load — standard basement floor compliant."
+        },
+        {
+          "rule": "Site Preparation",
+          "status": "pass",
+          "detail": "Existing 'tiled_floor' surface is ready with standard mounting rails."
+        }
+      ]
+    }
+  },
+  "assets": {
+    "original_image": "originals/utility_room_pv_battery.jpeg",
+    "blueprint_svg": "blueprints/utility_room_pv_battery.svg",
+    "model_blueprints": {
+      "byd-hvs-10-2": "blueprints/utility_room_pv_battery__byd-hvs-10-2.svg",
+      "huawei-luna2000-10-s0": "blueprints/utility_room_pv_battery__huawei-luna2000-10-s0.svg",
+      "sungrow-sbr096": "blueprints/utility_room_pv_battery__sungrow-sbr096.svg",
+      "sonnenbatterie-10-11": "blueprints/utility_room_pv_battery__sonnenbatterie-10-11.svg",
+      "byd-hvm-16-6": "blueprints/utility_room_pv_battery__byd-hvm-16-6.svg"
+    },
+    "technical_drawing": "drawings/utility_room_pv_battery__byd-hvs-10-2_technical_raster.png",
+    "model_drawings": {
+      "byd-hvs-10-2": "drawings/utility_room_pv_battery__byd-hvs-10-2_technical_raster.png",
+      "huawei-luna2000-10-s0": "drawings/utility_room_pv_battery__huawei-luna2000-10-s0_technical_raster.png",
+      "sungrow-sbr096": "drawings/utility_room_pv_battery__sungrow-sbr096_technical_raster.png",
+      "sonnenbatterie-10-11": "drawings/utility_room_pv_battery__sonnenbatterie-10-11_technical_raster.png",
+      "byd-hvm-16-6": "drawings/utility_room_pv_battery__byd-hvm-16-6_technical_raster.png"
+    },
+    "overlay_image": "renders/utility_room_pv_battery_overlay.jpg",
+    "model_overlays": {
+      "byd-hvs-10-2": "renders/utility_room_pv_battery__byd-hvs-10-2_overlay.jpg",
+      "huawei-luna2000-10-s0": "renders/utility_room_pv_battery__huawei-luna2000-10-s0_overlay.jpg",
+      "sungrow-sbr096": "renders/utility_room_pv_battery__sungrow-sbr096_overlay.jpg",
+      "sonnenbatterie-10-11": "renders/utility_room_pv_battery__sonnenbatterie-10-11_overlay.jpg",
+      "byd-hvm-16-6": "renders/utility_room_pv_battery__byd-hvm-16-6_overlay.jpg"
+    },
+    "placed_render": null,
+    "model_renders": {}
+  },
+  "nano_banana_prompt": "Edit this photograph photorealistically to show an installed BYD Battery-Box Premium HVS 10.2 (585 mm wide × 298 mm deep × 1178 mm tall). Unit appearance: clean stacked white-and-black BYD Battery-Box Premium HVS 10.2 floor-standing modular battery tower (585 × 298 × 1178 mm) with dark top BCU controller unit sitting level on the basement floor, standing level on the tiled basement floor flush against the masonry wall with neat surface-mounted DC conduit and clear front maintenance access. Exact placement location: Standing squarely on the clean light-grey ceramic tiled floor flush against the blank white back masonry wall (to the right of the existing heating pipes and clear of the floor drain), facing directly into the utility room with neat grey DC cable conduit. Keep exact realistic physical scale relative to the surrounding windows, floor tiles, paving slabs, and house proportions. Match the original photo's natural lighting, color temperature, camera lens perspective, sharpness, and ground contact shadows seamlessly. Do NOT alter, move, or remove the house walls, windows, fences, sky, existing tiles, or background scenery.",
+  "technical_drawing_prompt": "The attached image is the MASTER DRAWING. Produce a polished technical-drawing rendition of it.\nThis is a re-style, not a redesign. Someone will overlay your output on the master to check it.\n\nKEEP EXACTLY (do not move, resize, add or remove):\n- Canvas size and aspect ratio, margins, the position of the plan area and the side panel.\n- Every wall, rectangle, circle, dimension line, grid line, tick and the scale bar, at the same pixel position and size.\n- Every text string, copied character for character: numbers, units, decimal separators, tags (①②③), “~” signs.\n  Do not translate, round, rephrase or add any text.\n- The legend entries and their colours/line styles, and which element uses which style.\n- The verdict, the schedule rows and the elevation view as given.\n\nYOU MAY CHANGE ONLY:\n- Line quality: crisp CAD line weights (walls heavy, objects medium, dimensions/grid thin).\n- Hatching and fill rendering, subtle paper texture, clean technical typography.\n- Small symbol detail INSIDE an object's outline (e.g. connection stubs on the hydrobox,\n  a tank dome), without crossing its outline.\n\nFORBIDDEN:\n- New objects, pipes, arrows, people, furniture, labels or numbers not in the master.\n- Perspective, 3D, shadows that change outlines, cropping, rotating or zooming.\n- Moving labels “for better layout”.\n\nIf something in the master looks wrong, reproduce it anyway. Correctness is checked upstream.\nStyle: light print — white paper, black/grey linework, colour only where the master uses it.",
+  "model_prompts": {
+    "byd-hvs-10-2": "Edit this photograph photorealistically to show an installed BYD Battery-Box Premium HVS 10.2 (585 mm wide × 298 mm deep × 1178 mm tall). Unit appearance: clean stacked white-and-black BYD Battery-Box Premium HVS 10.2 floor-standing modular battery tower (585 × 298 × 1178 mm) with dark top BCU controller unit sitting level on the basement floor, standing level on the tiled basement floor flush against the masonry wall with neat surface-mounted DC conduit and clear front maintenance access. Exact placement location: Standing squarely on the clean light-grey ceramic tiled floor flush against the blank white back masonry wall (to the right of the existing heating pipes and clear of the floor drain), facing directly into the utility room with neat grey DC cable conduit. Keep exact realistic physical scale relative to the surrounding windows, floor tiles, paving slabs, and house proportions. Match the original photo's natural lighting, color temperature, camera lens perspective, sharpness, and ground contact shadows seamlessly. Do NOT alter, move, or remove the house walls, windows, fences, sky, existing tiles, or background scenery.",
+    "huawei-luna2000-10-s0": "Edit this photograph photorealistically to show an installed Huawei LUNA2000-10-S0 (670 mm wide × 150 mm deep × 960 mm tall). Unit appearance: ultra-slim matte-white Huawei LUNA2000-10-S0 battery tower (670 × 150 × 960 mm) with glowing blue circular ring indicator on the top power module, standing flush against the wall, standing level on the tiled basement floor flush against the masonry wall with neat surface-mounted DC conduit and clear front maintenance access. Exact placement location: Standing squarely on the clean light-grey ceramic tiled floor flush against the blank white back masonry wall (to the right of the existing heating pipes and clear of the floor drain), facing directly into the utility room with neat grey DC cable conduit. Keep exact realistic physical scale relative to the surrounding windows, floor tiles, paving slabs, and house proportions. Match the original photo's natural lighting, color temperature, camera lens perspective, sharpness, and ground contact shadows seamlessly. Do NOT alter, move, or remove the house walls, windows, fences, sky, existing tiles, or background scenery.",
+    "sungrow-sbr096": "Edit this photograph photorealistically to show an installed Sungrow SBR096 (625 mm wide × 330 mm deep × 545 mm tall). Unit appearance: low-profile matte-white Sungrow SBR096 floor-standing LFP battery stack (625 × 330 × 545 mm) tucked cleanly beneath a wall-mounted hybrid inverter, standing level on the tiled basement floor flush against the masonry wall with neat surface-mounted DC conduit and clear front maintenance access. Exact placement location: Standing squarely on the clean light-grey ceramic tiled floor flush against the blank white back masonry wall (to the right of the existing heating pipes and clear of the floor drain), facing directly into the utility room with neat grey DC cable conduit. Keep exact realistic physical scale relative to the surrounding windows, floor tiles, paving slabs, and house proportions. Match the original photo's natural lighting, color temperature, camera lens perspective, sharpness, and ground contact shadows seamlessly. Do NOT alter, move, or remove the house walls, windows, fences, sky, existing tiles, or background scenery.",
+    "sonnenbatterie-10-11": "Edit this photograph photorealistically to show an installed sonnen sonnenBatterie 10 (11 kWh) (670 mm wide × 230 mm deep × 1840 mm tall). Unit appearance: tall minimalist German white-glass sonnenBatterie 10 floor cabinet (670 × 230 × 1840 mm) with signature circular ambient status light ring, standing flush against the utility room wall, standing level on the tiled basement floor flush against the masonry wall with neat surface-mounted DC conduit and clear front maintenance access. Exact placement location: Standing squarely on the clean light-grey ceramic tiled floor flush against the blank white back masonry wall (to the right of the existing heating pipes and clear of the floor drain), facing directly into the utility room with neat grey DC cable conduit. Keep exact realistic physical scale relative to the surrounding windows, floor tiles, paving slabs, and house proportions. Match the original photo's natural lighting, color temperature, camera lens perspective, sharpness, and ground contact shadows seamlessly. Do NOT alter, move, or remove the house walls, windows, fences, sky, existing tiles, or background scenery.",
+    "byd-hvm-16-6": "Edit this photograph photorealistically to show an installed BYD Battery-Box Premium HVM 16.6 (585 mm wide × 298 mm deep × 1644 mm tall). Unit appearance: tall 6-module white-and-black BYD Battery-Box Premium HVM 16.6 floor-standing storage stack (585 × 298 × 1644 mm) with top controller cap positioned neatly against the utility room wall, standing level on the tiled basement floor flush against the masonry wall with neat surface-mounted DC conduit and clear front maintenance access. Exact placement location: Standing squarely on the clean light-grey ceramic tiled floor flush against the blank white back masonry wall (to the right of the existing heating pipes and clear of the floor drain), facing directly into the utility room with neat grey DC cable conduit. Keep exact realistic physical scale relative to the surrounding windows, floor tiles, paving slabs, and house proportions. Match the original photo's natural lighting, color temperature, camera lens perspective, sharpness, and ground contact shadows seamlessly. Do NOT alter, move, or remove the house walls, windows, fences, sky, existing tiles, or background scenery."
+  },
+  "model_technical_drawing_prompts": {
+    "byd-hvs-10-2": "The attached image is the MASTER DRAWING. Produce a polished technical-drawing rendition of it.\nThis is a re-style, not a redesign. Someone will overlay your output on the master to check it.\n\nKEEP EXACTLY (do not move, resize, add or remove):\n- Canvas size and aspect ratio, margins, the position of the plan area and the side panel.\n- Every wall, rectangle, circle, dimension line, grid line, tick and the scale bar, at the same pixel position and size.\n- Every text string, copied character for character: numbers, units, decimal separators, tags (①②③), “~” signs.\n  Do not translate, round, rephrase or add any text.\n- The legend entries and their colours/line styles, and which element uses which style.\n- The verdict, the schedule rows and the elevation view as given.\n\nYOU MAY CHANGE ONLY:\n- Line quality: crisp CAD line weights (walls heavy, objects medium, dimensions/grid thin).\n- Hatching and fill rendering, subtle paper texture, clean technical typography.\n- Small symbol detail INSIDE an object's outline (e.g. connection stubs on the hydrobox,\n  a tank dome), without crossing its outline.\n\nFORBIDDEN:\n- New objects, pipes, arrows, people, furniture, labels or numbers not in the master.\n- Perspective, 3D, shadows that change outlines, cropping, rotating or zooming.\n- Moving labels “for better layout”.\n\nIf something in the master looks wrong, reproduce it anyway. Correctness is checked upstream.\nStyle: light print — white paper, black/grey linework, colour only where the master uses it.",
+    "huawei-luna2000-10-s0": "The attached image is the MASTER DRAWING. Produce a polished technical-drawing rendition of it.\nThis is a re-style, not a redesign. Someone will overlay your output on the master to check it.\n\nKEEP EXACTLY (do not move, resize, add or remove):\n- Canvas size and aspect ratio, margins, the position of the plan area and the side panel.\n- Every wall, rectangle, circle, dimension line, grid line, tick and the scale bar, at the same pixel position and size.\n- Every text string, copied character for character: numbers, units, decimal separators, tags (①②③), “~” signs.\n  Do not translate, round, rephrase or add any text.\n- The legend entries and their colours/line styles, and which element uses which style.\n- The verdict, the schedule rows and the elevation view as given.\n\nYOU MAY CHANGE ONLY:\n- Line quality: crisp CAD line weights (walls heavy, objects medium, dimensions/grid thin).\n- Hatching and fill rendering, subtle paper texture, clean technical typography.\n- Small symbol detail INSIDE an object's outline (e.g. connection stubs on the hydrobox,\n  a tank dome), without crossing its outline.\n\nFORBIDDEN:\n- New objects, pipes, arrows, people, furniture, labels or numbers not in the master.\n- Perspective, 3D, shadows that change outlines, cropping, rotating or zooming.\n- Moving labels “for better layout”.\n\nIf something in the master looks wrong, reproduce it anyway. Correctness is checked upstream.\nStyle: light print — white paper, black/grey linework, colour only where the master uses it.",
+    "sungrow-sbr096": "The attached image is the MASTER DRAWING. Produce a polished technical-drawing rendition of it.\nThis is a re-style, not a redesign. Someone will overlay your output on the master to check it.\n\nKEEP EXACTLY (do not move, resize, add or remove):\n- Canvas size and aspect ratio, margins, the position of the plan area and the side panel.\n- Every wall, rectangle, circle, dimension line, grid line, tick and the scale bar, at the same pixel position and size.\n- Every text string, copied character for character: numbers, units, decimal separators, tags (①②③), “~” signs.\n  Do not translate, round, rephrase or add any text.\n- The legend entries and their colours/line styles, and which element uses which style.\n- The verdict, the schedule rows and the elevation view as given.\n\nYOU MAY CHANGE ONLY:\n- Line quality: crisp CAD line weights (walls heavy, objects medium, dimensions/grid thin).\n- Hatching and fill rendering, subtle paper texture, clean technical typography.\n- Small symbol detail INSIDE an object's outline (e.g. connection stubs on the hydrobox,\n  a tank dome), without crossing its outline.\n\nFORBIDDEN:\n- New objects, pipes, arrows, people, furniture, labels or numbers not in the master.\n- Perspective, 3D, shadows that change outlines, cropping, rotating or zooming.\n- Moving labels “for better layout”.\n\nIf something in the master looks wrong, reproduce it anyway. Correctness is checked upstream.\nStyle: light print — white paper, black/grey linework, colour only where the master uses it.",
+    "sonnenbatterie-10-11": "The attached image is the MASTER DRAWING. Produce a polished technical-drawing rendition of it.\nThis is a re-style, not a redesign. Someone will overlay your output on the master to check it.\n\nKEEP EXACTLY (do not move, resize, add or remove):\n- Canvas size and aspect ratio, margins, the position of the plan area and the side panel.\n- Every wall, rectangle, circle, dimension line, grid line, tick and the scale bar, at the same pixel position and size.\n- Every text string, copied character for character: numbers, units, decimal separators, tags (①②③), “~” signs.\n  Do not translate, round, rephrase or add any text.\n- The legend entries and their colours/line styles, and which element uses which style.\n- The verdict, the schedule rows and the elevation view as given.\n\nYOU MAY CHANGE ONLY:\n- Line quality: crisp CAD line weights (walls heavy, objects medium, dimensions/grid thin).\n- Hatching and fill rendering, subtle paper texture, clean technical typography.\n- Small symbol detail INSIDE an object's outline (e.g. connection stubs on the hydrobox,\n  a tank dome), without crossing its outline.\n\nFORBIDDEN:\n- New objects, pipes, arrows, people, furniture, labels or numbers not in the master.\n- Perspective, 3D, shadows that change outlines, cropping, rotating or zooming.\n- Moving labels “for better layout”.\n\nIf something in the master looks wrong, reproduce it anyway. Correctness is checked upstream.\nStyle: light print — white paper, black/grey linework, colour only where the master uses it.",
+    "byd-hvm-16-6": "The attached image is the MASTER DRAWING. Produce a polished technical-drawing rendition of it.\nThis is a re-style, not a redesign. Someone will overlay your output on the master to check it.\n\nKEEP EXACTLY (do not move, resize, add or remove):\n- Canvas size and aspect ratio, margins, the position of the plan area and the side panel.\n- Every wall, rectangle, circle, dimension line, grid line, tick and the scale bar, at the same pixel position and size.\n- Every text string, copied character for character: numbers, units, decimal separators, tags (①②③), “~” signs.\n  Do not translate, round, rephrase or add any text.\n- The legend entries and their colours/line styles, and which element uses which style.\n- The verdict, the schedule rows and the elevation view as given.\n\nYOU MAY CHANGE ONLY:\n- Line quality: crisp CAD line weights (walls heavy, objects medium, dimensions/grid thin).\n- Hatching and fill rendering, subtle paper texture, clean technical typography.\n- Small symbol detail INSIDE an object's outline (e.g. connection stubs on the hydrobox,\n  a tank dome), without crossing its outline.\n\nFORBIDDEN:\n- New objects, pipes, arrows, people, furniture, labels or numbers not in the master.\n- Perspective, 3D, shadows that change outlines, cropping, rotating or zooming.\n- Moving labels “for better layout”.\n\nIf something in the master looks wrong, reproduce it anyway. Correctness is checked upstream.\nStyle: light print — white paper, black/grey linework, colour only where the master uses it."
+  }
+}

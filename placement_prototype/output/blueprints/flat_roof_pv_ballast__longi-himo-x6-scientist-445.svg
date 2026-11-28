@@ -1,0 +1,185 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" style="background:#ffffff;font-family:Inter, Arial, Helvetica, sans-serif;">
+  <defs>
+    <clipPath id="plan-plot-clip">
+      <rect x="172.0" y="208.0" width="912.0" height="608.0"/>
+    </clipPath>
+    <pattern id="hatch-pad" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="10" stroke="#0d9488" stroke-width="1.0" stroke-opacity="0.28"/>
+    </pattern>
+    <marker id="arrow-service" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-viewpoint" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arrow-elev" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#0f766e"/>
+    </marker>
+  </defs>
+<rect data-id="canvas-bg" x="0" y="0" width="1600" height="1000" fill="#ffffff"/>
+<rect data-id="plan-frame" x="40" y="40" width="1140" height="920" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<rect data-id="panel-frame" x="1210" y="20" width="370" height="960" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" rx="4"/>
+<text data-id="plan-title" x="56" y="66" fill="#0f172a" font-size="14.5" font-weight="700">TOP-DOWN INSTALLATION PLAN — Gravel-Ballasted Flat Roof (Kiesflachdach PV)</text>
+<text data-id="plan-subtitle" x="56" y="84" fill="#475569" font-size="11.5">~9.60 m × ~6.40 m · ±18 % · 1 m = 95 px</text>
+<rect data-id="room-bounds" x="172.0" y="208.0" width="912.0" height="608.0" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+<line data-id="grid-x-0" x1="172.0" y1="208.0" x2="172.0" y2="816.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="172.0" y1="816.0" x2="172.0" y2="821.0" stroke="#64748b" stroke-width="1"/><text x="172.0" y="835.0" text-anchor="middle" fill="#475569" font-size="11">0 m</text>
+<line data-id="grid-x-1" x1="267.0" y1="208.0" x2="267.0" y2="816.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="267.0" y1="816.0" x2="267.0" y2="821.0" stroke="#64748b" stroke-width="1"/><text x="267.0" y="835.0" text-anchor="middle" fill="#475569" font-size="11">1 m</text>
+<line data-id="grid-x-2" x1="362.0" y1="208.0" x2="362.0" y2="816.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="362.0" y1="816.0" x2="362.0" y2="821.0" stroke="#64748b" stroke-width="1"/><text x="362.0" y="835.0" text-anchor="middle" fill="#475569" font-size="11">2 m</text>
+<line data-id="grid-x-3" x1="457.0" y1="208.0" x2="457.0" y2="816.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="457.0" y1="816.0" x2="457.0" y2="821.0" stroke="#64748b" stroke-width="1"/><text x="457.0" y="835.0" text-anchor="middle" fill="#475569" font-size="11">3 m</text>
+<line data-id="grid-x-4" x1="552.0" y1="208.0" x2="552.0" y2="816.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="552.0" y1="816.0" x2="552.0" y2="821.0" stroke="#64748b" stroke-width="1"/><text x="552.0" y="835.0" text-anchor="middle" fill="#475569" font-size="11">4 m</text>
+<line data-id="grid-x-5" x1="647.0" y1="208.0" x2="647.0" y2="816.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="647.0" y1="816.0" x2="647.0" y2="821.0" stroke="#64748b" stroke-width="1"/><text x="647.0" y="835.0" text-anchor="middle" fill="#475569" font-size="11">5 m</text>
+<line data-id="grid-x-6" x1="742.0" y1="208.0" x2="742.0" y2="816.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="742.0" y1="816.0" x2="742.0" y2="821.0" stroke="#64748b" stroke-width="1"/><text x="742.0" y="835.0" text-anchor="middle" fill="#475569" font-size="11">6 m</text>
+<line data-id="grid-x-7" x1="837.0" y1="208.0" x2="837.0" y2="816.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="837.0" y1="816.0" x2="837.0" y2="821.0" stroke="#64748b" stroke-width="1"/><text x="837.0" y="835.0" text-anchor="middle" fill="#475569" font-size="11">7 m</text>
+<line data-id="grid-x-8" x1="932.0" y1="208.0" x2="932.0" y2="816.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="932.0" y1="816.0" x2="932.0" y2="821.0" stroke="#64748b" stroke-width="1"/><text x="932.0" y="835.0" text-anchor="middle" fill="#475569" font-size="11">8 m</text>
+<line data-id="grid-x-9" x1="1027.0" y1="208.0" x2="1027.0" y2="816.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="1027.0" y1="816.0" x2="1027.0" y2="821.0" stroke="#64748b" stroke-width="1"/><text x="1027.0" y="835.0" text-anchor="middle" fill="#475569" font-size="11">9 m</text>
+<line data-id="grid-y-0" x1="172.0" y1="208.0" x2="1084.0" y2="208.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="167.0" y1="208.0" x2="172.0" y2="208.0" stroke="#64748b" stroke-width="1"/><text x="163.0" y="212.0" text-anchor="end" fill="#475569" font-size="11">0 m</text>
+<line data-id="grid-y-1" x1="172.0" y1="303.0" x2="1084.0" y2="303.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="167.0" y1="303.0" x2="172.0" y2="303.0" stroke="#64748b" stroke-width="1"/><text x="163.0" y="307.0" text-anchor="end" fill="#475569" font-size="11">1 m</text>
+<line data-id="grid-y-2" x1="172.0" y1="398.0" x2="1084.0" y2="398.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="167.0" y1="398.0" x2="172.0" y2="398.0" stroke="#64748b" stroke-width="1"/><text x="163.0" y="402.0" text-anchor="end" fill="#475569" font-size="11">2 m</text>
+<line data-id="grid-y-3" x1="172.0" y1="493.0" x2="1084.0" y2="493.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="167.0" y1="493.0" x2="172.0" y2="493.0" stroke="#64748b" stroke-width="1"/><text x="163.0" y="497.0" text-anchor="end" fill="#475569" font-size="11">3 m</text>
+<line data-id="grid-y-4" x1="172.0" y1="588.0" x2="1084.0" y2="588.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="167.0" y1="588.0" x2="172.0" y2="588.0" stroke="#64748b" stroke-width="1"/><text x="163.0" y="592.0" text-anchor="end" fill="#475569" font-size="11">4 m</text>
+<line data-id="grid-y-5" x1="172.0" y1="683.0" x2="1084.0" y2="683.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="167.0" y1="683.0" x2="172.0" y2="683.0" stroke="#64748b" stroke-width="1"/><text x="163.0" y="687.0" text-anchor="end" fill="#475569" font-size="11">5 m</text>
+<line data-id="grid-y-6" x1="172.0" y1="778.0" x2="1084.0" y2="778.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="167.0" y1="778.0" x2="172.0" y2="778.0" stroke="#64748b" stroke-width="1"/><text x="163.0" y="782.0" text-anchor="end" fill="#475569" font-size="11">6 m</text>
+<rect data-id="pad-1" x="200.5" y="236.5" width="855.0" height="551.0" fill="url(#hatch-pad)" stroke="#0d9488" stroke-width="1.8"/>
+<g data-id="obstacle-1"><rect x="599.5" y="464.5" width="33.2" height="33.2" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
+</g>
+<g data-id="obstacle-2"><rect x="875.0" y="426.5" width="90.2" height="90.2" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
+</g>
+<rect data-id="service-zone-1" x="229.0" y="265.0" width="798.0" height="494.0" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="8 5"/>
+<line data-id="wall-1" x1="172.0" y1="208.0" x2="1084.0" y2="208.0" stroke="#1e293b" stroke-width="5.5" stroke-linecap="square"/>
+<line data-id="wall-2" x1="172.0" y1="816.0" x2="1084.0" y2="816.0" stroke="#1e293b" stroke-width="5.5" stroke-linecap="square"/>
+<line data-id="wall-3" x1="172.0" y1="208.0" x2="172.0" y2="816.0" stroke="#1e293b" stroke-width="5.5" stroke-linecap="square"/>
+<line data-id="wall-4" x1="1084.0" y1="208.0" x2="1084.0" y2="816.0" stroke="#1e293b" stroke-width="5.5" stroke-linecap="square"/>
+<g data-id="device-pv-array">
+<rect x="298.0" y="317.2" width="163.6" height="107.7" fill="#16a34a" stroke="#14532d" stroke-width="1.6"/>
+<line x1="379.8" y1="318.7" x2="379.8" y2="423.4" stroke="#dcfce7" stroke-opacity="0.45" stroke-width="0.8"/><line x1="299.5" y1="353.1" x2="460.1" y2="353.1" stroke="#dcfce7" stroke-opacity="0.35" stroke-width="0.7"/><line x1="299.5" y1="389.0" x2="460.1" y2="389.0" stroke="#dcfce7" stroke-opacity="0.35" stroke-width="0.7"/>
+<text x="379.8" y="375.0" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="800">①</text>
+<rect x="463.5" y="317.2" width="163.6" height="107.7" fill="#16a34a" stroke="#14532d" stroke-width="1.6"/>
+<line x1="545.3" y1="318.7" x2="545.3" y2="423.4" stroke="#dcfce7" stroke-opacity="0.45" stroke-width="0.8"/><line x1="465.0" y1="353.1" x2="625.5" y2="353.1" stroke="#dcfce7" stroke-opacity="0.35" stroke-width="0.7"/><line x1="465.0" y1="389.0" x2="625.5" y2="389.0" stroke="#dcfce7" stroke-opacity="0.35" stroke-width="0.7"/>
+<rect x="629.0" y="317.2" width="163.6" height="107.7" fill="#16a34a" stroke="#14532d" stroke-width="1.6"/>
+<line x1="710.7" y1="318.7" x2="710.7" y2="423.4" stroke="#dcfce7" stroke-opacity="0.45" stroke-width="0.8"/><line x1="630.5" y1="353.1" x2="791.0" y2="353.1" stroke="#dcfce7" stroke-opacity="0.35" stroke-width="0.7"/><line x1="630.5" y1="389.0" x2="791.0" y2="389.0" stroke="#dcfce7" stroke-opacity="0.35" stroke-width="0.7"/>
+<rect x="298.0" y="458.1" width="163.6" height="107.7" fill="#16a34a" stroke="#14532d" stroke-width="1.6"/>
+<line x1="379.8" y1="459.6" x2="379.8" y2="564.4" stroke="#dcfce7" stroke-opacity="0.45" stroke-width="0.8"/><line x1="299.5" y1="494.0" x2="460.1" y2="494.0" stroke="#dcfce7" stroke-opacity="0.35" stroke-width="0.7"/><line x1="299.5" y1="530.0" x2="460.1" y2="530.0" stroke="#dcfce7" stroke-opacity="0.35" stroke-width="0.7"/>
+<rect x="298.0" y="599.1" width="163.6" height="107.7" fill="#16a34a" stroke="#14532d" stroke-width="1.6"/>
+<line x1="379.8" y1="600.6" x2="379.8" y2="705.3" stroke="#dcfce7" stroke-opacity="0.45" stroke-width="0.8"/><line x1="299.5" y1="635.0" x2="460.1" y2="635.0" stroke="#dcfce7" stroke-opacity="0.35" stroke-width="0.7"/><line x1="299.5" y1="670.9" x2="460.1" y2="670.9" stroke="#dcfce7" stroke-opacity="0.35" stroke-width="0.7"/>
+<rect x="463.5" y="599.1" width="163.6" height="107.7" fill="#16a34a" stroke="#14532d" stroke-width="1.6"/>
+<line x1="545.3" y1="600.6" x2="545.3" y2="705.3" stroke="#dcfce7" stroke-opacity="0.45" stroke-width="0.8"/><line x1="465.0" y1="635.0" x2="625.5" y2="635.0" stroke="#dcfce7" stroke-opacity="0.35" stroke-width="0.7"/><line x1="465.0" y1="670.9" x2="625.5" y2="670.9" stroke="#dcfce7" stroke-opacity="0.35" stroke-width="0.7"/>
+<rect x="629.0" y="599.1" width="163.6" height="107.7" fill="#16a34a" stroke="#14532d" stroke-width="1.6"/>
+<line x1="710.7" y1="600.6" x2="710.7" y2="705.3" stroke="#dcfce7" stroke-opacity="0.45" stroke-width="0.8"/><line x1="630.5" y1="635.0" x2="791.0" y2="635.0" stroke="#dcfce7" stroke-opacity="0.35" stroke-width="0.7"/><line x1="630.5" y1="670.9" x2="791.0" y2="670.9" stroke="#dcfce7" stroke-opacity="0.35" stroke-width="0.7"/>
+<rect x="794.4" y="599.1" width="163.6" height="107.7" fill="#16a34a" stroke="#14532d" stroke-width="1.6"/>
+<line x1="876.2" y1="600.6" x2="876.2" y2="705.3" stroke="#dcfce7" stroke-opacity="0.45" stroke-width="0.8"/><line x1="795.9" y1="635.0" x2="956.5" y2="635.0" stroke="#dcfce7" stroke-opacity="0.35" stroke-width="0.7"/><line x1="795.9" y1="670.9" x2="956.5" y2="670.9" stroke="#dcfce7" stroke-opacity="0.35" stroke-width="0.7"/>
+</g>
+<g data-id="dim-device-x">
+<line x1="298.0" y1="314.2" x2="298.0" y2="290.2" stroke="#14532d" stroke-width="0.9" stroke-opacity="0.7"/>
+<line x1="958.0" y1="314.2" x2="958.0" y2="290.2" stroke="#14532d" stroke-width="0.9" stroke-opacity="0.7"/>
+<line x1="298.0" y1="295.2" x2="958.0" y2="295.2" stroke="#14532d" stroke-width="1.2"/>
+<line x1="298.0" y1="290.7" x2="298.0" y2="299.7" stroke="#14532d" stroke-width="1.4"/>
+<line x1="295.4" y1="292.6" x2="300.6" y2="297.8" stroke="#14532d" stroke-width="1.3"/>
+<line x1="958.0" y1="290.7" x2="958.0" y2="299.7" stroke="#14532d" stroke-width="1.4"/>
+<line x1="955.4" y1="292.6" x2="960.6" y2="297.8" stroke="#14532d" stroke-width="1.3"/>
+<rect x="595.4" y="286.2" width="65.3" height="18.0" rx="2.5" fill="#ffffff" stroke="#14532d" stroke-width="0.75" stroke-opacity="0.55"/>
+<text x="628.0" y="299.0" text-anchor="middle" fill="#14532d" font-size="11.0" font-weight="700">6948 mm</text>
+</g>
+<g data-id="dim-device-y">
+<line x1="295.0" y1="317.2" x2="259.0" y2="317.2" stroke="#14532d" stroke-width="0.9" stroke-opacity="0.7"/>
+<line x1="295.0" y1="706.8" x2="259.0" y2="706.8" stroke="#14532d" stroke-width="0.9" stroke-opacity="0.7"/>
+<line x1="264.0" y1="317.2" x2="264.0" y2="706.8" stroke="#14532d" stroke-width="1.2"/>
+<line x1="268.5" y1="317.2" x2="259.5" y2="317.2" stroke="#14532d" stroke-width="1.4"/>
+<line x1="266.6" y1="314.6" x2="261.4" y2="319.8" stroke="#14532d" stroke-width="1.3"/>
+<line x1="268.5" y1="706.8" x2="259.5" y2="706.8" stroke="#14532d" stroke-width="1.4"/>
+<line x1="266.6" y1="704.2" x2="261.4" y2="709.4" stroke="#14532d" stroke-width="1.3"/>
+<rect x="231.3" y="503.0" width="65.3" height="18.0" rx="2.5" fill="#ffffff" stroke="#14532d" stroke-width="0.75" stroke-opacity="0.55"/>
+<text x="264.0" y="515.9" text-anchor="middle" fill="#14532d" font-size="11.0" font-weight="700">4102 mm</text>
+</g>
+<g data-id="viewpoint-1"><line x1="324.0" y1="787.5" x2="342.9" y2="766.9" stroke="#7c3aed" stroke-width="2.0" marker-end="url(#arrow-viewpoint)"/><circle cx="324.0" cy="787.5" r="5.5" fill="#7c3aed" stroke="#4c1d95" stroke-width="1.4"/></g>
+<g data-id="dim-room-width">
+<line x1="172.0" y1="205.0" x2="172.0" y2="167.0" stroke="#111827" stroke-width="0.9" stroke-opacity="0.7"/>
+<line x1="1084.0" y1="205.0" x2="1084.0" y2="167.0" stroke="#111827" stroke-width="0.9" stroke-opacity="0.7"/>
+<line x1="172.0" y1="172.0" x2="1084.0" y2="172.0" stroke="#111827" stroke-width="1.2"/>
+<line x1="172.0" y1="167.5" x2="172.0" y2="176.5" stroke="#111827" stroke-width="1.4"/>
+<line x1="169.4" y1="169.4" x2="174.6" y2="174.6" stroke="#111827" stroke-width="1.3"/>
+<line x1="1084.0" y1="167.5" x2="1084.0" y2="176.5" stroke="#111827" stroke-width="1.4"/>
+<line x1="1081.4" y1="169.4" x2="1086.6" y2="174.6" stroke="#111827" stroke-width="1.3"/>
+<rect x="595.4" y="163.0" width="65.3" height="18.0" rx="2.5" fill="#ffffff" stroke="#111827" stroke-width="0.75" stroke-opacity="0.55"/>
+<text x="628.0" y="175.8" text-anchor="middle" fill="#111827" font-size="11.0" font-weight="700">~9.60 m</text>
+</g>
+<g data-id="dim-room-depth">
+<line x1="169.0" y1="208.0" x2="101.0" y2="208.0" stroke="#111827" stroke-width="0.9" stroke-opacity="0.7"/>
+<line x1="169.0" y1="816.0" x2="101.0" y2="816.0" stroke="#111827" stroke-width="0.9" stroke-opacity="0.7"/>
+<line x1="106.0" y1="208.0" x2="106.0" y2="816.0" stroke="#111827" stroke-width="1.2"/>
+<line x1="110.5" y1="208.0" x2="101.5" y2="208.0" stroke="#111827" stroke-width="1.4"/>
+<line x1="108.6" y1="205.4" x2="103.4" y2="210.6" stroke="#111827" stroke-width="1.3"/>
+<line x1="110.5" y1="816.0" x2="101.5" y2="816.0" stroke="#111827" stroke-width="1.4"/>
+<line x1="108.6" y1="813.4" x2="103.4" y2="818.6" stroke="#111827" stroke-width="1.3"/>
+<rect x="73.4" y="503.0" width="65.3" height="18.0" rx="2.5" fill="#ffffff" stroke="#111827" stroke-width="0.75" stroke-opacity="0.55"/>
+<text x="106.0" y="515.9" text-anchor="middle" fill="#111827" font-size="11.0" font-weight="700">~6.40 m</text>
+</g>
+<line data-id="device-pv-array-leader" data-for="device-pv-array" x1="628.0" y1="734.8" x2="628.0" y2="706.8" stroke="#14532d" stroke-width="1.0" stroke-opacity="0.75"/><circle data-id="device-pv-array-dot" data-for="device-pv-array" cx="628.0" cy="706.8" r="2.5" fill="#14532d"/>
+<g data-id="device-pv-array-label" data-for="device-pv-array"><rect x="553.1" y="734.8" width="149.8" height="20.0" rx="3" fill="#ffffff" fill-opacity="0.96" stroke="#14532d" stroke-width="0.95"/><text x="628.0" y="748.8" text-anchor="middle" fill="#14532d" font-size="11" font-weight="700">① 8× LONGi PV array</text></g>
+<line data-id="pad-1-leader" data-for="pad-1" x1="628.0" y1="230.5" x2="628.0" y2="236.5" stroke="#0f766e" stroke-width="1.0" stroke-opacity="0.75"/><circle data-id="pad-1-dot" data-for="pad-1" cx="628.0" cy="236.5" r="2.5" fill="#0f766e"/>
+<g data-id="pad-1-label" data-for="pad-1"><rect x="560.2" y="210.5" width="135.7" height="20.0" rx="3" fill="#ffffff" fill-opacity="0.96" stroke="#0f766e" stroke-width="0.95"/><text x="628.0" y="224.5" text-anchor="middle" fill="#0f766e" font-size="11" font-weight="700">Ballast roof zone</text></g>
+<line data-id="obstacle-1-leader" data-for="obstacle-1" x1="616.1" y1="505.8" x2="616.1" y2="497.8" stroke="#334155" stroke-width="1.0" stroke-opacity="0.75"/><circle data-id="obstacle-1-dot" data-for="obstacle-1" cx="616.1" cy="497.8" r="2.5" fill="#334155"/>
+<g data-id="obstacle-1-label" data-for="obstacle-1"><rect x="576.4" y="505.8" width="79.4" height="20.0" rx="3" fill="#ffffff" fill-opacity="0.96" stroke="#334155" stroke-width="0.95"/><text x="616.1" y="519.8" text-anchor="middle" fill="#334155" font-size="11" font-weight="700">Roof vent</text></g>
+<line data-id="obstacle-2-leader" data-for="obstacle-2" x1="981.2" y1="471.6" x2="965.2" y2="471.6" stroke="#334155" stroke-width="1.0" stroke-opacity="0.75"/><circle data-id="obstacle-2-dot" data-for="obstacle-2" cx="965.2" cy="471.6" r="2.5" fill="#334155"/>
+<g data-id="obstacle-2-label" data-for="obstacle-2"><rect x="981.2" y="461.6" width="86.4" height="20.0" rx="3" fill="#ffffff" fill-opacity="0.96" stroke="#334155" stroke-width="0.95"/><text x="1024.5" y="475.6" text-anchor="middle" fill="#334155" font-size="11" font-weight="700">Roof hatch</text></g>
+<line data-id="viewpoint-1-leader" data-for="viewpoint-1" x1="318.0" y1="765.0" x2="318.0" y2="781.5" stroke="#5b21b6" stroke-width="1.0" stroke-opacity="0.75"/><circle data-id="viewpoint-1-dot" data-for="viewpoint-1" cx="318.0" cy="781.5" r="2.5" fill="#5b21b6"/>
+<g data-id="viewpoint-1-label" data-for="viewpoint-1"><rect x="251.8" y="745.0" width="79.4" height="20.0" rx="3" fill="#ffffff" fill-opacity="0.96" stroke="#5b21b6" stroke-width="0.95"/><text x="291.5" y="759.0" text-anchor="middle" fill="#5b21b6" font-size="11" font-weight="700">Viewpoint</text></g>
+<g data-id="scale-bar"><rect x="64.0" y="938.0" width="47.5" height="6" fill="#111827"/><rect x="111.5" y="938.0" width="47.5" height="6" fill="#ffffff" stroke="#111827" stroke-width="1"/><line x1="64.0" y1="935.0" x2="64.0" y2="946.0" stroke="#111827" stroke-width="1.4"/><line x1="159.0" y1="935.0" x2="159.0" y2="946.0" stroke="#111827" stroke-width="1.4"/><text x="169.0" y="945.0" fill="#111827" font-size="11.5" font-weight="700">1.00 m scale (1 m = 95 px)</text></g>
+<g data-id="panel-verdict"><text x="1222.0" y="34.0" fill="#475569" font-size="11" font-weight="700" letter-spacing="0.4">VERDICT &amp; CHECKS</text><rect x="1387.0" y="21.0" width="181.0" height="20" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="1.2"/><text x="1477.5" y="35.0" text-anchor="middle" fill="#b45309" font-size="11" font-weight="800">FITS WITH PREP</text></g>
+<g data-id="chk-pv-array"><text x="1222.0" y="55.0" fill="#0f172a" font-size="11" font-weight="600">Solar array fit</text><text x="1512.0" y="55.0" text-anchor="end" fill="#475569" font-size="11">8× (3.56 kWp)</text><rect x="1516.0" y="43.0" width="52" height="15" rx="3" fill="#dcfce7" stroke="#15803d" stroke-width="0.8"/><text x="1542.0" y="54.0" text-anchor="middle" fill="#15803d" font-size="11" font-weight="700">OK</text></g>
+<g data-id="chk-pv-setbacks"><text x="1222.0" y="73.0" fill="#0f172a" font-size="11" font-weight="600">Roof setbacks</text><text x="1512.0" y="73.0" text-anchor="end" fill="#475569" font-size="11">0.30 m edge / 0.40 m obs</text><rect x="1516.0" y="61.0" width="52" height="15" rx="3" fill="#fef3c7" stroke="#b45309" stroke-width="0.8"/><text x="1542.0" y="72.0" text-anchor="middle" fill="#b45309" font-size="11" font-weight="700">VERIFY</text></g>
+<g data-id="chk-pv-load"><text x="1222.0" y="91.0" fill="#0f172a" font-size="11" font-weight="600">Roof dead load</text><text x="1512.0" y="91.0" text-anchor="end" fill="#475569" font-size="11">15.2 kg/m² (5400 Pa)</text><rect x="1516.0" y="79.0" width="52" height="15" rx="3" fill="#fef3c7" stroke="#b45309" stroke-width="0.8"/><text x="1542.0" y="90.0" text-anchor="middle" fill="#b45309" font-size="11" font-weight="700">VERIFY</text></g>
+<text data-id="panel-tape-heading" x="1222.0" y="110.0" fill="#475569" font-size="11" font-weight="700">TAPE MEASUREMENTS (VERIFY ON SITE)</text>
+<text x="1222.0" y="124.0" fill="#1e293b" font-size="11">1. Measure ridge-to-eave rafter length, gable</text>
+<text x="1222.0" y="137.5" fill="#1e293b" font-size="11">width and roof pitch</text>
+<text x="1222.0" y="151.0" fill="#1e293b" font-size="11">2. Measure exact skylight, chimney and vent</text>
+<text x="1222.0" y="164.5" fill="#1e293b" font-size="11">offsets from ridge/gable</text>
+<text x="1222.0" y="178.0" fill="#1e293b" font-size="11">3. Verify tile profile, rafter spacing and roof</text>
+<text x="1222.0" y="191.5" fill="#1e293b" font-size="11">ballast load reserve</text>
+<text data-id="panel-prep-heading" x="1222.0" y="208.0" fill="#475569" font-size="11" font-weight="700">PREPARATION</text>
+<text x="1222.0" y="222.0" fill="#334155" font-size="11">• Verify roof structural ballast reserve (kg/m²)</text>
+<text x="1222.0" y="235.5" fill="#334155" font-size="11">and lay EPDM membrane protection mats</text>
+<text x="1222.0" y="249.0" fill="#334155" font-size="11">• Keep &gt;=0.5 m clear access perimeter around</text>
+<text x="1222.0" y="262.5" fill="#334155" font-size="11">roof hatch and parapet drains</text>
+<line x1="1222.0" y1="280.0" x2="1568.0" y2="280.0" stroke="#cbd5e1" stroke-width="1"/>
+<text data-id="panel-schedule-heading" x="1222.0" y="296.0" fill="#475569" font-size="11" font-weight="700" letter-spacing="0.4">EQUIPMENT SCHEDULE — LONGi</text>
+<rect x="1222.0" y="300.0" width="346.0" height="16" fill="#e2e8f0"/><text x="1224.0" y="312.0" fill="#0f172a" font-size="11" font-weight="700">Tag</text><text x="1248.0" y="312.0" fill="#0f172a" font-size="11" font-weight="700">Name</text><text x="1354.0" y="312.0" fill="#0f172a" font-size="11" font-weight="700">W×D×H (mm)</text><text x="1450.0" y="312.0" fill="#0f172a" font-size="11" font-weight="700">Mount</text><text x="1504.0" y="312.0" fill="#0f172a" font-size="11" font-weight="700">Source</text>
+<g data-id="sched-device-pv-array" data-for="device-pv-array"><text x="1224.0" y="328.0" fill="#14532d" font-size="11" font-weight="800">①</text><text x="1248.0" y="328.0" fill="#0f172a" font-size="11" font-weight="600">8× LONGi</text><text x="1354.0" y="328.0" fill="#1e293b" font-size="11">1722×1134×30</text><text x="1450.0" y="328.0" fill="#334155" font-size="11">Roof</text><text x="1504.0" y="328.0" fill="#475569" font-size="11">Mfr.</text></g>
+<g data-id="spec-pv-output"><text x="1222.0" y="344.0" fill="#475569" font-size="11">PV array output (PV Array)</text><text x="1568.0" y="344.0" text-anchor="end" fill="#0f172a" font-size="11" font-weight="700">3.56 kWp (8× 445 Wp)</text></g>
+<g data-id="spec-weight"><text x="1222.0" y="359.0" fill="#475569" font-size="11">Weight (PV Array)</text><text x="1568.0" y="359.0" text-anchor="end" fill="#0f172a" font-size="11" font-weight="700">166 kg (20.8 kg/mod)</text></g>
+<g data-id="spec-pv-load"><text x="1222.0" y="374.0" fill="#475569" font-size="11">Roof dead load (PV Array)</text><text x="1568.0" y="374.0" text-anchor="end" fill="#0f172a" font-size="11" font-weight="700">15.2 kg/m² · 5400 Pa</text></g>
+<line x1="1222.0" y1="393.0" x2="1568.0" y2="393.0" stroke="#cbd5e1" stroke-width="1"/>
+<text data-id="panel-elevation-heading" x="1222.0" y="409.0" fill="#475569" font-size="11" font-weight="700" letter-spacing="0.4">ELEVATION (SAME SCALE AS PLAN)</text>
+<rect data-id="elevation-box" x="1222.0" y="417.0" width="346.0" height="176.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" rx="3"/>
+<line data-id="elevation-floor" x1="1232.0" y1="575.5" x2="1558.0" y2="575.5" stroke="#111827" stroke-width="2.0"/><text x="1234.0" y="588.5" fill="#475569" font-size="11">Floor 0.00 m</text>
+<g data-id="elev-device-pv-array" data-for="device-pv-array"><line x1="1269.5" y1="575.5" x2="1269.5" y2="565.2" stroke="#475569" stroke-width="2.0"/><line x1="1334.2" y1="575.5" x2="1334.2" y2="565.2" stroke="#475569" stroke-width="2.0"/><rect x="1248.0" y="562.2" width="107.7" height="3.0" fill="#16a34a" stroke="#14532d" stroke-width="1.6"/><text x="1363.7" y="567.2" fill="#14532d" font-size="11" font-weight="700">① 1134×30 mm</text></g>
+<text data-id="elev-height-label" x="1556.0" y="569.5" text-anchor="end" fill="#14532d" font-size="11" font-weight="700">H = 140 mm</text>
+<line x1="1222.0" y1="603.5" x2="1568.0" y2="603.5" stroke="#cbd5e1" stroke-width="1"/>
+<text data-id="panel-legend-heading" x="1222.0" y="619.5" fill="#475569" font-size="11" font-weight="700" letter-spacing="0.4">LEGEND</text>
+<g data-id="legend-device"><rect x="1222.0" y="624.5" width="14" height="10" fill="#16a34a" stroke="#14532d" stroke-width="1.5"/><text x="1242.0" y="633.5" fill="#0f172a" font-size="11">New device</text></g>
+<g data-id="legend-pad"><rect x="1395.0" y="624.5" width="14" height="10" fill="url(#hatch-pad)" stroke="#0d9488" stroke-width="1.5"/><text x="1415.0" y="633.5" fill="#0f172a" font-size="11">Pad</text></g>
+<g data-id="legend-service_zone"><rect x="1222.0" y="642.5" width="14" height="10" fill="none" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="4 2"/><text x="1242.0" y="651.5" fill="#0f172a" font-size="11">Service zone</text></g>
+<g data-id="legend-obstacle"><rect x="1395.0" y="642.5" width="14" height="10" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/><text x="1415.0" y="651.5" fill="#0f172a" font-size="11">Obstacle / existing</text></g>
+<g data-id="legend-viewpoint"><rect x="1222.0" y="660.5" width="14" height="10" fill="#7c3aed" stroke="#4c1d95" stroke-width="1.5"/><text x="1242.0" y="669.5" fill="#0f172a" font-size="11">Photo viewpoint</text></g>
+<line x1="1222.0" y1="693.5" x2="1568.0" y2="693.5" stroke="#cbd5e1" stroke-width="1"/>
+<text data-id="panel-anchors-heading" x="1222.0" y="709.5" fill="#475569" font-size="11" font-weight="700" letter-spacing="0.4">SCALE ANCHORS</text>
+<text data-id="anchor-1" x="1222.0" y="723.5" fill="#334155" font-size="11">• Square metal roof access hatch (~0.90 m)</text>
+<text data-id="anchor-2" x="1222.0" y="737.0" fill="#334155" font-size="11">• Parapet wall coping (Attika) (~0.35 m)</text>
+<g data-id="title-block"><rect x="1222.0" y="876.0" width="346.0" height="98.0" fill="#ffffff" stroke="#111827" stroke-width="1.3"/><line x1="1222.0" y1="898.0" x2="1568.0" y2="898.0" stroke="#cbd5e1" stroke-width="1"/><line x1="1222.0" y1="922.0" x2="1568.0" y2="922.0" stroke="#cbd5e1" stroke-width="1"/><line x1="1222.0" y1="946.0" x2="1568.0" y2="946.0" stroke="#cbd5e1" stroke-width="1"/><line x1="1407.0" y1="922.0" x2="1407.0" y2="974.0" stroke="#cbd5e1" stroke-width="1"/><text x="1230.0" y="891.0" fill="#0f172a" font-size="11.5" font-weight="800">Reonic Solar PV Site Plan</text><text x="1230.0" y="914.0" fill="#1e293b" font-size="11" font-weight="600">Gravel-Ballasted Flat Roof (Kiesflachdach</text><text x="1230.0" y="938.0" fill="#334155" font-size="11">Print scale: 1:75 at A4</text><text x="1415.0" y="938.0" fill="#334155" font-size="11">Date: 2026-11-28</text><text x="1230.0" y="962.0" fill="#334155" font-size="11">Dimensions ±18 %</text><text x="1415.0" y="962.0" fill="#334155" font-size="11">Rev 1.0</text></g>
+</svg>

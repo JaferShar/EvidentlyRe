@@ -10,6 +10,10 @@
     "area_width_m": 3.8,
     "area_depth_m": 3.2,
     "ceiling_height_m": 2.1,
+    "roof_pitch_deg": null,
+    "roof_azimuth_deg": null,
+    "roof_material": null,
+    "shading_pct": null,
     "measurement_confidence": "medium",
     "measurement_uncertainty_pct": 15,
     "ground_slope_deg": 0.0,
@@ -2671,6 +2675,9 @@
     "target_power_kw": null,
     "power_range_kw": [],
     "requested_brand": "Bosch",
+    "target_pv_kwp": null,
+    "target_battery_kwh": null,
+    "requested_pv_brand": null,
     "competitor_brand_mentioned": null,
     "requested_refrigerant": null,
     "heating_distribution": null,
@@ -2786,7 +2793,7 @@
         "detail": "Front clearance (0.80 m), rear wall gap (0.05 m), and side access (0.10 m each) are clear."
       },
       {
-        "rule": "Ceiling Height & Top Pipe Access",
+        "rule": "Ceiling Height & Top Clearance",
         "status": "pass",
         "detail": "Estimated ceiling ~2.10 m meets >= 1.85 m requirement (unit 1.49 m tall)."
       },
@@ -2842,7 +2849,12 @@
         "model": "Compress 5800i AW AWE 12 E (Wall Hydrobox + Separate 200L Tank)",
         "system_type": "Indoor Wall-Hung Hydrobox + Separate DHW Cylinder",
         "unit_role": "indoor",
+        "mount_type": "floor",
+        "elevation_base_mm": 0,
         "rated_power_kw": 12.0,
+        "usable_capacity_kwh": null,
+        "max_pv_power_kwp": null,
+        "ip_rating": null,
         "refrigerant": "Water/Glycol (No Indoor Refrigerant)",
         "scop_35c": null,
         "sound_power_dba": 36.0,
@@ -2929,7 +2941,7 @@
             "detail": "Front clearance (0.80 m), rear wall gap (0.05 m), and side access (0.10 m each) are clear."
           },
           {
-            "rule": "Ceiling Height & Top Pipe Access",
+            "rule": "Ceiling Height & Top Clearance",
             "status": "pass",
             "detail": "Estimated ceiling ~2.10 m meets >= 1.85 m requirement (unit 1.49 m tall)."
           },
@@ -2956,7 +2968,12 @@
         "model": "uniTOWER plus VIH QW 190/6 E",
         "system_type": "Indoor Hydronic Tower (190L DHW)",
         "unit_role": "indoor",
+        "mount_type": "floor",
+        "elevation_base_mm": 0,
         "rated_power_kw": 12.0,
+        "usable_capacity_kwh": null,
+        "max_pv_power_kwp": null,
+        "ip_rating": null,
         "refrigerant": "Water/Glycol (No Indoor Refrigerant)",
         "scop_35c": null,
         "sound_power_dba": 39.0,
@@ -3014,7 +3031,7 @@
             "detail": "Front clearance (0.70 m), rear wall gap (0.05 m), and side access (0.10 m each) are clear."
           },
           {
-            "rule": "Ceiling Height & Top Pipe Access",
+            "rule": "Ceiling Height & Top Clearance",
             "status": "pass",
             "detail": "Estimated ceiling ~2.10 m meets >= 2.08 m requirement (unit 1.88 m tall)."
           },
@@ -3041,7 +3058,12 @@
         "model": "Vitocal 252-A Indoor Tower (190L DHW)",
         "system_type": "Indoor Hydronic Tower (190L DHW)",
         "unit_role": "indoor",
+        "mount_type": "floor",
+        "elevation_base_mm": 0,
         "rated_power_kw": 13.0,
+        "usable_capacity_kwh": null,
+        "max_pv_power_kwp": null,
+        "ip_rating": null,
         "refrigerant": "Water/Glycol (No Indoor Refrigerant)",
         "scop_35c": null,
         "sound_power_dba": 38.0,
@@ -3099,7 +3121,7 @@
             "detail": "Front clearance (0.70 m), rear wall gap (0.05 m), and side access (0.10 m each) are clear."
           },
           {
-            "rule": "Ceiling Height & Top Pipe Access",
+            "rule": "Ceiling Height & Top Clearance",
             "status": "pass",
             "detail": "Estimated ceiling ~2.10 m meets >= 2.10 m requirement (unit 1.90 m tall)."
           },
@@ -3127,7 +3149,12 @@
       "model": "Compress 5800i AW AWE 12 E (Wall Hydrobox + Separate 200L Tank)",
       "system_type": "Indoor Wall-Hung Hydrobox + Separate DHW Cylinder",
       "unit_role": "indoor",
+      "mount_type": "floor",
+      "elevation_base_mm": 0,
       "rated_power_kw": 12.0,
+      "usable_capacity_kwh": null,
+      "max_pv_power_kwp": null,
+      "ip_rating": null,
       "refrigerant": "Water/Glycol (No Indoor Refrigerant)",
       "scop_35c": null,
       "sound_power_dba": 36.0,
@@ -3214,7 +3241,7 @@
           "detail": "Front clearance (0.80 m), rear wall gap (0.05 m), and side access (0.10 m each) are clear."
         },
         {
-          "rule": "Ceiling Height & Top Pipe Access",
+          "rule": "Ceiling Height & Top Clearance",
           "status": "pass",
           "detail": "Estimated ceiling ~2.10 m meets >= 1.85 m requirement (unit 1.49 m tall)."
         },

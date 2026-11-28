@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" style="background:#ffffff;font-family:Inter, Arial, Helvetica, sans-serif;">
+  <defs>
+    <clipPath id="plan-plot-clip">
+      <rect x="245.5" y="277.4" width="765.0" height="469.2"/>
+    </clipPath>
+    <pattern id="hatch-pad" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="10" stroke="#0d9488" stroke-width="1.0" stroke-opacity="0.28"/>
+    </pattern>
+    <marker id="arrow-service" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-viewpoint" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arrow-elev" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#0f766e"/>
+    </marker>
+  </defs>
+<rect data-id="canvas-bg" x="0" y="0" width="1600" height="1000" fill="#ffffff"/>
+<rect data-id="plan-frame" x="40" y="40" width="1140" height="920" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<rect data-id="panel-frame" x="1210" y="20" width="370" height="960" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" rx="4"/>
+<text data-id="plan-title" x="56" y="66" fill="#0f172a" font-size="14.5" font-weight="700">TOP-DOWN INSTALLATION PLAN — Corrugated Fiber-Cement Roof (Asbestos Ban)</text>
+<text data-id="plan-subtitle" x="56" y="84" fill="#475569" font-size="11.5">~7.50 m × ~4.60 m · ±20 % · 1 m = 102 px</text>
+<rect data-id="room-bounds" x="245.5" y="277.4" width="765.0" height="469.2" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+<line data-id="grid-x-0" x1="245.5" y1="277.4" x2="245.5" y2="746.6" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="245.5" y1="746.6" x2="245.5" y2="751.6" stroke="#64748b" stroke-width="1"/><text x="245.5" y="765.6" text-anchor="middle" fill="#475569" font-size="11">0 m</text>
+<line data-id="grid-x-1" x1="347.5" y1="277.4" x2="347.5" y2="746.6" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="347.5" y1="746.6" x2="347.5" y2="751.6" stroke="#64748b" stroke-width="1"/><text x="347.5" y="765.6" text-anchor="middle" fill="#475569" font-size="11">1 m</text>
+<line data-id="grid-x-2" x1="449.5" y1="277.4" x2="449.5" y2="746.6" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="449.5" y1="746.6" x2="449.5" y2="751.6" stroke="#64748b" stroke-width="1"/><text x="449.5" y="765.6" text-anchor="middle" fill="#475569" font-size="11">2 m</text>
+<line data-id="grid-x-3" x1="551.5" y1="277.4" x2="551.5" y2="746.6" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="551.5" y1="746.6" x2="551.5" y2="751.6" stroke="#64748b" stroke-width="1"/><text x="551.5" y="765.6" text-anchor="middle" fill="#475569" font-size="11">3 m</text>
+<line data-id="grid-x-4" x1="653.5" y1="277.4" x2="653.5" y2="746.6" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="653.5" y1="746.6" x2="653.5" y2="751.6" stroke="#64748b" stroke-width="1"/><text x="653.5" y="765.6" text-anchor="middle" fill="#475569" font-size="11">4 m</text>
+<line data-id="grid-x-5" x1="755.5" y1="277.4" x2="755.5" y2="746.6" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="755.5" y1="746.6" x2="755.5" y2="751.6" stroke="#64748b" stroke-width="1"/><text x="755.5" y="765.6" text-anchor="middle" fill="#475569" font-size="11">5 m</text>
+<line data-id="grid-x-6" x1="857.5" y1="277.4" x2="857.5" y2="746.6" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="857.5" y1="746.6" x2="857.5" y2="751.6" stroke="#64748b" stroke-width="1"/><text x="857.5" y="765.6" text-anchor="middle" fill="#475569" font-size="11">6 m</text>
+<line data-id="grid-x-7" x1="959.5" y1="277.4" x2="959.5" y2="746.6" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="959.5" y1="746.6" x2="959.5" y2="751.6" stroke="#64748b" stroke-width="1"/><text x="959.5" y="765.6" text-anchor="middle" fill="#475569" font-size="11">7 m</text>
+<line data-id="grid-y-0" x1="245.5" y1="277.4" x2="1010.5" y2="277.4" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="240.5" y1="277.4" x2="245.5" y2="277.4" stroke="#64748b" stroke-width="1"/><text x="236.5" y="281.4" text-anchor="end" fill="#475569" font-size="11">0 m</text>
+<line data-id="grid-y-1" x1="245.5" y1="379.4" x2="1010.5" y2="379.4" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="240.5" y1="379.4" x2="245.5" y2="379.4" stroke="#64748b" stroke-width="1"/><text x="236.5" y="383.4" text-anchor="end" fill="#475569" font-size="11">1 m</text>
+<line data-id="grid-y-2" x1="245.5" y1="481.4" x2="1010.5" y2="481.4" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="240.5" y1="481.4" x2="245.5" y2="481.4" stroke="#64748b" stroke-width="1"/><text x="236.5" y="485.4" text-anchor="end" fill="#475569" font-size="11">2 m</text>
+<line data-id="grid-y-3" x1="245.5" y1="583.4" x2="1010.5" y2="583.4" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="240.5" y1="583.4" x2="245.5" y2="583.4" stroke="#64748b" stroke-width="1"/><text x="236.5" y="587.4" text-anchor="end" fill="#475569" font-size="11">3 m</text>
+<line data-id="grid-y-4" x1="245.5" y1="685.4" x2="1010.5" y2="685.4" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="240.5" y1="685.4" x2="245.5" y2="685.4" stroke="#64748b" stroke-width="1"/><text x="236.5" y="689.4" text-anchor="end" fill="#475569" font-size="11">4 m</text>
+<g data-id="obstacle-1"><rect x="735.1" y="440.6" width="35.7" height="35.7" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
+</g>
+<line data-id="wall-1" x1="245.5" y1="277.4" x2="1010.5" y2="277.4" stroke="#1e293b" stroke-width="5.5" stroke-dasharray="10 4" stroke-linecap="square"/>
+<line data-id="wall-2" x1="245.5" y1="746.6" x2="1010.5" y2="746.6" stroke="#1e293b" stroke-width="4.0" stroke-linecap="square"/>
+<g data-id="blocked-banner"><rect x="508.3" y="297.4" width="239.4" height="32" rx="4" fill="#fef2f2" stroke="#dc2626" stroke-width="1.8"/><text x="628.0" y="318.4" text-anchor="middle" fill="#b91c1c" font-size="13" font-weight="800">NO VALID PLACEMENT ZONE</text></g>
+<g data-id="viewpoint-1"><line x1="367.9" y1="726.2" x2="389.1" y2="707.9" stroke="#7c3aed" stroke-width="2.0" marker-end="url(#arrow-viewpoint)"/><circle cx="367.9" cy="726.2" r="5.5" fill="#7c3aed" stroke="#4c1d95" stroke-width="1.4"/></g>
+<g data-id="dim-room-width">
+<line x1="245.5" y1="274.4" x2="245.5" y2="236.4" stroke="#111827" stroke-width="0.9" stroke-opacity="0.7"/>
+<line x1="1010.5" y1="274.4" x2="1010.5" y2="236.4" stroke="#111827" stroke-width="0.9" stroke-opacity="0.7"/>
+<line x1="245.5" y1="241.4" x2="1010.5" y2="241.4" stroke="#111827" stroke-width="1.2"/>
+<line x1="245.5" y1="236.9" x2="245.5" y2="245.9" stroke="#111827" stroke-width="1.4"/>
+<line x1="242.9" y1="238.8" x2="248.1" y2="244.0" stroke="#111827" stroke-width="1.3"/>
+<line x1="1010.5" y1="236.9" x2="1010.5" y2="245.9" stroke="#111827" stroke-width="1.4"/>
+<line x1="1007.9" y1="238.8" x2="1013.1" y2="244.0" stroke="#111827" stroke-width="1.3"/>
+<rect x="595.4" y="232.4" width="65.3" height="18.0" rx="2.5" fill="#ffffff" stroke="#111827" stroke-width="0.75" stroke-opacity="0.55"/>
+<text x="628.0" y="245.2" text-anchor="middle" fill="#111827" font-size="11.0" font-weight="700">~7.50 m</text>
+</g>
+<g data-id="dim-room-depth">
+<line x1="242.5" y1="277.4" x2="174.5" y2="277.4" stroke="#111827" stroke-width="0.9" stroke-opacity="0.7"/>
+<line x1="242.5" y1="746.6" x2="174.5" y2="746.6" stroke="#111827" stroke-width="0.9" stroke-opacity="0.7"/>
+<line x1="179.5" y1="277.4" x2="179.5" y2="746.6" stroke="#111827" stroke-width="1.2"/>
+<line x1="184.0" y1="277.4" x2="175.0" y2="277.4" stroke="#111827" stroke-width="1.4"/>
+<line x1="182.1" y1="274.8" x2="176.9" y2="280.0" stroke="#111827" stroke-width="1.3"/>
+<line x1="184.0" y1="746.6" x2="175.0" y2="746.6" stroke="#111827" stroke-width="1.4"/>
+<line x1="182.1" y1="744.0" x2="176.9" y2="749.2" stroke="#111827" stroke-width="1.3"/>
+<rect x="146.9" y="503.0" width="65.3" height="18.0" rx="2.5" fill="#ffffff" stroke="#111827" stroke-width="0.75" stroke-opacity="0.55"/>
+<text x="179.5" y="515.8" text-anchor="middle" fill="#111827" font-size="11.0" font-weight="700">~4.60 m</text>
+</g>
+<line data-id="obstacle-1-leader" data-for="obstacle-1" x1="752.9" y1="484.3" x2="752.9" y2="476.3" stroke="#334155" stroke-width="1.0" stroke-opacity="0.75"/><circle data-id="obstacle-1-dot" data-for="obstacle-1" cx="752.9" cy="476.3" r="2.5" fill="#334155"/>
+<g data-id="obstacle-1-label" data-for="obstacle-1"><rect x="713.3" y="484.3" width="79.4" height="20.0" rx="3" fill="#ffffff" fill-opacity="0.96" stroke="#334155" stroke-width="0.95"/><text x="752.9" y="498.3" text-anchor="middle" fill="#334155" font-size="11" font-weight="700">Roof vent</text></g>
+<line data-id="viewpoint-1-leader" data-for="viewpoint-1" x1="361.9" y1="703.7" x2="361.9" y2="720.2" stroke="#5b21b6" stroke-width="1.0" stroke-opacity="0.75"/><circle data-id="viewpoint-1-dot" data-for="viewpoint-1" cx="361.9" cy="720.2" r="2.5" fill="#5b21b6"/>
+<g data-id="viewpoint-1-label" data-for="viewpoint-1"><rect x="295.7" y="683.7" width="79.4" height="20.0" rx="3" fill="#ffffff" fill-opacity="0.96" stroke="#5b21b6" stroke-width="0.95"/><text x="335.4" y="697.7" text-anchor="middle" fill="#5b21b6" font-size="11" font-weight="700">Viewpoint</text></g>
+<g data-id="scale-bar"><rect x="64.0" y="938.0" width="51.0" height="6" fill="#111827"/><rect x="115.0" y="938.0" width="51.0" height="6" fill="#ffffff" stroke="#111827" stroke-width="1"/><line x1="64.0" y1="935.0" x2="64.0" y2="946.0" stroke="#111827" stroke-width="1.4"/><line x1="166.0" y1="935.0" x2="166.0" y2="946.0" stroke="#111827" stroke-width="1.4"/><text x="176.0" y="945.0" fill="#111827" font-size="11.5" font-weight="700">1.00 m scale (1 m = 102 px)</text></g>
+<g data-id="panel-verdict"><text x="1222.0" y="34.0" fill="#475569" font-size="11" font-weight="700" letter-spacing="0.4">VERDICT &amp; CHECKS</text><rect x="1387.0" y="21.0" width="181.0" height="20" rx="4" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.2"/><text x="1477.5" y="35.0" text-anchor="middle" fill="#b91c1c" font-size="11" font-weight="800">DOES NOT FIT</text></g>
+<g data-id="chk-terrain"><text x="1222.0" y="55.0" fill="#0f172a" font-size="11" font-weight="600">Site terrain</text><text x="1512.0" y="55.0" text-anchor="end" fill="#475569" font-size="11">Suspected</text><rect x="1516.0" y="43.0" width="52" height="15" rx="3" fill="#fee2e2" stroke="#b91c1c" stroke-width="0.8"/><text x="1542.0" y="54.0" text-anchor="middle" fill="#b91c1c" font-size="11" font-weight="700">FAIL</text></g>
+<text data-id="panel-tape-heading" x="1222.0" y="74.0" fill="#475569" font-size="11" font-weight="700">TAPE MEASUREMENTS (VERIFY ON SITE)</text>
+<text x="1222.0" y="88.0" fill="#1e293b" font-size="11">1. Verify tile profile, rafter spacing and roof</text>
+<text x="1222.0" y="101.5" fill="#1e293b" font-size="11">ballast load reserve</text>
+<line x1="1222.0" y1="119.0" x2="1568.0" y2="119.0" stroke="#cbd5e1" stroke-width="1"/>
+<text data-id="panel-schedule-heading" x="1222.0" y="135.0" fill="#475569" font-size="11" font-weight="700" letter-spacing="0.4">EQUIPMENT SCHEDULE</text>
+<text x="1222.0" y="150.0" fill="#b91c1c" font-size="11">No unit placed (site blocked)</text>
+<line x1="1222.0" y1="170.0" x2="1568.0" y2="170.0" stroke="#cbd5e1" stroke-width="1"/>
+<text data-id="panel-elevation-heading" x="1222.0" y="186.0" fill="#475569" font-size="11" font-weight="700" letter-spacing="0.4">ELEVATION (SAME SCALE AS PLAN)</text>
+<rect data-id="elevation-box" x="1222.0" y="194.0" width="346.0" height="202.3" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" rx="3"/>
+<line data-id="elevation-floor" x1="1232.0" y1="378.3" x2="1558.0" y2="378.3" stroke="#111827" stroke-width="2.0"/><text x="1234.0" y="391.3" fill="#475569" font-size="11">Floor 0.00 m</text>
+<text x="1395.0" y="295.1" text-anchor="middle" fill="#b91c1c" font-size="11.5" font-weight="700">No unit placed (site blocked)</text>
+<line x1="1222.0" y1="406.3" x2="1568.0" y2="406.3" stroke="#cbd5e1" stroke-width="1"/>
+<text data-id="panel-legend-heading" x="1222.0" y="422.3" fill="#475569" font-size="11" font-weight="700" letter-spacing="0.4">LEGEND</text>
+<g data-id="legend-obstacle"><rect x="1222.0" y="427.3" width="14" height="10" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/><text x="1242.0" y="436.3" fill="#0f172a" font-size="11">Obstacle / existing</text></g>
+<g data-id="legend-viewpoint"><rect x="1395.0" y="427.3" width="14" height="10" fill="#7c3aed" stroke="#4c1d95" stroke-width="1.5"/><text x="1415.0" y="436.3" fill="#0f172a" font-size="11">Photo viewpoint</text></g>
+<line x1="1222.0" y1="460.3" x2="1568.0" y2="460.3" stroke="#cbd5e1" stroke-width="1"/>
+<text data-id="panel-anchors-heading" x="1222.0" y="476.3" fill="#475569" font-size="11" font-weight="700" letter-spacing="0.4">SCALE ANCHORS</text>
+<text data-id="anchor-1" x="1222.0" y="490.3" fill="#334155" font-size="11">• Corrugated fiber-cement sheet profile (~0.92</text>
+<text data-id="anchor-1" x="1222.0" y="503.8" fill="#334155" font-size="11">m)</text>
+<g data-id="title-block"><rect x="1222.0" y="876.0" width="346.0" height="98.0" fill="#ffffff" stroke="#111827" stroke-width="1.3"/><line x1="1222.0" y1="898.0" x2="1568.0" y2="898.0" stroke="#cbd5e1" stroke-width="1"/><line x1="1222.0" y1="922.0" x2="1568.0" y2="922.0" stroke="#cbd5e1" stroke-width="1"/><line x1="1222.0" y1="946.0" x2="1568.0" y2="946.0" stroke="#cbd5e1" stroke-width="1"/><line x1="1407.0" y1="922.0" x2="1407.0" y2="974.0" stroke="#cbd5e1" stroke-width="1"/><text x="1230.0" y="891.0" fill="#0f172a" font-size="11.5" font-weight="800">Reonic Solar PV Site Plan</text><text x="1230.0" y="914.0" fill="#1e293b" font-size="11" font-weight="600">Corrugated Fiber-Cement Roof (Asbestos Ban)</text><text x="1230.0" y="938.0" fill="#334155" font-size="11">Print scale: 1:50 at A4</text><text x="1415.0" y="938.0" fill="#334155" font-size="11">Date: 2026-11-28</text><text x="1230.0" y="962.0" fill="#334155" font-size="11">Dimensions ±20 %</text><text x="1415.0" y="962.0" fill="#334155" font-size="11">Rev 1.0</text></g>
+</svg>

@@ -1,0 +1,325 @@
+{
+  "locale": "en",
+  "scene": {
+    "site_id": "asbestos_roof_blocked",
+    "image_filename": "Gemini_Generated_Image_j2dsl7j2dsl7j2ds.jpeg",
+    "title": "Corrugated Fiber-Cement Roof (Asbestos Ban)",
+    "scene_category": "roof",
+    "target_unit_role": "roof_pv",
+    "summary": "Low-pitched weathered grey corrugated fiber-cement sheet annex roof (classic German Welleternit / suspected asbestos-cement) with heavy moss growth and rusted vent penetration. Drilling or mounting solar PV hooks on asbestos-cement roofs is strictly prohibited under German TRGS 519.",
+    "area_width_m": 7.5,
+    "area_depth_m": 4.6,
+    "ceiling_height_m": null,
+    "roof_pitch_deg": 12.0,
+    "roof_azimuth_deg": 180.0,
+    "roof_material": "fiber_cement_asbestos",
+    "shading_pct": 10.0,
+    "measurement_confidence": "medium",
+    "measurement_uncertainty_pct": 20,
+    "ground_slope_deg": 0.0,
+    "neighbor_boundary_distance_m": null,
+    "camera_pose_2d": {
+      "x_m": 1.2,
+      "y_m": 4.4,
+      "look_at_x_m": 4.2,
+      "look_at_y_m": 1.8
+    },
+    "scale_anchors": [
+      {
+        "object_name": "Corrugated fiber-cement sheet profile",
+        "estimated_size_m": 0.92,
+        "rationale": "Standard ~92 cm Profile-5 Welleternit sheet width anchors annex roof span (~7.5 m)."
+      }
+    ],
+    "walls": [
+      {
+        "label": "Annex Roof Ridge",
+        "x1_m": 0.0,
+        "y1_m": 0.0,
+        "x2_m": 7.5,
+        "y2_m": 0.0,
+        "wall_type": "roof_ridge"
+      },
+      {
+        "label": "Annex Roof Eave",
+        "x1_m": 0.0,
+        "y1_m": 4.6,
+        "x2_m": 7.5,
+        "y2_m": 4.6,
+        "wall_type": "roof_eave"
+      }
+    ],
+    "openings": [],
+    "obstacles": [
+      {
+        "label": "Rusted Roof Vent Pipe",
+        "obstacle_type": "vent_pipe",
+        "x_m": 4.8,
+        "y_m": 1.6,
+        "width_m": 0.35,
+        "depth_m": 0.35,
+        "removable": false,
+        "prep_note": ""
+      }
+    ],
+    "candidate_zones": [],
+    "hard_blockers": [
+      "Suspected asbestos-containing corrugated fiber-cement roof (Welleternit) — PV installation legally prohibited by German TRGS 519 until certified roof replacement",
+      "Brittle weathered sheets cannot safely carry roof-hook uplift or maintenance foot traffic"
+    ],
+    "photo_boxes": [
+      {
+        "label": "BLOCKER: Suspected Asbestos (TRGS 519)",
+        "kind": "blocker",
+        "x": 0.06,
+        "y": 0.22,
+        "w": 0.88,
+        "h": 0.68
+      }
+    ]
+  },
+  "scene_spec": {
+    "schema_version": "1.0",
+    "locale": "en",
+    "project": "Reonic Solar PV Site Plan",
+    "date_iso": "2026-11-28",
+    "revision": "Rev 1.0",
+    "canvas_px": {
+      "width": 1600,
+      "height": 1000,
+      "plan_x0": 40,
+      "plan_x1": 1180,
+      "plan_y0": 40,
+      "plan_y1": 960,
+      "panel_x0": 1210,
+      "panel_x1": 1580
+    },
+    "px_per_m": 102.0,
+    "origin_px": {
+      "x": 245.5,
+      "y": 277.4
+    },
+    "print_scale_label": "1:50",
+    "room": {
+      "site_id": "asbestos_roof_blocked",
+      "title": "Corrugated Fiber-Cement Roof (Asbestos Ban)",
+      "unit_role": "roof_pv",
+      "width_m": 7.5,
+      "depth_m": 4.6,
+      "ceiling_m": null,
+      "uncertainty_pct": 20,
+      "ground_slope_deg": 0.0,
+      "neighbor_boundary_distance_m": null
+    },
+    "verdict": "DOES_NOT_FIT",
+    "verdict_checks": [
+      {
+        "id": "chk-terrain",
+        "rule_key": "check_site_terrain",
+        "available_m": 0.0,
+        "required_m": 1.5,
+        "margin_m": -1.5,
+        "uncertainty_m": 0.38,
+        "status": "FAIL",
+        "detail": "Suspected asbestos-containing corrugated fiber-cement roof (Welleternit) — PV installation legally prohibited by German TRGS 519 until certified roof replacement"
+      }
+    ],
+    "prep_steps": [],
+    "tape_measurements": [
+      "Verify tile profile, rafter spacing and roof ballast load reserve"
+    ],
+    "hard_blockers": [
+      "Suspected asbestos-containing corrugated fiber-cement roof (Welleternit) — PV installation legally prohibited by German TRGS 519 until certified roof replacement",
+      "Brittle weathered sheets cannot safely carry roof-hook uplift or maintenance foot traffic"
+    ],
+    "elements": [
+      {
+        "id": "wall-1",
+        "tag": null,
+        "type": "wall",
+        "shape": "line",
+        "x_m": 0.0,
+        "y_m": 0.0,
+        "x2_m": 7.5,
+        "y2_m": 0.0,
+        "w_m": null,
+        "d_m": null,
+        "diameter_m": null,
+        "h_m": null,
+        "elevation_base_m": 0.0,
+        "mount": "none",
+        "wall": null,
+        "source": "estimated",
+        "uncertainty_m": 0.2,
+        "label": "Annex Roof Ridge",
+        "label_key": null,
+        "real_color": null,
+        "unit_scope": "site",
+        "facing_deg": null,
+        "removable": false,
+        "meta": {
+          "wall_type": "roof_ridge"
+        }
+      },
+      {
+        "id": "wall-2",
+        "tag": null,
+        "type": "wall",
+        "shape": "line",
+        "x_m": 0.0,
+        "y_m": 4.6,
+        "x2_m": 7.5,
+        "y2_m": 4.6,
+        "w_m": null,
+        "d_m": null,
+        "diameter_m": null,
+        "h_m": null,
+        "elevation_base_m": 0.0,
+        "mount": "none",
+        "wall": null,
+        "source": "estimated",
+        "uncertainty_m": 0.2,
+        "label": "Annex Roof Eave",
+        "label_key": null,
+        "real_color": null,
+        "unit_scope": "site",
+        "facing_deg": null,
+        "removable": false,
+        "meta": {
+          "wall_type": "roof_eave"
+        }
+      },
+      {
+        "id": "obstacle-1",
+        "tag": null,
+        "type": "obstacle",
+        "shape": "rect",
+        "x_m": 4.8,
+        "y_m": 1.6,
+        "x2_m": null,
+        "y2_m": null,
+        "w_m": 0.35,
+        "d_m": 0.35,
+        "diameter_m": null,
+        "h_m": null,
+        "elevation_base_m": 0.0,
+        "mount": "floor",
+        "wall": null,
+        "source": "estimated",
+        "uncertainty_m": 0.2,
+        "label": "Roof vent",
+        "label_key": "lbl_vent_pipe",
+        "real_color": null,
+        "unit_scope": "site",
+        "facing_deg": null,
+        "removable": false,
+        "meta": {
+          "obstacle_type": "vent_pipe"
+        }
+      },
+      {
+        "id": "viewpoint-1",
+        "tag": null,
+        "type": "viewpoint",
+        "shape": "point",
+        "x_m": 1.2,
+        "y_m": 4.4,
+        "x2_m": null,
+        "y2_m": null,
+        "w_m": null,
+        "d_m": null,
+        "diameter_m": null,
+        "h_m": null,
+        "elevation_base_m": 0.0,
+        "mount": "none",
+        "wall": null,
+        "source": "estimated",
+        "uncertainty_m": 0.2,
+        "label": "Viewpoint",
+        "label_key": "lbl_viewpoint",
+        "real_color": null,
+        "unit_scope": "site",
+        "facing_deg": null,
+        "removable": false,
+        "meta": {
+          "look_at_x_m": 4.2,
+          "look_at_y_m": 1.8
+        }
+      }
+    ],
+    "schedule_rows": [],
+    "device_spec_rows": [],
+    "scale_anchors": [
+      {
+        "id": "anchor-1",
+        "name": "Corrugated fiber-cement sheet profile",
+        "size_m": 0.92,
+        "rationale": "Standard ~92 cm Profile-5 Welleternit sheet width anchors annex roof span (~7.5 m)."
+      }
+    ],
+    "device_summary": null
+  },
+  "model_scene_specs": {},
+  "validation_issues": [],
+  "model_validation_issues": {},
+  "ocr_reports": {},
+  "transcript": null,
+  "feasibility": {
+    "site_id": "asbestos_roof_blocked",
+    "verdict": "not_possible",
+    "verdict_label": "Not Possible",
+    "selection_mode": "blocked",
+    "selection_reason": "Hard roof safety or shading blockers prevent compliant solar PV installation.",
+    "verdict_headline": "Suspected asbestos-containing corrugated fiber-cement roof (Welleternit) — PV installation legally prohibited by German TRGS 519 until certified roof replacement",
+    "checks": [
+      {
+        "rule": "Roof Material & Asbestos Check (TRGS 519)",
+        "status": "fail",
+        "detail": "Suspected fiber-cement / asbestos roof covering (Welleternit) — PV mounting prohibited by German TRGS 519 without full roof remediation."
+      },
+      {
+        "rule": "Usable Roof Plane",
+        "status": "fail",
+        "detail": "No structurally safe, unshaded roof mounting zone detected."
+      },
+      {
+        "rule": "Site Constraint",
+        "status": "fail",
+        "detail": "Suspected asbestos-containing corrugated fiber-cement roof (Welleternit) — PV installation legally prohibited by German TRGS 519 until certified roof replacement"
+      },
+      {
+        "rule": "Site Constraint",
+        "status": "fail",
+        "detail": "Brittle weathered sheets cannot safely carry roof-hook uplift or maintenance foot traffic"
+      }
+    ],
+    "copilot_flags": [
+      {
+        "flag_type": "missing",
+        "severity": "high",
+        "title": "No consultation transcript / sizing specs linked",
+        "detail": "Without a meeting transcript or heat-load calculation (kW, brand preference, radiator flow temp, or carry-in door width), the copilot will NOT guess a single final model — instead listing all physically compatible options for user selection.",
+        "evidence": [
+          "Photo only: Gemini_Generated_Image_j2dsl7j2dsl7j2ds.jpeg"
+        ]
+      }
+    ],
+    "recommended_models": [],
+    "primary_recommendation": null
+  },
+  "assets": {
+    "original_image": "originals/asbestos_roof_blocked.jpeg",
+    "blueprint_svg": "blueprints/asbestos_roof_blocked.svg",
+    "model_blueprints": {},
+    "technical_drawing": "drawings/asbestos_roof_blocked_technical_raster.png",
+    "model_drawings": {},
+    "overlay_image": "renders/asbestos_roof_blocked_overlay.jpg",
+    "model_overlays": {},
+    "placed_render": null,
+    "model_renders": {}
+  },
+  "nano_banana_prompt": null,
+  "technical_drawing_prompt": "The attached image is the MASTER DRAWING. Produce a polished technical-drawing rendition of it.\nThis is a re-style, not a redesign. Someone will overlay your output on the master to check it.\n\nKEEP EXACTLY (do not move, resize, add or remove):\n- Canvas size and aspect ratio, margins, the position of the plan area and the side panel.\n- Every wall, rectangle, circle, dimension line, grid line, tick and the scale bar, at the same pixel position and size.\n- Every text string, copied character for character: numbers, units, decimal separators, tags (①②③), “~” signs.\n  Do not translate, round, rephrase or add any text.\n- The legend entries and their colours/line styles, and which element uses which style.\n- The verdict, the schedule rows and the elevation view as given.\n\nYOU MAY CHANGE ONLY:\n- Line quality: crisp CAD line weights (walls heavy, objects medium, dimensions/grid thin).\n- Hatching and fill rendering, subtle paper texture, clean technical typography.\n- Small symbol detail INSIDE an object's outline (e.g. connection stubs on the hydrobox,\n  a tank dome), without crossing its outline.\n\nFORBIDDEN:\n- New objects, pipes, arrows, people, furniture, labels or numbers not in the master.\n- Perspective, 3D, shadows that change outlines, cropping, rotating or zooming.\n- Moving labels “for better layout”.\n\nIf something in the master looks wrong, reproduce it anyway. Correctness is checked upstream.\nStyle: light print — white paper, black/grey linework, colour only where the master uses it.",
+  "model_prompts": {},
+  "model_technical_drawing_prompts": {}
+}

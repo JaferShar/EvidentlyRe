@@ -1,0 +1,499 @@
+{
+  "schema_version": "1.0",
+  "locale": "en",
+  "project": "Reonic Solar PV Site Plan",
+  "date_iso": "2026-11-28",
+  "revision": "Rev 1.0",
+  "canvas_px": {
+    "width": 1600,
+    "height": 1000,
+    "plan_x0": 40,
+    "plan_x1": 1180,
+    "plan_y0": 40,
+    "plan_y1": 960,
+    "panel_x0": 1210,
+    "panel_x1": 1580
+  },
+  "px_per_m": 95.0,
+  "origin_px": {
+    "x": 172.0,
+    "y": 208.0
+  },
+  "print_scale_label": "1:75",
+  "room": {
+    "site_id": "flat_roof_pv_ballast",
+    "title": "Gravel-Ballasted Flat Roof (Kiesflachdach PV)",
+    "unit_role": "roof_pv",
+    "width_m": 9.6,
+    "depth_m": 6.4,
+    "ceiling_m": null,
+    "uncertainty_pct": 18,
+    "ground_slope_deg": 0.0,
+    "neighbor_boundary_distance_m": null
+  },
+  "verdict": "FITS_WITH_PREP",
+  "verdict_checks": [
+    {
+      "id": "chk-pv-array",
+      "rule_key": "check_pv_array",
+      "available_m": 15.94,
+      "required_m": 14.4,
+      "margin_m": null,
+      "uncertainty_m": 0.0,
+      "status": "OK",
+      "detail": "8× (3.64 kWp)"
+    },
+    {
+      "id": "chk-pv-setbacks",
+      "rule_key": "check_pv_setbacks",
+      "available_m": 0.3,
+      "required_m": 0.3,
+      "margin_m": 0.0,
+      "uncertainty_m": 0.18,
+      "status": "VERIFY",
+      "detail": "0.30 m edge / 0.40 m obs"
+    },
+    {
+      "id": "chk-pv-load",
+      "rule_key": "check_pv_load",
+      "available_m": null,
+      "required_m": null,
+      "margin_m": null,
+      "uncertainty_m": 0.0,
+      "status": "VERIFY",
+      "detail": "15.3 kg/m² (5400 Pa)"
+    }
+  ],
+  "prep_steps": [
+    "Verify roof structural ballast reserve (kg/m²) and lay EPDM membrane protection mats",
+    "Keep >=0.5 m clear access perimeter around roof hatch and parapet drains"
+  ],
+  "tape_measurements": [
+    "Measure ridge-to-eave rafter length, gable width and roof pitch",
+    "Measure exact skylight, chimney and vent offsets from ridge/gable",
+    "Verify tile profile, rafter spacing and roof ballast load reserve"
+  ],
+  "hard_blockers": [],
+  "elements": [
+    {
+      "id": "wall-1",
+      "tag": null,
+      "type": "wall",
+      "shape": "line",
+      "x_m": 0.0,
+      "y_m": 0.0,
+      "x2_m": 9.6,
+      "y2_m": 0.0,
+      "w_m": null,
+      "d_m": null,
+      "diameter_m": null,
+      "h_m": null,
+      "elevation_base_m": 0.0,
+      "mount": "none",
+      "wall": null,
+      "source": "estimated",
+      "uncertainty_m": 0.18,
+      "label": "Rear Parapet",
+      "label_key": null,
+      "real_color": null,
+      "unit_scope": "site",
+      "facing_deg": null,
+      "removable": false,
+      "meta": {
+        "wall_type": "roof_parapet"
+      }
+    },
+    {
+      "id": "wall-2",
+      "tag": null,
+      "type": "wall",
+      "shape": "line",
+      "x_m": 0.0,
+      "y_m": 6.4,
+      "x2_m": 9.6,
+      "y2_m": 6.4,
+      "w_m": null,
+      "d_m": null,
+      "diameter_m": null,
+      "h_m": null,
+      "elevation_base_m": 0.0,
+      "mount": "none",
+      "wall": null,
+      "source": "estimated",
+      "uncertainty_m": 0.18,
+      "label": "Front Parapet",
+      "label_key": null,
+      "real_color": null,
+      "unit_scope": "site",
+      "facing_deg": null,
+      "removable": false,
+      "meta": {
+        "wall_type": "roof_parapet"
+      }
+    },
+    {
+      "id": "wall-3",
+      "tag": null,
+      "type": "wall",
+      "shape": "line",
+      "x_m": 0.0,
+      "y_m": 0.0,
+      "x2_m": 0.0,
+      "y2_m": 6.4,
+      "w_m": null,
+      "d_m": null,
+      "diameter_m": null,
+      "h_m": null,
+      "elevation_base_m": 0.0,
+      "mount": "none",
+      "wall": null,
+      "source": "estimated",
+      "uncertainty_m": 0.18,
+      "label": "Left Parapet",
+      "label_key": null,
+      "real_color": null,
+      "unit_scope": "site",
+      "facing_deg": null,
+      "removable": false,
+      "meta": {
+        "wall_type": "roof_parapet"
+      }
+    },
+    {
+      "id": "wall-4",
+      "tag": null,
+      "type": "wall",
+      "shape": "line",
+      "x_m": 9.6,
+      "y_m": 0.0,
+      "x2_m": 9.6,
+      "y2_m": 6.4,
+      "w_m": null,
+      "d_m": null,
+      "diameter_m": null,
+      "h_m": null,
+      "elevation_base_m": 0.0,
+      "mount": "none",
+      "wall": null,
+      "source": "estimated",
+      "uncertainty_m": 0.18,
+      "label": "Right Parapet",
+      "label_key": null,
+      "real_color": null,
+      "unit_scope": "site",
+      "facing_deg": null,
+      "removable": false,
+      "meta": {
+        "wall_type": "roof_parapet"
+      }
+    },
+    {
+      "id": "pad-1",
+      "tag": null,
+      "type": "pad",
+      "shape": "rect",
+      "x_m": 0.3,
+      "y_m": 0.3,
+      "x2_m": null,
+      "y2_m": null,
+      "w_m": 9.0,
+      "d_m": 5.8,
+      "diameter_m": null,
+      "h_m": null,
+      "elevation_base_m": 0.0,
+      "mount": "roof",
+      "wall": null,
+      "source": "estimated",
+      "uncertainty_m": 1.62,
+      "label": "Ballast roof zone",
+      "label_key": "lbl_flat_roof_zone",
+      "real_color": null,
+      "unit_scope": "site",
+      "facing_deg": null,
+      "removable": false,
+      "meta": {
+        "surface_type": "flat_roof_gravel",
+        "raw_label": "Gravel Flat-Roof Ballast Basin"
+      }
+    },
+    {
+      "id": "device-pv-array",
+      "tag": "①",
+      "type": "device",
+      "shape": "rect",
+      "x_m": 1.256,
+      "y_m": 1.149,
+      "x2_m": null,
+      "y2_m": null,
+      "w_m": 7.088,
+      "d_m": 4.102,
+      "diameter_m": null,
+      "h_m": 0.14,
+      "elevation_base_m": 0.0,
+      "mount": "roof",
+      "wall": null,
+      "source": "manufacturer",
+      "uncertainty_m": 0.0,
+      "label": "8× AIKO Solar PV array",
+      "label_key": "lbl_pv_array",
+      "real_color": null,
+      "unit_scope": "roof_pv",
+      "facing_deg": 90,
+      "removable": false,
+      "meta": {
+        "is_pv_array": true,
+        "modules": [
+          {
+            "x": 1.256,
+            "y": 1.149,
+            "w": 1.757,
+            "h": 1.134
+          },
+          {
+            "x": 3.033,
+            "y": 1.149,
+            "w": 1.757,
+            "h": 1.134
+          },
+          {
+            "x": 4.81,
+            "y": 1.149,
+            "w": 1.757,
+            "h": 1.134
+          },
+          {
+            "x": 1.256,
+            "y": 2.633,
+            "w": 1.757,
+            "h": 1.134
+          },
+          {
+            "x": 1.256,
+            "y": 4.117,
+            "w": 1.757,
+            "h": 1.134
+          },
+          {
+            "x": 3.033,
+            "y": 4.117,
+            "w": 1.757,
+            "h": 1.134
+          },
+          {
+            "x": 4.81,
+            "y": 4.117,
+            "w": 1.757,
+            "h": 1.134
+          },
+          {
+            "x": 6.587,
+            "y": 4.117,
+            "w": 1.757,
+            "h": 1.134
+          }
+        ],
+        "module_count": 8,
+        "orientation": "landscape",
+        "module_length_mm": 1757,
+        "module_width_mm": 1134,
+        "module_depth_mm": 30,
+        "array_kwp": 3.64
+      }
+    },
+    {
+      "id": "service-zone-1",
+      "tag": null,
+      "type": "service_zone",
+      "shape": "rect",
+      "x_m": 0.6,
+      "y_m": 0.6,
+      "x2_m": null,
+      "y2_m": null,
+      "w_m": 8.4,
+      "d_m": 5.2,
+      "diameter_m": null,
+      "h_m": null,
+      "elevation_base_m": 0.0,
+      "mount": "roof",
+      "wall": null,
+      "source": "manufacturer",
+      "uncertainty_m": 0.0,
+      "label": "Setback perimeter",
+      "label_key": "lbl_setback_zone",
+      "real_color": null,
+      "unit_scope": "roof_pv",
+      "facing_deg": 90,
+      "removable": false,
+      "meta": {
+        "is_setback_envelope": true,
+        "edge_setback_m": 0.3
+      }
+    },
+    {
+      "id": "obstacle-1",
+      "tag": null,
+      "type": "obstacle",
+      "shape": "rect",
+      "x_m": 4.5,
+      "y_m": 2.7,
+      "x2_m": null,
+      "y2_m": null,
+      "w_m": 0.35,
+      "d_m": 0.35,
+      "diameter_m": null,
+      "h_m": null,
+      "elevation_base_m": 0.0,
+      "mount": "floor",
+      "wall": null,
+      "source": "estimated",
+      "uncertainty_m": 0.18,
+      "label": "Roof vent",
+      "label_key": "lbl_vent_pipe",
+      "real_color": null,
+      "unit_scope": "site",
+      "facing_deg": null,
+      "removable": false,
+      "meta": {
+        "obstacle_type": "vent_pipe"
+      }
+    },
+    {
+      "id": "obstacle-2",
+      "tag": null,
+      "type": "obstacle",
+      "shape": "rect",
+      "x_m": 7.4,
+      "y_m": 2.3,
+      "x2_m": null,
+      "y2_m": null,
+      "w_m": 0.95,
+      "d_m": 0.95,
+      "diameter_m": null,
+      "h_m": null,
+      "elevation_base_m": 0.0,
+      "mount": "floor",
+      "wall": null,
+      "source": "estimated",
+      "uncertainty_m": 0.18,
+      "label": "Roof hatch",
+      "label_key": "lbl_roof_hatch",
+      "real_color": null,
+      "unit_scope": "site",
+      "facing_deg": null,
+      "removable": false,
+      "meta": {
+        "obstacle_type": "roof_hatch"
+      }
+    },
+    {
+      "id": "viewpoint-1",
+      "tag": null,
+      "type": "viewpoint",
+      "shape": "point",
+      "x_m": 1.6,
+      "y_m": 6.1,
+      "x2_m": null,
+      "y2_m": null,
+      "w_m": null,
+      "d_m": null,
+      "diameter_m": null,
+      "h_m": null,
+      "elevation_base_m": 0.0,
+      "mount": "none",
+      "wall": null,
+      "source": "estimated",
+      "uncertainty_m": 0.18,
+      "label": "Viewpoint",
+      "label_key": "lbl_viewpoint",
+      "real_color": null,
+      "unit_scope": "site",
+      "facing_deg": null,
+      "removable": false,
+      "meta": {
+        "look_at_x_m": 5.0,
+        "look_at_y_m": 2.4
+      }
+    }
+  ],
+  "schedule_rows": [
+    {
+      "id": "device-pv-array",
+      "tag": "①",
+      "name": "8× AIKO Solar",
+      "dims_mm_text": "1757×1134×30",
+      "mount": "roof",
+      "source": "manufacturer",
+      "unit_scope": "roof_pv"
+    }
+  ],
+  "device_spec_rows": [
+    {
+      "id": "spec-pv-output",
+      "metric_key": "row_pv_output",
+      "unit_scope": "roof_pv",
+      "value_text": "3.64 kWp (8× 455 Wp)",
+      "source": "manufacturer"
+    },
+    {
+      "id": "spec-weight",
+      "metric_key": "row_weight",
+      "unit_scope": "roof_pv",
+      "value_text": "172 kg (21.5 kg/mod)",
+      "source": "manufacturer"
+    },
+    {
+      "id": "spec-pv-load",
+      "metric_key": "row_pv_load",
+      "unit_scope": "roof_pv",
+      "value_text": "15.3 kg/m² · 5400 Pa",
+      "source": "manufacturer"
+    }
+  ],
+  "scale_anchors": [
+    {
+      "id": "anchor-1",
+      "name": "Square metal roof access hatch",
+      "size_m": 0.9,
+      "rationale": "Standard ~90 × 90 cm flat-roof maintenance hatch anchors depth and width."
+    },
+    {
+      "id": "anchor-2",
+      "name": "Parapet wall coping (Attika)",
+      "size_m": 0.35,
+      "rationale": "Standard ~30–40 cm coping width frames the 9.6 × 6.4 m gravel roof basin."
+    }
+  ],
+  "device_summary": {
+    "model_id": "aiko-neostar-2s-455",
+    "manufacturer": "AIKO Solar",
+    "model": "Neostar 2S A455-MAH54Mb",
+    "unit_role": "roof_pv",
+    "footprint_shape": "pv_array",
+    "dimensions_mm": {
+      "width": 1134,
+      "depth": 1757,
+      "height": 30
+    },
+    "module_dimensions_mm": {
+      "length": 1757,
+      "width": 1134,
+      "depth": 30
+    },
+    "clearances_mm": {
+      "ridge_setback": 300,
+      "eave_setback": 300,
+      "gable_edge_setback": 300,
+      "obstacle_setback": 400,
+      "module_gap": 20,
+      "rail_standoff": 110,
+      "fire_wall_setback_lbo": 500
+    },
+    "rated_power_kw": 3.64,
+    "module_count": 8,
+    "orientation": "landscape",
+    "refrigerant": "N-Type ABC (All Back Contact)",
+    "weight_kg": 172.0,
+    "sound_power_dba": 0.0,
+    "facing_deg": 90
+  }
+}

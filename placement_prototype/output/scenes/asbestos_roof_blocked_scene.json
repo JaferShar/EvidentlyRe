@@ -1,0 +1,181 @@
+{
+  "schema_version": "1.0",
+  "locale": "en",
+  "project": "Reonic Solar PV Site Plan",
+  "date_iso": "2026-11-28",
+  "revision": "Rev 1.0",
+  "canvas_px": {
+    "width": 1600,
+    "height": 1000,
+    "plan_x0": 40,
+    "plan_x1": 1180,
+    "plan_y0": 40,
+    "plan_y1": 960,
+    "panel_x0": 1210,
+    "panel_x1": 1580
+  },
+  "px_per_m": 102.0,
+  "origin_px": {
+    "x": 245.5,
+    "y": 277.4
+  },
+  "print_scale_label": "1:50",
+  "room": {
+    "site_id": "asbestos_roof_blocked",
+    "title": "Corrugated Fiber-Cement Roof (Asbestos Ban)",
+    "unit_role": "roof_pv",
+    "width_m": 7.5,
+    "depth_m": 4.6,
+    "ceiling_m": null,
+    "uncertainty_pct": 20,
+    "ground_slope_deg": 0.0,
+    "neighbor_boundary_distance_m": null
+  },
+  "verdict": "DOES_NOT_FIT",
+  "verdict_checks": [
+    {
+      "id": "chk-terrain",
+      "rule_key": "check_site_terrain",
+      "available_m": 0.0,
+      "required_m": 1.5,
+      "margin_m": -1.5,
+      "uncertainty_m": 0.38,
+      "status": "FAIL",
+      "detail": "Suspected asbestos-containing corrugated fiber-cement roof (Welleternit) — PV installation legally prohibited by German TRGS 519 until certified roof replacement"
+    }
+  ],
+  "prep_steps": [],
+  "tape_measurements": [
+    "Verify tile profile, rafter spacing and roof ballast load reserve"
+  ],
+  "hard_blockers": [
+    "Suspected asbestos-containing corrugated fiber-cement roof (Welleternit) — PV installation legally prohibited by German TRGS 519 until certified roof replacement",
+    "Brittle weathered sheets cannot safely carry roof-hook uplift or maintenance foot traffic"
+  ],
+  "elements": [
+    {
+      "id": "wall-1",
+      "tag": null,
+      "type": "wall",
+      "shape": "line",
+      "x_m": 0.0,
+      "y_m": 0.0,
+      "x2_m": 7.5,
+      "y2_m": 0.0,
+      "w_m": null,
+      "d_m": null,
+      "diameter_m": null,
+      "h_m": null,
+      "elevation_base_m": 0.0,
+      "mount": "none",
+      "wall": null,
+      "source": "estimated",
+      "uncertainty_m": 0.2,
+      "label": "Annex Roof Ridge",
+      "label_key": null,
+      "real_color": null,
+      "unit_scope": "site",
+      "facing_deg": null,
+      "removable": false,
+      "meta": {
+        "wall_type": "roof_ridge"
+      }
+    },
+    {
+      "id": "wall-2",
+      "tag": null,
+      "type": "wall",
+      "shape": "line",
+      "x_m": 0.0,
+      "y_m": 4.6,
+      "x2_m": 7.5,
+      "y2_m": 4.6,
+      "w_m": null,
+      "d_m": null,
+      "diameter_m": null,
+      "h_m": null,
+      "elevation_base_m": 0.0,
+      "mount": "none",
+      "wall": null,
+      "source": "estimated",
+      "uncertainty_m": 0.2,
+      "label": "Annex Roof Eave",
+      "label_key": null,
+      "real_color": null,
+      "unit_scope": "site",
+      "facing_deg": null,
+      "removable": false,
+      "meta": {
+        "wall_type": "roof_eave"
+      }
+    },
+    {
+      "id": "obstacle-1",
+      "tag": null,
+      "type": "obstacle",
+      "shape": "rect",
+      "x_m": 4.8,
+      "y_m": 1.6,
+      "x2_m": null,
+      "y2_m": null,
+      "w_m": 0.35,
+      "d_m": 0.35,
+      "diameter_m": null,
+      "h_m": null,
+      "elevation_base_m": 0.0,
+      "mount": "floor",
+      "wall": null,
+      "source": "estimated",
+      "uncertainty_m": 0.2,
+      "label": "Roof vent",
+      "label_key": "lbl_vent_pipe",
+      "real_color": null,
+      "unit_scope": "site",
+      "facing_deg": null,
+      "removable": false,
+      "meta": {
+        "obstacle_type": "vent_pipe"
+      }
+    },
+    {
+      "id": "viewpoint-1",
+      "tag": null,
+      "type": "viewpoint",
+      "shape": "point",
+      "x_m": 1.2,
+      "y_m": 4.4,
+      "x2_m": null,
+      "y2_m": null,
+      "w_m": null,
+      "d_m": null,
+      "diameter_m": null,
+      "h_m": null,
+      "elevation_base_m": 0.0,
+      "mount": "none",
+      "wall": null,
+      "source": "estimated",
+      "uncertainty_m": 0.2,
+      "label": "Viewpoint",
+      "label_key": "lbl_viewpoint",
+      "real_color": null,
+      "unit_scope": "site",
+      "facing_deg": null,
+      "removable": false,
+      "meta": {
+        "look_at_x_m": 4.2,
+        "look_at_y_m": 1.8
+      }
+    }
+  ],
+  "schedule_rows": [],
+  "device_spec_rows": [],
+  "scale_anchors": [
+    {
+      "id": "anchor-1",
+      "name": "Corrugated fiber-cement sheet profile",
+      "size_m": 0.92,
+      "rationale": "Standard ~92 cm Profile-5 Welleternit sheet width anchors annex roof span (~7.5 m)."
+    }
+  ],
+  "device_summary": null
+}

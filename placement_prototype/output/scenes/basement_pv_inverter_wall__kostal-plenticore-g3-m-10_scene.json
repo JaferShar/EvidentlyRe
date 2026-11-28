@@ -1,0 +1,410 @@
+{
+  "schema_version": "1.0",
+  "locale": "en",
+  "project": "Reonic Solar PV Site Plan",
+  "date_iso": "2026-11-28",
+  "revision": "Rev 1.0",
+  "canvas_px": {
+    "width": 1600,
+    "height": 1000,
+    "plan_x0": 40,
+    "plan_x1": 1180,
+    "plan_y0": 40,
+    "plan_y1": 960,
+    "panel_x0": 1210,
+    "panel_x1": 1580
+  },
+  "px_per_m": 80.0,
+  "origin_px": {
+    "x": 484.0,
+    "y": 400.0
+  },
+  "print_scale_label": "1:20",
+  "room": {
+    "site_id": "basement_pv_inverter_wall",
+    "title": "Utility Wall Beside Meter Cabinet — PV Inverter",
+    "unit_role": "pv_inverter",
+    "width_m": 3.6,
+    "depth_m": 2.8,
+    "ceiling_m": 2.3,
+    "uncertainty_pct": 12,
+    "ground_slope_deg": 0.0,
+    "neighbor_boundary_distance_m": null
+  },
+  "verdict": "FITS",
+  "verdict_checks": [
+    {
+      "id": "chk-service",
+      "rule_key": "check_service_clearance",
+      "available_m": 2.57,
+      "required_m": 0.8,
+      "margin_m": 1.77,
+      "uncertainty_m": 0.11,
+      "status": "OK",
+      "detail": "~2.57 m vs 0.80 m"
+    },
+    {
+      "id": "chk-wall",
+      "rule_key": "check_wall_distance",
+      "available_m": 0.0,
+      "required_m": 0.0,
+      "margin_m": 0.0,
+      "uncertainty_m": 0.02,
+      "status": "VERIFY",
+      "detail": "0.00 m (Wall)"
+    },
+    {
+      "id": "chk-headroom",
+      "rule_key": "check_headroom",
+      "available_m": 0.59,
+      "required_m": 0.3,
+      "margin_m": 0.29,
+      "uncertainty_m": 0.28,
+      "status": "OK",
+      "detail": "~0.59 m vs 0.30 m"
+    }
+  ],
+  "prep_steps": [],
+  "tape_measurements": [
+    "Verify load-bearing masonry wall, cooling clearances and DC cable route",
+    "Measure narrowest doorway width and lowest stair beam",
+    "Measure room width, depth and clear ceiling height"
+  ],
+  "hard_blockers": [],
+  "elements": [
+    {
+      "id": "wall-1",
+      "tag": null,
+      "type": "wall",
+      "shape": "line",
+      "x_m": 0.0,
+      "y_m": 0.0,
+      "x2_m": 3.6,
+      "y2_m": 0.0,
+      "w_m": null,
+      "d_m": null,
+      "diameter_m": null,
+      "h_m": null,
+      "elevation_base_m": 0.0,
+      "mount": "none",
+      "wall": null,
+      "source": "estimated",
+      "uncertainty_m": 0.12,
+      "label": "Plastered Utility Wall",
+      "label_key": null,
+      "real_color": null,
+      "unit_scope": "site",
+      "facing_deg": null,
+      "removable": false,
+      "meta": {
+        "wall_type": "interior"
+      }
+    },
+    {
+      "id": "wall-2",
+      "tag": null,
+      "type": "wall",
+      "shape": "line",
+      "x_m": 0.0,
+      "y_m": 0.0,
+      "x2_m": 0.0,
+      "y2_m": 2.8,
+      "w_m": null,
+      "d_m": null,
+      "diameter_m": null,
+      "h_m": null,
+      "elevation_base_m": 0.0,
+      "mount": "none",
+      "wall": null,
+      "source": "estimated",
+      "uncertainty_m": 0.12,
+      "label": "Left Utility Wall",
+      "label_key": null,
+      "real_color": null,
+      "unit_scope": "site",
+      "facing_deg": null,
+      "removable": false,
+      "meta": {
+        "wall_type": "interior"
+      }
+    },
+    {
+      "id": "wall-3",
+      "tag": null,
+      "type": "wall",
+      "shape": "line",
+      "x_m": 3.6,
+      "y_m": 0.0,
+      "x2_m": 3.6,
+      "y2_m": 2.8,
+      "w_m": null,
+      "d_m": null,
+      "diameter_m": null,
+      "h_m": null,
+      "elevation_base_m": 0.0,
+      "mount": "none",
+      "wall": null,
+      "source": "estimated",
+      "uncertainty_m": 0.12,
+      "label": "Right Utility Wall",
+      "label_key": null,
+      "real_color": null,
+      "unit_scope": "site",
+      "facing_deg": null,
+      "removable": false,
+      "meta": {
+        "wall_type": "interior"
+      }
+    },
+    {
+      "id": "pad-1",
+      "tag": null,
+      "type": "pad",
+      "shape": "rect",
+      "x_m": 1.4,
+      "y_m": 0.0,
+      "x2_m": null,
+      "y2_m": null,
+      "w_m": 1.35,
+      "d_m": 1.2,
+      "diameter_m": null,
+      "h_m": null,
+      "elevation_base_m": 0.0,
+      "mount": "floor",
+      "wall": null,
+      "source": "estimated",
+      "uncertainty_m": 0.16,
+      "label": "Wall mount zone",
+      "label_key": "lbl_wall_mount_zone",
+      "real_color": null,
+      "unit_scope": "site",
+      "facing_deg": null,
+      "removable": false,
+      "meta": {
+        "surface_type": "masonry_wall",
+        "raw_label": "Clear Masonry Wall Beside Meter Cabinet"
+      }
+    },
+    {
+      "id": "device-primary",
+      "tag": "①",
+      "type": "device",
+      "shape": "rect",
+      "x_m": 1.872,
+      "y_m": 0.0,
+      "x2_m": null,
+      "y2_m": null,
+      "w_m": 0.405,
+      "d_m": 0.233,
+      "diameter_m": null,
+      "h_m": 0.561,
+      "elevation_base_m": 1.15,
+      "mount": "wall",
+      "wall": "top",
+      "source": "manufacturer",
+      "uncertainty_m": 0.0,
+      "label": "KOSTAL Hybrid inverter",
+      "label_key": "lbl_pv_inverter",
+      "real_color": null,
+      "unit_scope": "pv_inverter",
+      "facing_deg": 90,
+      "removable": false,
+      "meta": {
+        "width_mm": 405,
+        "depth_mm": 233,
+        "height_mm": 561,
+        "rear_clearance_m": 0.0,
+        "front_clearance_m": 0.8,
+        "min_headroom_m": 0.3
+      }
+    },
+    {
+      "id": "service-zone-1",
+      "tag": null,
+      "type": "service_zone",
+      "shape": "rect",
+      "x_m": 1.872,
+      "y_m": 0.0,
+      "x2_m": null,
+      "y2_m": null,
+      "w_m": 0.405,
+      "d_m": 1.033,
+      "diameter_m": null,
+      "h_m": null,
+      "elevation_base_m": 0.0,
+      "mount": "floor",
+      "wall": null,
+      "source": "manufacturer",
+      "uncertainty_m": 0.0,
+      "label": "Service zone",
+      "label_key": "lbl_service_zone",
+      "real_color": null,
+      "unit_scope": "pv_inverter",
+      "facing_deg": 90,
+      "removable": false,
+      "meta": {
+        "front_clearance_m": 0.8,
+        "rear_clearance_m": 0.0
+      }
+    },
+    {
+      "id": "obstacle-1",
+      "tag": null,
+      "type": "obstacle",
+      "shape": "rect",
+      "x_m": 0.35,
+      "y_m": 0.0,
+      "x2_m": null,
+      "y2_m": null,
+      "w_m": 0.8,
+      "d_m": 0.24,
+      "diameter_m": null,
+      "h_m": null,
+      "elevation_base_m": 0.0,
+      "mount": "floor",
+      "wall": null,
+      "source": "estimated",
+      "uncertainty_m": 0.12,
+      "label": "Meter cabinet",
+      "label_key": "lbl_meter_cabinet",
+      "real_color": null,
+      "unit_scope": "site",
+      "facing_deg": null,
+      "removable": false,
+      "meta": {
+        "obstacle_type": "meter_cabinet"
+      }
+    },
+    {
+      "id": "opening-1",
+      "tag": null,
+      "type": "opening",
+      "shape": "point",
+      "x_m": 3.1,
+      "y_m": 0.0,
+      "x2_m": null,
+      "y2_m": null,
+      "w_m": 0.75,
+      "d_m": null,
+      "diameter_m": null,
+      "h_m": null,
+      "elevation_base_m": 0.0,
+      "mount": "wall",
+      "wall": "top",
+      "source": "estimated",
+      "uncertainty_m": 0.09,
+      "label": "Window",
+      "label_key": "lbl_window",
+      "real_color": null,
+      "unit_scope": "site",
+      "facing_deg": null,
+      "removable": false,
+      "meta": {
+        "opening_type": "window",
+        "triggers_r290_exclusion": false
+      }
+    },
+    {
+      "id": "viewpoint-1",
+      "tag": null,
+      "type": "viewpoint",
+      "shape": "point",
+      "x_m": 1.8,
+      "y_m": 2.6,
+      "x2_m": null,
+      "y2_m": null,
+      "w_m": null,
+      "d_m": null,
+      "diameter_m": null,
+      "h_m": null,
+      "elevation_base_m": 0.0,
+      "mount": "none",
+      "wall": null,
+      "source": "estimated",
+      "uncertainty_m": 0.12,
+      "label": "Viewpoint",
+      "label_key": "lbl_viewpoint",
+      "real_color": null,
+      "unit_scope": "site",
+      "facing_deg": null,
+      "removable": false,
+      "meta": {
+        "look_at_x_m": 1.8,
+        "look_at_y_m": 0.2
+      }
+    }
+  ],
+  "schedule_rows": [
+    {
+      "id": "device-primary",
+      "tag": "①",
+      "name": "KOSTAL PLENTICORE G3 M 10",
+      "dims_mm_text": "405×233×561",
+      "mount": "wall",
+      "source": "manufacturer",
+      "unit_scope": "pv_inverter"
+    }
+  ],
+  "device_spec_rows": [
+    {
+      "id": "spec-ac-power",
+      "metric_key": "row_ac_power",
+      "unit_scope": "pv_inverter",
+      "value_text": "10.0 kW AC / 15.0 kWp",
+      "source": "manufacturer"
+    },
+    {
+      "id": "spec-weight",
+      "metric_key": "row_weight",
+      "unit_scope": "pv_inverter",
+      "value_text": "22 kg",
+      "source": "manufacturer"
+    },
+    {
+      "id": "spec-sound",
+      "metric_key": "row_sound",
+      "unit_scope": "pv_inverter",
+      "value_text": "39.0 dB(A)",
+      "source": "manufacturer"
+    }
+  ],
+  "scale_anchors": [
+    {
+      "id": "anchor-1",
+      "name": "Modern 2-bay German meter cabinet",
+      "size_m": 0.8,
+      "rationale": "Standard ~80 cm wide × 110 cm tall DIN meter cabinet anchors wall span and ceiling (~2.30 m)."
+    },
+    {
+      "id": "anchor-2",
+      "name": "Adjacent basement window",
+      "size_m": 0.75,
+      "rationale": "Standard ~75 cm utility window confirms right wall clearance."
+    }
+  ],
+  "device_summary": {
+    "model_id": "kostal-plenticore-g3-m-10",
+    "manufacturer": "KOSTAL",
+    "model": "PLENTICORE G3 M 10",
+    "unit_role": "pv_inverter",
+    "footprint_shape": "rectangle",
+    "dimensions_mm": {
+      "width": 405,
+      "depth": 233,
+      "height": 561
+    },
+    "clearances_mm": {
+      "front_service": 800,
+      "rear_wall": 0,
+      "left_side": 200,
+      "right_side": 200,
+      "top": 300,
+      "bottom": 300
+    },
+    "rated_power_kw": 10.0,
+    "refrigerant": "IP65 · 3 MPPT",
+    "weight_kg": 21.6,
+    "sound_power_dba": 39.0,
+    "facing_deg": 90
+  }
+}
