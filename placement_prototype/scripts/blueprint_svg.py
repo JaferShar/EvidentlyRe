@@ -157,6 +157,15 @@ def _circle_rect_overlap(cx: float, cy: float, r: float, rx0: float, ry0: float,
 
 
 def _solids_overlap(a: SceneElement, b: SceneElement) -> bool:
+    if a.meta.get("is_pv_array"):
+        bb = _element_world_bbox(b)
+        for m in a.meta.get("modules") or []:
+            mb = (m["x"], m["y"], m["x"] + m["w"], m["y"] + m["h"])
+            if _rect_overlap_area(mb, bb) > 0.0004:
+                return True
+        return False
+    if b.meta.get("is_pv_array"):
+        return _solids_overlap(b, a)
     if a.shape == "circle" and b.shape == "circle":
         ra = (a.diameter_m or 0.0) / 2.0
         rb = (b.diameter_m or 0.0) / 2.0
@@ -760,6 +769,13 @@ def render_blueprint_from_scene_spec(
                 f'<line data-id="{_esc(el.id)}" x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" '
                 f'stroke="#475569" stroke-width="4.5" stroke-dasharray="6 2"/>'
             )
+        elif wt in ("roof_ridge", "roof_eave", "roof_gable", "roof_parapet"):
+            sw = 5.5 if wt in ("roof_ridge", "roof_parapet") else 4.0
+            dash = ' stroke-dasharray="10 4"' if wt == "roof_ridge" else ""
+            parts.append(
+                f'<line data-id="{_esc(el.id)}" x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" '
+                f'stroke="#1e293b" stroke-width="{sw:.1f}"{dash} stroke-linecap="square"/>'
+            )
         else:
             sw = 8.0 if wt == "exterior_house" else 6.5
             parts.append(
@@ -830,6 +846,34 @@ def render_blueprint_from_scene_spec(
                 f'<text x="{cx:.1f}" y="{cy + 4:.1f}" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="800">{_esc(el.tag or "")}</text>'
                 f"</g>"
             )
+        elif el.meta.get("is_pv_array"):
+            x0, y0 = tx(el.x_m), ty(el.y_m)
+            w_px, d_px = (el.w_m or 0.0) * ppm, (el.d_m or 0.0) * ppm
+            rendered_sizes_px[el.id] = (w_px, d_px)
+            box = (x0, y0, x0 + w_px, y0 + d_px)
+            el_px_boxes[el.id] = box
+            placer.reserve_obstacle(*box, pad=4.0)
+            parts.append(f'<g data-id="{_esc(el.id)}">')
+            mods = el.meta.get("modules") or []
+            for m_idx, mod in enumerate(mods):
+                mx0, my0 = tx(mod["x"]), ty(mod["y"])
+                mw_px, mh_px = mod["w"] * ppm, mod["h"] * ppm
+                parts.append(
+                    f'<rect x="{mx0:.1f}" y="{my0:.1f}" width="{mw_px:.1f}" height="{mh_px:.1f}" '
+                    f'fill="{SEMANTIC_PALETTE["device"]["fill"]}" stroke="{SEMANTIC_PALETTE["device"]["stroke"]}" stroke-width="1.6"/>'
+                )
+                # Subtle PV solar cell grid lines inside each module
+                if mw_px >= 24.0 and mh_px >= 24.0:
+                    parts.append(
+                        f'<line x1="{mx0 + mw_px / 2.0:.1f}" y1="{my0 + 1.5:.1f}" x2="{mx0 + mw_px / 2.0:.1f}" y2="{my0 + mh_px - 1.5:.1f}" stroke="#dcfce7" stroke-opacity="0.45" stroke-width="0.8"/>'
+                        f'<line x1="{mx0 + 1.5:.1f}" y1="{my0 + mh_px / 3.0:.1f}" x2="{mx0 + mw_px - 1.5:.1f}" y2="{my0 + mh_px / 3.0:.1f}" stroke="#dcfce7" stroke-opacity="0.35" stroke-width="0.7"/>'
+                        f'<line x1="{mx0 + 1.5:.1f}" y1="{my0 + 2.0 * mh_px / 3.0:.1f}" x2="{mx0 + mw_px - 1.5:.1f}" y2="{my0 + 2.0 * mh_px / 3.0:.1f}" stroke="#dcfce7" stroke-opacity="0.35" stroke-width="0.7"/>'
+                    )
+                if m_idx == 0:
+                    parts.append(
+                        f'<text x="{mx0 + mw_px / 2.0:.1f}" y="{my0 + mh_px / 2.0 + 4:.1f}" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="800">{_esc(el.tag or "")}</text>'
+                    )
+            parts.append("</g>")
         else:
             x0, y0 = tx(el.x_m), ty(el.y_m)
             w_px, d_px = (el.w_m or 0.5) * ppm, (el.d_m or 0.5) * ppm
@@ -898,8 +942,8 @@ def render_blueprint_from_scene_spec(
                     parts.append(dim_r)
                     placer.reserve_obstacle(*box_r, pad=3.0)
 
-        # Service clearance arrow inside service_zone
-        if service_zones:
+        # Service clearance arrow inside service_zone (skip for perimeter roof setbacks)
+        if service_zones and not service_zones[0].meta.get("is_setback_envelope"):
             sz = service_zones[0]
             front_m = float(sz.meta.get("front_clearance_m", 0.8))
             szb = el_px_boxes[sz.id]
@@ -1235,13 +1279,29 @@ def render_blueprint_from_scene_spec(
         ) + (0.065 * max(0, len(devices) - 1))
         elev_x_cur = px + 26.0
         for d in devices:
-            w_m = d.diameter_m if d.shape == "circle" else (d.w_m or 0.6)
-            h_m = d.h_m or 1.4
+            if d.meta.get("is_pv_array"):
+                w_m = (d.meta.get("module_width_mm", 1134)) / 1000.0
+                h_m = d.h_m or 0.14
+            else:
+                w_m = d.diameter_m if d.shape == "circle" else (d.w_m or 0.6)
+                h_m = d.h_m or 1.4
             ew_px = w_m * elevation_px_per_m
             eh_px = h_m * elevation_px_per_m
             ebot_y = floor_y - d.elevation_base_m * elevation_px_per_m
             etop_y = ebot_y - eh_px
-            if d.shape == "circle":
+            if d.meta.get("is_pv_array"):
+                standoff_px = max(3.0, 0.11 * elevation_px_per_m)
+                panel_px = max(3.0, eh_px - standoff_px)
+                parts.append(
+                    f'<g data-id="elev-{_esc(d.id)}" data-for="{_esc(d.id)}">'
+                    f'<line x1="{elev_x_cur + ew_px * 0.2:.1f}" y1="{ebot_y:.1f}" x2="{elev_x_cur + ew_px * 0.2:.1f}" y2="{etop_y + panel_px:.1f}" stroke="#475569" stroke-width="2.0"/>'
+                    f'<line x1="{elev_x_cur + ew_px * 0.8:.1f}" y1="{ebot_y:.1f}" x2="{elev_x_cur + ew_px * 0.8:.1f}" y2="{etop_y + panel_px:.1f}" stroke="#475569" stroke-width="2.0"/>'
+                    f'<rect x="{elev_x_cur:.1f}" y="{etop_y:.1f}" width="{ew_px:.1f}" height="{panel_px:.1f}" '
+                    f'fill="#16a34a" stroke="#14532d" stroke-width="1.6"/>'
+                    f'<text x="{elev_x_cur + ew_px + 8:.1f}" y="{etop_y + panel_px + 2:.1f}" fill="#14532d" font-size="11" font-weight="700">{_esc(d.tag or "")} {d.meta.get("module_width_mm", 1134)}×{d.meta.get("module_depth_mm", 30)} mm</text>'
+                    f"</g>"
+                )
+            elif d.shape == "circle":
                 # Cylinder elevation with dome rim & vertical cylinder highlight
                 parts.append(
                     f'<g data-id="elev-{_esc(d.id)}" data-for="{_esc(d.id)}">'

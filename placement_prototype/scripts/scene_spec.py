@@ -38,7 +38,7 @@ CIRCLED_TAGS = ["①", "②", "③", "④", "⑤", "⑥", "⑦", "⑧", "⑨", "
 class RoomSpec(BaseModel):
     site_id: str
     title: str
-    unit_role: Literal["indoor", "outdoor", "none"]
+    unit_role: Literal["indoor", "outdoor", "roof_pv", "pv_inverter", "pv_battery", "none"]
     width_m: float = Field(gt=0)
     depth_m: float = Field(gt=0)
     ceiling_m: Optional[float] = Field(default=None)
@@ -74,14 +74,14 @@ class SceneElement(BaseModel):
     diameter_m: Optional[float] = None
     h_m: Optional[float] = None
     elevation_base_m: float = 0.0
-    mount: Literal["floor", "wall", "none"] = "floor"
+    mount: Literal["floor", "wall", "roof", "none"] = "floor"
     wall: Optional[Literal["top", "left", "right", "bottom"]] = None
     source: Literal["manufacturer", "estimated"] = "estimated"
     uncertainty_m: float = 0.0
     label: str
     label_key: Optional[str] = None
     real_color: Optional[str] = None
-    unit_scope: Optional[Literal["indoor", "outdoor", "tank", "site"]] = None
+    unit_scope: Optional[Literal["indoor", "outdoor", "tank", "roof_pv", "pv_inverter", "pv_battery", "site"]] = None
     facing_deg: Optional[int] = None
     removable: bool = False
     meta: dict[str, Any] = Field(default_factory=dict)
@@ -110,15 +110,15 @@ class ScheduleRowSpec(BaseModel):
     tag: str
     name: str
     dims_mm_text: str
-    mount: Literal["floor", "wall", "none"]
+    mount: Literal["floor", "wall", "roof", "none"]
     source: Literal["manufacturer", "estimated"]
-    unit_scope: Literal["indoor", "outdoor", "tank", "site"]
+    unit_scope: Literal["indoor", "outdoor", "tank", "roof_pv", "pv_inverter", "pv_battery", "site"]
 
 
 class DeviceSpecRow(BaseModel):
     id: str
     metric_key: str
-    unit_scope: Literal["indoor", "outdoor", "tank"]
+    unit_scope: Literal["indoor", "outdoor", "tank", "roof_pv", "pv_inverter", "pv_battery"]
     value_text: str
     source: Literal["manufacturer", "estimated"] = "manufacturer"
 
@@ -342,6 +342,24 @@ def _obstacle_label_key(obs: Any) -> tuple[str, str | None]:
         return "lbl_stairs", None
     if ot == "slope_embankment":
         return "lbl_slope", None
+    if ot == "skylight":
+        return "lbl_skylight", None
+    if ot == "chimney":
+        return "lbl_chimney", None
+    if ot == "dormer":
+        return "lbl_dormer", None
+    if ot == "vent_pipe":
+        return "lbl_vent_pipe", None
+    if ot == "roof_hatch":
+        return "lbl_roof_hatch", None
+    if ot == "satellite_dish":
+        return "lbl_satellite_dish", None
+    if ot == "tree_shading":
+        return "lbl_tree_shading", None
+    if ot == "meter_cabinet":
+        return "lbl_meter_cabinet", None
+    if ot == "solar_thermal":
+        return "lbl_solar_thermal", None
     if ot == "vegetation":
         if "grass" in lbl or "clump" in lbl:
             return "lbl_grass_clump", None
@@ -401,8 +419,10 @@ def build_scene_spec_from_analysis(
     est_unc_m = round(max(0.08, (unc_pct / 100.0) * 1.0), 2)
 
     dims_mm = primary["dimensions_mm"] if has_unit else {"width": 1100, "depth": 600, "height": 1400}
-    dev_w_m = dims_mm["width"] / 1000.0
-    dev_h_m = dims_mm["height"] / 1000.0
+    is_roof_pv = scene.target_unit_role == "roof_pv"
+    is_pv_role = scene.target_unit_role in ("roof_pv", "pv_inverter", "pv_battery")
+    dev_w_m = (dims_mm["width"] / 1000.0) if not is_roof_pv else min(dims_mm["width"] / 1000.0, 1.8)
+    dev_h_m = (dims_mm["height"] / 1000.0) if not is_roof_pv else 0.45
     px_per_m, origin_x, origin_y, print_scale = _compute_px_per_m(
         area_w, area_d, scene.ceiling_height_m, dev_w_m, dev_h_m
     )
@@ -441,7 +461,13 @@ def build_scene_spec_from_analysis(
     # 2. Candidate Zone / Pad
     primary_pad: SceneElement | None = None
     for idx, cz in enumerate(scene.candidate_zones):
-        lbl_key = "lbl_tiled_pad" if cz.surface_type == "tiled_floor" else "lbl_concrete_pad"
+        pad_lbl_map = {
+            "tiled_floor": "lbl_tiled_pad",
+            "pitched_roof_tiles": "lbl_roof_plane",
+            "flat_roof_gravel": "lbl_flat_roof_zone",
+            "masonry_wall": "lbl_wall_mount_zone",
+        }
+        lbl_key = pad_lbl_map.get(cz.surface_type, "lbl_concrete_pad")
         pad_el = SceneElement(
             id=f"pad-{idx + 1}",
             type="pad",
@@ -450,7 +476,7 @@ def build_scene_spec_from_analysis(
             y_m=round(cz.y_m, 3),
             w_m=round(cz.width_m, 3),
             d_m=round(cz.depth_m, 3),
-            mount="floor",
+            mount="roof" if is_roof_pv else "floor",
             source="estimated",
             uncertainty_m=round(max(cz.width_m, cz.depth_m) * (unc_pct / 100.0), 2),
             label=t(lbl_key, loc),
@@ -467,14 +493,132 @@ def build_scene_spec_from_analysis(
     service_zone_el: SceneElement | None = None
     device_summary: dict[str, Any] | None = None
 
-    if has_unit and primary is not None:
+    if has_unit and primary is not None and is_roof_pv:
+        rect = dict(primary["placed_rect_m"])
+        tag = _next_tag()
+        mod_dims = primary.get("module_dimensions_mm") or {"length": dims_mm["depth"], "width": dims_mm["width"], "depth": dims_mm["height"]}
+        mod_count = int(primary.get("module_count", 0))
+        array_kwp = float(primary.get("array_kwp", primary.get("rated_power_kw", 0.0)))
+        clr_mm = primary.get("clearances_mm") or {}
+        el = SceneElement(
+            id="device-pv-array",
+            tag=tag,
+            type="device",
+            shape="rect",
+            x_m=round(rect["x"], 3),
+            y_m=round(rect["y"], 3),
+            w_m=round(rect["w"], 3),
+            d_m=round(rect["h"], 3),
+            h_m=round((clr_mm.get("rail_standoff", 110) + mod_dims.get("depth", 30)) / 1000.0, 3),
+            elevation_base_m=0.0,
+            mount="roof",
+            wall=None,
+            source="manufacturer",
+            uncertainty_m=0.0,
+            label=f"{mod_count}× {primary['manufacturer']} {t('lbl_pv_array', loc)}",
+            label_key="lbl_pv_array",
+            unit_scope="roof_pv",
+            facing_deg=int(primary.get("unit_facing_deg", 90)),
+            meta={
+                "is_pv_array": True,
+                "modules": primary.get("placed_modules", []),
+                "module_count": mod_count,
+                "orientation": primary.get("orientation", "portrait"),
+                "module_length_mm": mod_dims.get("length", 1762),
+                "module_width_mm": mod_dims.get("width", 1134),
+                "module_depth_mm": mod_dims.get("depth", 30),
+                "array_kwp": array_kwp,
+            },
+        )
+        elements.append(el)
+        device_elements.append(el)
+        schedule_rows.append(
+            ScheduleRowSpec(
+                id=el.id,
+                tag=tag,
+                name=f"{mod_count}× {primary['manufacturer']}",
+                dims_mm_text=f"{mod_dims.get('length', 1762)}×{mod_dims.get('width', 1134)}×{mod_dims.get('depth', 30)}",
+                mount="roof",
+                source="manufacturer",
+                unit_scope="roof_pv",
+            )
+        )
+        device_spec_rows.append(
+            DeviceSpecRow(
+                id="spec-pv-output",
+                metric_key="row_pv_output",
+                unit_scope="roof_pv",
+                value_text=f"{format_number(array_kwp, 2, loc)} kWp ({mod_count}× {primary.get('rated_power_wp', 445)} Wp)",
+            )
+        )
+        device_spec_rows.append(
+            DeviceSpecRow(
+                id="spec-weight",
+                metric_key="row_weight",
+                unit_scope="roof_pv",
+                value_text=f"{format_number(primary['weight_kg'], 0, loc)} kg ({format_number(primary.get('module_weight_kg', 21.5), 1, loc)} kg/mod)",
+            )
+        )
+        device_spec_rows.append(
+            DeviceSpecRow(
+                id="spec-pv-load",
+                metric_key="row_pv_load",
+                unit_scope="roof_pv",
+                value_text=f"{format_number(primary.get('roof_load_kg_per_m2', 13.5), 1, loc)} kg/m² · {primary.get('snow_load_pa', 5400)} Pa",
+            )
+        )
+
+        env = primary.get("clearance_envelope_m") or rect
+        service_zone_el = SceneElement(
+            id="service-zone-1",
+            type="service_zone",
+            shape="rect",
+            x_m=round(env["x"], 3),
+            y_m=round(env["y"], 3),
+            w_m=round(env["w"], 3),
+            d_m=round(env["h"], 3),
+            mount="roof",
+            source="manufacturer",
+            uncertainty_m=0.0,
+            label=t("lbl_setback_zone", loc),
+            label_key="lbl_setback_zone",
+            unit_scope="roof_pv",
+            facing_deg=int(primary.get("unit_facing_deg", 90)),
+            meta={"is_setback_envelope": True, "edge_setback_m": clr_mm.get("ridge_setback", 300) / 1000.0},
+        )
+        elements.append(service_zone_el)
+
+        device_summary = {
+            "model_id": primary["model_id"],
+            "manufacturer": primary["manufacturer"],
+            "model": primary["model"],
+            "unit_role": "roof_pv",
+            "footprint_shape": "pv_array",
+            "dimensions_mm": dims_mm,
+            "module_dimensions_mm": mod_dims,
+            "clearances_mm": clr_mm,
+            "rated_power_kw": array_kwp,
+            "module_count": mod_count,
+            "orientation": primary.get("orientation", "portrait"),
+            "refrigerant": primary.get("refrigerant", "N-Type PV"),
+            "weight_kg": primary["weight_kg"],
+            "sound_power_dba": 0.0,
+            "facing_deg": int(primary.get("unit_facing_deg", 90)),
+        }
+    elif has_unit and primary is not None:
         rect = dict(primary["placed_rect_m"])
         clrs = _extract_clearances_m(primary)
         facing = int(primary.get("unit_facing_deg", 90))
         attach_wall = _wall_from_facing(facing)
         fp_shape, fp_comps = get_device_footprint(primary)
         unit_role = primary.get("unit_role", "outdoor")
-        scope: Literal["indoor", "outdoor"] = "indoor" if unit_role == "indoor" else "outdoor"
+        scope_map: dict[str, Literal["indoor", "outdoor", "pv_inverter", "pv_battery"]] = {
+            "indoor": "indoor",
+            "outdoor": "outdoor",
+            "pv_inverter": "pv_inverter",
+            "pv_battery": "pv_battery",
+        }
+        scope = scope_map.get(unit_role, "outdoor")
 
         if fp_comps:
             for comp in fp_comps:
@@ -606,17 +750,37 @@ def build_scene_spec_from_analysis(
                         )
                     )
         else:
-            # Standard single rectangular floor-standing unit
+            # Standard single rectangular unit (floor-standing or wall-mounted PV inverter)
             tag = _next_tag()
             ux, uy, uw, uh = rect["x"], rect["y"], rect["w"], rect["h"]
-            # Rule 4: ensure floor device sits fully inside pad when a pad exists & fits
-            if primary_pad is not None:
+            is_wall_dev = primary.get("mount_type") == "wall"
+            dev_mount: Literal["floor", "wall"] = "wall" if is_wall_dev else "floor"
+            dev_wall = attach_wall if is_wall_dev else None
+            if is_wall_dev:
+                rear_gap = min(clrs["rear"], 0.05)
+                if dev_wall == "top":
+                    uy = rear_gap
+                elif dev_wall == "bottom":
+                    uy = max(0.0, area_d - uh - rear_gap)
+                elif dev_wall == "left":
+                    ux = rear_gap
+                elif dev_wall == "right":
+                    ux = max(0.0, area_w - uw - rear_gap)
+            elif primary_pad is not None:
+                # Rule 4: ensure floor device sits fully inside pad when a pad exists & fits
                 px0, py0 = primary_pad.x_m, primary_pad.y_m
                 px1, py1 = px0 + (primary_pad.w_m or 0.0), py0 + (primary_pad.d_m or 0.0)
                 if uw <= (px1 - px0) + 1e-6:
                     ux = min(max(ux, px0), px1 - uw)
                 if uh <= (py1 - py0) + 1e-6:
                     uy = min(max(uy, py0), py1 - uh)
+
+            dev_lbl_key = (
+                "lbl_pv_inverter"
+                if unit_role == "pv_inverter"
+                else ("lbl_pv_battery" if unit_role == "pv_battery" else "lbl_heat_pump")
+            )
+            elev_base = round(float(primary.get("elevation_base_mm", 0)) / 1000.0, 3) if is_wall_dev else 0.0
             el = SceneElement(
                 id="device-primary",
                 tag=tag,
@@ -627,20 +791,20 @@ def build_scene_spec_from_analysis(
                 w_m=round(uw, 3),
                 d_m=round(uh, 3),
                 h_m=round(dims_mm["height"] / 1000.0, 3),
-                elevation_base_m=0.0,
-                mount="floor",
-                wall=None,
+                elevation_base_m=elev_base,
+                mount=dev_mount,
+                wall=dev_wall,
                 source="manufacturer",
                 uncertainty_m=0.0,
-                label=f"{primary['manufacturer']} {t('lbl_heat_pump', loc)}",
-                label_key="lbl_heat_pump",
+                label=f"{primary['manufacturer']} {t(dev_lbl_key, loc)}",
+                label_key=dev_lbl_key,
                 unit_scope=scope,
                 facing_deg=facing,
                 meta={
                     "width_mm": dims_mm["width"],
                     "depth_mm": dims_mm["depth"],
                     "height_mm": dims_mm["height"],
-                    "rear_clearance_m": clrs["rear"],
+                    "rear_clearance_m": min(clrs["rear"], 0.05) if is_wall_dev else clrs["rear"],
                     "front_clearance_m": clrs["front"],
                     "min_headroom_m": clrs["top"],
                 },
@@ -653,21 +817,40 @@ def build_scene_spec_from_analysis(
                     tag=tag,
                     name=f"{primary['manufacturer']} {primary['model'].split('(')[0].strip()}",
                     dims_mm_text=f"{dims_mm['width']}×{dims_mm['depth']}×{dims_mm['height']}",
-                    mount="floor",
+                    mount=dev_mount,
                     source="manufacturer",
                     unit_scope=scope,
                 )
             )
 
         # Separate manufacturer spec rows (Step 5b: one value per row, weight & sound separate, each states unit scope!)
-        device_spec_rows.append(
-            DeviceSpecRow(
-                id="spec-power",
-                metric_key="row_power",
-                unit_scope=scope,
-                value_text=f"{format_number(primary['rated_power_kw'], 1, loc)} kW ({primary['refrigerant'].split('(')[0].strip()})",
+        if unit_role == "pv_inverter":
+            device_spec_rows.append(
+                DeviceSpecRow(
+                    id="spec-ac-power",
+                    metric_key="row_ac_power",
+                    unit_scope=scope,
+                    value_text=f"{format_number(primary['rated_power_kw'], 1, loc)} kW AC / {format_number(primary.get('max_pv_power_kwp', 15.0), 1, loc)} kWp",
+                )
             )
-        )
+        elif unit_role == "pv_battery":
+            device_spec_rows.append(
+                DeviceSpecRow(
+                    id="spec-capacity",
+                    metric_key="row_capacity",
+                    unit_scope=scope,
+                    value_text=f"{format_number(primary.get('usable_capacity_kwh', 10.0), 1, loc)} kWh LFP ({primary.get('ip_rating', 'IP55')})",
+                )
+            )
+        else:
+            device_spec_rows.append(
+                DeviceSpecRow(
+                    id="spec-power",
+                    metric_key="row_power",
+                    unit_scope=scope,
+                    value_text=f"{format_number(primary['rated_power_kw'], 1, loc)} kW ({primary['refrigerant'].split('(')[0].strip()})",
+                )
+            )
         device_spec_rows.append(
             DeviceSpecRow(
                 id="spec-weight",
@@ -904,7 +1087,47 @@ def build_scene_spec_from_analysis(
 
     # 7. Uncertainty-Aware Verdict & Quantitative Margin Checks (Step 5a!)
     verdict_checks: list[VerdictCheckSpec] = []
-    if has_unit and primary is not None:
+    if has_unit and primary is not None and is_roof_pv:
+        mod_count = int(primary.get("module_count", 0))
+        array_kwp = float(primary.get("array_kwp", 0.0))
+        clr_mm = primary.get("clearances_mm") or {}
+        edge_m = clr_mm.get("ridge_setback", 300) / 1000.0
+        obs_m = clr_mm.get("obstacle_setback", 400) / 1000.0
+        verdict_checks.append(
+            VerdictCheckSpec(
+                id="chk-pv-array",
+                rule_key="check_pv_array",
+                available_m=round(float(primary.get("array_area_m2", 0.0)), 2),
+                required_m=round(float(mod_count) * 1.8, 2),
+                margin_m=None,
+                uncertainty_m=0.0,
+                status="OK" if mod_count >= 4 else "VERIFY",
+                detail=f"{mod_count}× ({format_number(array_kwp, 2, loc)} kWp)",
+            )
+        )
+        verdict_checks.append(
+            VerdictCheckSpec(
+                id="chk-pv-setbacks",
+                rule_key="check_pv_setbacks",
+                available_m=round(edge_m, 2),
+                required_m=round(edge_m, 2),
+                margin_m=0.0,
+                uncertainty_m=est_unc_m,
+                status="VERIFY",
+                detail=f"{format_m(edge_m, loc)} edge / {format_m(obs_m, loc)} obs",
+            )
+        )
+        load_val = float(primary.get("roof_load_kg_per_m2", 13.0))
+        is_flat = bool(scene.candidate_zones and scene.candidate_zones[0].surface_type == "flat_roof_gravel")
+        verdict_checks.append(
+            VerdictCheckSpec(
+                id="chk-pv-load",
+                rule_key="check_pv_load",
+                status="VERIFY" if is_flat else "OK",
+                detail=f"{format_number(load_val, 1, loc)} kg/m² ({primary.get('snow_load_pa', 5400)} Pa)",
+            )
+        )
+    elif has_unit and primary is not None:
         clrs = _extract_clearances_m(primary)
         floor_devs = [d for d in device_elements if d.mount == "floor"]
         wall_devs = [d for d in device_elements if d.mount == "wall"]
@@ -997,8 +1220,8 @@ def build_scene_spec_from_analysis(
                 )
             )
 
-        # Check D: Headroom (indoor) OR R290 clearance (outdoor)
-        if scene.target_unit_role == "indoor" and scene.ceiling_height_m is not None:
+        # Check D: Headroom (indoor / PV indoor) OR R290 clearance (outdoor)
+        if scene.target_unit_role in ("indoor", "pv_inverter", "pv_battery") and scene.ceiling_height_m is not None:
             tallest = max(device_elements, key=lambda d: (d.elevation_base_m + (d.h_m or 0.0)))
             top_h = tallest.elevation_base_m + (tallest.h_m or 0.0)
             req_headroom = float(tallest.meta.get("min_headroom_m", 0.30))
@@ -1091,7 +1314,19 @@ def build_scene_spec_from_analysis(
 
     # Top 3 most critical tape measurements (Step 5a)
     if not has_unit:
-        tape_measurements = [t("tape_verify_slope", loc)]
+        tape_measurements = [t("tape_verify_roof_struct" if is_roof_pv else "tape_verify_slope", loc)]
+    elif is_roof_pv:
+        tape_measurements = [
+            t("tape_verify_roof", loc),
+            t("tape_verify_roof_obs", loc),
+            t("tape_verify_roof_struct", loc),
+        ]
+    elif scene.target_unit_role in ("pv_inverter", "pv_battery"):
+        tape_measurements = [
+            t("tape_verify_pv_wall", loc),
+            t("tape_verify_passage", loc),
+            t("tape_verify_room", loc),
+        ]
     elif scene.target_unit_role == "indoor":
         tape_measurements = [
             t("tape_verify_headroom", loc),
@@ -1128,7 +1363,7 @@ def build_scene_spec_from_analysis(
 
     return DraughtsmanSceneSpec(
         locale=loc,
-        project=t("project_name", loc),
+        project=t("project_name_pv" if is_pv_role else "project_name", loc),
         date_iso=date.today().isoformat(),
         revision="Rev 1.0",
         px_per_m=px_per_m,
