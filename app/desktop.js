@@ -7,6 +7,7 @@ import {
   RETAKE_REPLACEMENTS,
   CROSS_BLOCK_REGISTRY,
 } from "/desktop-mock-data.js";
+import { renderQrSvg } from "/qr-svg.js";
 
 const appraisals = structuredClone(INITIAL_APPRAISALS);
 
@@ -2037,6 +2038,13 @@ function renderLocalSyncModal() {
     ? `Local HTTPS is active on port <strong>${info.httpsPort}</strong> (required for phone microphone &amp; camera).`
     : `Local HTTPS is not enabled yet. Run <code>node app/setup-local-https.mjs</code> and restart the server so your phone can use the mic and camera.`;
 
+  let phoneQrSvg = "";
+  try {
+    phoneQrSvg = renderQrSvg(info.phoneUrl, { pixelSize: 184, fg: "#071B71", bg: "#FFFFFF" });
+  } catch {
+    phoneQrSvg = "";
+  }
+
   const caBlock = info.caDownloadUrl
     ? `
       <div class="sync-url-box">
@@ -2047,14 +2055,23 @@ function renderLocalSyncModal() {
     : "";
 
   body.innerHTML = `
-    <div class="sync-url-box">
-      <span class="sync-url-label">Open this URL on your Phone (same Wi-Fi)</span>
-      <span class="sync-url-value">${esc(info.phoneUrl)}</span>
+    <div class="sync-qr-row">
+      ${
+        phoneQrSvg
+          ? `<div class="sync-qr-card" title="Scan with your phone camera">${phoneQrSvg}<span class="sync-qr-caption">Scan with Phone</span></div>`
+          : ""
+      }
+      <div class="sync-qr-details">
+        <div class="sync-url-box">
+          <span class="sync-url-label">Open this URL on your Phone (same Wi-Fi)</span>
+          <span class="sync-url-value">${esc(info.phoneUrl)}</span>
+        </div>
+        ${caBlock}
+      </div>
     </div>
-    ${caBlock}
     <ol class="sync-steps-list">
       <li>${httpsNote}</li>
-      <li>Open the URL above on your phone browser and accept the local dev certificate warning (or install the local CA above).</li>
+      <li>Scan the QR code with your phone camera and accept the local dev certificate warning (or install the local CA above).</li>
       <li>Record an appraisal on <code>/phone</code> and tap <strong>End Appraisal</strong> — it will appear at the top of this Desktop view immediately.</li>
     </ol>
   `;
