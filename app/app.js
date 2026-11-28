@@ -44,6 +44,10 @@ const state = {
   paused: false,
   elapsedSec: 0,
   timerInterval: null,
+  sessionId: null,
+  sessionStartedAt: null,
+  syncStatus: "idle", // "idle" | "syncing" | "synced" | "error"
+  syncNote: "",
 
   speakers: [
     { id: "spk-0", name: "Appraiser", role: "Appraiser", cls: "spk-0" },
@@ -815,6 +819,10 @@ async function startAppraisal() {
   state.running = true;
   state.paused = false;
   state.elapsedSec = 0;
+  state.sessionId = `phone-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+  state.sessionStartedAt = new Date().toISOString();
+  state.syncStatus = "idle";
+  state.syncNote = "";
   state.segments = [];
   state.media = [];
   state.audioChunks = [];
@@ -894,9 +902,13 @@ btnEnd.addEventListener("click", async () => {
   showScreen("summary");
   updateSummaryVerifyUI();
 
-  // Automatically run Gemini acoustic speaker verification on End Appraisal
+  // Immediately push the completed appraisal to the local server so /desktop receives it live
   const hasAudio = state.pcmChunks.length > 0 || state.audioChunks.length > 0;
-  if (state.geminiAvailable && (hasAudio || state.segments.length > 0)) {
+  const willVerify = Boolean(state.geminiAvailable && (hasAudio || state.segments.length > 0));
+  syncAppraisalToDesktop(willVerify ? "verifying" : "stopped");
+
+  // Automatically run Gemini acoustic speaker verification on End Appraisal
+  if (willVerify) {
     verifySpeakersWithGemini();
   }
 });
@@ -1189,6 +1201,169 @@ $("btn-review").addEventListener("click", () => {
 $("btn-summary-verify").addEventListener("click", () => {
   verifySpeakersWithGemini();
 });
+
+$("btn-resync-desktop").addEventListener("click", () => {
+  syncAppraisalToDesktop(state.verifiedByGemini ? "verified" : "stopped");
+});
+
+function updateSummarySyncUI(status, titleText, noteText = "") {
+  const card = $("summary-sync-card");
+  const spinner = $("summary-sync-spinner");
+  const title = $("summary-sync-title");
+  const note = $("summary-sync-note");
+  if (!card) return;
+
+  state.syncStatus = status;
+  state.syncNote = noteText;
+
+  card.classList.remove("hidden", "verified", "flagged", "error");
+  spinner.classList.toggle("hidden", status !== "syncing");
+  title.textContent = titleText;
+
+  if (status === "synced") {
+    card.classList.add("verified");
+  } else if (status === "error") {
+    card.classList.add("error");
+  }
+
+  if (noteText) {
+    note.textContent = noteText;
+    note.classList.remove("hidden");
+  } else {
+    note.classList.add("hidden");
+  }
+}
+
+async function blobUrlToJpegDataUrl(blobUrl, maxDim = 1600) {
+  const res = await fetch(blobUrl);
+  const blob = await res.blob();
+  const bitmap = await new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = reject;
+    img.src = URL.createObjectURL(blob);
+  });
+  try {
+    let w = bitmap.naturalWidth || bitmap.width;
+    let h = bitmap.naturalHeight || bitmap.height;
+    if (w > maxDim || h > maxDim) {
+      const scale = maxDim / Math.max(w, h);
+      w = Math.round(w * scale);
+      h = Math.round(h * scale);
+    }
+    const c = document.createElement("canvas");
+    c.width = w;
+    c.height = h;
+    c.getContext("2d").drawImage(bitmap, 0, 0, w, h);
+    return c.toDataURL("image/jpeg", 0.85);
+  } finally {
+    URL.revokeObjectURL(bitmap.src);
+  }
+}
+
+async function serializeMediaForSync(mediaItems) {
+  const out = [];
+  for (const m of mediaItems) {
+    if (m.type === "video") continue;
+    let url = m.url || "";
+    if (url.startsWith("blob:")) {
+      try {
+        url = await blobUrlToJpegDataUrl(url);
+      } catch {
+        continue;
+      }
+    }
+    if (!url) continue;
+    out.push({
+      id: m.id,
+      type: "photo",
+      url,
+      timeSeconds: m.timeSeconds || 0,
+      durationSec: m.durationSec || null,
+      tag: m.tag || "",
+    });
+  }
+  return out;
+}
+
+async function syncAppraisalToDesktop(stage = "stopped") {
+  if (!state.sessionId) {
+    state.sessionId = `phone-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+    state.sessionStartedAt = new Date().toISOString();
+  }
+
+  updateSummarySyncUI("syncing", "Sending appraisal to Desktop…");
+
+  try {
+    const origin = await resolveGradiumProxyOrigin();
+    const mediaPayload = await serializeMediaForSync(state.media);
+    const siteName = siteNameInput.value.trim() || state.brief?.address || "Site Appraisal";
+
+    const payload = {
+      id: state.sessionId,
+      siteName,
+      ownerName: state.brief?.ownerName || "",
+      address: state.brief?.address || siteName,
+      task: state.brief?.task || "",
+      durationSeconds: state.elapsedSec,
+      createdAt: state.sessionStartedAt || new Date().toISOString(),
+      syncStage: stage,
+      verifiedByGemini: Boolean(state.verifiedByGemini),
+      verificationNote: state.verificationNote || "",
+      brief: state.brief
+        ? {
+            task: state.brief.task || "",
+            ownerName: state.brief.ownerName || "",
+            address: state.brief.address || "",
+            transcript: state.brief.transcript || "",
+            hasVoiceAnchor: Boolean(state.brief.audioBase64),
+          }
+        : null,
+      segments: state.segments.map((s) => ({
+        id: s.id,
+        timeSeconds: s.timeSeconds,
+        speaker: (state.speakers[s.speakerIdx] || state.speakers[0]).name,
+        role: getSpeakerRoleName(s.speakerIdx),
+        text: s.text,
+        status: s.status || "provisional",
+        confidence: typeof s.confidence === "number" ? s.confidence : null,
+        needsReview: Boolean(s.needsReview && !s.reviewed),
+        reviewed: Boolean(s.reviewed),
+        reason: s.reason || "",
+        calibrationSource: s.calibrationSource || "",
+      })),
+      media: mediaPayload,
+    };
+
+    const res = await fetch(`${origin}/api/appraisals`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !data.ok) {
+      throw new Error(data.error || `Sync failed (HTTP ${res.status})`);
+    }
+
+    const desktopCount = Number(data.clientsNotified || 0);
+    const title =
+      stage === "verified"
+        ? "✓ Updated on Desktop (Verified)"
+        : "✓ Sent to Desktop";
+    const note =
+      desktopCount > 0
+        ? `Delivered live to ${desktopCount} open Desktop window${desktopCount === 1 ? "" : "s"} (${payload.segments.length} turns, ${mediaPayload.length} photo${mediaPayload.length === 1 ? "" : "s"}).`
+        : `Saved on local server (${payload.segments.length} turns, ${mediaPayload.length} photo${mediaPayload.length === 1 ? "" : "s"}). Open /desktop to view it.`;
+    updateSummarySyncUI("synced", title, note);
+    showToast(desktopCount > 0 ? "Synced live to Desktop!" : "Saved for Desktop!");
+  } catch (err) {
+    updateSummarySyncUI(
+      "error",
+      "Could not sync to Desktop",
+      `${err?.message || "Server unreachable"} — tap "Send to Desktop Again" to retry.`
+    );
+  }
+}
 
 $("btn-export").addEventListener("click", () => {
   const payload = {
@@ -1953,6 +2128,11 @@ async function verifySpeakersWithGemini() {
         ? `Verified! ${flagged} low-confidence turn${flagged === 1 ? "" : "s"} flagged`
         : "Speakers acoustically verified!"
     );
+
+    // Push the updated acoustically verified transcript to Desktop
+    if (!state.running) {
+      syncAppraisalToDesktop("verified");
+    }
   } catch (err) {
     state.verifyingSpeakers = false;
     updateVerificationUI();
