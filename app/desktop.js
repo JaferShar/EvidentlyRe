@@ -26,6 +26,10 @@ const state = {
   // Active signature modal target
   pendingSig: null, // { appraisalId, blockId, segmentId, itemId }
   sigHasStroke: false,
+
+  // Local LAN sync metadata & SSE connection state
+  syncConnected: false,
+  localInfo: null,
 };
 
 const $ = (id) => document.getElementById(id);
@@ -374,10 +378,15 @@ function renderDirectory() {
 
   listEl.innerHTML = filtered
     .map(({ a, ev }) => {
+      const phoneBadge = a.isPhoneSynced
+        ? `<span class="phone-sync-badge ${a.syncStage === "verifying" ? "verifying" : ""}">${
+            a.syncStage === "verifying" ? "Phone Sync · Verifying…" : "Phone Sync"
+          }</span>`
+        : "";
       return `
         <button type="button" class="appraisal-card" data-open-appraisal="${esc(a.id)}">
           <div class="ac-primary">
-            <span class="ac-customer">${esc(a.customer)}</span>
+            <span class="ac-customer">${esc(a.customer)}${phoneBadge}</span>
             <div class="ac-address">${esc(a.address)}</div>
           </div>
 
@@ -1738,5 +1747,399 @@ $("dir-search").addEventListener("input", (e) => {
   renderDirectory();
 });
 
+// =========================================================================
+// LIVE LOCAL PHONE -> DESKTOP SYNC (REST + SSE)
+// =========================================================================
+function fmtDurationMMSS(totalSec) {
+  const s = Math.max(0, Math.round(Number(totalSec) || 0));
+  const m = Math.floor(s / 60);
+  const r = s % 60;
+  return `${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`;
+}
+
+function fmtVisitedTimestamp(isoStr) {
+  const d = isoStr ? new Date(isoStr) : new Date();
+  if (Number.isNaN(d.getTime())) return "Today";
+  const dd = String(d.getDate()).padStart(2, "0");
+  const mm = String(d.getMonth() + 1).padStart(2, "0");
+  const yyyy = d.getFullYear();
+  const hh = String(d.getHours()).padStart(2, "0");
+  const min = String(d.getMinutes()).padStart(2, "0");
+  return `${dd}.${mm}.${yyyy} · ${hh}:${min}`;
+}
+
+function mapPhoneRoleToDesktopRole(role) {
+  const low = String(role || "").toLowerCase();
+  if (low.includes("homeowner") || low.includes("customer")) return "homeowner";
+  if (low.includes("partner")) return "partner";
+  return "consultant";
+}
+
+function buildDesktopAppraisalFromPhoneSession(session, existingAppraisal = null) {
+  const segments = Array.isArray(session.segments) ? session.segments : [];
+  const media = Array.isArray(session.media) ? session.media : [];
+  const photos = media.filter((m) => m.type !== "video" && m.url);
+
+  const transcript = segments.map((s, idx) => ({
+    id: s.id || `ph-tr-${idx + 1}`,
+    time: fmtDurationMMSS(s.timeSeconds),
+    speaker: s.speaker || s.role || "Appraiser",
+    role: mapPhoneRoleToDesktopRole(s.role || s.speaker),
+    noise: false,
+    text: s.text || "",
+  }));
+
+  const confValues = segments
+    .map((s) => (typeof s.confidence === "number" ? Math.round(s.confidence * 100) : null))
+    .filter((v) => v !== null);
+  const avgConfidence =
+    confValues.length > 0 ? Math.round(confValues.reduce((a, b) => a + b, 0) / confValues.length) : 88;
+
+  const firstHomeowner = transcript.find((t) => t.role === "homeowner") || transcript[0] || null;
+  const briefTranscript = session.brief?.transcript || "";
+  const taskText = session.task || session.brief?.task || "";
+  const addressText = session.address || session.siteName || "Field Site Appraisal";
+  const customerText = session.ownerName || session.brief?.ownerName || session.siteName || "Field Appraisal";
+
+  const verificationText = session.verifiedByGemini
+    ? session.verificationNote || "Speakers acoustically verified with Gemini."
+    : session.syncStage === "verifying"
+      ? "Synced from Phone — Gemini acoustic speaker verification running…"
+      : `Captured live on Phone (${transcript.length} transcript turns, ${photos.length} site photos).`;
+
+  const photoTiles = photos.map((m, idx) => {
+    const timeLabel = fmtDurationMMSS(m.timeSeconds);
+    return {
+      id: m.id || `ph-sync-${idx + 1}`,
+      url: m.url,
+      title: m.tag ? `${m.tag} (@ ${timeLabel})` : `Field Photo ${idx + 1} (@ ${timeLabel})`,
+      qa: "pass",
+      qaNote: `Captured on Phone at ${timeLabel}`,
+      ocr: "",
+      tags: [m.tag || "Field Capture", "Phone Sync"],
+    };
+  });
+
+  // Preserve any desktop-side manual edits/signatures on re-sync (e.g., when verification finishes)
+  const prevItem = (itemId) => (existingAppraisal ? findItemAcrossAppraisal(existingAppraisal, itemId)?.item : null);
+  const prevSigOverview = prevItem("phone-sig-overview");
+  const prevSigPhotos = prevItem("phone-sig-photos");
+  const prevSegOverviewLocked = existingAppraisal?.blocks?.[0]?.segments?.[0]?.locked || false;
+  const prevSegPhotosLocked = existingAppraisal?.blocks?.[0]?.segments?.[1]?.locked || false;
+
+  const codeSuffix = String(session.id || "SYNC").replace(/[^a-zA-Z0-9]/g, "").slice(-4).toUpperCase();
+
+  return {
+    id: session.id,
+    isPhoneSynced: true,
+    syncStage: session.syncStage || (session.verifiedByGemini ? "verified" : "stopped"),
+    verifiedByGemini: Boolean(session.verifiedByGemini),
+    code: `PHONE-${codeSuffix}`,
+    customer: customerText,
+    address: addressText,
+    consultant: session.consultant || "Lukas Meyer",
+    visitedAt: fmtVisitedTimestamp(session.updatedAt || session.createdAt),
+    templateType: "h360Offer",
+    scope: ["Phone Field Capture"],
+    scopeSummary: taskText || `Phone Sync · ${transcript.length} turns · ${photos.length} photo${photos.length === 1 ? "" : "s"}`,
+    propertySummary: `${fmtDurationMMSS(session.durationSeconds)} recorded on /phone`,
+    quoteValue: "Pending sizing",
+    timeline: "Field capture complete",
+    pipelineMetrics: {
+      audioDuration: fmtDurationMMSS(session.durationSeconds),
+      transcriptTurns: transcript.length,
+      noiseFilteredPct: 0,
+      rawPhotos: photos.length,
+      slottedPhotos: photos.length,
+      ocrExtractions: 0,
+      qaRetakes: 0,
+      crossBlockSyncedFields: 0,
+      aiAutofillPct: transcript.length > 0 ? 100 : 0,
+      avgConfidence,
+    },
+    transcript,
+    blocks: [
+      {
+        id: "blk-phone-capture",
+        name: "Field Capture (Phone)",
+        badge: "Phone",
+        color: "#1C71EF",
+        softBg: "#F1F5FD",
+        segments: [
+          {
+            id: "seg-phone-overview",
+            name: "Phone: Site Brief & Transcript",
+            locked: prevSegOverviewLocked,
+            items: [
+              {
+                id: "phone-site-address",
+                type: "Freetext",
+                title: "Site / Property Address",
+                description: "Synced from the /phone appraisal session header and pre-brief.",
+                required: true,
+                value: prevItem("phone-site-address")?.value || addressText,
+                na: prevItem("phone-site-address")?.na || false,
+                source: "Phone Sync",
+                confidence: 100,
+                evidence: briefTranscript
+                  ? { quote: briefTranscript, timestamp: "00:00", speaker: "Consultant" }
+                  : undefined,
+              },
+              {
+                id: "phone-scope-task",
+                type: "Freetext",
+                title: "Appraisal Scope & Pre-Brief",
+                description: "Customer goal or pre-appraisal task captured before walkthrough.",
+                required: false,
+                value: prevItem("phone-scope-task")?.value || taskText || briefTranscript || "",
+                na: prevItem("phone-scope-task")?.na || false,
+                source: briefTranscript ? "Voice Anchor Brief" : "Phone Sync",
+                confidence: briefTranscript ? 94 : 85,
+                evidence: firstHomeowner
+                  ? { quote: firstHomeowner.text, timestamp: firstHomeowner.time, speaker: firstHomeowner.speaker }
+                  : undefined,
+              },
+              {
+                id: "phone-verification-summary",
+                type: "Freetext",
+                title: "Transcript & Acoustic Verification Status",
+                description: "Automatically updated when Gemini acoustic diarization finishes on the phone.",
+                required: true,
+                value: verificationText,
+                na: prevItem("phone-verification-summary")?.na || false,
+                source: session.verifiedByGemini ? "Gemini Acoustic + Decision-1" : "Live Gradium ASR",
+                confidence: avgConfidence,
+                evidence: firstHomeowner
+                  ? { quote: firstHomeowner.text, timestamp: firstHomeowner.time, speaker: firstHomeowner.speaker }
+                  : undefined,
+              },
+              {
+                id: "phone-sig-overview",
+                type: "Signature",
+                title: "Consultant's review signature",
+                description: "Confirm the synced phone transcript and site notes before offer preparation.",
+                required: true,
+                locksSegment: true,
+                signingPersonType: "User",
+                signed: prevSigOverview?.signed || false,
+                signedBy: prevSigOverview?.signedBy || "",
+                signedAt: prevSigOverview?.signedAt || "",
+              },
+            ],
+          },
+          {
+            id: "seg-phone-photos",
+            name: "Phone: Captured Site Photos",
+            locked: prevSegPhotosLocked,
+            items: [
+              {
+                id: "phone-site-photos",
+                type: "Image",
+                title: "Site photos from Phone",
+                description: "All photos snapped or uploaded during the phone walkthrough.",
+                required: false,
+                maxAttachments: 20,
+                na: prevItem("phone-site-photos")?.na || false,
+                source: "Phone Camera",
+                confidence: photos.length > 0 ? 98 : null,
+                gapPrompt: "No photos were attached during this phone appraisal.",
+                photos: photoTiles,
+              },
+              {
+                id: "phone-sig-photos",
+                type: "Signature",
+                title: "Photo completeness sign-off",
+                description: "Confirm captured field photos are clear and usable.",
+                required: false,
+                locksSegment: true,
+                signingPersonType: "User",
+                signed: prevSigPhotos?.signed || false,
+                signedBy: prevSigPhotos?.signedBy || "",
+                signedAt: prevSigPhotos?.signedAt || "",
+              },
+            ],
+          },
+        ],
+      },
+    ],
+  };
+}
+
+function upsertPhoneAppraisalInDesktop(session, { announce = false } = {}) {
+  if (!session || !session.id) return;
+  const idx = appraisals.findIndex((a) => a.id === session.id);
+  const existing = idx >= 0 ? appraisals[idx] : null;
+  const mapped = buildDesktopAppraisalFromPhoneSession(session, existing);
+
+  if (idx >= 0) {
+    appraisals[idx] = mapped;
+    // Move updated phone appraisal to top if not already there
+    if (idx > 0) {
+      appraisals.splice(idx, 1);
+      appraisals.unshift(mapped);
+    }
+  } else {
+    appraisals.unshift(mapped);
+  }
+
+  if (state.view === "directory") {
+    renderDirectory();
+  } else if (state.activeAppraisalId === mapped.id) {
+    renderWorkbench();
+  }
+
+  if (announce) {
+    const label =
+      session.syncStage === "verified"
+        ? `Phone appraisal verified: ${mapped.customer}`
+        : existing
+          ? `Phone appraisal updated: ${mapped.customer}`
+          : `New appraisal received from Phone: ${mapped.customer}`;
+    showToast(label);
+  }
+}
+
+function updateSyncStatusPill(connected, info = null) {
+  state.syncConnected = connected;
+  if (info) state.localInfo = info;
+  const pill = $("btn-local-sync-info");
+  const label = $("sync-status-label");
+  if (!pill || !label) return;
+  pill.classList.toggle("live", connected);
+  label.textContent = connected ? "Phone Sync Live" : "Reconnecting…";
+}
+
+function renderLocalSyncModal() {
+  const body = $("local-sync-body");
+  if (!body) return;
+  const info = state.localInfo;
+  if (!info) {
+    body.innerHTML = `<p>Loading local network details…</p>`;
+    return;
+  }
+
+  const httpsNote = info.httpsEnabled
+    ? `Local HTTPS is active on port <strong>${info.httpsPort}</strong> (required for phone microphone &amp; camera).`
+    : `Local HTTPS is not enabled yet. Run <code>node app/setup-local-https.mjs</code> and restart the server so your phone can use the mic and camera.`;
+
+  const caBlock = info.caDownloadUrl
+    ? `
+      <div class="sync-url-box">
+        <span class="sync-url-label">Optional: Trust Local CA on Phone</span>
+        <a href="${esc(info.caDownloadUrl)}" class="sync-url-value">${esc(info.caDownloadUrl)}</a>
+      </div>
+    `
+    : "";
+
+  body.innerHTML = `
+    <div class="sync-url-box">
+      <span class="sync-url-label">Open this URL on your Phone (same Wi-Fi)</span>
+      <span class="sync-url-value">${esc(info.phoneUrl)}</span>
+    </div>
+    ${caBlock}
+    <ol class="sync-steps-list">
+      <li>${httpsNote}</li>
+      <li>Open the URL above on your phone browser and accept the local dev certificate warning (or install the local CA above).</li>
+      <li>Record an appraisal on <code>/phone</code> and tap <strong>End Appraisal</strong> — it will appear at the top of this Desktop view immediately.</li>
+    </ol>
+  `;
+}
+
+function openLocalSyncModal() {
+  renderLocalSyncModal();
+  $("local-sync-modal")?.classList.remove("hidden");
+}
+
+function closeLocalSyncModal() {
+  $("local-sync-modal")?.classList.add("hidden");
+}
+
+$("btn-local-sync-info")?.addEventListener("click", openLocalSyncModal);
+$("btn-close-sync-modal")?.addEventListener("click", closeLocalSyncModal);
+$("btn-done-sync-modal")?.addEventListener("click", closeLocalSyncModal);
+$("local-sync-modal")?.addEventListener("click", (e) => {
+  if (e.target === $("local-sync-modal")) closeLocalSyncModal();
+});
+$("btn-copy-phone-url")?.addEventListener("click", async () => {
+  const url = state.localInfo?.phoneUrl;
+  if (!url) return;
+  try {
+    await navigator.clipboard.writeText(url);
+    showToast(`Copied ${url}`);
+  } catch {
+    showToast(url);
+  }
+});
+
+async function initLocalPhoneSync() {
+  try {
+    const [infoRes, listRes] = await Promise.all([
+      fetch("/api/local-info", { cache: "no-store" }),
+      fetch("/api/appraisals", { cache: "no-store" }),
+    ]);
+    if (infoRes.ok) {
+      const info = await infoRes.json();
+      state.localInfo = info;
+    }
+    if (listRes.ok) {
+      const data = await listRes.json();
+      const list = Array.isArray(data?.appraisals) ? data.appraisals : [];
+      // Insert oldest-to-newest so newest ends up first
+      for (let i = list.length - 1; i >= 0; i--) {
+        upsertPhoneAppraisalInDesktop(list[i], { announce: false });
+      }
+      syncRouteFromUrl();
+    }
+  } catch {
+    // Offline or non-server static load; keep mock data working
+  }
+
+  if (typeof EventSource === "undefined") return;
+  try {
+    const es = new EventSource("/api/appraisals/stream");
+    es.addEventListener("open", () => {
+      updateSyncStatusPill(true);
+    });
+    es.addEventListener("hello", (ev) => {
+      try {
+        const info = JSON.parse(ev.data);
+        updateSyncStatusPill(true, info);
+      } catch {
+        updateSyncStatusPill(true);
+      }
+    });
+    es.addEventListener("appraisal_upsert", (ev) => {
+      try {
+        const { appraisal } = JSON.parse(ev.data);
+        upsertPhoneAppraisalInDesktop(appraisal, { announce: true });
+      } catch {
+        // ignore malformed payload
+      }
+    });
+    es.addEventListener("appraisal_delete", (ev) => {
+      try {
+        const { id } = JSON.parse(ev.data);
+        const idx = appraisals.findIndex((a) => a.id === id);
+        if (idx >= 0) {
+          appraisals.splice(idx, 1);
+          if (state.activeAppraisalId === id) {
+            showDirectory(true);
+          } else if (state.view === "directory") {
+            renderDirectory();
+          }
+        }
+      } catch {
+        // ignore
+      }
+    });
+    es.addEventListener("error", () => {
+      updateSyncStatusPill(false);
+    });
+  } catch {
+    updateSyncStatusPill(false);
+  }
+}
+
 // Initial Boot
 syncRouteFromUrl();
+initLocalPhoneSync();
