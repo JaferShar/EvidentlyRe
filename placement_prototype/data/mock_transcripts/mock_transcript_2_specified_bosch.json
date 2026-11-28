@@ -1,0 +1,50 @@
+{
+  "meetingName": "Site Visit 2 - Basement Boiler Room Indoor Unit (Bosch Compress 5800i AW Specified)",
+  "segments": [
+    {
+      "timeSeconds": 4.2,
+      "speaker": "Consultant",
+      "text": "Alright Mrs. Klein, let's inspect the basement boiler room where the new indoor unit and hot water tank will go."
+    },
+    {
+      "timeSeconds": 14.0,
+      "speaker": "Customer",
+      "text": "Watch your head coming down the cellar stairs — that concrete beam is quite low."
+    },
+    {
+      "timeSeconds": 22.8,
+      "speaker": "Consultant",
+      "text": "Good catch, let me measure the narrowest carry-in passage. The basement doorway is 72 centimetres clear width, and the lowest stair beam is 182 centimetres high."
+    },
+    {
+      "timeSeconds": 38.5,
+      "speaker": "Customer",
+      "text": "Will a tall all-in-one tower even fit through there? Plus our basement ceiling in here is only about 2.10 metres with copper pipes running along the top."
+    },
+    {
+      "timeSeconds": 51.0,
+      "speaker": "Consultant",
+      "text": "A 1.90 metre tall monolithic tower would be very tight under the 182 cm beam and those overhead copper pipes. That's why we'll specify the Bosch Compress 5800i AW indoor wall-hung hydrobox (AWE 12 E) paired with a separate low-profile 200-litre hot water tank."
+    },
+    {
+      "timeSeconds": 70.4,
+      "speaker": "Customer",
+      "text": "Yes, we already decided on Bosch because we want everything in one Bosch system — outdoor unit and indoor hydrobox plus tank."
+    },
+    {
+      "timeSeconds": 82.1,
+      "speaker": "Consultant",
+      "text": "And look at this clean grey speckled tiled floor pad right to the left of your old yellow Buderus boiler. It's completely flat, about two metres wide, right under the existing copper heating manifold and next to the power socket."
+    },
+    {
+      "timeSeconds": 98.6,
+      "speaker": "Customer",
+      "text": "That's where our old fuel storage used to sit — completely empty and ready to go."
+    },
+    {
+      "timeSeconds": 106.0,
+      "speaker": "Consultant",
+      "text": "Perfect. The wall-mounted Bosch AWE 12 E hydrobox and the 149 cm tall 200L cylinder fit through the 72 by 182 cm passage upright in separate pieces and sit cleanly on that tiled pad with plenty of clearance below the ceiling pipes."
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "meetingName": "Site Visit 4 - Conservatory Embankment (Unfeasible Location Requested)",
+  "segments": [
+    {
+      "timeSeconds": 5.2,
+      "speaker": "Consultant",
+      "text": "So Mr. Schulz, you mentioned on the phone you had a preferred spot at the back corner of the house for the outdoor unit?"
+    },
+    {
+      "timeSeconds": 14.9,
+      "speaker": "Customer",
+      "text": "Yes, right here next to our glass conservatory on that garden bank. We'd like a Vaillant aroTHERM plus 12 kW with R290 tucked right beside the conservatory so it's hidden from the street."
+    },
+    {
+      "timeSeconds": 29.5,
+      "speaker": "Consultant",
+      "text": "Hm, let me take a closer look and photograph this corner. You mentioned on the phone it was fairly flat ground once some bushes are trimmed?"
+    },
+    {
+      "timeSeconds": 40.2,
+      "speaker": "Customer",
+      "text": "Well, it slopes a tiny bit, nothing crazy — I figured you could just drop two concrete blocks in the dirt behind those bushes next to the glass panels."
+    },
+    {
+      "timeSeconds": 54.0,
+      "speaker": "Consultant",
+      "text": "Honestly, looking at this embankment, that's a very steep, eroded dirt slope covered in dense brambles right up against the glass conservatory. Putting a 200-kilogram R290 unit here would require major retaining-wall civil works, complete brush clearing, and still has noise and opening issues against the glass conservatory."
+    },
+    {
+      "timeSeconds": 74.8,
+      "speaker": "Customer",
+      "text": "Oh, really? Please still log this corner in the feasibility report so my wife can see why it isn't possible before we look for an alternative side of the house."
+    }
+  ]
+}

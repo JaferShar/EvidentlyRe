@@ -1,0 +1,45 @@
+{
+  "meetingName": "Site Visit 3 - Side Walkway Yard (Missing Heat Pump Model & kW Sizing)",
+  "segments": [
+    {
+      "timeSeconds": 6.5,
+      "speaker": "Consultant",
+      "text": "Thanks for showing me around outside, Mr. Lindner. Let's look at where an outdoor heat pump unit could potentially stand on this side of the house."
+    },
+    {
+      "timeSeconds": 17.8,
+      "speaker": "Customer",
+      "text": "Sure. This concrete slab path leads to our front door, so we definitely cannot block the walkway."
+    },
+    {
+      "timeSeconds": 26.4,
+      "speaker": "Consultant",
+      "text": "Agreed — and you have basement windows along the white facade as well, so putting a unit tight against the wall here is awkward. What about freestanding on the flat grass lawn across the walkway, just behind your foreground hedge?"
+    },
+    {
+      "timeSeconds": 42.1,
+      "speaker": "Customer",
+      "text": "Behind the hedge on the lawn works well for us, as long as it's reasonably quiet for the neighbour across the garden — it's roughly three to four metres to their side."
+    },
+    {
+      "timeSeconds": 55.0,
+      "speaker": "Consultant",
+      "text": "We'd trench insulated pipes underneath the paving slabs and pour a small concrete foundation pad on the lawn."
+    },
+    {
+      "timeSeconds": 65.3,
+      "speaker": "Customer",
+      "text": "Which exact brand and kilowatt size would you install? We haven't settled on a manufacturer yet — we're open to whatever fits best and is quiet."
+    },
+    {
+      "timeSeconds": 78.2,
+      "speaker": "Consultant",
+      "text": "I can't pick the model or kilowatt class today yet because we don't have your last three years of heating bills or room-by-room heat load numbers yet. Once you email us the bills, we'll compare suitable quiet options for you."
+    },
+    {
+      "timeSeconds": 94.5,
+      "speaker": "Customer",
+      "text": "Sounds fair — I'll dig out the bills tonight and send them over so we can pick from the best options."
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "meetingName": "Site Visit 1 - Side Yard Outdoor Unit (Viessmann Vitocal 250-A 10 kW Specified)",
+  "segments": [
+    {
+      "timeSeconds": 5.0,
+      "speaker": "Consultant",
+      "text": "Good morning Mr. Weber. Thanks for sending the house dimensions ahead of time — 180 square metres living space, radiators throughout, built in 1978."
+    },
+    {
+      "timeSeconds": 18.4,
+      "speaker": "Customer",
+      "text": "Yes, exactly. We already got a rough heat load calculation from our energy advisor: right around 9.8 kilowatts."
+    },
+    {
+      "timeSeconds": 29.2,
+      "speaker": "Consultant",
+      "text": "Perfect, 9.8 kilowatts is right in the sweet spot for the Viessmann Vitocal 250-A 10 kW with R290 propane refrigerant. It delivers up to 70 degrees flow temperature for your existing radiators."
+    },
+    {
+      "timeSeconds": 44.5,
+      "speaker": "Customer",
+      "text": "Great, we specifically want Viessmann — our current heating technician services Viessmann and recommended the Vitocal 250-A 10 kW."
+    },
+    {
+      "timeSeconds": 56.1,
+      "speaker": "Consultant",
+      "text": "Let's look at this side yard outside. You've got a nice flat grass lawn next to the concrete footpath along the house wall."
+    },
+    {
+      "timeSeconds": 67.8,
+      "speaker": "Customer",
+      "text": "Could we put it right near the front here, next to the little white basement window, to keep the pipes short?"
+    },
+    {
+      "timeSeconds": 76.3,
+      "speaker": "Consultant",
+      "text": "Because the Vitocal 250-A uses R290 propane, we must stay at least 1.0 metre away from that basement window and the small wall vent. Let's place it further back on the flat lawn toward the corner downspout, on a poured concrete strip foundation, blowing right across the open lawn."
+    },
+    {
+      "timeSeconds": 94.0,
+      "speaker": "Customer",
+      "text": "Makes total sense, and that keeps the concrete footpath completely clear for walking to the back garden."
+    },
+    {
+      "timeSeconds": 103.5,
+      "speaker": "Consultant",
+      "text": "How far is that wooden fence to the neighbour's house?"
+    },
+    {
+      "timeSeconds": 108.2,
+      "speaker": "Customer",
+      "text": "Oh, it's easily six or seven metres to the fence, plenty of room."
+    },
+    {
+      "timeSeconds": 115.6,
+      "speaker": "Consultant",
+      "text": "Let me take a photo of the side yard so our planners can verify the exact distance to the wooden fence and plan the concrete pad and core drill behind the downspout."
+    }
+  ]
+}
