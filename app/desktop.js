@@ -30,6 +30,7 @@ const state = {
   // Local LAN sync metadata & SSE connection state
   syncConnected: false,
   localInfo: null,
+  localInfoError: null,
 };
 
 const $ = (id) => document.getElementById(id);
@@ -2014,7 +2015,21 @@ function renderLocalSyncModal() {
   if (!body) return;
   const info = state.localInfo;
   if (!info) {
-    body.innerHTML = `<p>Loading local network details…</p>`;
+    if (state.localInfoError) {
+      body.innerHTML = `
+        <div class="sync-url-box" style="background:var(--amber-soft);border-color:var(--amber-border)">
+          <span class="sync-url-label" style="color:var(--amber)">Server Restart Required</span>
+          <div style="font-size:13px;color:var(--ink);line-height:1.5">${esc(state.localInfoError)}</div>
+        </div>
+        <ol class="sync-steps-list">
+          <li>Stop the currently running server on port <code>8081</code> (press <code>Ctrl+C</code> in its terminal).</li>
+          <li>Start the updated server: <code>node app/server.mjs</code>.</li>
+          <li>Reload this page — you should see a green <strong>Phone Sync Live</strong> badge and your HTTPS Phone URL.</li>
+        </ol>
+      `;
+    } else {
+      body.innerHTML = `<p>Loading local network details…</p>`;
+    }
     return;
   }
 
@@ -2045,9 +2060,34 @@ function renderLocalSyncModal() {
   `;
 }
 
-function openLocalSyncModal() {
+async function refreshLocalInfo() {
+  try {
+    const infoRes = await fetch("/api/local-info", { cache: "no-store" });
+    const ct = infoRes.headers.get("content-type") || "";
+    if (!infoRes.ok || !ct.includes("application/json")) {
+      state.localInfo = null;
+      state.localInfoError =
+        "The running server on this port does not expose /api/local-info yet (an older server instance is still running).";
+      return null;
+    }
+    const info = await infoRes.json();
+    state.localInfo = info;
+    state.localInfoError = null;
+    return info;
+  } catch (err) {
+    state.localInfo = null;
+    state.localInfoError = `Could not reach /api/local-info (${err?.message || "network error"}).`;
+    return null;
+  }
+}
+
+async function openLocalSyncModal() {
   renderLocalSyncModal();
   $("local-sync-modal")?.classList.remove("hidden");
+  if (!state.localInfo) {
+    await refreshLocalInfo();
+    renderLocalSyncModal();
+  }
 }
 
 function closeLocalSyncModal() {
@@ -2073,15 +2113,12 @@ $("btn-copy-phone-url")?.addEventListener("click", async () => {
 
 async function initLocalPhoneSync() {
   try {
-    const [infoRes, listRes] = await Promise.all([
-      fetch("/api/local-info", { cache: "no-store" }),
+    const [, listRes] = await Promise.all([
+      refreshLocalInfo(),
       fetch("/api/appraisals", { cache: "no-store" }),
     ]);
-    if (infoRes.ok) {
-      const info = await infoRes.json();
-      state.localInfo = info;
-    }
-    if (listRes.ok) {
+    const listCt = listRes.headers.get("content-type") || "";
+    if (listRes.ok && listCt.includes("application/json")) {
       const data = await listRes.json();
       const list = Array.isArray(data?.appraisals) ? data.appraisals : [];
       // Insert oldest-to-newest so newest ends up first
