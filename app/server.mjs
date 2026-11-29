@@ -5,9 +5,11 @@
  * Zero external dependencies — uses Node.js 24 built-in http, crypto, and WebSocket.
  */
 import http from 'node:http';
+import https from 'node:https';
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -17,9 +19,18 @@ const APP_DIR = __dirname;
 const ROOT_DIR = path.resolve(APP_DIR, '..');
 const IMAGES_DIR = path.join(ROOT_DIR, 'Hackathon Images');
 const DATA_DIR = path.join(ROOT_DIR, 'data_reonic_big_hack');
+const PLACEMENT_DIR = path.join(ROOT_DIR, 'placement_prototype');
+const PLACEMENT_OUT_DIR = path.join(PLACEMENT_DIR, 'output');
+const PLACEMENT_CATALOG_PATH = path.join(PLACEMENT_DIR, 'data', 'catalog.json');
+const DATA_EXPLORER_DATASET_PATH = path.join(ROOT_DIR, 'data-explorer', 'dataset.js');
+const SYNCED_DIR = path.join(APP_DIR, 'synced_appraisals');
+const SYNCED_INDEX_PATH = path.join(SYNCED_DIR, 'index.json');
+const SYNCED_MEDIA_DIR = path.join(SYNCED_DIR, 'media');
+const CERTS_DIR = path.join(APP_DIR, 'certs');
 const ENV_PATH = path.join(ROOT_DIR, '.env');
 
 const PORT = Number(process.env.PORT || 8081);
+const HTTPS_PORT = Number(process.env.HTTPS_PORT || 8443);
 const GRADIUM_REGION = (process.env.GRADIUM_REGION || 'eu').toLowerCase();
 const GRADIUM_ASR_URL = `wss://${GRADIUM_REGION}.api.gradium.ai/api/speech/asr`;
 
@@ -74,14 +85,14 @@ function sendJson(res, status, obj) {
   res.end(JSON.stringify(obj));
 }
 
-function readJsonBody(req, maxBytes = 25 * 1024 * 1024) {
+function readJsonBody(req, maxBytes = 90 * 1024 * 1024) {
   return new Promise((resolve, reject) => {
     const chunks = [];
     let total = 0;
     req.on('data', (chunk) => {
       total += chunk.length;
       if (total > maxBytes) {
-        reject(new Error('Request payload exceeds 25 MB limit'));
+        reject(new Error(`Request payload exceeds ${Math.round(maxBytes / (1024 * 1024))} MB limit`));
         req.destroy();
         return;
       }
@@ -222,36 +233,106 @@ function normalizeConfidencePct(n, fallback = 0) {
   return Math.max(0, Math.min(100, Math.round(pct)));
 }
 
+const NEGATION_TOKENS = new Set([
+  'no',
+  'not',
+  'never',
+  'none',
+  'neither',
+  'without',
+  'dont',
+  'doesnt',
+  'didnt',
+  'wont',
+  'cant',
+  'isnt',
+  'arent',
+  'kein',
+  'keine',
+  'keinen',
+  'nicht',
+  'niemals',
+  'ohne',
+]);
+
 function normalizeForMatch(str) {
   return String(str || '')
     .toLowerCase()
     .replace(/\[[^\]]*\]/g, ' ')
-    .replace(/\b(homeowner|appraiser|consultant|partner)\s*:/gi, ' ')
-    .replace(/[^a-z0-9äöüß]+/gi, ' ')
+    .replace(/\b(homeowner|appraiser|consultant|partner|customer|speaker\s*\d+)\s*:/gi, ' ')
+    .replace(/['’]/g, '')
+    .replace(/[^a-z0-9äöüß.]+/gi, ' ')
+    .replace(/\s+/g, ' ')
     .trim();
 }
 
 /**
- * Deterministic check verifying that an extracted evidenceQuote actually
- * appears (exact or >=65% token overlap) in the raw transcript.
+ * Deterministic local-window span check verifying that `evidenceQuote` appears
+ * in `transcript` while preserving single-digit numbers and catching negation flips.
  */
-function verifyQuoteInTranscript(quote, transcript) {
+export function verifyQuoteInTranscript(quote, transcript) {
   const normQuote = normalizeForMatch(quote);
-  if (!normQuote || normQuote.length < 4) return { checked: false, grounded: false, overlap: 0 };
+  if (!normQuote || normQuote.length < 3) return { checked: false, grounded: false, overlap: 0, negationFlip: false };
   const normTranscript = normalizeForMatch(transcript);
-  if (!normTranscript) return { checked: true, grounded: false, overlap: 0 };
+  if (!normTranscript) return { checked: true, grounded: false, overlap: 0, negationFlip: false };
+
   if (normTranscript.includes(normQuote)) {
-    return { checked: true, grounded: true, overlap: 1 };
+    // Check whether an immediate negation word precedes the exact match in transcript ("not fine" quoted as "fine")
+    const idx = normTranscript.indexOf(normQuote);
+    const prefixWords = normTranscript.slice(Math.max(0, idx - 24), idx).trim().split(' ').slice(-2);
+    const quoteHasNeg = normQuote.split(' ').some((w) => NEGATION_TOKENS.has(w));
+    const prefixHasNeg = !quoteHasNeg && prefixWords.some((w) => NEGATION_TOKENS.has(w) && w !== 'no');
+    return {
+      checked: true,
+      grounded: !prefixHasNeg,
+      overlap: 1,
+      negationFlip: prefixHasNeg,
+    };
   }
-  const quoteTokens = normQuote.split(' ').filter((w) => w.length >= 2);
-  if (quoteTokens.length === 0) return { checked: false, grounded: false, overlap: 0 };
-  const transcriptSet = new Set(normTranscript.split(' '));
-  let hits = 0;
-  for (const tok of quoteTokens) {
-    if (transcriptSet.has(tok)) hits += 1;
+
+  // Keep digits (including single-digit numbers like "6", "8") and meaningful words
+  const quoteTokens = normQuote.split(' ').filter((w) => w.length >= 2 || /^\d+$/.test(w));
+  if (quoteTokens.length === 0) return { checked: false, grounded: false, overlap: 0, negationFlip: false };
+
+  const transcriptTokens = normTranscript.split(' ').filter(Boolean);
+  const winSize = Math.min(transcriptTokens.length, quoteTokens.length + 4);
+
+  let bestHits = 0;
+  let bestWinStart = 0;
+  for (let start = 0; start <= Math.max(0, transcriptTokens.length - 1); start += 1) {
+    const end = Math.min(transcriptTokens.length, start + winSize);
+    const winSet = new Set(transcriptTokens.slice(start, end));
+    let hits = 0;
+    for (const tok of quoteTokens) {
+      if (winSet.has(tok)) hits += 1;
+    }
+    if (hits > bestHits) {
+      bestHits = hits;
+      bestWinStart = start;
+      if (hits === quoteTokens.length) break;
+    }
+    if (end === transcriptTokens.length) break;
   }
-  const overlap = hits / quoteTokens.length;
-  return { checked: true, grounded: overlap >= 0.65, overlap: Number(overlap.toFixed(2)) };
+
+  const bestWindow = transcriptTokens.slice(bestWinStart, bestWinStart + winSize);
+  const quoteNegs = quoteTokens.filter((w) => NEGATION_TOKENS.has(w));
+  const winNegs = bestWindow.filter((w) => NEGATION_TOKENS.has(w));
+  const negationFlip = (quoteNegs.length === 0 && winNegs.some((w) => w !== 'no')) || (quoteNegs.length > 0 && winNegs.length === 0);
+
+  // Also ensure numeric tokens in quote actually exist inside the matched window
+  const quoteNums = quoteTokens.filter((w) => /^\d+(\.\d+)?$/.test(w));
+  const winSet = new Set(bestWindow);
+  const numbersGrounded = quoteNums.every((n) => winSet.has(n));
+
+  const overlap = bestHits / quoteTokens.length;
+  const grounded = overlap >= 0.65 && !negationFlip && numbersGrounded;
+  return {
+    checked: true,
+    grounded,
+    overlap: Number(overlap.toFixed(2)),
+    negationFlip,
+    numbersGrounded,
+  };
 }
 
 function getTopTwoMargin(probabilities) {
@@ -734,7 +815,7 @@ async function handleVerifySpeakers(req, res) {
 
 async function handleDeduceChecklist(req, res) {
   try {
-    const body = await readJsonBody(req, 35 * 1024 * 1024);
+    const body = await readJsonBody(req, 90 * 1024 * 1024);
     const { items = [], transcript = '', photos = [] } = body;
 
     const fillableItems = items.filter((it) => it.type !== 'Signature' && it.type !== 'Title' && it.type !== 'Description');
@@ -752,10 +833,22 @@ async function handleDeduceChecklist(req, res) {
 
       if (ph.dataBase64) {
         base64Data = ph.dataBase64.replace(/^data:[^;]+;base64,/, '');
-      } else if (ph.url && ph.url.startsWith('/assets/photos/')) {
-        const rel = decodeURIComponent(ph.url.slice('/assets/photos/'.length).replace(/^\/+/, ''));
-        const resolved = path.resolve(IMAGES_DIR, rel);
-        if (resolved.startsWith(path.resolve(IMAGES_DIR)) && fs.existsSync(resolved)) {
+      } else if (ph.url) {
+        let resolved = null;
+        if (ph.url.startsWith('/assets/photos/')) {
+          const rel = decodeURIComponent(ph.url.slice('/assets/photos/'.length).replace(/^\/+/, ''));
+          const cand = path.resolve(IMAGES_DIR, rel);
+          if (cand.startsWith(path.resolve(IMAGES_DIR))) resolved = cand;
+        } else if (ph.url.startsWith('/assets/synced/')) {
+          const rel = decodeURIComponent(ph.url.slice('/assets/synced/'.length).replace(/^\/+/, ''));
+          const cand = path.resolve(SYNCED_MEDIA_DIR, rel);
+          if (cand.startsWith(path.resolve(SYNCED_MEDIA_DIR))) resolved = cand;
+        } else if (ph.url.startsWith('/assets/placement/')) {
+          const rel = decodeURIComponent(ph.url.slice('/assets/placement/'.length).replace(/^\/+/, ''));
+          const cand = path.resolve(PLACEMENT_OUT_DIR, rel);
+          if (cand.startsWith(path.resolve(PLACEMENT_OUT_DIR))) resolved = cand;
+        }
+        if (resolved && fs.existsSync(resolved)) {
           base64Data = fs.readFileSync(resolved).toString('base64');
           const ext = path.extname(resolved).toLowerCase();
           if (ext === '.png') mimeType = 'image/png';
@@ -888,6 +981,7 @@ async function handleDeduceChecklist(req, res) {
     let calibrationUsage = null;
     let decisionAnswers = {};
     const radioKeyMaps = new Map(); // itemId -> Map(optionLabel -> optKey)
+    const imageCandidateMaps = new Map(); // itemId -> loadedPhotos subset (prioritizing Stage 1 matches)
 
     try {
       const decisionInput = [];
@@ -903,6 +997,8 @@ async function handleDeduceChecklist(req, res) {
       const questions = {};
       const hasTranscript = transcript.trim().length > 0;
       const hasPhotos = loadedPhotos.length > 0;
+      const imageItemCount = Math.max(1, fillableItems.filter((it) => it.type === 'Image').length);
+      const maxPhotosPerSlot = Math.max(6, Math.min(48, Math.floor(820 / imageItemCount)));
 
       for (const item of fillableItems) {
         const deduced = resultsById.get(item.id);
@@ -937,8 +1033,13 @@ async function handleDeduceChecklist(req, res) {
             };
           });
         } else if (item.type === 'Image' && hasPhotos) {
-          const photosToCheck = loadedPhotos.slice(0, 12);
-          photosToCheck.forEach((lp, idx) => {
+          const stage1Ids = new Set(Array.isArray(deduced?.matchedPhotoIds) ? deduced.matchedPhotoIds : []);
+          const prioritized = [
+            ...loadedPhotos.filter((lp) => stage1Ids.has(lp.id)),
+            ...loadedPhotos.filter((lp) => !stage1Ids.has(lp.id)),
+          ].slice(0, maxPhotosPerSlot);
+          imageCandidateMaps.set(item.id, prioritized);
+          prioritized.forEach((lp, idx) => {
             questions[`img__${item.id}__${idx}`] = {
               type: 'noul',
               instructions: `Does SITE PHOTO [${lp.id}] clearly depict what is requested for checklist image slot "${item.title}"${item.description ? ` (${item.description})` : ''}?`,
@@ -1063,7 +1164,7 @@ async function handleDeduceChecklist(req, res) {
         } else if (item.type === 'Image' && loadedPhotos.length > 0) {
           const photoProbs = {};
           const matchedScores = [];
-          const photosToCheck = loadedPhotos.slice(0, 12);
+          const photosToCheck = imageCandidateMaps.get(item.id) || loadedPhotos.slice(0, 16);
           photosToCheck.forEach((lp, idx) => {
             const ans = decisionAnswers[`img__${item.id}__${idx}`];
             if (ans && ans.type === 'noul') {
@@ -1079,7 +1180,7 @@ async function handleDeduceChecklist(req, res) {
             probabilities = photoProbs;
             if (r.status === 'missing' || validMatchedPhotoIds.length === 0) {
               calibratedPct = 0;
-            } else {
+            } else if (matchedScores.length > 0) {
               const bestMatchProb = Math.max(...matchedScores, 0);
               calibratedPct = Math.round(clamp01(bestMatchProb, 0.5) * 100);
             }
@@ -1103,8 +1204,14 @@ async function handleDeduceChecklist(req, res) {
       // Deterministic guardrails
       if (r.status !== 'missing') {
         if ((r.source === 'transcript' || r.source === 'both') && quoteCheck.checked && !quoteCheck.grounded) {
-          calibratedPct = Math.min(calibratedPct, 65);
-          notes.push('Quote not verbatim in transcript');
+          calibratedPct = Math.min(calibratedPct, quoteCheck.negationFlip ? 45 : 65);
+          notes.push(
+            quoteCheck.negationFlip
+              ? 'Negation flip detected vs transcript'
+              : quoteCheck.numbersGrounded === false
+                ? 'Numeric mismatch vs transcript'
+                : 'Quote not verbatim in transcript'
+          );
         }
         if (!optionValid) {
           calibratedPct = Math.min(calibratedPct, 50);
@@ -1127,6 +1234,8 @@ async function handleDeduceChecklist(req, res) {
         groundingChecks: {
           quoteGrounded: quoteCheck.checked ? quoteCheck.grounded : null,
           quoteOverlap: quoteCheck.checked ? quoteCheck.overlap : null,
+          negationFlip: Boolean(quoteCheck.negationFlip),
+          numbersGrounded: quoteCheck.numbersGrounded ?? null,
           photoIdsValid,
           optionValid,
           notes,
@@ -1166,14 +1275,204 @@ const MIME_TYPES = {
   '.webm': 'video/webm',
 };
 
+let cachedHackDataset = null;
+
+export function loadHackDataset() {
+  if (cachedHackDataset) return cachedHackDataset;
+  if (!fs.existsSync(DATA_EXPLORER_DATASET_PATH)) {
+    throw new Error(`Dataset file not found at ${DATA_EXPLORER_DATASET_PATH}`);
+  }
+  const rawJs = fs.readFileSync(DATA_EXPLORER_DATASET_PATH, 'utf8');
+  const eqIdx = rawJs.indexOf('=');
+  if (eqIdx < 0) throw new Error('Malformed dataset.js');
+  const jsonText = rawJs
+    .slice(eqIdx + 1)
+    .trim()
+    .replace(/;\s*$/, '');
+  cachedHackDataset = JSON.parse(jsonText);
+  return cachedHackDataset;
+}
+
+function loadSyncedAppraisals() {
+  try {
+    if (!fs.existsSync(SYNCED_INDEX_PATH)) return [];
+    const data = JSON.parse(fs.readFileSync(SYNCED_INDEX_PATH, 'utf8'));
+    return Array.isArray(data?.appraisals) ? data.appraisals : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveSyncedAppraisals(appraisals) {
+  fs.mkdirSync(SYNCED_DIR, { recursive: true });
+  fs.writeFileSync(SYNCED_INDEX_PATH, JSON.stringify({ appraisals }, null, 2), 'utf8');
+}
+
+async function handleSaveAppraisal(req, res) {
+  try {
+    const body = await readJsonBody(req, 90 * 1024 * 1024);
+    const id = body.id || `field-${Date.now().toString(36)}`;
+    fs.mkdirSync(SYNCED_MEDIA_DIR, { recursive: true });
+
+    const savedMedia = [];
+    for (let i = 0; i < (body.media || []).length; i++) {
+      const m = body.media[i];
+      let url = m.url || '';
+      if (m.dataBase64 && String(m.dataBase64).includes('base64,')) {
+        const match = String(m.dataBase64).match(/^data:([^;]+);base64,(.+)$/);
+        if (match) {
+          const mime = match[1];
+          const ext = mime.includes('png') ? '.png' : mime.includes('webp') ? '.webp' : '.jpg';
+          const fname = `${id}-ph-${i + 1}${ext}`;
+          fs.writeFileSync(path.join(SYNCED_MEDIA_DIR, fname), Buffer.from(match[2], 'base64'));
+          url = `/assets/synced/${fname}`;
+        }
+      } else if (url.startsWith('data:image/')) {
+        const match = url.match(/^data:([^;]+);base64,(.+)$/);
+        if (match) {
+          const fname = `${id}-ph-${i + 1}.jpg`;
+          fs.writeFileSync(path.join(SYNCED_MEDIA_DIR, fname), Buffer.from(match[2], 'base64'));
+          url = `/assets/synced/${fname}`;
+        }
+      }
+      if (url && !url.startsWith('blob:')) {
+        savedMedia.push({
+          id: m.id || `${id}-m-${i + 1}`,
+          type: m.type || 'photo',
+          url,
+          title: m.title || (m.tag ? `${m.tag} field capture` : `Field photo #${i + 1}`),
+          tag: m.tag || '',
+          timeSeconds: m.timeSeconds || 0,
+          qa: m.qa || 'pass',
+          qaNote: m.qaNote || 'Captured on-device via /phone',
+        });
+      }
+    }
+
+    const record = {
+      id,
+      code: body.code || `REO-LIVE-${String(Date.now()).slice(-4)}`,
+      customer: body.customer || body.brief?.ownerName || 'Field Homeowner',
+      address: body.address || body.siteName || 'On-Site Visit',
+      consultant: body.consultant || 'Field Consultant',
+      visitedAt: body.visitedAt || 'Today · Live Sync',
+      scopeSummary: body.task || body.brief?.task || 'Live Field Appraisal (PV + Heat Pump)',
+      durationSec: Number(body.durationSec || 0),
+      segments: Array.isArray(body.segments) ? body.segments : [],
+      media: savedMedia,
+      createdAt: new Date().toISOString(),
+    };
+
+    const existing = loadSyncedAppraisals().filter((a) => a.id !== id);
+    existing.unshift(record);
+    saveSyncedAppraisals(existing);
+
+    console.log(`[sync] Saved field appraisal "${record.id}" (${record.segments.length} turns, ${savedMedia.length} photos)`);
+    return sendJson(res, 200, { ok: true, appraisal: record });
+  } catch (err) {
+    console.error('[sync] Save error:', err.message);
+    return sendJson(res, 500, { ok: false, error: err.message });
+  }
+}
+
+function handleGetPlacementCollection(_req, res) {
+  try {
+    const colPath = path.join(PLACEMENT_OUT_DIR, 'collection.json');
+    const collection = fs.existsSync(colPath) ? JSON.parse(fs.readFileSync(colPath, 'utf8')) : [];
+    const catalog = fs.existsSync(PLACEMENT_CATALOG_PATH)
+      ? JSON.parse(fs.readFileSync(PLACEMENT_CATALOG_PATH, 'utf8'))
+      : {};
+    return sendJson(res, 200, { ok: true, collection, catalog });
+  } catch (err) {
+    return sendJson(res, 500, { ok: false, error: err.message });
+  }
+}
+
+async function handlePlacementRender(req, res) {
+  try {
+    const body = await readJsonBody(req, 5 * 1024 * 1024);
+    const { siteId, modelId } = body;
+    if (!siteId || !modelId) {
+      return sendJson(res, 400, { ok: false, error: 'Missing siteId or modelId' });
+    }
+    const existingRel = `renders/${siteId}__${modelId}_placed.jpg`;
+    const existingFull = path.join(PLACEMENT_OUT_DIR, existingRel);
+    if (fs.existsSync(existingFull) && !body.force) {
+      return sendJson(res, 200, { ok: true, renderUrl: `/assets/placement/${existingRel}`, cached: true });
+    }
+
+    const venvPyWin = path.join(ROOT_DIR, '.venv', 'Scripts', 'python.exe');
+    const venvPyPosix = path.join(ROOT_DIR, '.venv', 'bin', 'python');
+    const pyBin = fs.existsSync(venvPyWin) ? venvPyWin : fs.existsSync(venvPyPosix) ? venvPyPosix : 'python';
+    const scriptsDir = path.join(PLACEMENT_DIR, 'scripts');
+
+    const pyCode = [
+      'import json, sys',
+      'from pathlib import Path',
+      `sys.path.insert(0, ${JSON.stringify(scriptsDir)})`,
+      'import run_pipeline as rp',
+      'from schemas import SceneAnalysis',
+      `site_id = ${JSON.stringify(siteId)}`,
+      `model_id = ${JSON.stringify(modelId)}`,
+      'rec_path = rp.ANALYSES_DIR / f"{site_id}.json"',
+      'rec = json.loads(rec_path.read_text(encoding="utf-8"))',
+      'scene = SceneAnalysis.model_validate(rec["scene"])',
+      'm_obj = next((m for m in rec["feasibility"]["recommended_models"] if m["model_id"] == model_id), None)',
+      'if m_obj is None: raise RuntimeError(f"Model {model_id} not found for {site_id}")',
+      'src_img = rp.IMAGES_DIR / scene.image_filename',
+      'if not src_img.exists(): src_img = rp.OUT_DIR / rec["assets"]["original_image"]',
+      'ov_img = rp.RENDERS_DIR / f"{site_id}__{model_id}_overlay.jpg"',
+      'out_img = rp.RENDERS_DIR / f"{site_id}__{model_id}_placed.jpg"',
+      'rp.render_with_nano_banana(src_img, ov_img if ov_img.exists() else None, scene, m_obj, out_img)',
+      'rel = f"renders/{out_img.name}"',
+      'rec["assets"].setdefault("model_renders", {})[model_id] = rel',
+      'rec_path.write_text(json.dumps(rec, indent=2, ensure_ascii=False), encoding="utf-8")',
+      'col_path = rp.OUT_DIR / "collection.json"',
+      'col = json.loads(col_path.read_text(encoding="utf-8"))',
+      'for it in col:',
+      '    if it["scene"]["site_id"] == site_id: it["assets"].setdefault("model_renders", {})[model_id] = rel',
+      'col_path.write_text(json.dumps(col, indent=2, ensure_ascii=False), encoding="utf-8")',
+      'print(json.dumps({"ok": True, "rel": rel}))',
+    ].join('\n');
+
+    const envVars = { ...process.env, GEMINI_API_KEY: getGeminiApiKey() };
+    const outText = await new Promise((resolve, reject) => {
+      const proc = spawn(pyBin, ['-c', pyCode], { cwd: scriptsDir, env: envVars });
+      let stdout = '';
+      let stderr = '';
+      proc.stdout.on('data', (d) => { stdout += d.toString(); });
+      proc.stderr.on('data', (d) => { stderr += d.toString(); });
+      proc.on('close', (code) => {
+        if (code === 0) resolve(stdout.trim());
+        else reject(new Error(stderr.trim() || `Python exited with code ${code}`));
+      });
+      proc.on('error', reject);
+    });
+
+    const lines = outText.split(/\r?\n/).filter(Boolean);
+    const parsed = JSON.parse(lines[lines.length - 1]);
+    return sendJson(res, 200, { ok: true, renderUrl: `/assets/placement/${parsed.rel}` });
+  } catch (err) {
+    console.error('[placement-render] Error:', err.message);
+    return sendJson(res, 500, { ok: false, error: err.message });
+  }
+}
+
 function resolveStaticPath(urlPath) {
   const clean = decodeURIComponent(urlPath.split('?')[0].split('#')[0]);
 
-  if (clean === '/' || clean === '/phone' || clean === '/phone/' || clean === '/appraisal' || clean === '/appraisal/') {
+  if (clean === '/phone' || clean === '/phone/' || clean === '/appraisal' || clean === '/appraisal/') {
     return path.join(APP_DIR, 'index.html');
   }
 
-  if (clean === '/desktop' || clean === '/desktop/' || clean.startsWith('/desktop/')) {
+  if (
+    clean === '/' ||
+    clean === '/desktop' ||
+    clean === '/desktop/' ||
+    clean.startsWith('/desktop/') ||
+    clean === '/evals' ||
+    clean === '/evals/'
+  ) {
     return path.join(APP_DIR, 'desktop.html');
   }
 
@@ -1194,6 +1493,20 @@ function resolveStaticPath(urlPath) {
     return null;
   }
 
+  if (clean.startsWith('/assets/synced/')) {
+    const rel = clean.slice('/assets/synced/'.length).replace(/^\/+/, '');
+    const resolved = path.resolve(SYNCED_MEDIA_DIR, rel);
+    if (resolved.startsWith(path.resolve(SYNCED_MEDIA_DIR))) return resolved;
+    return null;
+  }
+
+  if (clean.startsWith('/assets/placement/')) {
+    const rel = clean.slice('/assets/placement/'.length).replace(/^\/+/, '');
+    const resolved = path.resolve(PLACEMENT_OUT_DIR, rel);
+    if (resolved.startsWith(path.resolve(PLACEMENT_OUT_DIR))) return resolved;
+    return null;
+  }
+
   if (clean.startsWith('/assets/data/')) {
     const rel = clean.slice('/assets/data/'.length).replace(/^\/+/, '');
     const resolved = path.resolve(DATA_DIR, rel);
@@ -1207,7 +1520,7 @@ function resolveStaticPath(urlPath) {
     return candidate;
   }
 
-  return path.join(APP_DIR, 'index.html');
+  return path.join(APP_DIR, 'desktop.html');
 }
 
 // ============================================================
@@ -1526,7 +1839,7 @@ function handleGradiumProxy(req, socket, head) {
 // ============================================================
 // HTTP Server
 // ============================================================
-const server = http.createServer((req, res) => {
+function handleHttpRequest(req, res) {
   const urlPath = (req.url || '/').split('?')[0];
 
   if (req.method === 'OPTIONS') {
@@ -1557,6 +1870,33 @@ const server = http.createServer((req, res) => {
       endpoint: GRADIUM_ASR_URL,
       sampleRate: 24000,
     });
+  }
+
+  if (req.method === 'GET' && urlPath === '/api/dataset') {
+    try {
+      return sendJson(res, 200, { ok: true, dataset: loadHackDataset() });
+    } catch (err) {
+      return sendJson(res, 500, { ok: false, error: err.message });
+    }
+  }
+
+  if (req.method === 'GET' && urlPath === '/api/placement/collection') {
+    handleGetPlacementCollection(req, res);
+    return;
+  }
+
+  if (req.method === 'POST' && urlPath === '/api/placement/render') {
+    handlePlacementRender(req, res);
+    return;
+  }
+
+  if (req.method === 'GET' && urlPath === '/api/appraisals') {
+    return sendJson(res, 200, { ok: true, appraisals: loadSyncedAppraisals() });
+  }
+
+  if (req.method === 'POST' && urlPath === '/api/appraisals') {
+    handleSaveAppraisal(req, res);
+    return;
   }
 
   // Gemini endpoints (Appraiser Brief parser, live provisional turn tagger, final acoustic verifier)
@@ -1592,22 +1932,54 @@ const server = http.createServer((req, res) => {
     'Cache-Control': 'no-store',
   });
   fs.createReadStream(filePath).pipe(res);
-});
+}
 
-server.on('upgrade', (req, socket, head) => {
-  const urlPath = (req.url || '').split('?')[0];
-  if (urlPath === '/ws/gradium-stt') {
-    handleGradiumProxy(req, socket, head);
-  } else {
-    socket.destroy();
+function attachWsUpgrade(srv) {
+  srv.on('upgrade', (req, socket, head) => {
+    const urlPath = (req.url || '').split('?')[0];
+    if (urlPath === '/ws/gradium-stt') {
+      handleGradiumProxy(req, socket, head);
+    } else {
+      socket.destroy();
+    }
+  });
+}
+
+const isMainModule = process.argv[1] && path.resolve(process.argv[1]) === __filename;
+
+if (isMainModule) {
+  const server = http.createServer(handleHttpRequest);
+  attachWsUpgrade(server);
+
+  server.listen(PORT, '0.0.0.0', () => {
+    const configured = Boolean(getGradiumApiKey());
+    const geminiOk = Boolean(getGeminiApiKey());
+    console.log(`Reonic Unified Site-Visit Copilot running at:`);
+    console.log(`  Workbench (76-item + CAD): http://localhost:${PORT}/desktop`);
+    console.log(`  Field Phone Capture:       http://localhost:${PORT}/phone`);
+    console.log(`  Evals Scorecard:           http://localhost:${PORT}/evals`);
+    console.log(`  Quick Triage Demo:         http://localhost:${PORT}/checklist`);
+    console.log(`Keys loaded -> Gemini: ${geminiOk ? 'YES' : 'NO'} | Gradium: ${configured ? 'YES' : 'NO'} (${GRADIUM_REGION})`);
+  });
+
+  // Also start local HTTPS server if mobile LAN certs exist in app/certs/
+  const certFile = path.join(CERTS_DIR, 'local-cert.pem');
+  const keyFile = path.join(CERTS_DIR, 'local-key.pem');
+  if (process.env.HTTPS !== '0' && fs.existsSync(certFile) && fs.existsSync(keyFile)) {
+    try {
+      const httpsServer = https.createServer(
+        { cert: fs.readFileSync(certFile), key: fs.readFileSync(keyFile) },
+        handleHttpRequest
+      );
+      attachWsUpgrade(httpsServer);
+      httpsServer.on('error', (err) => {
+        console.warn(`[https] Optional LAN HTTPS port ${HTTPS_PORT} skipped: ${err.message}`);
+      });
+      httpsServer.listen(HTTPS_PORT, '0.0.0.0', () => {
+        console.log(`  Mobile LAN HTTPS (/phone): https://localhost:${HTTPS_PORT}/phone`);
+      });
+    } catch (err) {
+      console.warn(`[https] Cert init skipped: ${err.message}`);
+    }
   }
-});
-
-server.listen(PORT, '0.0.0.0', () => {
-  const configured = Boolean(getGradiumApiKey());
-  console.log(`Reonic Field Appraisal (/phone) + Smart Checklist (/checklist) + Desktop (/desktop) running at:`);
-  console.log(`  Checklist: http://localhost:${PORT}/checklist`);
-  console.log(`  Phone:     http://localhost:${PORT}/phone`);
-  console.log(`  Desktop:   http://localhost:${PORT}/desktop`);
-  console.log(`Gradium API key loaded from .env: ${configured ? 'YES' : 'NO'} (region=${GRADIUM_REGION})`);
-});
+}
