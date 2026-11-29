@@ -136,6 +136,49 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     .badge-not_possible { background: var(--red-bg); color: #f87171; border: 1px solid rgba(248, 113, 113, 0.45); }
     .badge-needs_wider_photo { background: rgba(234, 88, 12, 0.18); color: #fb923c; border: 1px solid rgba(251, 146, 60, 0.55); }
     .badge-role { background: rgba(56, 189, 248, 0.12); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.35); }
+    .badge-critic-pass { background: rgba(16, 185, 129, 0.14); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, 0.4); }
+    .badge-critic-warn { background: rgba(245, 158, 11, 0.16); color: #fcd34d; border: 1px solid rgba(251, 191, 36, 0.45); }
+    .upload-panel {
+      background: var(--card);
+      border: 1px dashed #38bdf8;
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .upload-panel.drag-over { background: #1e2f4d; border-style: solid; }
+    .upload-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .upload-controls select {
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid #334155;
+      border-radius: 6px;
+      padding: 5px 8px;
+      font-size: 0.8rem;
+    }
+    .upload-btn {
+      background: #10b981;
+      color: #022c22;
+      border: none;
+      border-radius: 7px;
+      padding: 7px 14px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .upload-btn:hover { background: #34d399; }
+    .upload-btn:disabled { opacity: 0.55; cursor: wait; }
     .badge-matched { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, 0.45); }
     .badge-choice { background: rgba(168, 85, 247, 0.16); color: #d8b4fe; border: 1px solid rgba(192, 132, 252, 0.45); }
     .flag-strip {
@@ -518,6 +561,26 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
     <section class="kpi-grid" id="kpi-grid"></section>
 
+    <section class="upload-panel" id="upload-panel">
+      <div>
+        <strong style="font-size:0.92rem;">Analyze New Field Photo</strong>
+        <div style="font-size:0.78rem;color:var(--muted);" id="upload-status">
+          Runs Photo Adequacy Gate → 4-Corner Homography → Pass-2 Visual Critic (Photo + Overlay + CAD) → Mount-Type Feasibility
+        </div>
+      </div>
+      <div class="upload-controls">
+        <input type="file" id="field-photo-input" accept="image/jpeg,image/png,image/webp" class="hidden" />
+        <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;">
+          <input type="checkbox" id="upload-gen-render" /> Generate Nano Banana render
+        </label>
+        <select id="upload-locale" aria-label="Plan locale">
+          <option value="en" selected>EN</option>
+          <option value="de">DE</option>
+        </select>
+        <button type="button" class="upload-btn" id="upload-trigger-btn">Upload Field Photo…</button>
+      </div>
+    </section>
+
     <div class="tabs" id="filter-tabs">
       <button class="tab-btn active" data-filter="all">All Locations</button>
       <button class="tab-btn" data-filter="possible">Possible</button>
@@ -744,6 +807,20 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         none: "site",
       };
       const roleBadgeText = roleLabelMap[s.target_unit_role] || s.target_unit_role;
+      const ovCritic = rec.visual_critic?.overlay || null;
+      let criticBadge = "";
+      if (ovCritic && ovCritic.status !== "skipped") {
+        if (ovCritic.status === "pass") {
+          criticBadge = `<span class="badge badge-critic-pass" title="Pass-2 Visual Critic verified overlay & CAD ordering">Critic Verified</span>`;
+        } else if (ovCritic.status === "corrected") {
+          criticBadge = `<span class="badge badge-critic-pass" title="Pass-2 Visual Critic auto-corrected coordinates (${ovCritic.retries_used || 1} retry)">Critic Corrected</span>`;
+        } else {
+          criticBadge = `<span class="badge badge-critic-warn" title="${esc((ovCritic.issues || []).join(' | '))}">Needs Adjustment</span>`;
+        }
+      }
+      const liveChip = rec.scene_source === "live_gemini"
+        ? `<span class="badge badge-matched">Live Field Photo</span>`
+        : "";
 
       return `
         <article class="site-card" data-verdict="${esc(f.verdict)}" data-role="${esc(s.target_unit_role)}" data-site-idx="${idx}">
@@ -756,6 +833,8 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
               </div>
             </div>
             <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+              ${liveChip}
+              ${criticBadge}
               <span class="badge badge-role">${esc(roleBadgeText)}</span>
               ${modeBadge}
               <span class="badge badge-${esc(f.verdict)}">${esc(f.verdict_label)}</span>
@@ -1240,9 +1319,83 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       });
     }
 
+    function wireUploadBar() {
+      const IS_HTTP = window.location.protocol.startsWith("http");
+      const panel = document.getElementById("upload-panel");
+      const btn = document.getElementById("upload-trigger-btn");
+      const input = document.getElementById("field-photo-input");
+      const statusEl = document.getElementById("upload-status");
+      if (!panel || !btn || !input || !statusEl) return;
+
+      if (!IS_HTTP) {
+        btn.disabled = true;
+        btn.textContent = "Start serve_dashboard.py to upload";
+        statusEl.textContent = "Run `python placement_prototype/scripts/serve_dashboard.py` to upload & analyze new field photos live (or use `run_pipeline.py --live --append --images <photo>`).";
+        return;
+      }
+
+      async function handleFile(file) {
+        if (!file) return;
+        btn.disabled = true;
+        btn.textContent = "Analyzing field photo…";
+        statusEl.textContent = `Running Pass-1 Vision → Homography → Pass-2 Visual Critic → CAD on ${file.name}…`;
+        try {
+          const dataUrl = await new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = () => resolve(String(reader.result || ""));
+            reader.onerror = () => reject(new Error("Could not read image file"));
+            reader.readAsDataURL(file);
+          });
+          const locale = document.getElementById("upload-locale")?.value || "en";
+          const genRender = Boolean(document.getElementById("upload-gen-render")?.checked);
+          const resp = await fetch("/api/analyze", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              image_base64: dataUrl,
+              filename: file.name,
+              locale,
+              generate_render: genRender,
+              enable_visual_critic: true,
+            }),
+          });
+          const data = await resp.json();
+          if (!resp.ok || !data.record) throw new Error(data.error || "Field photo analysis failed");
+
+          const sid = data.record.scene.site_id;
+          const existingIdx = COLLECTION.findIndex(r => r.scene.site_id === sid);
+          if (existingIdx >= 0) COLLECTION.splice(existingIdx, 1);
+          COLLECTION.unshift(data.record);
+
+          renderKPIs();
+          document.getElementById("sites-container").innerHTML = COLLECTION.map(renderSiteCard).join("");
+          wireInteractions();
+          statusEl.textContent = `Analyzed ${file.name} → verdict: ${data.record.feasibility.verdict_label} (added at top).`;
+        } catch (err) {
+          statusEl.textContent = `Error: ${err.message}`;
+          alert("Field photo analysis failed: " + err.message);
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "Upload Field Photo…";
+          input.value = "";
+        }
+      }
+
+      btn.addEventListener("click", () => input.click());
+      input.addEventListener("change", () => handleFile(input.files?.[0]));
+      panel.addEventListener("dragover", (e) => { e.preventDefault(); panel.classList.add("drag-over"); });
+      panel.addEventListener("dragleave", () => panel.classList.remove("drag-over"));
+      panel.addEventListener("drop", (e) => {
+        e.preventDefault();
+        panel.classList.remove("drag-over");
+        handleFile(e.dataTransfer?.files?.[0]);
+      });
+    }
+
     renderKPIs();
     document.getElementById("sites-container").innerHTML = COLLECTION.map(renderSiteCard).join("");
     renderCatalog();
+    wireUploadBar();
     wireInteractions();
   </script>
 </body>

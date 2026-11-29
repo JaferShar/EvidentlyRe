@@ -38,7 +38,7 @@ from blueprint_svg import render_blueprint_from_scene_spec
 from build_report import build_html_report
 from demo_scenes import get_demo_scenes
 from feasibility_engine import evaluate_site
-from homography import sync_scene_with_homography
+from homography import normalize_live_scene
 from i18n import normalize_locale
 from photo_overlay import generate_photo_overlay
 from scene_spec import build_scene_spec_from_analysis
@@ -52,8 +52,9 @@ from transcript_extractor import extract_transcript_requirements
 from visual_critic import (
     OverlayCriticReport,
     RenderCriticReport,
+    render_and_verify_placement,
     run_detect_and_verify_loop,
-    verify_placement_render_with_critic,
+    verify_overlay_with_critic,
 )
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -301,8 +302,8 @@ def process_scene(
     RENDERS_DIR.mkdir(parents=True, exist_ok=True)
     ORIGINALS_DIR.mkdir(parents=True, exist_ok=True)
 
-    # Lock photo obstacle polygons and CAD obstacle geometry via 2D homography whenever plane_quad is present
-    scene = sync_scene_with_homography(scene)
+    # Deterministic hardening: quad canonicalization, close-up blocker guard, and 2D homography sync
+    scene = normalize_live_scene(scene)
 
     # Copy original into output/originals so index.html is completely self-contained
     orig_copy = ORIGINALS_DIR / f"{scene.site_id}{source_image.suffix.lower()}"
@@ -467,25 +468,16 @@ def process_scene(
             out_img = RENDERS_DIR / f"{scene.site_id}__{pid}_placed.jpg"
             print(f"[NANO BANANA] Generating placed render for {scene.site_id} ({primary['manufacturer']} {primary['model']})...")
             ov_guide = overlay_path if overlay_rel else None
-            render_with_nano_banana(source_image, ov_guide, scene, primary, out_img)
-            if enable_visual_critic:
-                render_critic_report = verify_placement_render_with_critic(
-                    source_image, ov_guide, out_img, scene, primary
-                )
-                if not render_critic_report.passed and render_critic_report.retry_guidance:
-                    print(f"[VISUAL CRITIC] Retrying Nano Banana render for {scene.site_id}: {render_critic_report.retry_guidance}")
-                    render_with_nano_banana(
-                        source_image,
-                        ov_guide,
-                        scene,
-                        primary,
-                        out_img,
-                        extra_guidance=render_critic_report.retry_guidance,
-                    )
-                    render_critic_report = verify_placement_render_with_critic(
-                        source_image, ov_guide, out_img, scene, primary
-                    )
-                    render_critic_report.retries_used = 1
+            _, render_critic_report = render_and_verify_placement(
+                original_image=source_image,
+                overlay_image=ov_guide,
+                scene=scene,
+                primary=primary,
+                out_path=out_img,
+                render_fn=render_with_nano_banana,
+                enable_critic=enable_visual_critic,
+                max_retries=1,
+            )
             # Keep legacy primary filename synced too
             shutil.copy2(out_img, RENDERS_DIR / f"{scene.site_id}_placed.jpg")
             render_rel = f"renders/{out_img.name}"
@@ -543,6 +535,95 @@ def process_scene(
     return record
 
 
+def analyze_new_field_photo(
+    image_path: Path,
+    catalog: dict[str, Any],
+    *,
+    site_id: str | None = None,
+    transcript_reqs: TranscriptRequirements | None = None,
+    live_nano_banana: bool = False,
+    live_technical_drawings: bool = False,
+    enable_visual_critic: bool = True,
+    force_render: bool = True,
+    locale: str = "en",
+    analyze_fn: Any = None,
+    critic_fn: Any = None,
+) -> dict[str, Any]:
+    """
+    Canonical end-to-end entry point for EVERY brand-new field photograph (CLI `--images`
+    and Dashboard `POST /api/analyze`):
+      1. Pass-1 Gemini Vision (`gemini-4-hydrogen`) with Photo Adequacy Gate + 4-corner `plane_quad`
+         + per-obstacle polygons.
+      2. Deterministic `normalize_live_scene` (quad canonicalization, close-up breaker overlap guard,
+         2D homography obstacle syncing).
+      3. Pass-2 Visual Critic loop auditing (original photo + perspective overlay + rasterized top-down
+         CAD plan), automatically applying coordinate/adequacy corrections up to 2 retries or
+         downgrading to `needs_user_adjustment`.
+      4. Full deterministic feasibility (adequacy gate + mount-type check), decoupled small-room CAD
+         blueprints with gutter retry, perspective overlays, and optional Nano Banana render + critic.
+    """
+    img_path = Path(image_path).resolve()
+    if not img_path.exists():
+        raise FileNotFoundError(f"Field photo not found: {img_path}")
+    resolved_site_id = site_id or _slugify(img_path.stem)
+    vision_fn = analyze_fn or analyze_image_with_gemini
+    used_critic_fn = critic_fn or verify_overlay_with_critic
+
+    overlay_critic_rep: OverlayCriticReport | None = None
+    if enable_visual_critic:
+        print(f"[FIELD PHOTO] Detect + Homography + Pass-2 Visual Critic for {img_path.name}...")
+        scene, overlay_critic_rep = run_detect_and_verify_loop(
+            img_path,
+            resolved_site_id,
+            catalog,
+            analyze_fn=vision_fn,
+            critic_fn=used_critic_fn,
+        )
+    else:
+        print(f"[FIELD PHOTO] Pass-1 Vision + Homography normalization for {img_path.name}...")
+        scene = normalize_live_scene(vision_fn(img_path, resolved_site_id))
+
+    record = process_scene(
+        scene,
+        img_path,
+        catalog,
+        transcript_reqs=transcript_reqs,
+        live_nano_banana=live_nano_banana,
+        live_technical_drawings=live_technical_drawings,
+        enable_visual_critic=enable_visual_critic,
+        overlay_critic_report=overlay_critic_rep,
+        force_render=force_render,
+        locale=locale,
+    )
+    record["scene_source"] = "live_gemini"
+    (ANALYSES_DIR / f"{scene.site_id}.json").write_text(
+        json.dumps(record, indent=2, ensure_ascii=False), encoding="utf-8"
+    )
+    return record
+
+
+def upsert_collection_record(
+    record: dict[str, Any],
+    catalog: dict[str, Any],
+    *,
+    prepend: bool = True,
+) -> list[dict[str, Any]]:
+    """Insert or update `record` inside `output/collection.json` and rebuild `output/index.html`."""
+    col_path = OUT_DIR / "collection.json"
+    existing: list[dict[str, Any]] = []
+    if col_path.exists():
+        try:
+            existing = json.loads(col_path.read_text(encoding="utf-8"))
+        except Exception:
+            existing = []
+    sid = record["scene"]["site_id"]
+    filtered = [item for item in existing if item.get("scene", {}).get("site_id") != sid]
+    updated = ([record] + filtered) if prepend else (filtered + [record])
+    col_path.write_text(json.dumps(updated, indent=2, ensure_ascii=False), encoding="utf-8")
+    build_html_report(updated, catalog, OUT_DIR / "index.html")
+    return updated
+
+
 def _load_dotenv() -> None:
     """Load KEY=VALUE pairs from `.env` in placement_prototype/ or workspace root."""
     for env_path in (ROOT / ".env", WORKSPACE_ROOT / ".env"):
@@ -574,6 +655,8 @@ def main() -> None:
     parser.add_argument("--images", nargs="*", help="One or more image file paths to analyze in live mode.")
     parser.add_argument("--locale", choices=["en", "de"], default="en", help="Plan language & decimal locale (en | de, default en).")
     parser.add_argument("--no-visual-critic", action="store_true", help="Skip Pass-2 visual critic verification loop in live mode.")
+    parser.add_argument("--no-nano-banana", action="store_true", help="Skip Nano Banana image editing (still produces perspective overlay + CAD).")
+    parser.add_argument("--append", action="store_true", help="Keep existing sites in collection.json and prepend new --images analyses.")
     parser.add_argument("--force", action="store_true", help="Overwrite existing cached renders/analyses.")
     args = parser.parse_args()
 
@@ -582,7 +665,8 @@ def main() -> None:
     catalog = json.loads(CATALOG_PATH.read_text(encoding="utf-8"))
 
     use_live = args.live or (bool(args.images) and bool(os.environ.get("GEMINI_API_KEY")))
-    use_tech_drawings = args.technical_drawings or use_live
+    use_nano = use_live and not args.no_nano_banana
+    use_tech_drawings = (args.technical_drawings or use_live) and not args.no_nano_banana
     if (use_live or use_tech_drawings) and not os.environ.get("GEMINI_API_KEY"):
         raise EnvironmentError("GEMINI_API_KEY must be set in environment or .env when using --live or --technical-drawings.")
 
@@ -613,33 +697,22 @@ def main() -> None:
     if args.images:
         t_reqs = _get_transcript(args.transcript)
         for img_str in args.images:
-            img_path = Path(img_str).resolve()
-            if not img_path.exists():
-                raise FileNotFoundError(f"Image not found: {img_path}")
-            site_id = _slugify(img_path.stem)
-            overlay_critic_rep: OverlayCriticReport | None = None
-            if args.no_visual_critic:
-                print(f"[GEMINI] Analyzing {img_path.name} with {ANALYSIS_MODEL}...")
-                scene = analyze_image_with_gemini(img_path, site_id)
-            else:
-                print(f"[GEMINI] Detect + Pass-2 Visual Critic loop for {img_path.name}...")
-                scene, overlay_critic_rep = run_detect_and_verify_loop(
-                    img_path, site_id, catalog, analyze_fn=analyze_image_with_gemini
-                )
-            records.append(
-                process_scene(
-                    scene,
-                    img_path,
-                    catalog,
-                    transcript_reqs=t_reqs,
-                    live_nano_banana=use_live,
-                    live_technical_drawings=use_tech_drawings,
-                    enable_visual_critic=not args.no_visual_critic,
-                    overlay_critic_report=overlay_critic_rep,
-                    force_render=args.force,
-                    locale=args.locale,
-                )
+            rec = analyze_new_field_photo(
+                Path(img_str),
+                catalog,
+                transcript_reqs=t_reqs,
+                live_nano_banana=use_nano,
+                live_technical_drawings=use_tech_drawings,
+                enable_visual_critic=not args.no_visual_critic,
+                force_render=args.force,
+                locale=args.locale,
             )
+            records.append(rec)
+            if args.append:
+                upsert_collection_record(rec, catalog, prepend=True)
+        if args.append:
+            print(f"\n[DONE] Prepended {len(records)} new field photo(s) into {OUT_DIR / 'index.html'}")
+            return
     else:
         # Default / --demo mode
         for demo_scene in get_demo_scenes():

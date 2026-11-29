@@ -9,8 +9,10 @@ Usage:
 
 from __future__ import annotations
 
+import base64
 import json
 import sys
+import time
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
@@ -24,8 +26,26 @@ from technical_drawing import (  # noqa: E402
     build_technical_drawing_prompt_b,
     generate_technical_drawing_nano_banana,
 )
+from visual_critic import render_and_verify_placement  # noqa: E402
 
 OUT_DIR = rp.OUT_DIR
+UPLOADS_DIR = OUT_DIR / "uploads"
+
+
+def _decode_uploaded_image(image_b64: str, filename: str) -> tuple[bytes, str]:
+    raw = image_b64.strip()
+    ext = Path(filename or "field_photo.jpg").suffix.lower()
+    if raw.startswith("data:") and "," in raw:
+        header, raw = raw.split(",", 1)
+        if "png" in header.lower():
+            ext = ".png"
+        elif "webp" in header.lower():
+            ext = ".webp"
+        elif "jpeg" in header.lower() or "jpg" in header.lower():
+            ext = ".jpg"
+    if ext not in (".jpg", ".jpeg", ".png", ".webp"):
+        ext = ".jpg"
+    return base64.b64decode(raw), ext
 
 
 class DashboardHandler(SimpleHTTPRequestHandler):
@@ -33,20 +53,58 @@ class DashboardHandler(SimpleHTTPRequestHandler):
         super().__init__(*args, directory=str(OUT_DIR), **kwargs)
 
     def _send_json(self, status: int, data: dict) -> None:
-        payload = json.dumps(data).encode("utf-8")
+        payload = json.dumps(data, ensure_ascii=False).encode("utf-8")
         self.send_response(status)
-        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Type", "application/json; charset=utf-8")
         self.send_header("Content-Length", str(len(payload)))
         self.end_headers()
         self.wfile.write(payload)
 
     def do_POST(self) -> None:
-        if self.path not in ("/api/render", "/api/render-drawing"):
+        if self.path not in ("/api/analyze", "/api/render", "/api/render-drawing"):
             self.send_error(404)
             return
 
         length = int(self.headers.get("Content-Length", "0"))
         body = json.loads(self.rfile.read(length).decode("utf-8"))
+
+        if self.path == "/api/analyze":
+            try:
+                image_b64 = body.get("image_base64") or ""
+                filename = body.get("filename") or "field_photo.jpg"
+                if not image_b64:
+                    raise ValueError("Missing image_base64 in request body")
+
+                img_bytes, ext = _decode_uploaded_image(image_b64, filename)
+                stem = rp._slugify(Path(filename).stem) or "field_photo"
+                site_id = f"{stem}_{int(time.time()) % 100000}"
+                UPLOADS_DIR.mkdir(parents=True, exist_ok=True)
+                upload_path = UPLOADS_DIR / f"{site_id}{ext}"
+                upload_path.write_bytes(img_bytes)
+
+                catalog = json.loads(rp.CATALOG_PATH.read_text(encoding="utf-8"))
+                locale = body.get("locale") or "en"
+                gen_render = bool(body.get("generate_render", False))
+                enable_critic = bool(body.get("enable_visual_critic", True))
+
+                print(f"[API /api/analyze] Processing new field photo '{filename}' as site_id='{site_id}'...")
+                record = rp.analyze_new_field_photo(
+                    upload_path,
+                    catalog,
+                    site_id=site_id,
+                    live_nano_banana=gen_render,
+                    live_technical_drawings=False,
+                    enable_visual_critic=enable_critic,
+                    force_render=True,
+                    locale=locale,
+                )
+                rp.upsert_collection_record(record, catalog, prepend=True)
+                self._send_json(200, {"record": record})
+                return
+            except Exception as exc:
+                self._send_json(500, {"error": str(exc)})
+                return
+
         site_id = body.get("site_id")
         model_id = body.get("model_id")
 
@@ -133,15 +191,32 @@ class DashboardHandler(SimpleHTTPRequestHandler):
                 raise ValueError(f"Model '{model_id}' not found for site '{site_id}'")
 
             out_img = rp.RENDERS_DIR / f"{site_id}__{model_id}_placed.jpg"
-            if not out_img.exists():
+            render_critic_rep = None
+            if not out_img.exists() or bool(body.get("force")):
                 ov_img = rp.RENDERS_DIR / f"{site_id}__{model_id}_overlay.jpg"
                 if not ov_img.exists():
                     ov_img = rp.RENDERS_DIR / f"{site_id}_overlay.jpg"
-                print(f"[LIVE RENDER] {site_id} -> {m_obj['manufacturer']} {m_obj['model']}...")
-                rp.render_with_nano_banana(src_img, ov_img if ov_img.exists() else None, scene, m_obj, out_img)
+                print(f"[LIVE RENDER + CRITIC] {site_id} -> {m_obj['manufacturer']} {m_obj['model']}...")
+                _, render_critic_rep = render_and_verify_placement(
+                    original_image=src_img,
+                    overlay_image=ov_img if ov_img.exists() else None,
+                    scene=scene,
+                    primary=m_obj,
+                    out_path=out_img,
+                    render_fn=rp.render_with_nano_banana,
+                    enable_critic=bool(body.get("enable_visual_critic", True)),
+                    max_retries=1,
+                )
 
             rel_url = f"renders/{out_img.name}"
             rec["assets"].setdefault("model_renders", {})[model_id] = rel_url
+            if render_critic_rep is not None:
+                rec["visual_critic"] = rec.get("visual_critic") or {}
+                rec["visual_critic"]["render"] = render_critic_rep.model_dump()
+                rp.CRITIC_DIR.mkdir(parents=True, exist_ok=True)
+                (rp.CRITIC_DIR / f"{site_id}_critic.json").write_text(
+                    json.dumps(rec["visual_critic"], indent=2, ensure_ascii=False), encoding="utf-8"
+                )
             analysis_path.write_text(json.dumps(rec, indent=2, ensure_ascii=False), encoding="utf-8")
 
             # Also update collection.json & index.html so the new render persists across reloads
@@ -150,11 +225,19 @@ class DashboardHandler(SimpleHTTPRequestHandler):
             for item in col:
                 if item["scene"]["site_id"] == site_id:
                     item["assets"].setdefault("model_renders", {})[model_id] = rel_url
+                    if render_critic_rep is not None:
+                        item["visual_critic"] = rec["visual_critic"]
             col_path.write_text(json.dumps(col, indent=2, ensure_ascii=False), encoding="utf-8")
             catalog = json.loads(rp.CATALOG_PATH.read_text(encoding="utf-8"))
             rp.build_html_report(col, catalog, OUT_DIR / "index.html")
 
-            self._send_json(200, {"render_url": rel_url})
+            self._send_json(
+                200,
+                {
+                    "render_url": rel_url,
+                    "render_critic": render_critic_rep.model_dump() if render_critic_rep else None,
+                },
+            )
         except Exception as exc:
             self._send_json(500, {"error": str(exc)})
 
