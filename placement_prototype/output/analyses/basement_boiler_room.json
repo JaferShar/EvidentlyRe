@@ -3,55 +3,57 @@
   "scene": {
     "site_id": "basement_boiler_room",
     "image_filename": "Gemini_Generated_Image_b30evsb30evsb30e.jpeg",
-    "title": "Basement Boiler Room with Tiled Floor Pad and Existing Boiler",
+    "title": "Basement Boiler Room (Tiled Floor Pad)",
+    "photo_adequacy": "sufficient",
+    "missing_context": [],
     "scene_category": "indoor_technical_room",
     "target_unit_role": "indoor",
-    "summary": "Unfinished concrete-block basement technical room (~3.8 m wide x 3.2 m deep, ~2.1 m ceiling height) containing an existing floor-standing boiler and expansion vessel on the right side, and a flat tiled floor pad on the left-center providing a clear installation zone for an indoor heat pump hydronic unit and buffer/DHW tank.",
-    "area_width_m": 3.8,
+    "summary": "Dedicated concrete-block basement heating room with an existing floor-standing Buderus boiler on the right, overhead copper heating distribution pipes, wall power socket, and a clean level 6×3 tiled concrete floor pad (~2.0 m × 1.0 m) ready on the left/center for a compact indoor hydronic tower or wall-hung hydrobox + DHW cylinder.",
+    "area_width_m": 4.2,
     "area_depth_m": 3.2,
-    "ceiling_height_m": 2.1,
+    "ceiling_height_m": 2.15,
     "roof_pitch_deg": null,
     "roof_azimuth_deg": null,
     "roof_material": null,
     "shading_pct": null,
-    "measurement_confidence": "medium",
-    "measurement_uncertainty_pct": 15,
+    "measurement_confidence": "high",
+    "measurement_uncertainty_pct": 12,
     "ground_slope_deg": 0.0,
     "neighbor_boundary_distance_m": null,
     "camera_pose_2d": {
-      "x_m": 1.6,
-      "y_m": 3.1,
-      "look_at_x_m": 1.9,
+      "x_m": 1.9,
+      "y_m": 3.0,
+      "look_at_x_m": 2.1,
       "look_at_y_m": 0.4
     },
     "scale_anchors": [
       {
-        "object_name": "Concrete masonry blocks (back wall)",
-        "estimated_size_m": 0.25,
-        "rationale": "Standard German hollow concrete blocks (~0.25 m course height, ~0.49 m length); 8 vertical courses indicate a ceiling height of roughly 2.1 m."
+        "object_name": "Floor tile grid (6 × 3 tiles)",
+        "estimated_size_m": 0.33,
+        "rationale": "6 × 3 terrazzo/ceramic basement tiles (~33 cm each) give a ~2.0 m × 1.0 m level pad."
       },
       {
-        "object_name": "Existing floor-standing boiler",
-        "estimated_size_m": 0.75,
-        "rationale": "Typical residential oil/gas cast-iron boiler footprint (~0.75 m wide, ~0.95 m deep, ~1.10 m tall) anchoring the right corner depth and width."
+        "object_name": "Existing Buderus boiler cabinet",
+        "estimated_size_m": 0.7,
+        "rationale": "Standard ~65–75 cm wide residential boiler confirms room width (~4.2 m) and ~2.15 m ceiling."
       },
       {
-        "object_name": "Tiled floor pad (5 x 4 tiles)",
-        "estimated_size_m": 0.35,
-        "rationale": "Grid of 5 x 4 square floor tiles (~0.35 m each) spanning approximately 1.75 m wide by 1.40 m deep across the center-left floor."
+        "object_name": "Schuko wall electrical socket",
+        "estimated_size_m": 0.08,
+        "rationale": "Standard 80 × 80 mm German socket mounted ~95 cm above floor confirms vertical scale."
       }
     ],
     "walls": [
       {
-        "label": "Back masonry wall",
+        "label": "Back Masonry Wall",
         "x1_m": 0.0,
         "y1_m": 0.0,
-        "x2_m": 3.8,
+        "x2_m": 4.2,
         "y2_m": 0.0,
         "wall_type": "interior"
       },
       {
-        "label": "Left masonry wall",
+        "label": "Left Basement Wall",
         "x1_m": 0.0,
         "y1_m": 0.0,
         "x2_m": 0.0,
@@ -59,117 +61,95 @@
         "wall_type": "interior"
       },
       {
-        "label": "Right masonry wall",
-        "x1_m": 3.8,
+        "label": "Right Basement Wall",
+        "x1_m": 4.2,
         "y1_m": 0.0,
-        "x2_m": 3.8,
+        "x2_m": 4.2,
         "y2_m": 3.2,
         "wall_type": "interior"
       }
     ],
     "openings": [
       {
-        "label": "Basement window (Kellerfenster)",
-        "opening_type": "basement_window",
-        "x_m": 2.65,
+        "label": "High Basement Window",
+        "opening_type": "window",
+        "x_m": 2.85,
         "y_m": 0.0,
         "width_m": 0.75,
         "wall_side": "top",
         "triggers_r290_exclusion": false
       },
       {
-        "label": "Wall power outlet",
+        "label": "230V Socket",
         "opening_type": "electrical_outlet",
-        "x_m": 1.65,
+        "x_m": 1.8,
         "y_m": 0.0,
-        "width_m": 0.1,
+        "width_m": 0.18,
         "wall_side": "top",
         "triggers_r290_exclusion": false
       }
     ],
     "obstacles": [
       {
-        "label": "Existing floor-standing boiler",
+        "label": "Old Buderus Boiler",
         "obstacle_type": "existing_boiler",
-        "x_m": 2.7,
-        "y_m": 0.55,
-        "width_m": 0.75,
-        "depth_m": 0.95,
+        "x_m": 3.05,
+        "y_m": 0.75,
+        "width_m": 0.85,
+        "depth_m": 1.1,
         "removable": true,
-        "prep_note": "To be decommissioned and removed after heat pump installation or retained temporarily during cutover."
+        "prep_note": "Can be decommissioned/removed during heating retrofit.",
+        "photo_polygon": []
       },
       {
-        "label": "Red expansion tank",
+        "label": "Expansion Tank & Pipes",
         "obstacle_type": "expansion_tank",
-        "x_m": 2.35,
-        "y_m": 0.15,
-        "width_m": 0.35,
-        "depth_m": 0.35,
-        "removable": true,
-        "prep_note": "Wall-mounted vessel on the right rear corner; check pressure rating and reuse or replace."
-      },
-      {
-        "label": "Heating and flue pipework",
-        "obstacle_type": "pipes",
-        "x_m": 2.25,
-        "y_m": 0.0,
-        "width_m": 1.55,
+        "x_m": 2.55,
+        "y_m": 0.08,
+        "width_m": 0.55,
         "depth_m": 0.55,
         "removable": true,
-        "prep_note": "Existing copper heating lines and chimney flue pipe; provides connection points for new hydronic manifold."
+        "prep_note": "",
+        "photo_polygon": []
       }
     ],
     "candidate_zones": [
       {
-        "label": "Tiled Floor Pad (Left-Center)",
-        "x_m": 0.55,
-        "y_m": 0.25,
-        "width_m": 1.75,
+        "label": "Level Tiled Floor Pad",
+        "x_m": 0.65,
+        "y_m": 0.05,
+        "width_m": 1.9,
         "depth_m": 1.4,
         "surface_type": "tiled_floor",
         "unit_facing_deg": 90,
         "needs_concrete_pad": false,
-        "prep_required": [
-          "Confirm clear ceiling height (~2.1 m) for indoor hydronic tower or split DHW cylinder.",
-          "Extend copper heating flow/return pipes along the back wall from the right-side manifold.",
-          "Provide dedicated 3-phase/230V electrical feed and condensate drain routing."
-        ],
-        "photo_placement_description": "Place the indoor heat pump hydronic unit and/or hot water cylinder on the flat light-gray tiled floor pad against the bare concrete-block back wall to the left of the existing beige boiler and below the ceiling light."
+        "supports_floor_mount": null,
+        "prep_required": [],
+        "photo_placement_description": "Standing squarely on the left-center portion of the clean grey speckled floor tile grid against the concrete-block back wall (to the left of the existing yellow Buderus boiler and below the ceiling copper distribution pipes), facing directly forward toward the room"
       }
     ],
     "hard_blockers": [],
+    "plane_quad": [],
     "photo_boxes": [
       {
-        "label": "Indoor unit target placement zone (tiled pad)",
+        "label": "Target Placement",
         "kind": "target_placement",
-        "x": 0.2,
-        "y": 0.22,
-        "w": 0.38,
-        "h": 0.63
+        "x": 0.23,
+        "y": 0.2,
+        "w": 0.27,
+        "h": 0.57,
+        "polygon": [],
+        "linked_element_label": null
       },
       {
-        "label": "Existing floor-standing boiler",
-        "kind": "blocker",
-        "x": 0.68,
-        "y": 0.27,
-        "w": 0.22,
-        "h": 0.49
-      },
-      {
-        "label": "Red expansion tank",
-        "kind": "blocker",
-        "x": 0.63,
-        "y": 0.26,
-        "w": 0.07,
-        "h": 0.17
-      },
-      {
-        "label": "Basement window",
+        "label": "Existing Buderus Boiler",
         "kind": "reference",
-        "x": 0.61,
-        "y": 0.1,
-        "w": 0.11,
-        "h": 0.13
+        "x": 0.68,
+        "y": 0.28,
+        "w": 0.22,
+        "h": 0.47,
+        "polygon": [],
+        "linked_element_label": null
       }
     ]
   },
@@ -177,7 +157,7 @@
     "schema_version": "1.0",
     "locale": "en",
     "project": "Reonic Heat Pump Site Plan",
-    "date_iso": "2026-11-28",
+    "date_iso": "2026-11-29",
     "revision": "Rev 1.0",
     "canvas_px": {
       "width": 1600,
@@ -189,24 +169,26 @@
       "panel_x0": 1210,
       "panel_x1": 1580
     },
-    "px_per_m": 88.0,
+    "px_per_m": 167.0,
+    "elevation_px_per_m": 86.0,
     "origin_px": {
-      "x": 460.8,
-      "y": 371.2
+      "x": 277.3,
+      "y": 244.8
     },
     "print_scale_label": "1:25",
+    "elevation_print_scale_label": "1:50",
     "room": {
       "site_id": "basement_boiler_room",
-      "title": "Basement Boiler Room with Tiled Floor Pad and Existing Boiler",
+      "title": "Basement Boiler Room (Tiled Floor Pad)",
       "unit_role": "indoor",
-      "width_m": 3.8,
+      "width_m": 4.2,
       "depth_m": 3.2,
-      "ceiling_m": 2.1,
-      "uncertainty_pct": 15,
+      "ceiling_m": 2.15,
+      "uncertainty_pct": 12,
       "ground_slope_deg": 0.0,
       "neighbor_boundary_distance_m": null
     },
-    "verdict": "FITS_WITH_PREP",
+    "verdict": "FITS",
     "verdict_checks": [
       {
         "id": "chk-pad",
@@ -214,19 +196,19 @@
         "available_m": 1.4,
         "required_m": 0.6,
         "margin_m": 0.8,
-        "uncertainty_m": 0.26,
+        "uncertainty_m": 0.23,
         "status": "OK",
-        "detail": "~1.75×1.40 vs 0.60×0.60 m"
+        "detail": "~1.90×1.40 vs 0.60×0.60 m"
       },
       {
         "id": "chk-service",
         "rule_key": "check_service_clearance",
-        "available_m": 2.28,
+        "available_m": 2.48,
         "required_m": 0.8,
-        "margin_m": 1.48,
-        "uncertainty_m": 0.14,
+        "margin_m": 1.68,
+        "uncertainty_m": 0.13,
         "status": "OK",
-        "detail": "~2.28 m vs 0.80 m"
+        "detail": "~2.48 m vs 0.80 m"
       },
       {
         "id": "chk-wall",
@@ -241,29 +223,25 @@
       {
         "id": "chk-headroom",
         "rule_key": "check_headroom",
-        "available_m": 0.61,
+        "available_m": 0.66,
         "required_m": 0.3,
-        "margin_m": 0.31,
-        "uncertainty_m": 0.32,
-        "status": "VERIFY",
-        "detail": "~0.61 m vs 0.30 m"
+        "margin_m": 0.36,
+        "uncertainty_m": 0.26,
+        "status": "OK",
+        "detail": "~0.66 m vs 0.30 m"
       },
       {
         "id": "chk-boiler",
         "rule_key": "check_distance_boiler",
-        "available_m": 0.7,
+        "available_m": 0.88,
         "required_m": 0.5,
-        "margin_m": 0.2,
-        "uncertainty_m": 0.15,
+        "margin_m": 0.38,
+        "uncertainty_m": 0.12,
         "status": "OK",
-        "detail": "~0.70 m vs 0.50 m"
+        "detail": "~0.88 m vs 0.50 m"
       }
     ],
-    "prep_steps": [
-      "Confirm clear ceiling height (~2.1 m) for indoor hydronic tower or split DHW cylinder.",
-      "Extend copper heating flow/return pipes along the back wall from the right-side manifold.",
-      "Provide dedicated 3-phase/230V electrical feed and condensate drain routing."
-    ],
+    "prep_steps": [],
     "tape_measurements": [
       "Measure clear height below overhead pipes above tank",
       "Measure narrowest doorway width and lowest stair beam",
@@ -278,7 +256,7 @@
         "shape": "line",
         "x_m": 0.0,
         "y_m": 0.0,
-        "x2_m": 3.8,
+        "x2_m": 4.2,
         "y2_m": 0.0,
         "w_m": null,
         "d_m": null,
@@ -288,8 +266,8 @@
         "mount": "none",
         "wall": null,
         "source": "estimated",
-        "uncertainty_m": 0.15,
-        "label": "Back masonry wall",
+        "uncertainty_m": 0.12,
+        "label": "Back Masonry Wall",
         "label_key": null,
         "real_color": null,
         "unit_scope": "site",
@@ -316,8 +294,8 @@
         "mount": "none",
         "wall": null,
         "source": "estimated",
-        "uncertainty_m": 0.15,
-        "label": "Left masonry wall",
+        "uncertainty_m": 0.12,
+        "label": "Left Basement Wall",
         "label_key": null,
         "real_color": null,
         "unit_scope": "site",
@@ -332,9 +310,9 @@
         "tag": null,
         "type": "wall",
         "shape": "line",
-        "x_m": 3.8,
+        "x_m": 4.2,
         "y_m": 0.0,
-        "x2_m": 3.8,
+        "x2_m": 4.2,
         "y2_m": 3.2,
         "w_m": null,
         "d_m": null,
@@ -344,8 +322,8 @@
         "mount": "none",
         "wall": null,
         "source": "estimated",
-        "uncertainty_m": 0.15,
-        "label": "Right masonry wall",
+        "uncertainty_m": 0.12,
+        "label": "Right Basement Wall",
         "label_key": null,
         "real_color": null,
         "unit_scope": "site",
@@ -360,11 +338,11 @@
         "tag": null,
         "type": "pad",
         "shape": "rect",
-        "x_m": 0.55,
-        "y_m": 0.25,
+        "x_m": 0.65,
+        "y_m": 0.05,
         "x2_m": null,
         "y2_m": null,
-        "w_m": 1.75,
+        "w_m": 1.9,
         "d_m": 1.4,
         "diameter_m": null,
         "h_m": null,
@@ -372,7 +350,7 @@
         "mount": "floor",
         "wall": null,
         "source": "estimated",
-        "uncertainty_m": 0.26,
+        "uncertainty_m": 0.23,
         "label": "Tiled floor pad",
         "label_key": "lbl_tiled_pad",
         "real_color": null,
@@ -381,7 +359,7 @@
         "removable": false,
         "meta": {
           "surface_type": "tiled_floor",
-          "raw_label": "Tiled Floor Pad (Left-Center)"
+          "raw_label": "Level Tiled Floor Pad"
         }
       },
       {
@@ -389,8 +367,8 @@
         "tag": "①",
         "type": "device",
         "shape": "circle",
-        "x_m": 1.15,
-        "y_m": 0.625,
+        "x_m": 1.325,
+        "y_m": 0.425,
         "x2_m": null,
         "y2_m": null,
         "w_m": 0.6,
@@ -421,7 +399,7 @@
         "tag": "②",
         "type": "device",
         "shape": "rect",
-        "x_m": 1.515,
+        "x_m": 1.69,
         "y_m": 0.05,
         "x2_m": null,
         "y2_m": null,
@@ -454,12 +432,12 @@
         "tag": null,
         "type": "service_zone",
         "shape": "rect",
-        "x_m": 0.85,
+        "x_m": 1.025,
         "y_m": 0.05,
         "x2_m": null,
         "y2_m": null,
         "w_m": 1.15,
-        "d_m": 1.675,
+        "d_m": 1.475,
         "diameter_m": null,
         "h_m": null,
         "elevation_base_m": 0.0,
@@ -483,19 +461,19 @@
         "tag": "③",
         "type": "obstacle",
         "shape": "rect",
-        "x_m": 2.7,
-        "y_m": 0.55,
+        "x_m": 3.05,
+        "y_m": 0.75,
         "x2_m": null,
         "y2_m": null,
-        "w_m": 0.75,
-        "d_m": 0.95,
+        "w_m": 0.85,
+        "d_m": 1.1,
         "diameter_m": null,
         "h_m": null,
         "elevation_base_m": 0.0,
         "mount": "floor",
         "wall": null,
         "source": "estimated",
-        "uncertainty_m": 0.15,
+        "uncertainty_m": 0.12,
         "label": "Existing boiler",
         "label_key": "lbl_existing_boiler",
         "real_color": null,
@@ -511,22 +489,22 @@
         "tag": "④",
         "type": "obstacle",
         "shape": "circle",
-        "x_m": 2.525,
-        "y_m": 0.325,
+        "x_m": 2.825,
+        "y_m": 0.355,
         "x2_m": null,
         "y2_m": null,
-        "w_m": 0.35,
-        "d_m": 0.35,
-        "diameter_m": 0.35,
+        "w_m": 0.55,
+        "d_m": 0.55,
+        "diameter_m": 0.55,
         "h_m": null,
         "elevation_base_m": 0.0,
         "mount": "wall",
         "wall": "top",
         "source": "estimated",
-        "uncertainty_m": 0.05,
-        "label": "Expansion vessel (red)",
+        "uncertainty_m": 0.07,
+        "label": "Expansion vessel",
         "label_key": "lbl_expansion_vessel",
-        "real_color": "red",
+        "real_color": null,
         "unit_scope": "site",
         "facing_deg": null,
         "removable": true,
@@ -535,39 +513,11 @@
         }
       },
       {
-        "id": "pipe-3",
-        "tag": null,
-        "type": "pipe",
-        "shape": "rect",
-        "x_m": 2.25,
-        "y_m": 0.0,
-        "x2_m": null,
-        "y2_m": null,
-        "w_m": 1.55,
-        "d_m": 0.55,
-        "diameter_m": null,
-        "h_m": null,
-        "elevation_base_m": 0.0,
-        "mount": "wall",
-        "wall": "top",
-        "source": "estimated",
-        "uncertainty_m": 0.15,
-        "label": "Heating & flue pipes",
-        "label_key": "lbl_pipes",
-        "real_color": null,
-        "unit_scope": "site",
-        "facing_deg": null,
-        "removable": true,
-        "meta": {
-          "obstacle_type": "pipes"
-        }
-      },
-      {
         "id": "opening-1",
         "tag": null,
         "type": "opening",
         "shape": "point",
-        "x_m": 2.65,
+        "x_m": 2.85,
         "y_m": 0.0,
         "x2_m": null,
         "y2_m": null,
@@ -579,15 +529,15 @@
         "mount": "wall",
         "wall": "top",
         "source": "estimated",
-        "uncertainty_m": 0.11,
-        "label": "Basement window",
-        "label_key": "lbl_basement_window",
+        "uncertainty_m": 0.09,
+        "label": "Window",
+        "label_key": "lbl_window",
         "real_color": null,
         "unit_scope": "site",
         "facing_deg": null,
         "removable": false,
         "meta": {
-          "opening_type": "basement_window",
+          "opening_type": "window",
           "triggers_r290_exclusion": false
         }
       },
@@ -596,11 +546,11 @@
         "tag": null,
         "type": "outlet",
         "shape": "point",
-        "x_m": 1.65,
+        "x_m": 1.8,
         "y_m": 0.0,
         "x2_m": null,
         "y2_m": null,
-        "w_m": 0.1,
+        "w_m": 0.18,
         "d_m": null,
         "diameter_m": null,
         "h_m": null,
@@ -625,8 +575,8 @@
         "tag": null,
         "type": "viewpoint",
         "shape": "point",
-        "x_m": 1.6,
-        "y_m": 3.1,
+        "x_m": 1.9,
+        "y_m": 3.0,
         "x2_m": null,
         "y2_m": null,
         "w_m": null,
@@ -637,7 +587,7 @@
         "mount": "none",
         "wall": null,
         "source": "estimated",
-        "uncertainty_m": 0.15,
+        "uncertainty_m": 0.12,
         "label": "Viewpoint",
         "label_key": "lbl_viewpoint",
         "real_color": null,
@@ -645,7 +595,7 @@
         "facing_deg": null,
         "removable": false,
         "meta": {
-          "look_at_x_m": 1.9,
+          "look_at_x_m": 2.1,
           "look_at_y_m": 0.4
         }
       }
@@ -696,21 +646,21 @@
     "scale_anchors": [
       {
         "id": "anchor-1",
-        "name": "Concrete masonry blocks (back wall)",
-        "size_m": 0.25,
-        "rationale": "Standard German hollow concrete blocks (~0.25 m course height, ~0.49 m length); 8 vertical courses indicate a ceiling height of roughly 2.1 m."
+        "name": "Floor tile grid (6 × 3 tiles)",
+        "size_m": 0.33,
+        "rationale": "6 × 3 terrazzo/ceramic basement tiles (~33 cm each) give a ~2.0 m × 1.0 m level pad."
       },
       {
         "id": "anchor-2",
-        "name": "Existing floor-standing boiler",
-        "size_m": 0.75,
-        "rationale": "Typical residential oil/gas cast-iron boiler footprint (~0.75 m wide, ~0.95 m deep, ~1.10 m tall) anchoring the right corner depth and width."
+        "name": "Existing Buderus boiler cabinet",
+        "size_m": 0.7,
+        "rationale": "Standard ~65–75 cm wide residential boiler confirms room width (~4.2 m) and ~2.15 m ceiling."
       },
       {
         "id": "anchor-3",
-        "name": "Tiled floor pad (5 x 4 tiles)",
-        "size_m": 0.35,
-        "rationale": "Grid of 5 x 4 square floor tiles (~0.35 m each) spanning approximately 1.75 m wide by 1.40 m deep across the center-left floor."
+        "name": "Schuko wall electrical socket",
+        "size_m": 0.08,
+        "rationale": "Standard 80 × 80 mm German socket mounted ~95 cm above floor confirms vertical scale."
       }
     ],
     "device_summary": {
@@ -743,7 +693,7 @@
       "schema_version": "1.0",
       "locale": "en",
       "project": "Reonic Heat Pump Site Plan",
-      "date_iso": "2026-11-28",
+      "date_iso": "2026-11-29",
       "revision": "Rev 1.0",
       "canvas_px": {
         "width": 1600,
@@ -755,24 +705,26 @@
         "panel_x0": 1210,
         "panel_x1": 1580
       },
-      "px_per_m": 88.0,
+      "px_per_m": 167.0,
+      "elevation_px_per_m": 86.0,
       "origin_px": {
-        "x": 460.8,
-        "y": 371.2
+        "x": 277.3,
+        "y": 244.8
       },
       "print_scale_label": "1:25",
+      "elevation_print_scale_label": "1:50",
       "room": {
         "site_id": "basement_boiler_room",
-        "title": "Basement Boiler Room with Tiled Floor Pad and Existing Boiler",
+        "title": "Basement Boiler Room (Tiled Floor Pad)",
         "unit_role": "indoor",
-        "width_m": 3.8,
+        "width_m": 4.2,
         "depth_m": 3.2,
-        "ceiling_m": 2.1,
-        "uncertainty_pct": 15,
+        "ceiling_m": 2.15,
+        "uncertainty_pct": 12,
         "ground_slope_deg": 0.0,
         "neighbor_boundary_distance_m": null
       },
-      "verdict": "FITS_WITH_PREP",
+      "verdict": "FITS",
       "verdict_checks": [
         {
           "id": "chk-pad",
@@ -780,19 +732,19 @@
           "available_m": 1.4,
           "required_m": 0.6,
           "margin_m": 0.8,
-          "uncertainty_m": 0.26,
+          "uncertainty_m": 0.23,
           "status": "OK",
-          "detail": "~1.75×1.40 vs 0.60×0.60 m"
+          "detail": "~1.90×1.40 vs 0.60×0.60 m"
         },
         {
           "id": "chk-service",
           "rule_key": "check_service_clearance",
-          "available_m": 2.28,
+          "available_m": 2.48,
           "required_m": 0.8,
-          "margin_m": 1.48,
-          "uncertainty_m": 0.14,
+          "margin_m": 1.68,
+          "uncertainty_m": 0.13,
           "status": "OK",
-          "detail": "~2.28 m vs 0.80 m"
+          "detail": "~2.48 m vs 0.80 m"
         },
         {
           "id": "chk-wall",
@@ -807,29 +759,25 @@
         {
           "id": "chk-headroom",
           "rule_key": "check_headroom",
-          "available_m": 0.61,
+          "available_m": 0.66,
           "required_m": 0.3,
-          "margin_m": 0.31,
-          "uncertainty_m": 0.32,
-          "status": "VERIFY",
-          "detail": "~0.61 m vs 0.30 m"
+          "margin_m": 0.36,
+          "uncertainty_m": 0.26,
+          "status": "OK",
+          "detail": "~0.66 m vs 0.30 m"
         },
         {
           "id": "chk-boiler",
           "rule_key": "check_distance_boiler",
-          "available_m": 0.7,
+          "available_m": 0.88,
           "required_m": 0.5,
-          "margin_m": 0.2,
-          "uncertainty_m": 0.15,
+          "margin_m": 0.38,
+          "uncertainty_m": 0.12,
           "status": "OK",
-          "detail": "~0.70 m vs 0.50 m"
+          "detail": "~0.88 m vs 0.50 m"
         }
       ],
-      "prep_steps": [
-        "Confirm clear ceiling height (~2.1 m) for indoor hydronic tower or split DHW cylinder.",
-        "Extend copper heating flow/return pipes along the back wall from the right-side manifold.",
-        "Provide dedicated 3-phase/230V electrical feed and condensate drain routing."
-      ],
+      "prep_steps": [],
       "tape_measurements": [
         "Measure clear height below overhead pipes above tank",
         "Measure narrowest doorway width and lowest stair beam",
@@ -844,7 +792,7 @@
           "shape": "line",
           "x_m": 0.0,
           "y_m": 0.0,
-          "x2_m": 3.8,
+          "x2_m": 4.2,
           "y2_m": 0.0,
           "w_m": null,
           "d_m": null,
@@ -854,8 +802,8 @@
           "mount": "none",
           "wall": null,
           "source": "estimated",
-          "uncertainty_m": 0.15,
-          "label": "Back masonry wall",
+          "uncertainty_m": 0.12,
+          "label": "Back Masonry Wall",
           "label_key": null,
           "real_color": null,
           "unit_scope": "site",
@@ -882,8 +830,8 @@
           "mount": "none",
           "wall": null,
           "source": "estimated",
-          "uncertainty_m": 0.15,
-          "label": "Left masonry wall",
+          "uncertainty_m": 0.12,
+          "label": "Left Basement Wall",
           "label_key": null,
           "real_color": null,
           "unit_scope": "site",
@@ -898,9 +846,9 @@
           "tag": null,
           "type": "wall",
           "shape": "line",
-          "x_m": 3.8,
+          "x_m": 4.2,
           "y_m": 0.0,
-          "x2_m": 3.8,
+          "x2_m": 4.2,
           "y2_m": 3.2,
           "w_m": null,
           "d_m": null,
@@ -910,8 +858,8 @@
           "mount": "none",
           "wall": null,
           "source": "estimated",
-          "uncertainty_m": 0.15,
-          "label": "Right masonry wall",
+          "uncertainty_m": 0.12,
+          "label": "Right Basement Wall",
           "label_key": null,
           "real_color": null,
           "unit_scope": "site",
@@ -926,11 +874,11 @@
           "tag": null,
           "type": "pad",
           "shape": "rect",
-          "x_m": 0.55,
-          "y_m": 0.25,
+          "x_m": 0.65,
+          "y_m": 0.05,
           "x2_m": null,
           "y2_m": null,
-          "w_m": 1.75,
+          "w_m": 1.9,
           "d_m": 1.4,
           "diameter_m": null,
           "h_m": null,
@@ -938,7 +886,7 @@
           "mount": "floor",
           "wall": null,
           "source": "estimated",
-          "uncertainty_m": 0.26,
+          "uncertainty_m": 0.23,
           "label": "Tiled floor pad",
           "label_key": "lbl_tiled_pad",
           "real_color": null,
@@ -947,7 +895,7 @@
           "removable": false,
           "meta": {
             "surface_type": "tiled_floor",
-            "raw_label": "Tiled Floor Pad (Left-Center)"
+            "raw_label": "Level Tiled Floor Pad"
           }
         },
         {
@@ -955,8 +903,8 @@
           "tag": "①",
           "type": "device",
           "shape": "circle",
-          "x_m": 1.15,
-          "y_m": 0.625,
+          "x_m": 1.325,
+          "y_m": 0.425,
           "x2_m": null,
           "y2_m": null,
           "w_m": 0.6,
@@ -987,7 +935,7 @@
           "tag": "②",
           "type": "device",
           "shape": "rect",
-          "x_m": 1.515,
+          "x_m": 1.69,
           "y_m": 0.05,
           "x2_m": null,
           "y2_m": null,
@@ -1020,12 +968,12 @@
           "tag": null,
           "type": "service_zone",
           "shape": "rect",
-          "x_m": 0.85,
+          "x_m": 1.025,
           "y_m": 0.05,
           "x2_m": null,
           "y2_m": null,
           "w_m": 1.15,
-          "d_m": 1.675,
+          "d_m": 1.475,
           "diameter_m": null,
           "h_m": null,
           "elevation_base_m": 0.0,
@@ -1049,19 +997,19 @@
           "tag": "③",
           "type": "obstacle",
           "shape": "rect",
-          "x_m": 2.7,
-          "y_m": 0.55,
+          "x_m": 3.05,
+          "y_m": 0.75,
           "x2_m": null,
           "y2_m": null,
-          "w_m": 0.75,
-          "d_m": 0.95,
+          "w_m": 0.85,
+          "d_m": 1.1,
           "diameter_m": null,
           "h_m": null,
           "elevation_base_m": 0.0,
           "mount": "floor",
           "wall": null,
           "source": "estimated",
-          "uncertainty_m": 0.15,
+          "uncertainty_m": 0.12,
           "label": "Existing boiler",
           "label_key": "lbl_existing_boiler",
           "real_color": null,
@@ -1077,22 +1025,22 @@
           "tag": "④",
           "type": "obstacle",
           "shape": "circle",
-          "x_m": 2.525,
-          "y_m": 0.325,
+          "x_m": 2.825,
+          "y_m": 0.355,
           "x2_m": null,
           "y2_m": null,
-          "w_m": 0.35,
-          "d_m": 0.35,
-          "diameter_m": 0.35,
+          "w_m": 0.55,
+          "d_m": 0.55,
+          "diameter_m": 0.55,
           "h_m": null,
           "elevation_base_m": 0.0,
           "mount": "wall",
           "wall": "top",
           "source": "estimated",
-          "uncertainty_m": 0.05,
-          "label": "Expansion vessel (red)",
+          "uncertainty_m": 0.07,
+          "label": "Expansion vessel",
           "label_key": "lbl_expansion_vessel",
-          "real_color": "red",
+          "real_color": null,
           "unit_scope": "site",
           "facing_deg": null,
           "removable": true,
@@ -1101,39 +1049,11 @@
           }
         },
         {
-          "id": "pipe-3",
-          "tag": null,
-          "type": "pipe",
-          "shape": "rect",
-          "x_m": 2.25,
-          "y_m": 0.0,
-          "x2_m": null,
-          "y2_m": null,
-          "w_m": 1.55,
-          "d_m": 0.55,
-          "diameter_m": null,
-          "h_m": null,
-          "elevation_base_m": 0.0,
-          "mount": "wall",
-          "wall": "top",
-          "source": "estimated",
-          "uncertainty_m": 0.15,
-          "label": "Heating & flue pipes",
-          "label_key": "lbl_pipes",
-          "real_color": null,
-          "unit_scope": "site",
-          "facing_deg": null,
-          "removable": true,
-          "meta": {
-            "obstacle_type": "pipes"
-          }
-        },
-        {
           "id": "opening-1",
           "tag": null,
           "type": "opening",
           "shape": "point",
-          "x_m": 2.65,
+          "x_m": 2.85,
           "y_m": 0.0,
           "x2_m": null,
           "y2_m": null,
@@ -1145,15 +1065,15 @@
           "mount": "wall",
           "wall": "top",
           "source": "estimated",
-          "uncertainty_m": 0.11,
-          "label": "Basement window",
-          "label_key": "lbl_basement_window",
+          "uncertainty_m": 0.09,
+          "label": "Window",
+          "label_key": "lbl_window",
           "real_color": null,
           "unit_scope": "site",
           "facing_deg": null,
           "removable": false,
           "meta": {
-            "opening_type": "basement_window",
+            "opening_type": "window",
             "triggers_r290_exclusion": false
           }
         },
@@ -1162,11 +1082,11 @@
           "tag": null,
           "type": "outlet",
           "shape": "point",
-          "x_m": 1.65,
+          "x_m": 1.8,
           "y_m": 0.0,
           "x2_m": null,
           "y2_m": null,
-          "w_m": 0.1,
+          "w_m": 0.18,
           "d_m": null,
           "diameter_m": null,
           "h_m": null,
@@ -1191,8 +1111,8 @@
           "tag": null,
           "type": "viewpoint",
           "shape": "point",
-          "x_m": 1.6,
-          "y_m": 3.1,
+          "x_m": 1.9,
+          "y_m": 3.0,
           "x2_m": null,
           "y2_m": null,
           "w_m": null,
@@ -1203,7 +1123,7 @@
           "mount": "none",
           "wall": null,
           "source": "estimated",
-          "uncertainty_m": 0.15,
+          "uncertainty_m": 0.12,
           "label": "Viewpoint",
           "label_key": "lbl_viewpoint",
           "real_color": null,
@@ -1211,7 +1131,7 @@
           "facing_deg": null,
           "removable": false,
           "meta": {
-            "look_at_x_m": 1.9,
+            "look_at_x_m": 2.1,
             "look_at_y_m": 0.4
           }
         }
@@ -1262,21 +1182,21 @@
       "scale_anchors": [
         {
           "id": "anchor-1",
-          "name": "Concrete masonry blocks (back wall)",
-          "size_m": 0.25,
-          "rationale": "Standard German hollow concrete blocks (~0.25 m course height, ~0.49 m length); 8 vertical courses indicate a ceiling height of roughly 2.1 m."
+          "name": "Floor tile grid (6 × 3 tiles)",
+          "size_m": 0.33,
+          "rationale": "6 × 3 terrazzo/ceramic basement tiles (~33 cm each) give a ~2.0 m × 1.0 m level pad."
         },
         {
           "id": "anchor-2",
-          "name": "Existing floor-standing boiler",
-          "size_m": 0.75,
-          "rationale": "Typical residential oil/gas cast-iron boiler footprint (~0.75 m wide, ~0.95 m deep, ~1.10 m tall) anchoring the right corner depth and width."
+          "name": "Existing Buderus boiler cabinet",
+          "size_m": 0.7,
+          "rationale": "Standard ~65–75 cm wide residential boiler confirms room width (~4.2 m) and ~2.15 m ceiling."
         },
         {
           "id": "anchor-3",
-          "name": "Tiled floor pad (5 x 4 tiles)",
-          "size_m": 0.35,
-          "rationale": "Grid of 5 x 4 square floor tiles (~0.35 m each) spanning approximately 1.75 m wide by 1.40 m deep across the center-left floor."
+          "name": "Schuko wall electrical socket",
+          "size_m": 0.08,
+          "rationale": "Standard 80 × 80 mm German socket mounted ~95 cm above floor confirms vertical scale."
         }
       ],
       "device_summary": {
@@ -1308,7 +1228,7 @@
       "schema_version": "1.0",
       "locale": "en",
       "project": "Reonic Heat Pump Site Plan",
-      "date_iso": "2026-11-28",
+      "date_iso": "2026-11-29",
       "revision": "Rev 1.0",
       "canvas_px": {
         "width": 1600,
@@ -1320,24 +1240,26 @@
         "panel_x0": 1210,
         "panel_x1": 1580
       },
-      "px_per_m": 82.0,
+      "px_per_m": 167.0,
+      "elevation_px_per_m": 82.0,
       "origin_px": {
-        "x": 472.2,
-        "y": 380.8
+        "x": 277.3,
+        "y": 244.8
       },
       "print_scale_label": "1:25",
+      "elevation_print_scale_label": "1:50",
       "room": {
         "site_id": "basement_boiler_room",
-        "title": "Basement Boiler Room with Tiled Floor Pad and Existing Boiler",
+        "title": "Basement Boiler Room (Tiled Floor Pad)",
         "unit_role": "indoor",
-        "width_m": 3.8,
+        "width_m": 4.2,
         "depth_m": 3.2,
-        "ceiling_m": 2.1,
-        "uncertainty_pct": 15,
+        "ceiling_m": 2.15,
+        "uncertainty_pct": 12,
         "ground_slope_deg": 0.0,
         "neighbor_boundary_distance_m": null
       },
-      "verdict": "FITS_WITH_PREP",
+      "verdict": "FITS",
       "verdict_checks": [
         {
           "id": "chk-pad",
@@ -1345,19 +1267,19 @@
           "available_m": 1.4,
           "required_m": 0.69,
           "margin_m": 0.71,
-          "uncertainty_m": 0.26,
+          "uncertainty_m": 0.23,
           "status": "OK",
-          "detail": "~1.75×1.40 vs 0.60×0.69 m"
+          "detail": "~1.90×1.40 vs 0.60×0.69 m"
         },
         {
           "id": "chk-service",
           "rule_key": "check_service_clearance",
-          "available_m": 2.21,
+          "available_m": 2.41,
           "required_m": 0.7,
-          "margin_m": 1.51,
-          "uncertainty_m": 0.14,
+          "margin_m": 1.71,
+          "uncertainty_m": 0.13,
           "status": "OK",
-          "detail": "~2.21 m vs 0.70 m"
+          "detail": "~2.41 m vs 0.70 m"
         },
         {
           "id": "chk-wall",
@@ -1365,36 +1287,32 @@
           "available_m": 0.05,
           "required_m": 0.05,
           "margin_m": 0.0,
-          "uncertainty_m": 0.15,
+          "uncertainty_m": 0.12,
           "status": "VERIFY",
-          "detail": "0.05 m req. (±0.15 m)"
+          "detail": "0.05 m req. (±0.12 m)"
         },
         {
           "id": "chk-headroom",
           "rule_key": "check_headroom",
-          "available_m": 0.22,
+          "available_m": 0.27,
           "required_m": 0.2,
-          "margin_m": 0.02,
-          "uncertainty_m": 0.32,
+          "margin_m": 0.07,
+          "uncertainty_m": 0.26,
           "status": "VERIFY",
-          "detail": "~0.22 m vs 0.20 m"
+          "detail": "~0.27 m vs 0.20 m"
         },
         {
           "id": "chk-boiler",
           "rule_key": "check_distance_boiler",
-          "available_m": 0.98,
+          "available_m": 1.15,
           "required_m": 0.5,
-          "margin_m": 0.48,
-          "uncertainty_m": 0.15,
+          "margin_m": 0.65,
+          "uncertainty_m": 0.12,
           "status": "OK",
-          "detail": "~0.98 m vs 0.50 m"
+          "detail": "~1.15 m vs 0.50 m"
         }
       ],
-      "prep_steps": [
-        "Confirm clear ceiling height (~2.1 m) for indoor hydronic tower or split DHW cylinder.",
-        "Extend copper heating flow/return pipes along the back wall from the right-side manifold.",
-        "Provide dedicated 3-phase/230V electrical feed and condensate drain routing."
-      ],
+      "prep_steps": [],
       "tape_measurements": [
         "Measure clear height below overhead pipes above tank",
         "Measure narrowest doorway width and lowest stair beam",
@@ -1409,7 +1327,7 @@
           "shape": "line",
           "x_m": 0.0,
           "y_m": 0.0,
-          "x2_m": 3.8,
+          "x2_m": 4.2,
           "y2_m": 0.0,
           "w_m": null,
           "d_m": null,
@@ -1419,8 +1337,8 @@
           "mount": "none",
           "wall": null,
           "source": "estimated",
-          "uncertainty_m": 0.15,
-          "label": "Back masonry wall",
+          "uncertainty_m": 0.12,
+          "label": "Back Masonry Wall",
           "label_key": null,
           "real_color": null,
           "unit_scope": "site",
@@ -1447,8 +1365,8 @@
           "mount": "none",
           "wall": null,
           "source": "estimated",
-          "uncertainty_m": 0.15,
-          "label": "Left masonry wall",
+          "uncertainty_m": 0.12,
+          "label": "Left Basement Wall",
           "label_key": null,
           "real_color": null,
           "unit_scope": "site",
@@ -1463,9 +1381,9 @@
           "tag": null,
           "type": "wall",
           "shape": "line",
-          "x_m": 3.8,
+          "x_m": 4.2,
           "y_m": 0.0,
-          "x2_m": 3.8,
+          "x2_m": 4.2,
           "y2_m": 3.2,
           "w_m": null,
           "d_m": null,
@@ -1475,8 +1393,8 @@
           "mount": "none",
           "wall": null,
           "source": "estimated",
-          "uncertainty_m": 0.15,
-          "label": "Right masonry wall",
+          "uncertainty_m": 0.12,
+          "label": "Right Basement Wall",
           "label_key": null,
           "real_color": null,
           "unit_scope": "site",
@@ -1491,11 +1409,11 @@
           "tag": null,
           "type": "pad",
           "shape": "rect",
-          "x_m": 0.55,
-          "y_m": 0.25,
+          "x_m": 0.65,
+          "y_m": 0.05,
           "x2_m": null,
           "y2_m": null,
-          "w_m": 1.75,
+          "w_m": 1.9,
           "d_m": 1.4,
           "diameter_m": null,
           "h_m": null,
@@ -1503,7 +1421,7 @@
           "mount": "floor",
           "wall": null,
           "source": "estimated",
-          "uncertainty_m": 0.26,
+          "uncertainty_m": 0.23,
           "label": "Tiled floor pad",
           "label_key": "lbl_tiled_pad",
           "real_color": null,
@@ -1512,7 +1430,7 @@
           "removable": false,
           "meta": {
             "surface_type": "tiled_floor",
-            "raw_label": "Tiled Floor Pad (Left-Center)"
+            "raw_label": "Level Tiled Floor Pad"
           }
         },
         {
@@ -1520,8 +1438,8 @@
           "tag": "①",
           "type": "device",
           "shape": "rect",
-          "x_m": 1.125,
-          "y_m": 0.3,
+          "x_m": 1.3,
+          "y_m": 0.1,
           "x2_m": null,
           "y2_m": null,
           "w_m": 0.599,
@@ -1553,8 +1471,8 @@
           "tag": null,
           "type": "service_zone",
           "shape": "rect",
-          "x_m": 1.125,
-          "y_m": 0.3,
+          "x_m": 1.3,
+          "y_m": 0.1,
           "x2_m": null,
           "y2_m": null,
           "w_m": 0.599,
@@ -1582,19 +1500,19 @@
           "tag": "②",
           "type": "obstacle",
           "shape": "rect",
-          "x_m": 2.7,
-          "y_m": 0.55,
+          "x_m": 3.05,
+          "y_m": 0.75,
           "x2_m": null,
           "y2_m": null,
-          "w_m": 0.75,
-          "d_m": 0.95,
+          "w_m": 0.85,
+          "d_m": 1.1,
           "diameter_m": null,
           "h_m": null,
           "elevation_base_m": 0.0,
           "mount": "floor",
           "wall": null,
           "source": "estimated",
-          "uncertainty_m": 0.15,
+          "uncertainty_m": 0.12,
           "label": "Existing boiler",
           "label_key": "lbl_existing_boiler",
           "real_color": null,
@@ -1610,22 +1528,22 @@
           "tag": "③",
           "type": "obstacle",
           "shape": "circle",
-          "x_m": 2.525,
-          "y_m": 0.325,
+          "x_m": 2.825,
+          "y_m": 0.355,
           "x2_m": null,
           "y2_m": null,
-          "w_m": 0.35,
-          "d_m": 0.35,
-          "diameter_m": 0.35,
+          "w_m": 0.55,
+          "d_m": 0.55,
+          "diameter_m": 0.55,
           "h_m": null,
           "elevation_base_m": 0.0,
           "mount": "wall",
           "wall": "top",
           "source": "estimated",
-          "uncertainty_m": 0.05,
-          "label": "Expansion vessel (red)",
+          "uncertainty_m": 0.07,
+          "label": "Expansion vessel",
           "label_key": "lbl_expansion_vessel",
-          "real_color": "red",
+          "real_color": null,
           "unit_scope": "site",
           "facing_deg": null,
           "removable": true,
@@ -1634,39 +1552,11 @@
           }
         },
         {
-          "id": "pipe-3",
-          "tag": null,
-          "type": "pipe",
-          "shape": "rect",
-          "x_m": 2.25,
-          "y_m": 0.0,
-          "x2_m": null,
-          "y2_m": null,
-          "w_m": 1.55,
-          "d_m": 0.55,
-          "diameter_m": null,
-          "h_m": null,
-          "elevation_base_m": 0.0,
-          "mount": "wall",
-          "wall": "top",
-          "source": "estimated",
-          "uncertainty_m": 0.15,
-          "label": "Heating & flue pipes",
-          "label_key": "lbl_pipes",
-          "real_color": null,
-          "unit_scope": "site",
-          "facing_deg": null,
-          "removable": true,
-          "meta": {
-            "obstacle_type": "pipes"
-          }
-        },
-        {
           "id": "opening-1",
           "tag": null,
           "type": "opening",
           "shape": "point",
-          "x_m": 2.65,
+          "x_m": 2.85,
           "y_m": 0.0,
           "x2_m": null,
           "y2_m": null,
@@ -1678,15 +1568,15 @@
           "mount": "wall",
           "wall": "top",
           "source": "estimated",
-          "uncertainty_m": 0.11,
-          "label": "Basement window",
-          "label_key": "lbl_basement_window",
+          "uncertainty_m": 0.09,
+          "label": "Window",
+          "label_key": "lbl_window",
           "real_color": null,
           "unit_scope": "site",
           "facing_deg": null,
           "removable": false,
           "meta": {
-            "opening_type": "basement_window",
+            "opening_type": "window",
             "triggers_r290_exclusion": false
           }
         },
@@ -1695,11 +1585,11 @@
           "tag": null,
           "type": "outlet",
           "shape": "point",
-          "x_m": 1.65,
+          "x_m": 1.8,
           "y_m": 0.0,
           "x2_m": null,
           "y2_m": null,
-          "w_m": 0.1,
+          "w_m": 0.18,
           "d_m": null,
           "diameter_m": null,
           "h_m": null,
@@ -1724,8 +1614,8 @@
           "tag": null,
           "type": "viewpoint",
           "shape": "point",
-          "x_m": 1.6,
-          "y_m": 3.1,
+          "x_m": 1.9,
+          "y_m": 3.0,
           "x2_m": null,
           "y2_m": null,
           "w_m": null,
@@ -1736,7 +1626,7 @@
           "mount": "none",
           "wall": null,
           "source": "estimated",
-          "uncertainty_m": 0.15,
+          "uncertainty_m": 0.12,
           "label": "Viewpoint",
           "label_key": "lbl_viewpoint",
           "real_color": null,
@@ -1744,7 +1634,7 @@
           "facing_deg": null,
           "removable": false,
           "meta": {
-            "look_at_x_m": 1.9,
+            "look_at_x_m": 2.1,
             "look_at_y_m": 0.4
           }
         }
@@ -1786,21 +1676,21 @@
       "scale_anchors": [
         {
           "id": "anchor-1",
-          "name": "Concrete masonry blocks (back wall)",
-          "size_m": 0.25,
-          "rationale": "Standard German hollow concrete blocks (~0.25 m course height, ~0.49 m length); 8 vertical courses indicate a ceiling height of roughly 2.1 m."
+          "name": "Floor tile grid (6 × 3 tiles)",
+          "size_m": 0.33,
+          "rationale": "6 × 3 terrazzo/ceramic basement tiles (~33 cm each) give a ~2.0 m × 1.0 m level pad."
         },
         {
           "id": "anchor-2",
-          "name": "Existing floor-standing boiler",
-          "size_m": 0.75,
-          "rationale": "Typical residential oil/gas cast-iron boiler footprint (~0.75 m wide, ~0.95 m deep, ~1.10 m tall) anchoring the right corner depth and width."
+          "name": "Existing Buderus boiler cabinet",
+          "size_m": 0.7,
+          "rationale": "Standard ~65–75 cm wide residential boiler confirms room width (~4.2 m) and ~2.15 m ceiling."
         },
         {
           "id": "anchor-3",
-          "name": "Tiled floor pad (5 x 4 tiles)",
-          "size_m": 0.35,
-          "rationale": "Grid of 5 x 4 square floor tiles (~0.35 m each) spanning approximately 1.75 m wide by 1.40 m deep across the center-left floor."
+          "name": "Schuko wall electrical socket",
+          "size_m": 0.08,
+          "rationale": "Standard 80 × 80 mm German socket mounted ~95 cm above floor confirms vertical scale."
         }
       ],
       "device_summary": {
@@ -1832,7 +1722,7 @@
       "schema_version": "1.0",
       "locale": "en",
       "project": "Reonic Heat Pump Site Plan",
-      "date_iso": "2026-11-28",
+      "date_iso": "2026-11-29",
       "revision": "Rev 1.0",
       "canvas_px": {
         "width": 1600,
@@ -1844,24 +1734,26 @@
         "panel_x0": 1210,
         "panel_x1": 1580
       },
-      "px_per_m": 82.0,
+      "px_per_m": 167.0,
+      "elevation_px_per_m": 82.0,
       "origin_px": {
-        "x": 472.2,
-        "y": 380.8
+        "x": 277.3,
+        "y": 244.8
       },
       "print_scale_label": "1:25",
+      "elevation_print_scale_label": "1:50",
       "room": {
         "site_id": "basement_boiler_room",
-        "title": "Basement Boiler Room with Tiled Floor Pad and Existing Boiler",
+        "title": "Basement Boiler Room (Tiled Floor Pad)",
         "unit_role": "indoor",
-        "width_m": 3.8,
+        "width_m": 4.2,
         "depth_m": 3.2,
-        "ceiling_m": 2.1,
-        "uncertainty_pct": 15,
+        "ceiling_m": 2.15,
+        "uncertainty_pct": 12,
         "ground_slope_deg": 0.0,
         "neighbor_boundary_distance_m": null
       },
-      "verdict": "FITS_WITH_PREP",
+      "verdict": "FITS",
       "verdict_checks": [
         {
           "id": "chk-pad",
@@ -1869,19 +1761,19 @@
           "available_m": 1.4,
           "required_m": 0.6,
           "margin_m": 0.8,
-          "uncertainty_m": 0.26,
+          "uncertainty_m": 0.23,
           "status": "OK",
-          "detail": "~1.75×1.40 vs 0.60×0.60 m"
+          "detail": "~1.90×1.40 vs 0.60×0.60 m"
         },
         {
           "id": "chk-service",
           "rule_key": "check_service_clearance",
-          "available_m": 2.3,
+          "available_m": 2.5,
           "required_m": 0.7,
-          "margin_m": 1.6,
-          "uncertainty_m": 0.14,
+          "margin_m": 1.8,
+          "uncertainty_m": 0.13,
           "status": "OK",
-          "detail": "~2.30 m vs 0.70 m"
+          "detail": "~2.50 m vs 0.70 m"
         },
         {
           "id": "chk-wall",
@@ -1889,36 +1781,32 @@
           "available_m": 0.05,
           "required_m": 0.05,
           "margin_m": 0.0,
-          "uncertainty_m": 0.15,
+          "uncertainty_m": 0.12,
           "status": "VERIFY",
-          "detail": "0.05 m req. (±0.15 m)"
+          "detail": "0.05 m req. (±0.12 m)"
         },
         {
           "id": "chk-headroom",
           "rule_key": "check_headroom",
-          "available_m": 0.2,
+          "available_m": 0.25,
           "required_m": 0.2,
-          "margin_m": 0.0,
-          "uncertainty_m": 0.32,
+          "margin_m": 0.05,
+          "uncertainty_m": 0.26,
           "status": "VERIFY",
-          "detail": "~0.20 m vs 0.20 m"
+          "detail": "~0.25 m vs 0.20 m"
         },
         {
           "id": "chk-boiler",
           "rule_key": "check_distance_boiler",
-          "available_m": 0.98,
+          "available_m": 1.15,
           "required_m": 0.5,
-          "margin_m": 0.48,
-          "uncertainty_m": 0.15,
+          "margin_m": 0.65,
+          "uncertainty_m": 0.12,
           "status": "OK",
-          "detail": "~0.98 m vs 0.50 m"
+          "detail": "~1.15 m vs 0.50 m"
         }
       ],
-      "prep_steps": [
-        "Confirm clear ceiling height (~2.1 m) for indoor hydronic tower or split DHW cylinder.",
-        "Extend copper heating flow/return pipes along the back wall from the right-side manifold.",
-        "Provide dedicated 3-phase/230V electrical feed and condensate drain routing."
-      ],
+      "prep_steps": [],
       "tape_measurements": [
         "Measure clear height below overhead pipes above tank",
         "Measure narrowest doorway width and lowest stair beam",
@@ -1933,7 +1821,7 @@
           "shape": "line",
           "x_m": 0.0,
           "y_m": 0.0,
-          "x2_m": 3.8,
+          "x2_m": 4.2,
           "y2_m": 0.0,
           "w_m": null,
           "d_m": null,
@@ -1943,8 +1831,8 @@
           "mount": "none",
           "wall": null,
           "source": "estimated",
-          "uncertainty_m": 0.15,
-          "label": "Back masonry wall",
+          "uncertainty_m": 0.12,
+          "label": "Back Masonry Wall",
           "label_key": null,
           "real_color": null,
           "unit_scope": "site",
@@ -1971,8 +1859,8 @@
           "mount": "none",
           "wall": null,
           "source": "estimated",
-          "uncertainty_m": 0.15,
-          "label": "Left masonry wall",
+          "uncertainty_m": 0.12,
+          "label": "Left Basement Wall",
           "label_key": null,
           "real_color": null,
           "unit_scope": "site",
@@ -1987,9 +1875,9 @@
           "tag": null,
           "type": "wall",
           "shape": "line",
-          "x_m": 3.8,
+          "x_m": 4.2,
           "y_m": 0.0,
-          "x2_m": 3.8,
+          "x2_m": 4.2,
           "y2_m": 3.2,
           "w_m": null,
           "d_m": null,
@@ -1999,8 +1887,8 @@
           "mount": "none",
           "wall": null,
           "source": "estimated",
-          "uncertainty_m": 0.15,
-          "label": "Right masonry wall",
+          "uncertainty_m": 0.12,
+          "label": "Right Basement Wall",
           "label_key": null,
           "real_color": null,
           "unit_scope": "site",
@@ -2015,11 +1903,11 @@
           "tag": null,
           "type": "pad",
           "shape": "rect",
-          "x_m": 0.55,
-          "y_m": 0.25,
+          "x_m": 0.65,
+          "y_m": 0.05,
           "x2_m": null,
           "y2_m": null,
-          "w_m": 1.75,
+          "w_m": 1.9,
           "d_m": 1.4,
           "diameter_m": null,
           "h_m": null,
@@ -2027,7 +1915,7 @@
           "mount": "floor",
           "wall": null,
           "source": "estimated",
-          "uncertainty_m": 0.26,
+          "uncertainty_m": 0.23,
           "label": "Tiled floor pad",
           "label_key": "lbl_tiled_pad",
           "real_color": null,
@@ -2036,7 +1924,7 @@
           "removable": false,
           "meta": {
             "surface_type": "tiled_floor",
-            "raw_label": "Tiled Floor Pad (Left-Center)"
+            "raw_label": "Level Tiled Floor Pad"
           }
         },
         {
@@ -2044,8 +1932,8 @@
           "tag": "①",
           "type": "device",
           "shape": "rect",
-          "x_m": 1.125,
-          "y_m": 0.3,
+          "x_m": 1.3,
+          "y_m": 0.1,
           "x2_m": null,
           "y2_m": null,
           "w_m": 0.6,
@@ -2077,8 +1965,8 @@
           "tag": null,
           "type": "service_zone",
           "shape": "rect",
-          "x_m": 1.125,
-          "y_m": 0.3,
+          "x_m": 1.3,
+          "y_m": 0.1,
           "x2_m": null,
           "y2_m": null,
           "w_m": 0.6,
@@ -2106,19 +1994,19 @@
           "tag": "②",
           "type": "obstacle",
           "shape": "rect",
-          "x_m": 2.7,
-          "y_m": 0.55,
+          "x_m": 3.05,
+          "y_m": 0.75,
           "x2_m": null,
           "y2_m": null,
-          "w_m": 0.75,
-          "d_m": 0.95,
+          "w_m": 0.85,
+          "d_m": 1.1,
           "diameter_m": null,
           "h_m": null,
           "elevation_base_m": 0.0,
           "mount": "floor",
           "wall": null,
           "source": "estimated",
-          "uncertainty_m": 0.15,
+          "uncertainty_m": 0.12,
           "label": "Existing boiler",
           "label_key": "lbl_existing_boiler",
           "real_color": null,
@@ -2134,22 +2022,22 @@
           "tag": "③",
           "type": "obstacle",
           "shape": "circle",
-          "x_m": 2.525,
-          "y_m": 0.325,
+          "x_m": 2.825,
+          "y_m": 0.355,
           "x2_m": null,
           "y2_m": null,
-          "w_m": 0.35,
-          "d_m": 0.35,
-          "diameter_m": 0.35,
+          "w_m": 0.55,
+          "d_m": 0.55,
+          "diameter_m": 0.55,
           "h_m": null,
           "elevation_base_m": 0.0,
           "mount": "wall",
           "wall": "top",
           "source": "estimated",
-          "uncertainty_m": 0.05,
-          "label": "Expansion vessel (red)",
+          "uncertainty_m": 0.07,
+          "label": "Expansion vessel",
           "label_key": "lbl_expansion_vessel",
-          "real_color": "red",
+          "real_color": null,
           "unit_scope": "site",
           "facing_deg": null,
           "removable": true,
@@ -2158,39 +2046,11 @@
           }
         },
         {
-          "id": "pipe-3",
-          "tag": null,
-          "type": "pipe",
-          "shape": "rect",
-          "x_m": 2.25,
-          "y_m": 0.0,
-          "x2_m": null,
-          "y2_m": null,
-          "w_m": 1.55,
-          "d_m": 0.55,
-          "diameter_m": null,
-          "h_m": null,
-          "elevation_base_m": 0.0,
-          "mount": "wall",
-          "wall": "top",
-          "source": "estimated",
-          "uncertainty_m": 0.15,
-          "label": "Heating & flue pipes",
-          "label_key": "lbl_pipes",
-          "real_color": null,
-          "unit_scope": "site",
-          "facing_deg": null,
-          "removable": true,
-          "meta": {
-            "obstacle_type": "pipes"
-          }
-        },
-        {
           "id": "opening-1",
           "tag": null,
           "type": "opening",
           "shape": "point",
-          "x_m": 2.65,
+          "x_m": 2.85,
           "y_m": 0.0,
           "x2_m": null,
           "y2_m": null,
@@ -2202,15 +2062,15 @@
           "mount": "wall",
           "wall": "top",
           "source": "estimated",
-          "uncertainty_m": 0.11,
-          "label": "Basement window",
-          "label_key": "lbl_basement_window",
+          "uncertainty_m": 0.09,
+          "label": "Window",
+          "label_key": "lbl_window",
           "real_color": null,
           "unit_scope": "site",
           "facing_deg": null,
           "removable": false,
           "meta": {
-            "opening_type": "basement_window",
+            "opening_type": "window",
             "triggers_r290_exclusion": false
           }
         },
@@ -2219,11 +2079,11 @@
           "tag": null,
           "type": "outlet",
           "shape": "point",
-          "x_m": 1.65,
+          "x_m": 1.8,
           "y_m": 0.0,
           "x2_m": null,
           "y2_m": null,
-          "w_m": 0.1,
+          "w_m": 0.18,
           "d_m": null,
           "diameter_m": null,
           "h_m": null,
@@ -2248,8 +2108,8 @@
           "tag": null,
           "type": "viewpoint",
           "shape": "point",
-          "x_m": 1.6,
-          "y_m": 3.1,
+          "x_m": 1.9,
+          "y_m": 3.0,
           "x2_m": null,
           "y2_m": null,
           "w_m": null,
@@ -2260,7 +2120,7 @@
           "mount": "none",
           "wall": null,
           "source": "estimated",
-          "uncertainty_m": 0.15,
+          "uncertainty_m": 0.12,
           "label": "Viewpoint",
           "label_key": "lbl_viewpoint",
           "real_color": null,
@@ -2268,7 +2128,7 @@
           "facing_deg": null,
           "removable": false,
           "meta": {
-            "look_at_x_m": 1.9,
+            "look_at_x_m": 2.1,
             "look_at_y_m": 0.4
           }
         }
@@ -2310,21 +2170,21 @@
       "scale_anchors": [
         {
           "id": "anchor-1",
-          "name": "Concrete masonry blocks (back wall)",
-          "size_m": 0.25,
-          "rationale": "Standard German hollow concrete blocks (~0.25 m course height, ~0.49 m length); 8 vertical courses indicate a ceiling height of roughly 2.1 m."
+          "name": "Floor tile grid (6 × 3 tiles)",
+          "size_m": 0.33,
+          "rationale": "6 × 3 terrazzo/ceramic basement tiles (~33 cm each) give a ~2.0 m × 1.0 m level pad."
         },
         {
           "id": "anchor-2",
-          "name": "Existing floor-standing boiler",
-          "size_m": 0.75,
-          "rationale": "Typical residential oil/gas cast-iron boiler footprint (~0.75 m wide, ~0.95 m deep, ~1.10 m tall) anchoring the right corner depth and width."
+          "name": "Existing Buderus boiler cabinet",
+          "size_m": 0.7,
+          "rationale": "Standard ~65–75 cm wide residential boiler confirms room width (~4.2 m) and ~2.15 m ceiling."
         },
         {
           "id": "anchor-3",
-          "name": "Tiled floor pad (5 x 4 tiles)",
-          "size_m": 0.35,
-          "rationale": "Grid of 5 x 4 square floor tiles (~0.35 m each) spanning approximately 1.75 m wide by 1.40 m deep across the center-left floor."
+          "name": "Schuko wall electrical socket",
+          "size_m": 0.08,
+          "rationale": "Standard 80 × 80 mm German socket mounted ~95 cm above floor confirms vertical scale."
         }
       ],
       "device_summary": {
@@ -2668,6 +2528,7 @@
       ]
     }
   },
+  "visual_critic": null,
   "transcript": {
     "transcript_filename": "mock_transcript_2_specified_bosch.json",
     "meeting_name": "Site Visit 2 - Basement Boiler Room Indoor Unit (Bosch Compress 5800i AW Specified)",
@@ -2776,16 +2637,21 @@
   },
   "feasibility": {
     "site_id": "basement_boiler_room",
-    "verdict": "possible_with_prep",
-    "verdict_label": "Possible with Prep",
+    "verdict": "possible",
+    "verdict_label": "Possible",
     "selection_mode": "matched_from_transcript",
     "selection_reason": "Selected from transcript (mock_transcript_2_specified_bosch.json): Matches requested brand (Bosch); Matches transcript low-tank / low-ceiling requirement.",
-    "verdict_headline": "Matched Bosch Compress 5800i AW AWE 12 E (Wall Hydrobox + Separate 200L Tank) from transcript in 'Tiled Floor Pad (Left-Center)'.",
+    "verdict_headline": "Matched Bosch Compress 5800i AW AWE 12 E (Wall Hydrobox + Separate 200L Tank) from transcript in 'Level Tiled Floor Pad'.",
     "checks": [
       {
         "rule": "Physical Footprint",
         "status": "pass",
-        "detail": "Unit (1.15 × 0.65 × 1.49 m) fits inside 'Tiled Floor Pad (Left-Center)' (~1.8 × 1.4 m)."
+        "detail": "Unit (1.15 × 0.65 × 1.49 m) fits inside 'Level Tiled Floor Pad' (~1.9 × 1.4 m)."
+      },
+      {
+        "rule": "Mounting Surface Compatibility",
+        "status": "pass",
+        "detail": "Mount type ('floor') is compatible with 'tiled_floor' zone 'Level Tiled Floor Pad'."
       },
       {
         "rule": "Airflow & Service Clearance",
@@ -2795,7 +2661,7 @@
       {
         "rule": "Ceiling Height & Top Clearance",
         "status": "pass",
-        "detail": "Estimated ceiling ~2.10 m meets >= 1.85 m requirement (unit 1.49 m tall)."
+        "detail": "Estimated ceiling ~2.15 m meets >= 1.85 m requirement (unit 1.49 m tall)."
       },
       {
         "rule": "Carry-In Passage Fit (Transcript)",
@@ -2809,8 +2675,8 @@
       },
       {
         "rule": "Site Preparation",
-        "status": "warn",
-        "detail": "Confirm clear ceiling height (~2.1 m) for indoor hydronic tower or split DHW cylinder.; Extend copper heating flow/return pipes along the back wall from the right-side manifold.; Provide dedicated 3-phase/230V electrical feed and condensate drain routing.."
+        "status": "pass",
+        "detail": "Existing 'tiled_floor' surface is ready with standard mounting rails."
       }
     ],
     "copilot_flags": [
@@ -2899,41 +2765,42 @@
           "top": 350
         },
         "weight_kg": 118,
-        "fit_status": "possible_with_prep",
+        "fit_status": "possible",
         "score": 155.0,
         "transcript_match_notes": [
           "Matches requested brand (Bosch)",
           "Matches transcript low-tank / low-ceiling requirement"
         ],
-        "zone_label": "Tiled Floor Pad (Left-Center)",
+        "zone_label": "Level Tiled Floor Pad",
         "placed_rect_m": {
-          "x": 0.85,
-          "y": 0.3,
+          "x": 1.025,
+          "y": 0.1,
           "w": 1.15,
           "h": 0.65
         },
         "clearance_envelope_m": {
-          "x": 0.75,
-          "y": 0.25,
+          "x": 0.925,
+          "y": 0.05,
           "w": 1.35,
           "h": 1.5
         },
         "unit_facing_deg": 90,
         "r290_radius_m": 0.0,
         "min_r290_opening_distance_m": null,
-        "prep_steps": [
-          "Confirm clear ceiling height (~2.1 m) for indoor hydronic tower or split DHW cylinder.",
-          "Extend copper heating flow/return pipes along the back wall from the right-side manifold.",
-          "Provide dedicated 3-phase/230V electrical feed and condensate drain routing."
-        ],
-        "photo_placement_description": "Place the indoor heat pump hydronic unit and/or hot water cylinder on the flat light-gray tiled floor pad against the bare concrete-block back wall to the left of the existing beige boiler and below the ceiling light.",
+        "prep_steps": [],
+        "photo_placement_description": "Standing squarely on the left-center portion of the clean grey speckled floor tile grid against the concrete-block back wall (to the left of the existing yellow Buderus boiler and below the ceiling copper distribution pipes), facing directly forward toward the room",
         "visual_description": "modern white Bosch wall-mounted compact indoor hydrobox unit with sleek black glass touch panel mounted on the masonry wall next to a clean cylindrical white insulated 200L hot water buffer tank standing on the tiled floor, with neat copper piping",
         "notes": "Ideal for low-ceiling basements (<2.05 m) where a 1.9 m monolithic tower will not fit.",
         "checks": [
           {
             "rule": "Physical Footprint",
             "status": "pass",
-            "detail": "Unit (1.15 × 0.65 × 1.49 m) fits inside 'Tiled Floor Pad (Left-Center)' (~1.8 × 1.4 m)."
+            "detail": "Unit (1.15 × 0.65 × 1.49 m) fits inside 'Level Tiled Floor Pad' (~1.9 × 1.4 m)."
+          },
+          {
+            "rule": "Mounting Surface Compatibility",
+            "status": "pass",
+            "detail": "Mount type ('floor') is compatible with 'tiled_floor' zone 'Level Tiled Floor Pad'."
           },
           {
             "rule": "Airflow & Service Clearance",
@@ -2943,7 +2810,7 @@
           {
             "rule": "Ceiling Height & Top Clearance",
             "status": "pass",
-            "detail": "Estimated ceiling ~2.10 m meets >= 1.85 m requirement (unit 1.49 m tall)."
+            "detail": "Estimated ceiling ~2.15 m meets >= 1.85 m requirement (unit 1.49 m tall)."
           },
           {
             "rule": "Carry-In Passage Fit (Transcript)",
@@ -2957,8 +2824,8 @@
           },
           {
             "rule": "Site Preparation",
-            "status": "warn",
-            "detail": "Confirm clear ceiling height (~2.1 m) for indoor hydronic tower or split DHW cylinder.; Extend copper heating flow/return pipes along the back wall from the right-side manifold.; Provide dedicated 3-phase/230V electrical feed and condensate drain routing.."
+            "status": "pass",
+            "detail": "Existing 'tiled_floor' surface is ready with standard mounting rails."
           }
         ]
       },
@@ -2995,35 +2862,36 @@
         "fit_status": "possible_with_prep",
         "score": 66.0,
         "transcript_match_notes": [],
-        "zone_label": "Tiled Floor Pad (Left-Center)",
+        "zone_label": "Level Tiled Floor Pad",
         "placed_rect_m": {
-          "x": 1.125,
-          "y": 0.3,
+          "x": 1.3,
+          "y": 0.1,
           "w": 0.599,
           "h": 0.693
         },
         "clearance_envelope_m": {
-          "x": 1.025,
-          "y": 0.25,
+          "x": 1.2,
+          "y": 0.05,
           "w": 0.799,
           "h": 1.443
         },
         "unit_facing_deg": 90,
         "r290_radius_m": 0.0,
         "min_r290_opening_distance_m": null,
-        "prep_steps": [
-          "Confirm clear ceiling height (~2.1 m) for indoor hydronic tower or split DHW cylinder.",
-          "Extend copper heating flow/return pipes along the back wall from the right-side manifold.",
-          "Provide dedicated 3-phase/230V electrical feed and condensate drain routing."
-        ],
-        "photo_placement_description": "Place the indoor heat pump hydronic unit and/or hot water cylinder on the flat light-gray tiled floor pad against the bare concrete-block back wall to the left of the existing beige boiler and below the ceiling light.",
+        "prep_steps": [],
+        "photo_placement_description": "Standing squarely on the left-center portion of the clean grey speckled floor tile grid against the concrete-block back wall (to the left of the existing yellow Buderus boiler and below the ceiling copper distribution pipes), facing directly forward toward the room",
         "visual_description": "clean matte white fridge-sized Vaillant uniTOWER indoor heat pump hydronic tower (~1.88 m tall, 60 cm wide) with a minimalist small dark digital controller screen at eye level and neat insulated copper heating pipes rising neatly from the top into the ceiling manifold",
         "notes": "All-in-one fridge-footprint indoor unit with 190L DHW cylinder; fits most German basements with >=2.08 m ceiling.",
         "checks": [
           {
             "rule": "Physical Footprint",
             "status": "pass",
-            "detail": "Unit (0.60 × 0.69 × 1.88 m) fits inside 'Tiled Floor Pad (Left-Center)' (~1.8 × 1.4 m)."
+            "detail": "Unit (0.60 × 0.69 × 1.88 m) fits inside 'Level Tiled Floor Pad' (~1.9 × 1.4 m)."
+          },
+          {
+            "rule": "Mounting Surface Compatibility",
+            "status": "pass",
+            "detail": "Mount type ('floor') is compatible with 'tiled_floor' zone 'Level Tiled Floor Pad'."
           },
           {
             "rule": "Airflow & Service Clearance",
@@ -3033,7 +2901,7 @@
           {
             "rule": "Ceiling Height & Top Clearance",
             "status": "pass",
-            "detail": "Estimated ceiling ~2.10 m meets >= 2.08 m requirement (unit 1.88 m tall)."
+            "detail": "Estimated ceiling ~2.15 m meets >= 2.08 m requirement (unit 1.88 m tall)."
           },
           {
             "rule": "Carry-In Passage Fit (Transcript)",
@@ -3047,8 +2915,8 @@
           },
           {
             "rule": "Site Preparation",
-            "status": "warn",
-            "detail": "Confirm clear ceiling height (~2.1 m) for indoor hydronic tower or split DHW cylinder.; Extend copper heating flow/return pipes along the back wall from the right-side manifold.; Provide dedicated 3-phase/230V electrical feed and condensate drain routing.."
+            "status": "pass",
+            "detail": "Existing 'tiled_floor' surface is ready with standard mounting rails."
           }
         ]
       },
@@ -3085,35 +2953,36 @@
         "fit_status": "possible_with_prep",
         "score": 66.0,
         "transcript_match_notes": [],
-        "zone_label": "Tiled Floor Pad (Left-Center)",
+        "zone_label": "Level Tiled Floor Pad",
         "placed_rect_m": {
-          "x": 1.125,
-          "y": 0.3,
+          "x": 1.3,
+          "y": 0.1,
           "w": 0.6,
           "h": 0.597
         },
         "clearance_envelope_m": {
-          "x": 1.025,
-          "y": 0.25,
+          "x": 1.2,
+          "y": 0.05,
           "w": 0.8,
           "h": 1.347
         },
         "unit_facing_deg": 90,
         "r290_radius_m": 0.0,
         "min_r290_opening_distance_m": null,
-        "prep_steps": [
-          "Confirm clear ceiling height (~2.1 m) for indoor hydronic tower or split DHW cylinder.",
-          "Extend copper heating flow/return pipes along the back wall from the right-side manifold.",
-          "Provide dedicated 3-phase/230V electrical feed and condensate drain routing."
-        ],
-        "photo_placement_description": "Place the indoor heat pump hydronic unit and/or hot water cylinder on the flat light-gray tiled floor pad against the bare concrete-block back wall to the left of the existing beige boiler and below the ceiling light.",
+        "prep_steps": [],
+        "photo_placement_description": "Standing squarely on the left-center portion of the clean grey speckled floor tile grid against the concrete-block back wall (to the left of the existing yellow Buderus boiler and below the ceiling copper distribution pipes), facing directly forward toward the room",
         "visual_description": "sleek matte white Viessmann Vitocal 252-A indoor floor-standing hydronic tower with a slim dark glass touch display strip near the top front and clean vertical copper/insulated pipes connecting neatly at the top",
         "notes": "Ultra-compact 600 × 597 mm floor footprint; requires >=2.10 m ceiling height.",
         "checks": [
           {
             "rule": "Physical Footprint",
             "status": "pass",
-            "detail": "Unit (0.60 × 0.60 × 1.90 m) fits inside 'Tiled Floor Pad (Left-Center)' (~1.8 × 1.4 m)."
+            "detail": "Unit (0.60 × 0.60 × 1.90 m) fits inside 'Level Tiled Floor Pad' (~1.9 × 1.4 m)."
+          },
+          {
+            "rule": "Mounting Surface Compatibility",
+            "status": "pass",
+            "detail": "Mount type ('floor') is compatible with 'tiled_floor' zone 'Level Tiled Floor Pad'."
           },
           {
             "rule": "Airflow & Service Clearance",
@@ -3123,7 +2992,7 @@
           {
             "rule": "Ceiling Height & Top Clearance",
             "status": "pass",
-            "detail": "Estimated ceiling ~2.10 m meets >= 2.10 m requirement (unit 1.90 m tall)."
+            "detail": "Estimated ceiling ~2.15 m meets >= 2.10 m requirement (unit 1.90 m tall)."
           },
           {
             "rule": "Carry-In Passage Fit (Transcript)",
@@ -3137,8 +3006,8 @@
           },
           {
             "rule": "Site Preparation",
-            "status": "warn",
-            "detail": "Confirm clear ceiling height (~2.1 m) for indoor hydronic tower or split DHW cylinder.; Extend copper heating flow/return pipes along the back wall from the right-side manifold.; Provide dedicated 3-phase/230V electrical feed and condensate drain routing.."
+            "status": "pass",
+            "detail": "Existing 'tiled_floor' surface is ready with standard mounting rails."
           }
         ]
       }
@@ -3199,41 +3068,42 @@
         "top": 350
       },
       "weight_kg": 118,
-      "fit_status": "possible_with_prep",
+      "fit_status": "possible",
       "score": 155.0,
       "transcript_match_notes": [
         "Matches requested brand (Bosch)",
         "Matches transcript low-tank / low-ceiling requirement"
       ],
-      "zone_label": "Tiled Floor Pad (Left-Center)",
+      "zone_label": "Level Tiled Floor Pad",
       "placed_rect_m": {
-        "x": 0.85,
-        "y": 0.3,
+        "x": 1.025,
+        "y": 0.1,
         "w": 1.15,
         "h": 0.65
       },
       "clearance_envelope_m": {
-        "x": 0.75,
-        "y": 0.25,
+        "x": 0.925,
+        "y": 0.05,
         "w": 1.35,
         "h": 1.5
       },
       "unit_facing_deg": 90,
       "r290_radius_m": 0.0,
       "min_r290_opening_distance_m": null,
-      "prep_steps": [
-        "Confirm clear ceiling height (~2.1 m) for indoor hydronic tower or split DHW cylinder.",
-        "Extend copper heating flow/return pipes along the back wall from the right-side manifold.",
-        "Provide dedicated 3-phase/230V electrical feed and condensate drain routing."
-      ],
-      "photo_placement_description": "Place the indoor heat pump hydronic unit and/or hot water cylinder on the flat light-gray tiled floor pad against the bare concrete-block back wall to the left of the existing beige boiler and below the ceiling light.",
+      "prep_steps": [],
+      "photo_placement_description": "Standing squarely on the left-center portion of the clean grey speckled floor tile grid against the concrete-block back wall (to the left of the existing yellow Buderus boiler and below the ceiling copper distribution pipes), facing directly forward toward the room",
       "visual_description": "modern white Bosch wall-mounted compact indoor hydrobox unit with sleek black glass touch panel mounted on the masonry wall next to a clean cylindrical white insulated 200L hot water buffer tank standing on the tiled floor, with neat copper piping",
       "notes": "Ideal for low-ceiling basements (<2.05 m) where a 1.9 m monolithic tower will not fit.",
       "checks": [
         {
           "rule": "Physical Footprint",
           "status": "pass",
-          "detail": "Unit (1.15 × 0.65 × 1.49 m) fits inside 'Tiled Floor Pad (Left-Center)' (~1.8 × 1.4 m)."
+          "detail": "Unit (1.15 × 0.65 × 1.49 m) fits inside 'Level Tiled Floor Pad' (~1.9 × 1.4 m)."
+        },
+        {
+          "rule": "Mounting Surface Compatibility",
+          "status": "pass",
+          "detail": "Mount type ('floor') is compatible with 'tiled_floor' zone 'Level Tiled Floor Pad'."
         },
         {
           "rule": "Airflow & Service Clearance",
@@ -3243,7 +3113,7 @@
         {
           "rule": "Ceiling Height & Top Clearance",
           "status": "pass",
-          "detail": "Estimated ceiling ~2.10 m meets >= 1.85 m requirement (unit 1.49 m tall)."
+          "detail": "Estimated ceiling ~2.15 m meets >= 1.85 m requirement (unit 1.49 m tall)."
         },
         {
           "rule": "Carry-In Passage Fit (Transcript)",
@@ -3257,8 +3127,8 @@
         },
         {
           "rule": "Site Preparation",
-          "status": "warn",
-          "detail": "Confirm clear ceiling height (~2.1 m) for indoor hydronic tower or split DHW cylinder.; Extend copper heating flow/return pipes along the back wall from the right-side manifold.; Provide dedicated 3-phase/230V electrical feed and condensate drain routing.."
+          "status": "pass",
+          "detail": "Existing 'tiled_floor' surface is ready with standard mounting rails."
         }
       ]
     }
@@ -3289,12 +3159,12 @@
       "bosch-compress-5800i-aw-indoor-wall-plus-tank": "renders/basement_boiler_room_placed.jpg"
     }
   },
-  "nano_banana_prompt": "Edit this photograph photorealistically to show an installed Bosch Compress 5800i AW AWE 12 E (Wall Hydrobox + Separate 200L Tank) (1150 mm wide × 650 mm deep × 1490 mm tall). Unit appearance: modern white Bosch wall-mounted compact indoor hydrobox unit with sleek black glass touch panel mounted on the masonry wall next to a clean cylindrical white insulated 200L hot water buffer tank standing on the tiled floor, with neat copper piping, installed level with neat insulated copper supply/return pipes rising tidily to connect into the existing ceiling heating distribution manifold. Exact placement location: Place the indoor heat pump hydronic unit and/or hot water cylinder on the flat light-gray tiled floor pad against the bare concrete-block back wall to the left of the existing beige boiler and below the ceiling light.. Keep exact realistic physical scale relative to the surrounding windows, floor tiles, paving slabs, and house proportions. Match the original photo's natural lighting, color temperature, camera lens perspective, sharpness, and ground contact shadows seamlessly. Do NOT alter, move, or remove the house walls, windows, fences, sky, existing tiles, or background scenery.",
+  "nano_banana_prompt": "Edit this photograph photorealistically to show an installed Bosch Compress 5800i AW AWE 12 E (Wall Hydrobox + Separate 200L Tank) (1150 mm wide × 650 mm deep × 1490 mm tall). Unit appearance: modern white Bosch wall-mounted compact indoor hydrobox unit with sleek black glass touch panel mounted on the masonry wall next to a clean cylindrical white insulated 200L hot water buffer tank standing on the tiled floor, with neat copper piping, installed level with neat insulated copper supply/return pipes rising tidily to connect into the existing ceiling heating distribution manifold. Exact placement location: Standing squarely on the left-center portion of the clean grey speckled floor tile grid against the concrete-block back wall (to the left of the existing yellow Buderus boiler and below the ceiling copper distribution pipes), facing directly forward toward the room. Keep exact realistic physical scale relative to the surrounding windows, floor tiles, paving slabs, and house proportions. Match the original photo's natural lighting, color temperature, camera lens perspective, sharpness, and ground contact shadows seamlessly. Do NOT alter, move, or remove the house walls, windows, fences, sky, existing tiles, or background scenery.",
   "technical_drawing_prompt": "The attached image is the MASTER DRAWING. Produce a polished technical-drawing rendition of it.\nThis is a re-style, not a redesign. Someone will overlay your output on the master to check it.\n\nKEEP EXACTLY (do not move, resize, add or remove):\n- Canvas size and aspect ratio, margins, the position of the plan area and the side panel.\n- Every wall, rectangle, circle, dimension line, grid line, tick and the scale bar, at the same pixel position and size.\n- Every text string, copied character for character: numbers, units, decimal separators, tags (①②③), “~” signs.\n  Do not translate, round, rephrase or add any text.\n- The legend entries and their colours/line styles, and which element uses which style.\n- The verdict, the schedule rows and the elevation view as given.\n\nYOU MAY CHANGE ONLY:\n- Line quality: crisp CAD line weights (walls heavy, objects medium, dimensions/grid thin).\n- Hatching and fill rendering, subtle paper texture, clean technical typography.\n- Small symbol detail INSIDE an object's outline (e.g. connection stubs on the hydrobox,\n  a tank dome), without crossing its outline.\n\nFORBIDDEN:\n- New objects, pipes, arrows, people, furniture, labels or numbers not in the master.\n- Perspective, 3D, shadows that change outlines, cropping, rotating or zooming.\n- Moving labels “for better layout”.\n\nIf something in the master looks wrong, reproduce it anyway. Correctness is checked upstream.\nStyle: light print — white paper, black/grey linework, colour only where the master uses it.",
   "model_prompts": {
-    "bosch-compress-5800i-aw-indoor-wall-plus-tank": "Edit this photograph photorealistically to show an installed Bosch Compress 5800i AW AWE 12 E (Wall Hydrobox + Separate 200L Tank) (1150 mm wide × 650 mm deep × 1490 mm tall). Unit appearance: modern white Bosch wall-mounted compact indoor hydrobox unit with sleek black glass touch panel mounted on the masonry wall next to a clean cylindrical white insulated 200L hot water buffer tank standing on the tiled floor, with neat copper piping, installed level with neat insulated copper supply/return pipes rising tidily to connect into the existing ceiling heating distribution manifold. Exact placement location: Place the indoor heat pump hydronic unit and/or hot water cylinder on the flat light-gray tiled floor pad against the bare concrete-block back wall to the left of the existing beige boiler and below the ceiling light.. Keep exact realistic physical scale relative to the surrounding windows, floor tiles, paving slabs, and house proportions. Match the original photo's natural lighting, color temperature, camera lens perspective, sharpness, and ground contact shadows seamlessly. Do NOT alter, move, or remove the house walls, windows, fences, sky, existing tiles, or background scenery.",
-    "vaillant-unitower-plus-190": "Edit this photograph photorealistically to show an installed Vaillant uniTOWER plus VIH QW 190/6 E (599 mm wide × 693 mm deep × 1880 mm tall). Unit appearance: clean matte white fridge-sized Vaillant uniTOWER indoor heat pump hydronic tower (~1.88 m tall, 60 cm wide) with a minimalist small dark digital controller screen at eye level and neat insulated copper heating pipes rising neatly from the top into the ceiling manifold, installed level with neat insulated copper supply/return pipes rising tidily to connect into the existing ceiling heating distribution manifold. Exact placement location: Place the indoor heat pump hydronic unit and/or hot water cylinder on the flat light-gray tiled floor pad against the bare concrete-block back wall to the left of the existing beige boiler and below the ceiling light.. Keep exact realistic physical scale relative to the surrounding windows, floor tiles, paving slabs, and house proportions. Match the original photo's natural lighting, color temperature, camera lens perspective, sharpness, and ground contact shadows seamlessly. Do NOT alter, move, or remove the house walls, windows, fences, sky, existing tiles, or background scenery.",
-    "viessmann-vitocal-252-a-indoor-tower": "Edit this photograph photorealistically to show an installed Viessmann Vitocal 252-A Indoor Tower (190L DHW) (600 mm wide × 597 mm deep × 1900 mm tall). Unit appearance: sleek matte white Viessmann Vitocal 252-A indoor floor-standing hydronic tower with a slim dark glass touch display strip near the top front and clean vertical copper/insulated pipes connecting neatly at the top, installed level with neat insulated copper supply/return pipes rising tidily to connect into the existing ceiling heating distribution manifold. Exact placement location: Place the indoor heat pump hydronic unit and/or hot water cylinder on the flat light-gray tiled floor pad against the bare concrete-block back wall to the left of the existing beige boiler and below the ceiling light.. Keep exact realistic physical scale relative to the surrounding windows, floor tiles, paving slabs, and house proportions. Match the original photo's natural lighting, color temperature, camera lens perspective, sharpness, and ground contact shadows seamlessly. Do NOT alter, move, or remove the house walls, windows, fences, sky, existing tiles, or background scenery."
+    "bosch-compress-5800i-aw-indoor-wall-plus-tank": "Edit this photograph photorealistically to show an installed Bosch Compress 5800i AW AWE 12 E (Wall Hydrobox + Separate 200L Tank) (1150 mm wide × 650 mm deep × 1490 mm tall). Unit appearance: modern white Bosch wall-mounted compact indoor hydrobox unit with sleek black glass touch panel mounted on the masonry wall next to a clean cylindrical white insulated 200L hot water buffer tank standing on the tiled floor, with neat copper piping, installed level with neat insulated copper supply/return pipes rising tidily to connect into the existing ceiling heating distribution manifold. Exact placement location: Standing squarely on the left-center portion of the clean grey speckled floor tile grid against the concrete-block back wall (to the left of the existing yellow Buderus boiler and below the ceiling copper distribution pipes), facing directly forward toward the room. Keep exact realistic physical scale relative to the surrounding windows, floor tiles, paving slabs, and house proportions. Match the original photo's natural lighting, color temperature, camera lens perspective, sharpness, and ground contact shadows seamlessly. Do NOT alter, move, or remove the house walls, windows, fences, sky, existing tiles, or background scenery.",
+    "vaillant-unitower-plus-190": "Edit this photograph photorealistically to show an installed Vaillant uniTOWER plus VIH QW 190/6 E (599 mm wide × 693 mm deep × 1880 mm tall). Unit appearance: clean matte white fridge-sized Vaillant uniTOWER indoor heat pump hydronic tower (~1.88 m tall, 60 cm wide) with a minimalist small dark digital controller screen at eye level and neat insulated copper heating pipes rising neatly from the top into the ceiling manifold, installed level with neat insulated copper supply/return pipes rising tidily to connect into the existing ceiling heating distribution manifold. Exact placement location: Standing squarely on the left-center portion of the clean grey speckled floor tile grid against the concrete-block back wall (to the left of the existing yellow Buderus boiler and below the ceiling copper distribution pipes), facing directly forward toward the room. Keep exact realistic physical scale relative to the surrounding windows, floor tiles, paving slabs, and house proportions. Match the original photo's natural lighting, color temperature, camera lens perspective, sharpness, and ground contact shadows seamlessly. Do NOT alter, move, or remove the house walls, windows, fences, sky, existing tiles, or background scenery.",
+    "viessmann-vitocal-252-a-indoor-tower": "Edit this photograph photorealistically to show an installed Viessmann Vitocal 252-A Indoor Tower (190L DHW) (600 mm wide × 597 mm deep × 1900 mm tall). Unit appearance: sleek matte white Viessmann Vitocal 252-A indoor floor-standing hydronic tower with a slim dark glass touch display strip near the top front and clean vertical copper/insulated pipes connecting neatly at the top, installed level with neat insulated copper supply/return pipes rising tidily to connect into the existing ceiling heating distribution manifold. Exact placement location: Standing squarely on the left-center portion of the clean grey speckled floor tile grid against the concrete-block back wall (to the left of the existing yellow Buderus boiler and below the ceiling copper distribution pipes), facing directly forward toward the room. Keep exact realistic physical scale relative to the surrounding windows, floor tiles, paving slabs, and house proportions. Match the original photo's natural lighting, color temperature, camera lens perspective, sharpness, and ground contact shadows seamlessly. Do NOT alter, move, or remove the house walls, windows, fences, sky, existing tiles, or background scenery."
   },
   "model_technical_drawing_prompts": {
     "bosch-compress-5800i-aw-indoor-wall-plus-tank": "The attached image is the MASTER DRAWING. Produce a polished technical-drawing rendition of it.\nThis is a re-style, not a redesign. Someone will overlay your output on the master to check it.\n\nKEEP EXACTLY (do not move, resize, add or remove):\n- Canvas size and aspect ratio, margins, the position of the plan area and the side panel.\n- Every wall, rectangle, circle, dimension line, grid line, tick and the scale bar, at the same pixel position and size.\n- Every text string, copied character for character: numbers, units, decimal separators, tags (①②③), “~” signs.\n  Do not translate, round, rephrase or add any text.\n- The legend entries and their colours/line styles, and which element uses which style.\n- The verdict, the schedule rows and the elevation view as given.\n\nYOU MAY CHANGE ONLY:\n- Line quality: crisp CAD line weights (walls heavy, objects medium, dimensions/grid thin).\n- Hatching and fill rendering, subtle paper texture, clean technical typography.\n- Small symbol detail INSIDE an object's outline (e.g. connection stubs on the hydrobox,\n  a tank dome), without crossing its outline.\n\nFORBIDDEN:\n- New objects, pipes, arrows, people, furniture, labels or numbers not in the master.\n- Perspective, 3D, shadows that change outlines, cropping, rotating or zooming.\n- Moving labels “for better layout”.\n\nIf something in the master looks wrong, reproduce it anyway. Correctness is checked upstream.\nStyle: light print — white paper, black/grey linework, colour only where the master uses it.",

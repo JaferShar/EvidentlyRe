@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "locale": "en",
   "project": "Reonic Solar PV Site Plan",
-  "date_iso": "2026-11-28",
+  "date_iso": "2026-11-29",
   "revision": "Rev 1.0",
   "canvas_px": {
     "width": 1600,
@@ -14,61 +14,41 @@
     "panel_x0": 1210,
     "panel_x1": 1580
   },
-  "px_per_m": 80.0,
+  "px_per_m": 358.0,
+  "elevation_px_per_m": 80.0,
   "origin_px": {
-    "x": 484.0,
-    "y": 400.0
+    "x": 341.6,
+    "y": 243.5
   },
-  "print_scale_label": "1:20",
+  "print_scale_label": "1:10",
+  "elevation_print_scale_label": "1:50",
   "room": {
     "site_id": "basement_pv_inverter_wall",
-    "title": "Utility Wall Beside Meter Cabinet — PV Inverter",
+    "title": "Meter Cabinet Close-Up — PV Inverter Wall Check",
     "unit_role": "pv_inverter",
-    "width_m": 3.6,
-    "depth_m": 2.8,
+    "width_m": 1.6,
+    "depth_m": 1.5,
     "ceiling_m": 2.3,
-    "uncertainty_pct": 12,
+    "uncertainty_pct": 30,
     "ground_slope_deg": 0.0,
     "neighbor_boundary_distance_m": null
   },
-  "verdict": "FITS",
+  "verdict": "NEEDS_WIDER_PHOTO",
   "verdict_checks": [
     {
-      "id": "chk-service",
-      "rule_key": "check_service_clearance",
-      "available_m": 2.65,
-      "required_m": 0.8,
-      "margin_m": 1.85,
-      "uncertainty_m": 0.11,
-      "status": "OK",
-      "detail": "~2.65 m vs 0.80 m"
-    },
-    {
-      "id": "chk-wall",
-      "rule_key": "check_wall_distance",
-      "available_m": 0.0,
-      "required_m": 0.0,
-      "margin_m": 0.0,
-      "uncertainty_m": 0.02,
-      "status": "VERIFY",
-      "detail": "0.00 m (Wall)"
-    },
-    {
-      "id": "chk-headroom",
-      "rule_key": "check_headroom",
-      "available_m": 0.63,
-      "required_m": 0.3,
-      "margin_m": 0.33,
-      "uncertainty_m": 0.28,
-      "status": "OK",
-      "detail": "~0.63 m vs 0.30 m"
+      "id": "chk-photo-adequacy",
+      "rule_key": "check_photo_adequacy",
+      "available_m": null,
+      "required_m": null,
+      "margin_m": null,
+      "uncertainty_m": 0.0,
+      "status": "FAIL",
+      "detail": "Adjacent mounting wall and floor space not visible — step back ~2 m and re-shoot wide"
     }
   ],
   "prep_steps": [],
   "tape_measurements": [
-    "Verify load-bearing masonry wall, cooling clearances and DC cable route",
-    "Measure narrowest doorway width and lowest stair beam",
-    "Measure room width, depth and clear ceiling height"
+    "Step back ~2 m and re-shoot wide showing full wall, floor & adjacent cabinet"
   ],
   "hard_blockers": [],
   "elements": [
@@ -79,7 +59,7 @@
       "shape": "line",
       "x_m": 0.0,
       "y_m": 0.0,
-      "x2_m": 3.6,
+      "x2_m": 1.6,
       "y2_m": 0.0,
       "w_m": null,
       "d_m": null,
@@ -89,8 +69,8 @@
       "mount": "none",
       "wall": null,
       "source": "estimated",
-      "uncertainty_m": 0.12,
-      "label": "Plastered Utility Wall",
+      "uncertainty_m": 0.3,
+      "label": "Utility Wall (Cropped)",
       "label_key": null,
       "real_color": null,
       "unit_scope": "site",
@@ -98,153 +78,6 @@
       "removable": false,
       "meta": {
         "wall_type": "interior"
-      }
-    },
-    {
-      "id": "wall-2",
-      "tag": null,
-      "type": "wall",
-      "shape": "line",
-      "x_m": 0.0,
-      "y_m": 0.0,
-      "x2_m": 0.0,
-      "y2_m": 2.8,
-      "w_m": null,
-      "d_m": null,
-      "diameter_m": null,
-      "h_m": null,
-      "elevation_base_m": 0.0,
-      "mount": "none",
-      "wall": null,
-      "source": "estimated",
-      "uncertainty_m": 0.12,
-      "label": "Left Utility Wall",
-      "label_key": null,
-      "real_color": null,
-      "unit_scope": "site",
-      "facing_deg": null,
-      "removable": false,
-      "meta": {
-        "wall_type": "interior"
-      }
-    },
-    {
-      "id": "wall-3",
-      "tag": null,
-      "type": "wall",
-      "shape": "line",
-      "x_m": 3.6,
-      "y_m": 0.0,
-      "x2_m": 3.6,
-      "y2_m": 2.8,
-      "w_m": null,
-      "d_m": null,
-      "diameter_m": null,
-      "h_m": null,
-      "elevation_base_m": 0.0,
-      "mount": "none",
-      "wall": null,
-      "source": "estimated",
-      "uncertainty_m": 0.12,
-      "label": "Right Utility Wall",
-      "label_key": null,
-      "real_color": null,
-      "unit_scope": "site",
-      "facing_deg": null,
-      "removable": false,
-      "meta": {
-        "wall_type": "interior"
-      }
-    },
-    {
-      "id": "pad-1",
-      "tag": null,
-      "type": "pad",
-      "shape": "rect",
-      "x_m": 1.4,
-      "y_m": 0.0,
-      "x2_m": null,
-      "y2_m": null,
-      "w_m": 1.35,
-      "d_m": 1.2,
-      "diameter_m": null,
-      "h_m": null,
-      "elevation_base_m": 0.0,
-      "mount": "floor",
-      "wall": null,
-      "source": "estimated",
-      "uncertainty_m": 0.16,
-      "label": "Wall mount zone",
-      "label_key": "lbl_wall_mount_zone",
-      "real_color": null,
-      "unit_scope": "site",
-      "facing_deg": null,
-      "removable": false,
-      "meta": {
-        "surface_type": "masonry_wall",
-        "raw_label": "Clear Masonry Wall Beside Meter Cabinet"
-      }
-    },
-    {
-      "id": "device-primary",
-      "tag": "①",
-      "type": "device",
-      "shape": "rect",
-      "x_m": 1.812,
-      "y_m": 0.0,
-      "x2_m": null,
-      "y2_m": null,
-      "w_m": 0.525,
-      "d_m": 0.147,
-      "diameter_m": null,
-      "h_m": 0.47,
-      "elevation_base_m": 1.2,
-      "mount": "wall",
-      "wall": "top",
-      "source": "manufacturer",
-      "uncertainty_m": 0.0,
-      "label": "Huawei Hybrid inverter",
-      "label_key": "lbl_pv_inverter",
-      "real_color": null,
-      "unit_scope": "pv_inverter",
-      "facing_deg": 90,
-      "removable": false,
-      "meta": {
-        "width_mm": 525,
-        "depth_mm": 147,
-        "height_mm": 470,
-        "rear_clearance_m": 0.0,
-        "front_clearance_m": 0.8,
-        "min_headroom_m": 0.3
-      }
-    },
-    {
-      "id": "service-zone-1",
-      "tag": null,
-      "type": "service_zone",
-      "shape": "rect",
-      "x_m": 1.812,
-      "y_m": 0.0,
-      "x2_m": null,
-      "y2_m": null,
-      "w_m": 0.525,
-      "d_m": 0.947,
-      "diameter_m": null,
-      "h_m": null,
-      "elevation_base_m": 0.0,
-      "mount": "floor",
-      "wall": null,
-      "source": "manufacturer",
-      "uncertainty_m": 0.0,
-      "label": "Service zone",
-      "label_key": "lbl_service_zone",
-      "real_color": null,
-      "unit_scope": "pv_inverter",
-      "facing_deg": 90,
-      "removable": false,
-      "meta": {
-        "front_clearance_m": 0.8,
-        "rear_clearance_m": 0.0
       }
     },
     {
@@ -257,14 +90,14 @@
       "x2_m": null,
       "y2_m": null,
       "w_m": 0.8,
-      "d_m": 0.24,
+      "d_m": 0.28,
       "diameter_m": null,
       "h_m": null,
       "elevation_base_m": 0.0,
       "mount": "floor",
       "wall": null,
       "source": "estimated",
-      "uncertainty_m": 0.12,
+      "uncertainty_m": 0.3,
       "label": "Meter cabinet",
       "label_key": "lbl_meter_cabinet",
       "real_color": null,
@@ -280,11 +113,11 @@
       "tag": null,
       "type": "opening",
       "shape": "point",
-      "x_m": 3.1,
+      "x_m": 0.12,
       "y_m": 0.0,
       "x2_m": null,
       "y2_m": null,
-      "w_m": 0.75,
+      "w_m": 0.25,
       "d_m": null,
       "diameter_m": null,
       "h_m": null,
@@ -292,7 +125,7 @@
       "mount": "wall",
       "wall": "top",
       "source": "estimated",
-      "uncertainty_m": 0.09,
+      "uncertainty_m": 0.07,
       "label": "Window",
       "label_key": "lbl_window",
       "real_color": null,
@@ -309,8 +142,8 @@
       "tag": null,
       "type": "viewpoint",
       "shape": "point",
-      "x_m": 1.8,
-      "y_m": 2.6,
+      "x_m": 0.8,
+      "y_m": 1.4,
       "x2_m": null,
       "y2_m": null,
       "w_m": null,
@@ -321,7 +154,7 @@
       "mount": "none",
       "wall": null,
       "source": "estimated",
-      "uncertainty_m": 0.12,
+      "uncertainty_m": 0.3,
       "label": "Viewpoint",
       "label_key": "lbl_viewpoint",
       "real_color": null,
@@ -329,82 +162,20 @@
       "facing_deg": null,
       "removable": false,
       "meta": {
-        "look_at_x_m": 1.8,
-        "look_at_y_m": 0.2
+        "look_at_x_m": 0.8,
+        "look_at_y_m": 0.1
       }
     }
   ],
-  "schedule_rows": [
-    {
-      "id": "device-primary",
-      "tag": "①",
-      "name": "Huawei SUN2000-10KTL-M1",
-      "dims_mm_text": "525×147×470",
-      "mount": "wall",
-      "source": "manufacturer",
-      "unit_scope": "pv_inverter"
-    }
-  ],
-  "device_spec_rows": [
-    {
-      "id": "spec-ac-power",
-      "metric_key": "row_ac_power",
-      "unit_scope": "pv_inverter",
-      "value_text": "10.0 kW AC / 15.0 kWp",
-      "source": "manufacturer"
-    },
-    {
-      "id": "spec-weight",
-      "metric_key": "row_weight",
-      "unit_scope": "pv_inverter",
-      "value_text": "17 kg",
-      "source": "manufacturer"
-    },
-    {
-      "id": "spec-sound",
-      "metric_key": "row_sound",
-      "unit_scope": "pv_inverter",
-      "value_text": "29.0 dB(A)",
-      "source": "manufacturer"
-    }
-  ],
+  "schedule_rows": [],
+  "device_spec_rows": [],
   "scale_anchors": [
     {
       "id": "anchor-1",
-      "name": "Modern 2-bay German meter cabinet",
+      "name": "Open 2-bay DIN meter cabinet",
       "size_m": 0.8,
-      "rationale": "Standard ~80 cm wide × 110 cm tall DIN meter cabinet anchors wall span and ceiling (~2.30 m)."
-    },
-    {
-      "id": "anchor-2",
-      "name": "Adjacent basement window",
-      "size_m": 0.75,
-      "rationale": "Standard ~75 cm utility window confirms right wall clearance."
+      "rationale": "Standard ~80 × 110 cm German meter cabinet fills nearly the entire vertical frame."
     }
   ],
-  "device_summary": {
-    "model_id": "huawei-sun2000-10ktl-m1",
-    "manufacturer": "Huawei",
-    "model": "SUN2000-10KTL-M1",
-    "unit_role": "pv_inverter",
-    "footprint_shape": "rectangle",
-    "dimensions_mm": {
-      "width": 525,
-      "depth": 147,
-      "height": 470
-    },
-    "clearances_mm": {
-      "front_service": 800,
-      "rear_wall": 0,
-      "left_side": 200,
-      "right_side": 200,
-      "top": 300,
-      "bottom": 500
-    },
-    "rated_power_kw": 10.0,
-    "refrigerant": "IP65 · 2 MPPT",
-    "weight_kg": 17.0,
-    "sound_power_dba": 29.0,
-    "facing_deg": 90
-  }
+  "device_summary": null
 }

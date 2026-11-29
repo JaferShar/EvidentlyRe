@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" style="background:#ffffff;font-family:Inter, Arial, Helvetica, sans-serif;">
   <defs>
     <clipPath id="plan-plot-clip">
-      <rect x="472.2" y="389.0" width="311.6" height="246.0"/>
+      <rect x="287.9" y="243.5" width="680.2" height="537.0"/>
     </clipPath>
     <pattern id="hatch-pad" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
       <line x1="0" y1="0" x2="0" y2="10" stroke="#0d9488" stroke-width="1.0" stroke-opacity="0.28"/>
@@ -20,98 +20,99 @@
 <rect data-id="plan-frame" x="40" y="40" width="1140" height="920" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
 <rect data-id="panel-frame" x="1210" y="20" width="370" height="960" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" rx="4"/>
 <text data-id="plan-title" x="56" y="66" fill="#0f172a" font-size="14.5" font-weight="700">TOP-DOWN INSTALLATION PLAN — Tiled Utility Corner — PV Battery Storage</text>
-<text data-id="plan-subtitle" x="56" y="84" fill="#475569" font-size="11.5">~3.80 m × ~3.00 m · Ceiling ~2.25 m · ±12 % · 1 m = 82 px</text>
-<rect data-id="room-bounds" x="472.2" y="389.0" width="311.6" height="246.0" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
-<line data-id="grid-x-0" x1="472.2" y1="389.0" x2="472.2" y2="635.0" stroke="#e5e7eb" stroke-width="1"/>
-<line x1="472.2" y1="635.0" x2="472.2" y2="640.0" stroke="#64748b" stroke-width="1"/><text x="472.2" y="654.0" text-anchor="middle" fill="#475569" font-size="11">0 m</text>
-<line data-id="grid-x-1" x1="554.2" y1="389.0" x2="554.2" y2="635.0" stroke="#e5e7eb" stroke-width="1"/>
-<line x1="554.2" y1="635.0" x2="554.2" y2="640.0" stroke="#64748b" stroke-width="1"/><text x="554.2" y="654.0" text-anchor="middle" fill="#475569" font-size="11">1 m</text>
-<line data-id="grid-x-2" x1="636.2" y1="389.0" x2="636.2" y2="635.0" stroke="#e5e7eb" stroke-width="1"/>
-<line x1="636.2" y1="635.0" x2="636.2" y2="640.0" stroke="#64748b" stroke-width="1"/><text x="636.2" y="654.0" text-anchor="middle" fill="#475569" font-size="11">2 m</text>
-<line data-id="grid-x-3" x1="718.2" y1="389.0" x2="718.2" y2="635.0" stroke="#e5e7eb" stroke-width="1"/>
-<line x1="718.2" y1="635.0" x2="718.2" y2="640.0" stroke="#64748b" stroke-width="1"/><text x="718.2" y="654.0" text-anchor="middle" fill="#475569" font-size="11">3 m</text>
-<line data-id="grid-y-0" x1="472.2" y1="389.0" x2="783.8" y2="389.0" stroke="#e5e7eb" stroke-width="1"/>
-<line x1="467.2" y1="389.0" x2="472.2" y2="389.0" stroke="#64748b" stroke-width="1"/><text x="463.2" y="393.0" text-anchor="end" fill="#475569" font-size="11">0 m</text>
-<line data-id="grid-y-1" x1="472.2" y1="471.0" x2="783.8" y2="471.0" stroke="#e5e7eb" stroke-width="1"/>
-<line x1="467.2" y1="471.0" x2="472.2" y2="471.0" stroke="#64748b" stroke-width="1"/><text x="463.2" y="475.0" text-anchor="end" fill="#475569" font-size="11">1 m</text>
-<line data-id="grid-y-2" x1="472.2" y1="553.0" x2="783.8" y2="553.0" stroke="#e5e7eb" stroke-width="1"/>
-<line x1="467.2" y1="553.0" x2="472.2" y2="553.0" stroke="#64748b" stroke-width="1"/><text x="463.2" y="557.0" text-anchor="end" fill="#475569" font-size="11">2 m</text>
-<line data-id="grid-y-3" x1="472.2" y1="635.0" x2="783.8" y2="635.0" stroke="#e5e7eb" stroke-width="1"/>
-<line x1="467.2" y1="635.0" x2="472.2" y2="635.0" stroke="#64748b" stroke-width="1"/><text x="463.2" y="639.0" text-anchor="end" fill="#475569" font-size="11">3 m</text>
-<rect data-id="pad-1" x="591.1" y="393.1" width="139.4" height="106.6" fill="url(#hatch-pad)" stroke="#0d9488" stroke-width="1.8"/>
-<g data-id="obstacle-1"><rect x="484.5" y="393.1" width="53.3" height="36.9" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
-<line x1="484.5" y1="393.1" x2="537.8" y2="430.0" stroke="#94a3b8" stroke-width="0.9"/><line x1="537.8" y1="393.1" x2="484.5" y2="430.0" stroke="#94a3b8" stroke-width="0.9"/>
+<text data-id="plan-subtitle" x="56" y="84" fill="#475569" font-size="11.5">~3.80 m × ~3.00 m · Ceiling ~2.25 m · ±12 % · 1 m = 179 px</text>
+<rect data-id="room-bounds" x="287.9" y="243.5" width="680.2" height="537.0" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+<line data-id="grid-x-0" x1="287.9" y1="243.5" x2="287.9" y2="780.5" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="287.9" y1="780.5" x2="287.9" y2="785.5" stroke="#64748b" stroke-width="1"/><text x="287.9" y="799.5" text-anchor="middle" fill="#475569" font-size="11">0 m</text>
+<line data-id="grid-x-1" x1="466.9" y1="243.5" x2="466.9" y2="780.5" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="466.9" y1="780.5" x2="466.9" y2="785.5" stroke="#64748b" stroke-width="1"/><text x="466.9" y="799.5" text-anchor="middle" fill="#475569" font-size="11">1 m</text>
+<line data-id="grid-x-2" x1="645.9" y1="243.5" x2="645.9" y2="780.5" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="645.9" y1="780.5" x2="645.9" y2="785.5" stroke="#64748b" stroke-width="1"/><text x="645.9" y="799.5" text-anchor="middle" fill="#475569" font-size="11">2 m</text>
+<line data-id="grid-x-3" x1="824.9" y1="243.5" x2="824.9" y2="780.5" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="824.9" y1="780.5" x2="824.9" y2="785.5" stroke="#64748b" stroke-width="1"/><text x="824.9" y="799.5" text-anchor="middle" fill="#475569" font-size="11">3 m</text>
+<line data-id="grid-y-0" x1="287.9" y1="243.5" x2="968.1" y2="243.5" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="282.9" y1="243.5" x2="287.9" y2="243.5" stroke="#64748b" stroke-width="1"/><text x="278.9" y="247.5" text-anchor="end" fill="#475569" font-size="11">0 m</text>
+<line data-id="grid-y-1" x1="287.9" y1="422.5" x2="968.1" y2="422.5" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="282.9" y1="422.5" x2="287.9" y2="422.5" stroke="#64748b" stroke-width="1"/><text x="278.9" y="426.5" text-anchor="end" fill="#475569" font-size="11">1 m</text>
+<line data-id="grid-y-2" x1="287.9" y1="601.5" x2="968.1" y2="601.5" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="282.9" y1="601.5" x2="287.9" y2="601.5" stroke="#64748b" stroke-width="1"/><text x="278.9" y="605.5" text-anchor="end" fill="#475569" font-size="11">2 m</text>
+<line data-id="grid-y-3" x1="287.9" y1="780.5" x2="968.1" y2="780.5" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="282.9" y1="780.5" x2="287.9" y2="780.5" stroke="#64748b" stroke-width="1"/><text x="278.9" y="784.5" text-anchor="end" fill="#475569" font-size="11">3 m</text>
+<rect data-id="pad-1" x="547.5" y="252.4" width="304.3" height="232.7" fill="url(#hatch-pad)" stroke="#0d9488" stroke-width="1.8"/>
+<g data-id="obstacle-1"><rect x="314.8" y="252.4" width="116.4" height="80.5" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
+<line x1="314.8" y1="252.4" x2="431.1" y2="333.0" stroke="#94a3b8" stroke-width="0.9"/><line x1="431.1" y1="252.4" x2="314.8" y2="333.0" stroke="#94a3b8" stroke-width="0.9"/>
 </g>
-<g data-id="obstacle-2"><circle cx="557.5" cy="411.1" r="15.6" fill="#e2e8f0" stroke="#475569" stroke-width="1.8"/>
-<circle cx="557.5" cy="411.1" r="10.1" fill="none" stroke="#475569" stroke-width="0.9" stroke-dasharray="3 2"/><line x1="553.5" y1="411.1" x2="561.5" y2="411.1" stroke="#475569" stroke-width="1"/><line x1="557.5" y1="407.1" x2="557.5" y2="415.1" stroke="#475569" stroke-width="1"/>
+<g data-id="obstacle-2"><circle cx="474.1" cy="291.8" r="34.0" fill="#e2e8f0" stroke="#475569" stroke-width="1.8"/>
+<circle cx="474.1" cy="291.8" r="22.1" fill="none" stroke="#475569" stroke-width="0.9" stroke-dasharray="3 2"/><line x1="470.1" y1="291.8" x2="478.1" y2="291.8" stroke="#475569" stroke-width="1"/><line x1="474.1" y1="287.8" x2="474.1" y2="295.8" stroke="#475569" stroke-width="1"/>
 </g>
-<rect data-id="service-zone-1" x="636.8" y="397.2" width="48.0" height="81.8" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="8 5"/>
-<line data-id="wall-1" x1="472.2" y1="389.0" x2="783.8" y2="389.0" stroke="#111827" stroke-width="6.5" stroke-linecap="square"/>
-<line data-id="wall-2" x1="472.2" y1="389.0" x2="472.2" y2="635.0" stroke="#111827" stroke-width="6.5" stroke-linecap="square"/>
-<line data-id="wall-3" x1="783.8" y1="389.0" x2="783.8" y2="635.0" stroke="#111827" stroke-width="6.5" stroke-linecap="square"/>
-<g data-id="outlet-1"><rect x="666.1" y="392.0" width="14" height="12" fill="#ffffff" stroke="#111827" stroke-width="1.3"/><circle cx="670.1" cy="398.0" r="1.4" fill="#111827"/><circle cx="676.1" cy="398.0" r="1.4" fill="#111827"/></g>
-<g data-id="device-primary"><rect x="636.8" y="397.2" width="48.0" height="24.4" fill="#16a34a" stroke="#14532d" stroke-width="2.0"/>
-<line x1="640.8" y1="418.6" x2="680.7" y2="418.6" stroke="#052e16" stroke-width="2.6"/>
-<text x="660.8" y="413.4" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="800">①</text></g>
+<rect data-id="service-zone-1" x="647.2" y="261.4" width="104.7" height="178.6" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="8 5"/>
+<line data-id="wall-1" x1="287.9" y1="243.5" x2="968.1" y2="243.5" stroke="#111827" stroke-width="6.5" stroke-linecap="square"/>
+<line data-id="wall-2" x1="287.9" y1="243.5" x2="287.9" y2="780.5" stroke="#111827" stroke-width="6.5" stroke-linecap="square"/>
+<line data-id="wall-3" x1="968.1" y1="243.5" x2="968.1" y2="780.5" stroke="#111827" stroke-width="6.5" stroke-linecap="square"/>
+<g data-id="outlet-1"><rect x="719.5" y="246.5" width="14" height="12" fill="#ffffff" stroke="#111827" stroke-width="1.3"/><circle cx="723.5" cy="252.5" r="1.4" fill="#111827"/><circle cx="729.5" cy="252.5" r="1.4" fill="#111827"/></g>
+<g data-id="device-primary"><rect x="647.2" y="261.4" width="104.7" height="53.3" fill="#16a34a" stroke="#14532d" stroke-width="2.0"/>
+<line x1="651.2" y1="311.7" x2="747.9" y2="311.7" stroke="#052e16" stroke-width="2.6"/>
+<text x="699.5" y="292.1" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="800">①</text></g>
 <g data-id="dim-device-x">
-<line x1="636.8" y1="394.2" x2="636.8" y2="370.2" stroke="#14532d" stroke-width="0.9" stroke-opacity="0.7"/>
-<line x1="684.7" y1="394.2" x2="684.7" y2="370.2" stroke="#14532d" stroke-width="0.9" stroke-opacity="0.7"/>
-<line x1="636.8" y1="375.2" x2="684.7" y2="375.2" stroke="#14532d" stroke-width="1.2"/>
-<line x1="636.8" y1="370.7" x2="636.8" y2="379.7" stroke="#14532d" stroke-width="1.4"/>
-<line x1="634.2" y1="372.6" x2="639.4" y2="377.8" stroke="#14532d" stroke-width="1.3"/>
-<line x1="684.7" y1="370.7" x2="684.7" y2="379.7" stroke="#14532d" stroke-width="1.4"/>
-<line x1="682.1" y1="372.6" x2="687.3" y2="377.8" stroke="#14532d" stroke-width="1.3"/>
-<rect x="631.6" y="366.2" width="58.2" height="18.0" rx="2.5" fill="#ffffff" stroke="#14532d" stroke-width="0.75" stroke-opacity="0.55"/>
-<text x="660.8" y="379.1" text-anchor="middle" fill="#14532d" font-size="11.0" font-weight="700">585 mm</text>
+<line x1="647.2" y1="258.4" x2="647.2" y2="234.4" stroke="#14532d" stroke-width="0.9" stroke-opacity="0.7"/>
+<line x1="751.9" y1="258.4" x2="751.9" y2="234.4" stroke="#14532d" stroke-width="0.9" stroke-opacity="0.7"/>
+<line x1="647.2" y1="239.4" x2="751.9" y2="239.4" stroke="#14532d" stroke-width="1.2"/>
+<line x1="647.2" y1="234.9" x2="647.2" y2="243.9" stroke="#14532d" stroke-width="1.4"/>
+<line x1="644.6" y1="236.8" x2="649.8" y2="242.0" stroke="#14532d" stroke-width="1.3"/>
+<line x1="751.9" y1="234.9" x2="751.9" y2="243.9" stroke="#14532d" stroke-width="1.4"/>
+<line x1="749.3" y1="236.8" x2="754.5" y2="242.0" stroke="#14532d" stroke-width="1.3"/>
+<rect x="670.4" y="230.4" width="58.2" height="18.0" rx="2.5" fill="#ffffff" stroke="#14532d" stroke-width="0.75" stroke-opacity="0.55"/>
+<text x="699.5" y="243.2" text-anchor="middle" fill="#14532d" font-size="11.0" font-weight="700">585 mm</text>
 </g>
 <g data-id="dim-device-y">
-<line x1="633.8" y1="397.2" x2="597.8" y2="397.2" stroke="#14532d" stroke-width="0.9" stroke-opacity="0.7"/>
-<line x1="633.8" y1="421.6" x2="597.8" y2="421.6" stroke="#14532d" stroke-width="0.9" stroke-opacity="0.7"/>
-<line x1="602.8" y1="397.2" x2="602.8" y2="421.6" stroke="#14532d" stroke-width="1.2"/>
-<line x1="607.3" y1="397.2" x2="598.3" y2="397.2" stroke="#14532d" stroke-width="1.4"/>
-<line x1="605.4" y1="394.6" x2="600.2" y2="399.8" stroke="#14532d" stroke-width="1.3"/>
-<line x1="607.3" y1="421.6" x2="598.3" y2="421.6" stroke="#14532d" stroke-width="1.4"/>
-<line x1="605.4" y1="419.0" x2="600.2" y2="424.2" stroke="#14532d" stroke-width="1.3"/>
-<rect x="573.7" y="400.4" width="58.2" height="18.0" rx="2.5" fill="#ffffff" stroke="#14532d" stroke-width="0.75" stroke-opacity="0.55"/>
-<text x="602.8" y="413.3" text-anchor="middle" fill="#14532d" font-size="11.0" font-weight="700">298 mm</text>
+<line x1="644.2" y1="261.4" x2="608.2" y2="261.4" stroke="#14532d" stroke-width="0.9" stroke-opacity="0.7"/>
+<line x1="644.2" y1="314.7" x2="608.2" y2="314.7" stroke="#14532d" stroke-width="0.9" stroke-opacity="0.7"/>
+<line x1="613.2" y1="261.4" x2="613.2" y2="314.7" stroke="#14532d" stroke-width="1.2"/>
+<line x1="617.7" y1="261.4" x2="608.7" y2="261.4" stroke="#14532d" stroke-width="1.4"/>
+<line x1="615.8" y1="258.8" x2="610.6" y2="264.0" stroke="#14532d" stroke-width="1.3"/>
+<line x1="617.7" y1="314.7" x2="608.7" y2="314.7" stroke="#14532d" stroke-width="1.4"/>
+<line x1="615.8" y1="312.1" x2="610.6" y2="317.3" stroke="#14532d" stroke-width="1.3"/>
+<rect x="584.0" y="279.1" width="58.2" height="18.0" rx="2.5" fill="#ffffff" stroke="#14532d" stroke-width="0.75" stroke-opacity="0.55"/>
+<text x="613.2" y="291.9" text-anchor="middle" fill="#14532d" font-size="11.0" font-weight="700">298 mm</text>
 </g>
-<line data-id="service-arrow" x1="660.8" y1="425.6" x2="660.8" y2="475.0" stroke="#2563eb" stroke-width="2.0" marker-end="url(#arrow-service)"/>
-<g data-id="service-arrow-label" data-for="service-zone-1"><rect x="631.6" y="427.3" width="58.2" height="18" rx="3" fill="#ffffff" stroke="#2563eb" stroke-width="0.9"/><text x="660.8" y="440.3" text-anchor="middle" fill="#1d4ed8" font-size="11" font-weight="700">0.70 m</text></g>
-<g data-id="viewpoint-1"><line x1="628.0" y1="618.6" x2="629.1" y2="590.6" stroke="#7c3aed" stroke-width="2.0" marker-end="url(#arrow-viewpoint)"/><circle cx="628.0" cy="618.6" r="5.5" fill="#7c3aed" stroke="#4c1d95" stroke-width="1.4"/></g>
+<line data-id="service-arrow" x1="699.5" y1="318.7" x2="699.5" y2="436.0" stroke="#2563eb" stroke-width="2.0" marker-end="url(#arrow-service)"/>
+<g data-id="service-arrow-label" data-for="service-zone-1"><rect x="670.4" y="168.5" width="58.2" height="18" rx="3" fill="#ffffff" stroke="#2563eb" stroke-width="0.9"/><text x="699.5" y="181.5" text-anchor="middle" fill="#1d4ed8" font-size="11" font-weight="700">0.70 m</text></g>
+<g data-id="viewpoint-1"><line x1="628.0" y1="744.7" x2="629.1" y2="716.7" stroke="#7c3aed" stroke-width="2.0" marker-end="url(#arrow-viewpoint)"/><circle cx="628.0" cy="744.7" r="5.5" fill="#7c3aed" stroke="#4c1d95" stroke-width="1.4"/></g>
 <g data-id="dim-room-width">
-<line x1="472.2" y1="386.0" x2="472.2" y2="348.0" stroke="#111827" stroke-width="0.9" stroke-opacity="0.7"/>
-<line x1="783.8" y1="386.0" x2="783.8" y2="348.0" stroke="#111827" stroke-width="0.9" stroke-opacity="0.7"/>
-<line x1="472.2" y1="353.0" x2="783.8" y2="353.0" stroke="#111827" stroke-width="1.2"/>
-<line x1="472.2" y1="348.5" x2="472.2" y2="357.5" stroke="#111827" stroke-width="1.4"/>
-<line x1="469.6" y1="350.4" x2="474.8" y2="355.6" stroke="#111827" stroke-width="1.3"/>
-<line x1="783.8" y1="348.5" x2="783.8" y2="357.5" stroke="#111827" stroke-width="1.4"/>
-<line x1="781.2" y1="350.4" x2="786.4" y2="355.6" stroke="#111827" stroke-width="1.3"/>
-<rect x="595.4" y="344.0" width="65.3" height="18.0" rx="2.5" fill="#ffffff" stroke="#111827" stroke-width="0.75" stroke-opacity="0.55"/>
-<text x="628.0" y="356.9" text-anchor="middle" fill="#111827" font-size="11.0" font-weight="700">~3.80 m</text>
+<line x1="287.9" y1="240.5" x2="287.9" y2="202.5" stroke="#111827" stroke-width="0.9" stroke-opacity="0.7"/>
+<line x1="968.1" y1="240.5" x2="968.1" y2="202.5" stroke="#111827" stroke-width="0.9" stroke-opacity="0.7"/>
+<line x1="287.9" y1="207.5" x2="968.1" y2="207.5" stroke="#111827" stroke-width="1.2"/>
+<line x1="287.9" y1="203.0" x2="287.9" y2="212.0" stroke="#111827" stroke-width="1.4"/>
+<line x1="285.3" y1="204.9" x2="290.5" y2="210.1" stroke="#111827" stroke-width="1.3"/>
+<line x1="968.1" y1="203.0" x2="968.1" y2="212.0" stroke="#111827" stroke-width="1.4"/>
+<line x1="965.5" y1="204.9" x2="970.7" y2="210.1" stroke="#111827" stroke-width="1.3"/>
+<rect x="595.4" y="198.5" width="65.3" height="18.0" rx="2.5" fill="#ffffff" stroke="#111827" stroke-width="0.75" stroke-opacity="0.55"/>
+<text x="628.0" y="211.3" text-anchor="middle" fill="#111827" font-size="11.0" font-weight="700">~3.80 m</text>
 </g>
 <g data-id="dim-room-depth">
-<line x1="469.2" y1="389.0" x2="401.2" y2="389.0" stroke="#111827" stroke-width="0.9" stroke-opacity="0.7"/>
-<line x1="469.2" y1="635.0" x2="401.2" y2="635.0" stroke="#111827" stroke-width="0.9" stroke-opacity="0.7"/>
-<line x1="406.2" y1="389.0" x2="406.2" y2="635.0" stroke="#111827" stroke-width="1.2"/>
-<line x1="410.7" y1="389.0" x2="401.7" y2="389.0" stroke="#111827" stroke-width="1.4"/>
-<line x1="408.8" y1="386.4" x2="403.6" y2="391.6" stroke="#111827" stroke-width="1.3"/>
-<line x1="410.7" y1="635.0" x2="401.7" y2="635.0" stroke="#111827" stroke-width="1.4"/>
-<line x1="408.8" y1="632.4" x2="403.6" y2="637.6" stroke="#111827" stroke-width="1.3"/>
-<rect x="373.6" y="503.0" width="65.3" height="18.0" rx="2.5" fill="#ffffff" stroke="#111827" stroke-width="0.75" stroke-opacity="0.55"/>
-<text x="406.2" y="515.9" text-anchor="middle" fill="#111827" font-size="11.0" font-weight="700">~3.00 m</text>
+<line x1="284.9" y1="243.5" x2="216.9" y2="243.5" stroke="#111827" stroke-width="0.9" stroke-opacity="0.7"/>
+<line x1="284.9" y1="780.5" x2="216.9" y2="780.5" stroke="#111827" stroke-width="0.9" stroke-opacity="0.7"/>
+<line x1="221.9" y1="243.5" x2="221.9" y2="780.5" stroke="#111827" stroke-width="1.2"/>
+<line x1="226.4" y1="243.5" x2="217.4" y2="243.5" stroke="#111827" stroke-width="1.4"/>
+<line x1="224.5" y1="240.9" x2="219.3" y2="246.1" stroke="#111827" stroke-width="1.3"/>
+<line x1="226.4" y1="780.5" x2="217.4" y2="780.5" stroke="#111827" stroke-width="1.4"/>
+<line x1="224.5" y1="777.9" x2="219.3" y2="783.1" stroke="#111827" stroke-width="1.3"/>
+<rect x="189.3" y="503.0" width="65.3" height="18.0" rx="2.5" fill="#ffffff" stroke="#111827" stroke-width="0.75" stroke-opacity="0.55"/>
+<text x="221.9" y="515.9" text-anchor="middle" fill="#111827" font-size="11.0" font-weight="700">~3.00 m</text>
 </g>
-<line data-id="device-primary-leader" data-for="device-primary" x1="660.8" y1="449.6" x2="660.8" y2="421.6" stroke="#14532d" stroke-width="1.0" stroke-opacity="0.75"/><circle data-id="device-primary-dot" data-for="device-primary" cx="660.8" cy="421.6" r="2.5" fill="#14532d"/>
-<g data-id="device-primary-label" data-for="device-primary"><rect x="596.4" y="449.6" width="128.6" height="20.0" rx="3" fill="#ffffff" fill-opacity="0.96" stroke="#14532d" stroke-width="0.95"/><text x="660.8" y="463.6" text-anchor="middle" fill="#14532d" font-size="11" font-weight="700">① BYD PV battery</text></g>
-<g data-id="pad-1-label" data-for="pad-1"><rect x="600.0" y="482.4" width="121.6" height="20.0" rx="3" fill="#ffffff" fill-opacity="0.96" stroke="#0f766e" stroke-width="0.95"/><text x="660.8" y="496.4" text-anchor="middle" fill="#0f766e" font-size="11" font-weight="700">Tiled floor pad</text></g>
-<line data-id="obstacle-1-leader" data-for="obstacle-1" x1="511.1" y1="375.6" x2="511.1" y2="393.1" stroke="#334155" stroke-width="1.0" stroke-opacity="0.75"/><circle data-id="obstacle-1-dot" data-for="obstacle-1" cx="511.1" cy="393.1" r="2.5" fill="#334155"/>
-<g data-id="obstacle-1-label" data-for="obstacle-1"><rect x="443.3" y="355.6" width="135.7" height="20.0" rx="3" fill="#ffffff" fill-opacity="0.96" stroke="#334155" stroke-width="0.95"/><text x="511.1" y="369.6" text-anchor="middle" fill="#334155" font-size="11" font-weight="700">② Existing boiler</text></g>
-<line data-id="obstacle-2-leader" data-for="obstacle-2" x1="541.9" y1="339.8" x2="541.9" y2="395.6" stroke="#334155" stroke-width="1.0" stroke-opacity="0.75"/><circle data-id="obstacle-2-dot" data-for="obstacle-2" cx="541.9" cy="395.6" r="2.5" fill="#334155"/>
-<g data-id="obstacle-2-label" data-for="obstacle-2"><rect x="383.7" y="319.8" width="185.0" height="20.0" rx="3" fill="#ffffff" fill-opacity="0.96" stroke="#334155" stroke-width="0.95"/><text x="476.2" y="333.8" text-anchor="middle" fill="#334155" font-size="11" font-weight="700">③ Expansion vessel (red)</text></g>
-<line data-id="outlet-1-leader" data-for="outlet-1" x1="700.9" y1="398.0" x2="680.1" y2="398.0" stroke="#1e293b" stroke-width="1.0" stroke-opacity="0.75"/><circle data-id="outlet-1-dot" data-for="outlet-1" cx="680.1" cy="398.0" r="2.5" fill="#1e293b"/>
-<g data-id="outlet-1-label" data-for="outlet-1"><rect x="700.9" y="388.0" width="100.5" height="20.0" rx="3" fill="#ffffff" fill-opacity="0.96" stroke="#1e293b" stroke-width="0.95"/><text x="751.1" y="402.0" text-anchor="middle" fill="#1e293b" font-size="11" font-weight="700">Power outlet</text></g>
-<line data-id="viewpoint-1-leader" data-for="viewpoint-1" x1="622.0" y1="596.1" x2="622.0" y2="612.6" stroke="#5b21b6" stroke-width="1.0" stroke-opacity="0.75"/><circle data-id="viewpoint-1-dot" data-for="viewpoint-1" cx="622.0" cy="612.6" r="2.5" fill="#5b21b6"/>
-<g data-id="viewpoint-1-label" data-for="viewpoint-1"><rect x="555.8" y="576.1" width="79.4" height="20.0" rx="3" fill="#ffffff" fill-opacity="0.96" stroke="#5b21b6" stroke-width="0.95"/><text x="595.5" y="590.1" text-anchor="middle" fill="#5b21b6" font-size="11" font-weight="700">Viewpoint</text></g>
-<g data-id="scale-bar"><rect x="64.0" y="938.0" width="41.0" height="6" fill="#111827"/><rect x="105.0" y="938.0" width="41.0" height="6" fill="#ffffff" stroke="#111827" stroke-width="1"/><line x1="64.0" y1="935.0" x2="64.0" y2="946.0" stroke="#111827" stroke-width="1.4"/><line x1="146.0" y1="935.0" x2="146.0" y2="946.0" stroke="#111827" stroke-width="1.4"/><text x="156.0" y="945.0" fill="#111827" font-size="11.5" font-weight="700">1.00 m scale (1 m = 82 px)</text></g>
+<line data-id="device-primary-leader" data-for="device-primary" x1="751.9" y1="240.6" x2="751.9" y2="261.4" stroke="#14532d" stroke-width="1.0" stroke-opacity="0.75"/><circle data-id="device-primary-dot" data-for="device-primary" cx="751.9" cy="261.4" r="2.5" fill="#14532d"/>
+<g data-id="device-primary-label" data-for="device-primary"><rect x="734.8" y="220.6" width="128.6" height="20.0" rx="3" fill="#ffffff" fill-opacity="0.96" stroke="#14532d" stroke-width="0.95"/><text x="799.1" y="234.5" text-anchor="middle" fill="#14532d" font-size="11.0" font-weight="700">① BYD PV battery</text></g>
+<line data-id="pad-1-leader" data-for="pad-1" x1="825.8" y1="217.3" x2="825.8" y2="252.4" stroke="#0f766e" stroke-width="1.0" stroke-opacity="0.75"/><circle data-id="pad-1-dot" data-for="pad-1" cx="825.8" cy="252.4" r="2.5" fill="#0f766e"/>
+<g data-id="pad-1-label" data-for="pad-1"><rect x="765.0" y="197.3" width="121.6" height="20.0" rx="3" fill="#ffffff" fill-opacity="0.96" stroke="#0f766e" stroke-width="0.95"/><text x="825.8" y="211.2" text-anchor="middle" fill="#0f766e" font-size="11.0" font-weight="700">Tiled floor pad</text></g>
+<line data-id="obstacle-1-leader" data-for="obstacle-1" x1="364.8" y1="225.2" x2="364.8" y2="252.4" stroke="#334155" stroke-width="1.0" stroke-opacity="0.75"/><circle data-id="obstacle-1-dot" data-for="obstacle-1" cx="364.8" cy="252.4" r="2.5" fill="#334155"/>
+<g data-id="obstacle-1-label" data-for="obstacle-1"><rect x="296.9" y="205.2" width="135.7" height="20.0" rx="3" fill="#ffffff" fill-opacity="0.96" stroke="#334155" stroke-width="0.95"/><text x="364.8" y="219.1" text-anchor="middle" fill="#334155" font-size="11.0" font-weight="700">② Existing boiler</text></g>
+<line data-id="obstacle-2-leader" data-for="obstacle-2" x1="474.1" y1="187.5" x2="474.1" y2="257.8" stroke="#334155" stroke-width="1.0" stroke-opacity="0.75"/><circle data-id="obstacle-2-dot" data-for="obstacle-2" cx="474.1" cy="257.8" r="2.5" fill="#334155"/>
+<g data-id="obstacle-2-label" data-for="obstacle-2"><rect x="381.6" y="167.5" width="185.0" height="20.0" rx="3" fill="#ffffff" fill-opacity="0.96" stroke="#334155" stroke-width="0.95"/><text x="474.1" y="181.5" text-anchor="middle" fill="#334155" font-size="11.0" font-weight="700">③ Expansion vessel (red)</text></g>
+<line data-id="outlet-1-leader" data-for="outlet-1" x1="736.2" y1="187.5" x2="733.5" y2="245.5" stroke="#1e293b" stroke-width="1.0" stroke-opacity="0.75"/><circle data-id="outlet-1-dot" data-for="outlet-1" cx="733.5" cy="245.5" r="2.5" fill="#1e293b"/>
+<g data-id="outlet-1-label" data-for="outlet-1"><rect x="736.2" y="167.5" width="100.5" height="20.0" rx="3" fill="#ffffff" fill-opacity="0.96" stroke="#1e293b" stroke-width="0.95"/><text x="786.5" y="181.5" text-anchor="middle" fill="#1e293b" font-size="11.0" font-weight="700">Power outlet</text></g>
+<line data-id="viewpoint-1-leader" data-for="viewpoint-1" x1="628.0" y1="812.5" x2="628.0" y2="750.7" stroke="#5b21b6" stroke-width="1.0" stroke-opacity="0.75"/><circle data-id="viewpoint-1-dot" data-for="viewpoint-1" cx="628.0" cy="750.7" r="2.5" fill="#5b21b6"/>
+<g data-id="viewpoint-1-label" data-for="viewpoint-1"><rect x="588.3" y="812.5" width="79.4" height="20.0" rx="3" fill="#ffffff" fill-opacity="0.96" stroke="#5b21b6" stroke-width="0.95"/><text x="628.0" y="826.5" text-anchor="middle" fill="#5b21b6" font-size="11.0" font-weight="700">Viewpoint</text></g>
+<g data-id="scale-bar"><rect x="64.0" y="938.0" width="89.5" height="6" fill="#111827"/><rect x="153.5" y="938.0" width="89.5" height="6" fill="#ffffff" stroke="#111827" stroke-width="1"/><line x1="64.0" y1="935.0" x2="64.0" y2="946.0" stroke="#111827" stroke-width="1.4"/><line x1="243.0" y1="935.0" x2="243.0" y2="946.0" stroke="#111827" stroke-width="1.4"/><text x="253.0" y="945.0" fill="#111827" font-size="11.5" font-weight="700">1.00 m scale (1 m = 179 px)</text></g>
 <g data-id="panel-verdict"><text x="1222.0" y="34.0" fill="#475569" font-size="11" font-weight="700" letter-spacing="0.4">VERDICT &amp; CHECKS</text><rect x="1387.0" y="21.0" width="181.0" height="20" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="1.2"/><text x="1477.5" y="35.0" text-anchor="middle" fill="#15803d" font-size="11" font-weight="800">FITS</text></g>
 <g data-id="chk-pad"><text x="1222.0" y="55.0" fill="#0f172a" font-size="11" font-weight="600">Pad size</text><text x="1512.0" y="55.0" text-anchor="end" fill="#475569" font-size="11">~1.70×1.30 vs 0.58×0.30 m</text><rect x="1516.0" y="43.0" width="52" height="15" rx="3" fill="#dcfce7" stroke="#15803d" stroke-width="0.8"/><text x="1542.0" y="54.0" text-anchor="middle" fill="#15803d" font-size="11" font-weight="700">OK</text></g>
 <g data-id="chk-service"><text x="1222.0" y="73.0" fill="#0f172a" font-size="11" font-weight="600">Service clearance</text><text x="1512.0" y="73.0" text-anchor="end" fill="#475569" font-size="11">~2.60 m vs 0.70 m</text><rect x="1516.0" y="61.0" width="52" height="15" rx="3" fill="#dcfce7" stroke="#15803d" stroke-width="0.8"/><text x="1542.0" y="72.0" text-anchor="middle" fill="#15803d" font-size="11" font-weight="700">OK</text></g>
@@ -133,7 +134,7 @@
 <g data-id="spec-weight"><text x="1222.0" y="324.0" fill="#475569" font-size="11">Weight (Battery)</text><text x="1568.0" y="324.0" text-anchor="end" fill="#0f172a" font-size="11" font-weight="700">242 kg</text></g>
 <g data-id="spec-sound"><text x="1222.0" y="339.0" fill="#475569" font-size="11">Sound power (Battery)</text><text x="1568.0" y="339.0" text-anchor="end" fill="#0f172a" font-size="11" font-weight="700">25.0 dB(A)</text></g>
 <line x1="1222.0" y1="358.0" x2="1568.0" y2="358.0" stroke="#cbd5e1" stroke-width="1"/>
-<text data-id="panel-elevation-heading" x="1222.0" y="374.0" fill="#475569" font-size="11" font-weight="700" letter-spacing="0.4">ELEVATION (SAME SCALE AS PLAN)</text>
+<text data-id="panel-elevation-heading" x="1222.0" y="374.0" fill="#475569" font-size="11" font-weight="700" letter-spacing="0.4">ELEVATION (1:50 · 1 m = 82 px)</text>
 <rect data-id="elevation-box" x="1222.0" y="382.0" width="346.0" height="218.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" rx="3"/>
 <line data-id="elevation-floor" x1="1232.0" y1="582.5" x2="1558.0" y2="582.5" stroke="#111827" stroke-width="2.0"/><text x="1234.0" y="595.5" fill="#475569" font-size="11">Floor 0.00 m</text>
 <line data-id="elevation-ceiling" x1="1232.0" y1="398.0" x2="1558.0" y2="398.0" stroke="#111827" stroke-width="1.6" stroke-dasharray="6 3"/><text x="1556.0" y="394.0" text-anchor="end" fill="#111827" font-size="11" font-weight="700">Ceiling ~2.25 m</text>
@@ -151,5 +152,5 @@
 <text data-id="panel-anchors-heading" x="1222.0" y="716.5" fill="#475569" font-size="11" font-weight="700" letter-spacing="0.4">SCALE ANCHORS</text>
 <text data-id="anchor-1" x="1222.0" y="730.5" fill="#334155" font-size="11">• Ceramic floor tiles (30 × 30 cm) (~0.30 m)</text>
 <text data-id="anchor-2" x="1222.0" y="744.0" fill="#334155" font-size="11">• Wall electrical socket &amp; doorway (~0.90 m)</text>
-<g data-id="title-block"><rect x="1222.0" y="876.0" width="346.0" height="98.0" fill="#ffffff" stroke="#111827" stroke-width="1.3"/><line x1="1222.0" y1="898.0" x2="1568.0" y2="898.0" stroke="#cbd5e1" stroke-width="1"/><line x1="1222.0" y1="922.0" x2="1568.0" y2="922.0" stroke="#cbd5e1" stroke-width="1"/><line x1="1222.0" y1="946.0" x2="1568.0" y2="946.0" stroke="#cbd5e1" stroke-width="1"/><line x1="1407.0" y1="922.0" x2="1407.0" y2="974.0" stroke="#cbd5e1" stroke-width="1"/><text x="1230.0" y="891.0" fill="#0f172a" font-size="11.5" font-weight="800">Reonic Solar PV Site Plan</text><text x="1230.0" y="914.0" fill="#1e293b" font-size="11" font-weight="600">Tiled Utility Corner — PV Battery Storage</text><text x="1230.0" y="938.0" fill="#334155" font-size="11">Print scale: 1:25 at A4</text><text x="1415.0" y="938.0" fill="#334155" font-size="11">Date: 2026-11-28</text><text x="1230.0" y="962.0" fill="#334155" font-size="11">Dimensions ±12 %</text><text x="1415.0" y="962.0" fill="#334155" font-size="11">Rev 1.0</text></g>
+<g data-id="title-block"><rect x="1222.0" y="876.0" width="346.0" height="98.0" fill="#ffffff" stroke="#111827" stroke-width="1.3"/><line x1="1222.0" y1="898.0" x2="1568.0" y2="898.0" stroke="#cbd5e1" stroke-width="1"/><line x1="1222.0" y1="922.0" x2="1568.0" y2="922.0" stroke="#cbd5e1" stroke-width="1"/><line x1="1222.0" y1="946.0" x2="1568.0" y2="946.0" stroke="#cbd5e1" stroke-width="1"/><line x1="1407.0" y1="922.0" x2="1407.0" y2="974.0" stroke="#cbd5e1" stroke-width="1"/><text x="1230.0" y="891.0" fill="#0f172a" font-size="11.5" font-weight="800">Reonic Solar PV Site Plan</text><text x="1230.0" y="914.0" fill="#1e293b" font-size="11" font-weight="600">Tiled Utility Corner — PV Battery Storage</text><text x="1230.0" y="938.0" fill="#334155" font-size="11">Print scale: 1:25 at A4</text><text x="1415.0" y="938.0" fill="#334155" font-size="11">Date: 2026-11-29</text><text x="1230.0" y="962.0" fill="#334155" font-size="11">Dimensions ±12 %</text><text x="1415.0" y="962.0" fill="#334155" font-size="11">Rev 1.0</text></g>
 </svg>

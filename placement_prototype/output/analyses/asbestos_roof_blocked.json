@@ -4,6 +4,8 @@
     "site_id": "asbestos_roof_blocked",
     "image_filename": "Gemini_Generated_Image_j2dsl7j2dsl7j2ds.jpeg",
     "title": "Corrugated Fiber-Cement Roof (Asbestos Ban)",
+    "photo_adequacy": "sufficient",
+    "missing_context": [],
     "scene_category": "roof",
     "target_unit_role": "roof_pv",
     "summary": "Low-pitched weathered grey corrugated fiber-cement sheet annex roof (classic German Welleternit / suspected asbestos-cement) with heavy moss growth and rusted vent penetration. Drilling or mounting solar PV hooks on asbestos-cement roofs is strictly prohibited under German TRGS 519.",
@@ -59,7 +61,8 @@
         "width_m": 0.35,
         "depth_m": 0.35,
         "removable": false,
-        "prep_note": ""
+        "prep_note": "",
+        "photo_polygon": []
       }
     ],
     "candidate_zones": [],
@@ -67,6 +70,7 @@
       "Suspected asbestos-containing corrugated fiber-cement roof (Welleternit) — PV installation legally prohibited by German TRGS 519 until certified roof replacement",
       "Brittle weathered sheets cannot safely carry roof-hook uplift or maintenance foot traffic"
     ],
+    "plane_quad": [],
     "photo_boxes": [
       {
         "label": "BLOCKER: Suspected Asbestos (TRGS 519)",
@@ -74,7 +78,9 @@
         "x": 0.06,
         "y": 0.22,
         "w": 0.88,
-        "h": 0.68
+        "h": 0.68,
+        "polygon": [],
+        "linked_element_label": null
       }
     ]
   },
@@ -82,7 +88,7 @@
     "schema_version": "1.0",
     "locale": "en",
     "project": "Reonic Solar PV Site Plan",
-    "date_iso": "2026-11-28",
+    "date_iso": "2026-11-29",
     "revision": "Rev 1.0",
     "canvas_px": {
       "width": 1600,
@@ -95,11 +101,13 @@
       "panel_x1": 1580
     },
     "px_per_m": 102.0,
+    "elevation_px_per_m": 102.0,
     "origin_px": {
       "x": 245.5,
       "y": 277.4
     },
     "print_scale_label": "1:50",
+    "elevation_print_scale_label": "1:50",
     "room": {
       "site_id": "asbestos_roof_blocked",
       "title": "Corrugated Fiber-Cement Roof (Asbestos Ban)",
@@ -263,6 +271,7 @@
   "validation_issues": [],
   "model_validation_issues": {},
   "ocr_reports": {},
+  "visual_critic": null,
   "transcript": null,
   "feasibility": {
     "site_id": "asbestos_roof_blocked",

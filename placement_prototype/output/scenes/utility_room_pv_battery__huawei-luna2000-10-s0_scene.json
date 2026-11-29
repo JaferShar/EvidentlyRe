@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "locale": "en",
   "project": "Reonic Solar PV Site Plan",
-  "date_iso": "2026-11-28",
+  "date_iso": "2026-11-29",
   "revision": "Rev 1.0",
   "canvas_px": {
     "width": 1600,
@@ -14,12 +14,14 @@
     "panel_x0": 1210,
     "panel_x1": 1580
   },
-  "px_per_m": 82.0,
+  "px_per_m": 179.0,
+  "elevation_px_per_m": 82.0,
   "origin_px": {
-    "x": 472.2,
-    "y": 389.0
+    "x": 287.9,
+    "y": 243.5
   },
   "print_scale_label": "1:25",
+  "elevation_print_scale_label": "1:50",
   "room": {
     "site_id": "utility_room_pv_battery",
     "title": "Tiled Utility Corner — PV Battery Storage",

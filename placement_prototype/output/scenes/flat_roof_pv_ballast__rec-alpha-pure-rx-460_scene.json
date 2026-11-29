@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "locale": "en",
   "project": "Reonic Solar PV Site Plan",
-  "date_iso": "2026-11-28",
+  "date_iso": "2026-11-29",
   "revision": "Rev 1.0",
   "canvas_px": {
     "width": 1600,
@@ -14,12 +14,14 @@
     "panel_x0": 1210,
     "panel_x1": 1580
   },
-  "px_per_m": 95.0,
+  "px_per_m": 93.0,
+  "elevation_px_per_m": 93.0,
   "origin_px": {
-    "x": 172.0,
-    "y": 208.0
+    "x": 181.6,
+    "y": 214.4
   },
   "print_scale_label": "1:75",
+  "elevation_print_scale_label": "1:75",
   "room": {
     "site_id": "flat_roof_pv_ballast",
     "title": "Gravel-Ballasted Flat Roof (Kiesflachdach PV)",

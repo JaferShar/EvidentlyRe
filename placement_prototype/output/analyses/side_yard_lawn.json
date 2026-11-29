@@ -3,183 +3,170 @@
   "scene": {
     "site_id": "side_yard_lawn",
     "image_filename": "Gemini_Generated_Image_5cq8xi5cq8xi5cq8.jpeg",
-    "title": "Flat Side Yard Lawn with House Exterior Wall",
+    "title": "Side Yard Lawn (Single Basement Window)",
+    "photo_adequacy": "sufficient",
+    "missing_context": [],
     "scene_category": "outdoor_yard",
     "target_unit_role": "outdoor",
-    "summary": "Flat, open grass side yard bordered by a plastered exterior house wall with a paved walkway on the left, a wooden boundary fence in the rear, and dense shrubs on the right. A ground-level basement window and small wall vent sit in the foreground/midground along the house wall, leaving the rear lawn section clear for an R290 monobloc heat pump.",
-    "area_width_m": 5.0,
-    "area_depth_m": 12.0,
+    "summary": "Level grassy side yard bordered on the left by a plastered house wall with a narrow paved walkway, one foreground basement window (Kellerfenster), and a small wall vent. A wooden property fence (~3.8 m across) sits at the back with a neighboring house beyond. Placing an R290 monoblock further down the lawn past the basement window keeps the 1.0 m propane protection zone and footpath clear.",
+    "area_width_m": 4.6,
+    "area_depth_m": 7.5,
     "ceiling_height_m": null,
     "roof_pitch_deg": null,
     "roof_azimuth_deg": null,
     "roof_material": null,
     "shading_pct": null,
     "measurement_confidence": "medium",
-    "measurement_uncertainty_pct": 15,
-    "ground_slope_deg": 0.0,
-    "neighbor_boundary_distance_m": 4.5,
+    "measurement_uncertainty_pct": 18,
+    "ground_slope_deg": 1.0,
+    "neighbor_boundary_distance_m": 3.8,
     "camera_pose_2d": {
-      "x_m": 2.2,
-      "y_m": 12.0,
-      "look_at_x_m": 2.5,
-      "look_at_y_m": 0.0
+      "x_m": 2.1,
+      "y_m": 7.2,
+      "look_at_x_m": 2.0,
+      "look_at_y_m": 1.5
     },
     "scale_anchors": [
       {
+        "object_name": "Concrete footpath slabs",
+        "estimated_size_m": 0.5,
+        "rationale": "Standard ~50 × 50 cm German footpath slabs (~12 slabs visible along facade ≈ 6.0 m)."
+      },
+      {
         "object_name": "Basement window (Kellerfenster)",
-        "estimated_size_m": 1.0,
-        "rationale": "Standard ~1.0 m wide horizontal basement window along the left exterior wall calibrates wall depth and foreground scale."
+        "estimated_size_m": 0.85,
+        "rationale": "Typical German residential basement window width ~80–90 cm."
       },
       {
-        "object_name": "Paved walkway slabs",
-        "estimated_size_m": 0.8,
-        "rationale": "Two-course concrete paving strip (~0.8 m combined width) along the house plinth calibrates lateral width."
-      },
-      {
-        "object_name": "Wooden vertical picket fence",
+        "object_name": "Wooden boundary fence",
         "estimated_size_m": 1.8,
-        "rationale": "Standard ~1.8 m tall rear wooden boundary fence calibrates background width and vertical scale."
+        "rationale": "Standard 1.80 m privacy fence anchors depth and yard width (~4.6 m)."
       }
     ],
     "walls": [
       {
-        "label": "House exterior wall",
+        "label": "House Exterior Wall",
         "x1_m": 0.0,
-        "y1_m": 0.5,
+        "y1_m": 1.4,
         "x2_m": 0.0,
-        "y2_m": 12.0,
+        "y2_m": 7.5,
         "wall_type": "exterior_house"
       },
       {
-        "label": "Rear wooden fence",
+        "label": "Neighbor Fence Boundary",
         "x1_m": 0.0,
-        "y1_m": 0.2,
-        "x2_m": 4.5,
-        "y2_m": 0.2,
+        "y1_m": 0.0,
+        "x2_m": 4.6,
+        "y2_m": 0.0,
         "wall_type": "fence_boundary"
       }
     ],
     "openings": [
       {
-        "label": "Basement window (Kellerfenster)",
+        "label": "Basement Window",
         "opening_type": "basement_window",
         "x_m": 0.0,
-        "y_m": 7.5,
-        "width_m": 1.0,
+        "y_m": 5.6,
+        "width_m": 0.85,
         "wall_side": "left",
         "triggers_r290_exclusion": true
       },
       {
-        "label": "Wall ventilation louver",
+        "label": "Wall Vent",
         "opening_type": "drain_vent",
         "x_m": 0.0,
-        "y_m": 6.2,
-        "width_m": 0.2,
+        "y_m": 4.7,
+        "width_m": 0.25,
         "wall_side": "left",
         "triggers_r290_exclusion": true
       }
     ],
     "obstacles": [
       {
-        "label": "House-side paved walkway",
+        "label": "Paved Footpath",
         "obstacle_type": "walkway",
         "x_m": 0.0,
-        "y_m": 0.2,
-        "width_m": 0.85,
-        "depth_m": 11.8,
+        "y_m": 1.4,
+        "width_m": 0.55,
+        "depth_m": 6.1,
         "removable": false,
-        "prep_note": "Keep 0.85 m walkway unobstructed for yard access; place unit on adjacent lawn with buried insulated pipe trench."
+        "prep_note": "Maintain walkable access along wall.",
+        "photo_polygon": []
       },
       {
-        "label": "Foreground concrete step",
+        "label": "Garden Shrubs & Bushes",
+        "obstacle_type": "vegetation",
+        "x_m": 3.4,
+        "y_m": 0.4,
+        "width_m": 1.2,
+        "depth_m": 6.9,
+        "removable": true,
+        "prep_note": "Clear overhanging branches if needed.",
+        "photo_polygon": []
+      },
+      {
+        "label": "Entry Step",
         "obstacle_type": "stairs",
         "x_m": 0.0,
-        "y_m": 10.8,
-        "width_m": 0.45,
-        "depth_m": 1.2,
+        "y_m": 6.8,
+        "width_m": 0.55,
+        "depth_m": 0.7,
         "removable": false,
-        "prep_note": "Outside candidate placement zone."
+        "prep_note": "",
+        "photo_polygon": []
       },
       {
-        "label": "Corner rainwater downspout",
+        "label": "Downspout",
         "obstacle_type": "downspout",
         "x_m": 0.0,
-        "y_m": 0.7,
-        "width_m": 0.15,
-        "depth_m": 0.15,
+        "y_m": 1.55,
+        "width_m": 0.18,
+        "depth_m": 0.18,
         "removable": false,
-        "prep_note": "Maintain clearance from corner downspout at rear of house."
-      },
-      {
-        "label": "Right boundary hedge and shrubs",
-        "obstacle_type": "vegetation",
-        "x_m": 3.7,
-        "y_m": 0.5,
-        "width_m": 1.3,
-        "depth_m": 11.5,
-        "removable": true,
-        "prep_note": "Dense bushes along right boundary; trim back if needed for clearance."
+        "prep_note": "",
+        "photo_polygon": []
       }
     ],
     "candidate_zones": [
       {
-        "label": "Rear-left lawn beside walkway",
-        "x_m": 0.95,
+        "label": "Flat Lawn Past Basement Window",
+        "x_m": 0.65,
         "y_m": 1.8,
-        "width_m": 1.5,
-        "depth_m": 1.8,
+        "width_m": 2.55,
+        "depth_m": 2.3,
         "surface_type": "grass",
         "unit_facing_deg": 0,
         "needs_concrete_pad": true,
+        "supports_floor_mount": null,
         "prep_required": [
-          "Excavate turf and pour frost-proof concrete foundation strips or pad with condensate soakaway",
-          "Route insulated refrigerant/heating pipes under walkway into basement wall",
-          "Maintain >=1.5 m distance from basement window and wall vent"
+          "Pour frost-free concrete strip foundation with gravel condensate soakaway",
+          "Core-drill insulated hydronic pipe wall penetration behind downspout"
         ],
-        "photo_placement_description": "On the flat green lawn immediately to the right of the concrete walkway in the mid-background, well past the basement window and small wall vent and ~2 m in front of the rear wooden fence, with the fan grille facing right toward the open lawn."
+        "photo_placement_description": "On the flat green lawn immediately to the right of the narrow concrete footpath, positioned further back along the light-grey house wall near the back corner downspout (clearly past the foreground basement window and small vent), facing right across the open lawn"
       }
     ],
     "hard_blockers": [],
+    "plane_quad": [],
     "photo_boxes": [
       {
-        "label": "Target heat pump zone",
+        "label": "R290 NO-GO: Basement Window & Vent",
+        "kind": "r290_hazard",
+        "x": 0.145,
+        "y": 0.565,
+        "w": 0.112,
+        "h": 0.205,
+        "polygon": [],
+        "linked_element_label": null
+      },
+      {
+        "label": "Target Placement",
         "kind": "target_placement",
-        "x": 0.34,
-        "y": 0.55,
-        "w": 0.13,
-        "h": 0.11
-      },
-      {
-        "label": "Basement window (R290 exclusion)",
-        "kind": "r290_hazard",
-        "x": 0.15,
-        "y": 0.57,
-        "w": 0.07,
-        "h": 0.2
-      },
-      {
-        "label": "Wall vent (R290 exclusion)",
-        "kind": "r290_hazard",
-        "x": 0.23,
-        "y": 0.55,
-        "w": 0.02,
-        "h": 0.05
-      },
-      {
-        "label": "Paved walkway",
-        "kind": "blocker",
-        "x": 0.05,
-        "y": 0.55,
-        "w": 0.36,
-        "h": 0.44
-      },
-      {
-        "label": "Right boundary shrubs",
-        "kind": "blocker",
-        "x": 0.65,
-        "y": 0.25,
-        "w": 0.35,
-        "h": 0.68
+        "x": 0.415,
+        "y": 0.545,
+        "w": 0.125,
+        "h": 0.145,
+        "polygon": [],
+        "linked_element_label": null
       }
     ]
   },
@@ -187,7 +174,7 @@
     "schema_version": "1.0",
     "locale": "en",
     "project": "Reonic Heat Pump Site Plan",
-    "date_iso": "2026-11-28",
+    "date_iso": "2026-11-29",
     "revision": "Rev 1.0",
     "canvas_px": {
       "width": 1600,
@@ -199,44 +186,46 @@
       "panel_x0": 1210,
       "panel_x1": 1580
     },
-    "px_per_m": 59.0,
+    "px_per_m": 92.0,
+    "elevation_px_per_m": 92.0,
     "origin_px": {
-      "x": 480.5,
-      "y": 158.0
+      "x": 416.4,
+      "y": 167.0
     },
-    "print_scale_label": "1:75",
+    "print_scale_label": "1:50",
+    "elevation_print_scale_label": "1:50",
     "room": {
       "site_id": "side_yard_lawn",
-      "title": "Flat Side Yard Lawn with House Exterior Wall",
+      "title": "Side Yard Lawn (Single Basement Window)",
       "unit_role": "outdoor",
-      "width_m": 5.0,
-      "depth_m": 12.0,
+      "width_m": 4.6,
+      "depth_m": 7.5,
       "ceiling_m": null,
-      "uncertainty_pct": 15,
-      "ground_slope_deg": 0.0,
-      "neighbor_boundary_distance_m": 4.5
+      "uncertainty_pct": 18,
+      "ground_slope_deg": 1.0,
+      "neighbor_boundary_distance_m": 3.8
     },
     "verdict": "FITS_WITH_PREP",
     "verdict_checks": [
       {
         "id": "chk-pad",
         "rule_key": "check_pad_size",
-        "available_m": 1.5,
+        "available_m": 2.3,
         "required_m": 1.14,
-        "margin_m": 0.66,
-        "uncertainty_m": 0.27,
+        "margin_m": 1.16,
+        "uncertainty_m": 0.46,
         "status": "OK",
-        "detail": "~1.50×1.80 vs 0.60×1.14 m"
+        "detail": "~2.55×2.30 vs 0.60×1.14 m"
       },
       {
         "id": "chk-service",
         "rule_key": "check_service_clearance",
-        "available_m": 3.1,
+        "available_m": 3.0,
         "required_m": 2.0,
-        "margin_m": 1.1,
-        "uncertainty_m": 0.45,
+        "margin_m": 1.0,
+        "uncertainty_m": 0.34,
         "status": "OK",
-        "detail": "~3.10 m vs 2.00 m"
+        "detail": "~3.00 m vs 2.00 m"
       },
       {
         "id": "chk-wall",
@@ -244,35 +233,35 @@
         "available_m": 0.35,
         "required_m": 0.35,
         "margin_m": 0.0,
-        "uncertainty_m": 0.15,
+        "uncertainty_m": 0.18,
         "status": "VERIFY",
-        "detail": "0.35 m req. (±0.15 m)"
+        "detail": "0.35 m req. (±0.18 m)"
       },
       {
         "id": "chk-r290",
         "rule_key": "check_r290_clearance",
-        "available_m": 3.2,
+        "available_m": 2.02,
         "required_m": 1.0,
-        "margin_m": 2.2,
-        "uncertainty_m": 0.45,
+        "margin_m": 1.02,
+        "uncertainty_m": 0.34,
         "status": "OK",
-        "detail": "~3.20 m vs 1.00 m"
+        "detail": "~2.02 m vs 1.00 m"
       },
       {
         "id": "chk-neighbor",
         "rule_key": "check_acoustic_setback",
-        "available_m": 4.5,
+        "available_m": 3.8,
         "required_m": 3.0,
-        "margin_m": 1.5,
-        "uncertainty_m": 0.67,
+        "margin_m": 0.8,
+        "uncertainty_m": 0.68,
         "status": "OK",
-        "detail": "~4.50 m vs 3.00 m"
+        "detail": "~3.80 m vs 3.00 m"
       }
     ],
     "prep_steps": [
-      "Excavate turf and pour frost-proof concrete foundation strips or pad with condensate soakaway",
-      "Route insulated refrigerant/heating pipes under walkway into basement wall",
-      "Maintain >=1.5 m distance from basement window and wall vent"
+      "Pour frost-free concrete strip foundation with gravel condensate soakaway",
+      "Core-drill insulated hydronic pipe wall penetration behind downspout",
+      "Pour level concrete strip foundation / frost-free plinth with condensate gravel drain"
     ],
     "tape_measurements": [
       "Measure distance from unit to basement window & vent",
@@ -287,9 +276,9 @@
         "type": "wall",
         "shape": "line",
         "x_m": 0.0,
-        "y_m": 0.5,
+        "y_m": 1.4,
         "x2_m": 0.0,
-        "y2_m": 12.0,
+        "y2_m": 7.5,
         "w_m": null,
         "d_m": null,
         "diameter_m": null,
@@ -298,8 +287,8 @@
         "mount": "none",
         "wall": null,
         "source": "estimated",
-        "uncertainty_m": 0.15,
-        "label": "House exterior wall",
+        "uncertainty_m": 0.18,
+        "label": "House Exterior Wall",
         "label_key": null,
         "real_color": null,
         "unit_scope": "site",
@@ -315,9 +304,9 @@
         "type": "wall",
         "shape": "line",
         "x_m": 0.0,
-        "y_m": 0.2,
-        "x2_m": 4.5,
-        "y2_m": 0.2,
+        "y_m": 0.0,
+        "x2_m": 4.6,
+        "y2_m": 0.0,
         "w_m": null,
         "d_m": null,
         "diameter_m": null,
@@ -326,8 +315,8 @@
         "mount": "none",
         "wall": null,
         "source": "estimated",
-        "uncertainty_m": 0.15,
-        "label": "Rear wooden fence",
+        "uncertainty_m": 0.18,
+        "label": "Neighbor Fence Boundary",
         "label_key": null,
         "real_color": null,
         "unit_scope": "site",
@@ -342,19 +331,19 @@
         "tag": null,
         "type": "pad",
         "shape": "rect",
-        "x_m": 0.95,
+        "x_m": 0.65,
         "y_m": 1.8,
         "x2_m": null,
         "y2_m": null,
-        "w_m": 1.5,
-        "d_m": 1.8,
+        "w_m": 2.55,
+        "d_m": 2.3,
         "diameter_m": null,
         "h_m": null,
         "elevation_base_m": 0.0,
         "mount": "floor",
         "wall": null,
         "source": "estimated",
-        "uncertainty_m": 0.27,
+        "uncertainty_m": 0.46,
         "label": "Foundation pad",
         "label_key": "lbl_concrete_pad",
         "real_color": null,
@@ -363,7 +352,7 @@
         "removable": false,
         "meta": {
           "surface_type": "grass",
-          "raw_label": "Rear-left lawn beside walkway"
+          "raw_label": "Flat Lawn Past Basement Window"
         }
       },
       {
@@ -371,8 +360,8 @@
         "tag": "①",
         "type": "device",
         "shape": "rect",
-        "x_m": 1.3,
-        "y_m": 2.128,
+        "x_m": 1.0,
+        "y_m": 1.8,
         "x2_m": null,
         "y2_m": null,
         "w_m": 0.6,
@@ -404,8 +393,8 @@
         "tag": null,
         "type": "service_zone",
         "shape": "rect",
-        "x_m": 1.3,
-        "y_m": 2.128,
+        "x_m": 1.0,
+        "y_m": 1.8,
         "x2_m": null,
         "y2_m": null,
         "w_m": 2.6,
@@ -434,18 +423,18 @@
         "type": "obstacle",
         "shape": "rect",
         "x_m": 0.0,
-        "y_m": 0.2,
+        "y_m": 1.4,
         "x2_m": null,
         "y2_m": null,
-        "w_m": 0.85,
-        "d_m": 11.8,
+        "w_m": 0.55,
+        "d_m": 6.1,
         "diameter_m": null,
         "h_m": null,
         "elevation_base_m": 0.0,
         "mount": "floor",
         "wall": null,
         "source": "estimated",
-        "uncertainty_m": 0.15,
+        "uncertainty_m": 0.18,
         "label": "Paved walkway",
         "label_key": "lbl_walkway",
         "real_color": null,
@@ -461,19 +450,47 @@
         "tag": null,
         "type": "obstacle",
         "shape": "rect",
-        "x_m": 0.0,
-        "y_m": 10.8,
+        "x_m": 3.4,
+        "y_m": 0.4,
         "x2_m": null,
         "y2_m": null,
-        "w_m": 0.45,
-        "d_m": 1.2,
+        "w_m": 1.2,
+        "d_m": 6.9,
         "diameter_m": null,
         "h_m": null,
         "elevation_base_m": 0.0,
         "mount": "floor",
         "wall": null,
         "source": "estimated",
-        "uncertainty_m": 0.15,
+        "uncertainty_m": 0.18,
+        "label": "Hedge",
+        "label_key": "lbl_hedge",
+        "real_color": null,
+        "unit_scope": "site",
+        "facing_deg": null,
+        "removable": true,
+        "meta": {
+          "obstacle_type": "vegetation"
+        }
+      },
+      {
+        "id": "obstacle-3",
+        "tag": null,
+        "type": "obstacle",
+        "shape": "rect",
+        "x_m": 0.0,
+        "y_m": 6.8,
+        "x2_m": null,
+        "y2_m": null,
+        "w_m": 0.55,
+        "d_m": 0.7,
+        "diameter_m": null,
+        "h_m": null,
+        "elevation_base_m": 0.0,
+        "mount": "floor",
+        "wall": null,
+        "source": "estimated",
+        "uncertainty_m": 0.18,
         "label": "Entry step",
         "label_key": "lbl_stairs",
         "real_color": null,
@@ -485,17 +502,17 @@
         }
       },
       {
-        "id": "obstacle-3",
+        "id": "obstacle-4",
         "tag": null,
         "type": "obstacle",
         "shape": "circle",
-        "x_m": 0.075,
-        "y_m": 0.775,
+        "x_m": 0.09,
+        "y_m": 1.64,
         "x2_m": null,
         "y2_m": null,
-        "w_m": 0.15,
-        "d_m": 0.15,
-        "diameter_m": 0.15,
+        "w_m": 0.18,
+        "d_m": 0.18,
+        "diameter_m": 0.18,
         "h_m": null,
         "elevation_base_m": 0.0,
         "mount": "wall",
@@ -513,43 +530,15 @@
         }
       },
       {
-        "id": "obstacle-4",
-        "tag": null,
-        "type": "obstacle",
-        "shape": "rect",
-        "x_m": 3.7,
-        "y_m": 0.5,
-        "x2_m": null,
-        "y2_m": null,
-        "w_m": 1.3,
-        "d_m": 11.5,
-        "diameter_m": null,
-        "h_m": null,
-        "elevation_base_m": 0.0,
-        "mount": "floor",
-        "wall": null,
-        "source": "estimated",
-        "uncertainty_m": 0.15,
-        "label": "Hedge",
-        "label_key": "lbl_hedge",
-        "real_color": null,
-        "unit_scope": "site",
-        "facing_deg": null,
-        "removable": true,
-        "meta": {
-          "obstacle_type": "vegetation"
-        }
-      },
-      {
         "id": "opening-1",
         "tag": null,
         "type": "opening",
         "shape": "point",
         "x_m": 0.0,
-        "y_m": 7.5,
+        "y_m": 5.6,
         "x2_m": null,
         "y2_m": null,
-        "w_m": 1.0,
+        "w_m": 0.85,
         "d_m": null,
         "diameter_m": null,
         "h_m": null,
@@ -575,7 +564,7 @@
         "type": "hazard",
         "shape": "circle",
         "x_m": 0.0,
-        "y_m": 7.5,
+        "y_m": 5.6,
         "x2_m": null,
         "y2_m": null,
         "w_m": 2.0,
@@ -604,10 +593,10 @@
         "type": "opening",
         "shape": "point",
         "x_m": 0.0,
-        "y_m": 6.2,
+        "y_m": 4.7,
         "x2_m": null,
         "y2_m": null,
-        "w_m": 0.2,
+        "w_m": 0.25,
         "d_m": null,
         "diameter_m": null,
         "h_m": null,
@@ -633,7 +622,7 @@
         "type": "hazard",
         "shape": "circle",
         "x_m": 0.0,
-        "y_m": 6.2,
+        "y_m": 4.7,
         "x2_m": null,
         "y2_m": null,
         "w_m": 2.0,
@@ -661,8 +650,8 @@
         "tag": null,
         "type": "viewpoint",
         "shape": "point",
-        "x_m": 2.2,
-        "y_m": 12.0,
+        "x_m": 2.1,
+        "y_m": 7.2,
         "x2_m": null,
         "y2_m": null,
         "w_m": null,
@@ -673,7 +662,7 @@
         "mount": "none",
         "wall": null,
         "source": "estimated",
-        "uncertainty_m": 0.15,
+        "uncertainty_m": 0.18,
         "label": "Viewpoint",
         "label_key": "lbl_viewpoint",
         "real_color": null,
@@ -681,8 +670,8 @@
         "facing_deg": null,
         "removable": false,
         "meta": {
-          "look_at_x_m": 2.5,
-          "look_at_y_m": 0.0
+          "look_at_x_m": 2.0,
+          "look_at_y_m": 1.5
         }
       }
     ],
@@ -723,21 +712,21 @@
     "scale_anchors": [
       {
         "id": "anchor-1",
-        "name": "Basement window (Kellerfenster)",
-        "size_m": 1.0,
-        "rationale": "Standard ~1.0 m wide horizontal basement window along the left exterior wall calibrates wall depth and foreground scale."
+        "name": "Concrete footpath slabs",
+        "size_m": 0.5,
+        "rationale": "Standard ~50 × 50 cm German footpath slabs (~12 slabs visible along facade ≈ 6.0 m)."
       },
       {
         "id": "anchor-2",
-        "name": "Paved walkway slabs",
-        "size_m": 0.8,
-        "rationale": "Two-course concrete paving strip (~0.8 m combined width) along the house plinth calibrates lateral width."
+        "name": "Basement window (Kellerfenster)",
+        "size_m": 0.85,
+        "rationale": "Typical German residential basement window width ~80–90 cm."
       },
       {
         "id": "anchor-3",
-        "name": "Wooden vertical picket fence",
+        "name": "Wooden boundary fence",
         "size_m": 1.8,
-        "rationale": "Standard ~1.8 m tall rear wooden boundary fence calibrates background width and vertical scale."
+        "rationale": "Standard 1.80 m privacy fence anchors depth and yard width (~4.6 m)."
       }
     ],
     "device_summary": {
@@ -770,7 +759,7 @@
       "schema_version": "1.0",
       "locale": "en",
       "project": "Reonic Heat Pump Site Plan",
-      "date_iso": "2026-11-28",
+      "date_iso": "2026-11-29",
       "revision": "Rev 1.0",
       "canvas_px": {
         "width": 1600,
@@ -782,44 +771,46 @@
         "panel_x0": 1210,
         "panel_x1": 1580
       },
-      "px_per_m": 59.0,
+      "px_per_m": 92.0,
+      "elevation_px_per_m": 92.0,
       "origin_px": {
-        "x": 480.5,
-        "y": 158.0
+        "x": 416.4,
+        "y": 167.0
       },
-      "print_scale_label": "1:75",
+      "print_scale_label": "1:50",
+      "elevation_print_scale_label": "1:50",
       "room": {
         "site_id": "side_yard_lawn",
-        "title": "Flat Side Yard Lawn with House Exterior Wall",
+        "title": "Side Yard Lawn (Single Basement Window)",
         "unit_role": "outdoor",
-        "width_m": 5.0,
-        "depth_m": 12.0,
+        "width_m": 4.6,
+        "depth_m": 7.5,
         "ceiling_m": null,
-        "uncertainty_pct": 15,
-        "ground_slope_deg": 0.0,
-        "neighbor_boundary_distance_m": 4.5
+        "uncertainty_pct": 18,
+        "ground_slope_deg": 1.0,
+        "neighbor_boundary_distance_m": 3.8
       },
       "verdict": "FITS_WITH_PREP",
       "verdict_checks": [
         {
           "id": "chk-pad",
           "rule_key": "check_pad_size",
-          "available_m": 1.5,
+          "available_m": 2.3,
           "required_m": 1.14,
-          "margin_m": 0.66,
-          "uncertainty_m": 0.27,
+          "margin_m": 1.16,
+          "uncertainty_m": 0.46,
           "status": "OK",
-          "detail": "~1.50×1.80 vs 0.60×1.14 m"
+          "detail": "~2.55×2.30 vs 0.60×1.14 m"
         },
         {
           "id": "chk-service",
           "rule_key": "check_service_clearance",
-          "available_m": 3.1,
+          "available_m": 3.0,
           "required_m": 2.0,
-          "margin_m": 1.1,
-          "uncertainty_m": 0.45,
+          "margin_m": 1.0,
+          "uncertainty_m": 0.34,
           "status": "OK",
-          "detail": "~3.10 m vs 2.00 m"
+          "detail": "~3.00 m vs 2.00 m"
         },
         {
           "id": "chk-wall",
@@ -827,35 +818,35 @@
           "available_m": 0.35,
           "required_m": 0.35,
           "margin_m": 0.0,
-          "uncertainty_m": 0.15,
+          "uncertainty_m": 0.18,
           "status": "VERIFY",
-          "detail": "0.35 m req. (±0.15 m)"
+          "detail": "0.35 m req. (±0.18 m)"
         },
         {
           "id": "chk-r290",
           "rule_key": "check_r290_clearance",
-          "available_m": 3.2,
+          "available_m": 2.02,
           "required_m": 1.0,
-          "margin_m": 2.2,
-          "uncertainty_m": 0.45,
+          "margin_m": 1.02,
+          "uncertainty_m": 0.34,
           "status": "OK",
-          "detail": "~3.20 m vs 1.00 m"
+          "detail": "~2.02 m vs 1.00 m"
         },
         {
           "id": "chk-neighbor",
           "rule_key": "check_acoustic_setback",
-          "available_m": 4.5,
+          "available_m": 3.8,
           "required_m": 3.0,
-          "margin_m": 1.5,
-          "uncertainty_m": 0.67,
+          "margin_m": 0.8,
+          "uncertainty_m": 0.68,
           "status": "OK",
-          "detail": "~4.50 m vs 3.00 m"
+          "detail": "~3.80 m vs 3.00 m"
         }
       ],
       "prep_steps": [
-        "Excavate turf and pour frost-proof concrete foundation strips or pad with condensate soakaway",
-        "Route insulated refrigerant/heating pipes under walkway into basement wall",
-        "Maintain >=1.5 m distance from basement window and wall vent"
+        "Pour frost-free concrete strip foundation with gravel condensate soakaway",
+        "Core-drill insulated hydronic pipe wall penetration behind downspout",
+        "Pour level concrete strip foundation / frost-free plinth with condensate gravel drain"
       ],
       "tape_measurements": [
         "Measure distance from unit to basement window & vent",
@@ -870,9 +861,9 @@
           "type": "wall",
           "shape": "line",
           "x_m": 0.0,
-          "y_m": 0.5,
+          "y_m": 1.4,
           "x2_m": 0.0,
-          "y2_m": 12.0,
+          "y2_m": 7.5,
           "w_m": null,
           "d_m": null,
           "diameter_m": null,
@@ -881,8 +872,8 @@
           "mount": "none",
           "wall": null,
           "source": "estimated",
-          "uncertainty_m": 0.15,
-          "label": "House exterior wall",
+          "uncertainty_m": 0.18,
+          "label": "House Exterior Wall",
           "label_key": null,
           "real_color": null,
           "unit_scope": "site",
@@ -898,9 +889,9 @@
           "type": "wall",
           "shape": "line",
           "x_m": 0.0,
-          "y_m": 0.2,
-          "x2_m": 4.5,
-          "y2_m": 0.2,
+          "y_m": 0.0,
+          "x2_m": 4.6,
+          "y2_m": 0.0,
           "w_m": null,
           "d_m": null,
           "diameter_m": null,
@@ -909,8 +900,8 @@
           "mount": "none",
           "wall": null,
           "source": "estimated",
-          "uncertainty_m": 0.15,
-          "label": "Rear wooden fence",
+          "uncertainty_m": 0.18,
+          "label": "Neighbor Fence Boundary",
           "label_key": null,
           "real_color": null,
           "unit_scope": "site",
@@ -925,19 +916,19 @@
           "tag": null,
           "type": "pad",
           "shape": "rect",
-          "x_m": 0.95,
+          "x_m": 0.65,
           "y_m": 1.8,
           "x2_m": null,
           "y2_m": null,
-          "w_m": 1.5,
-          "d_m": 1.8,
+          "w_m": 2.55,
+          "d_m": 2.3,
           "diameter_m": null,
           "h_m": null,
           "elevation_base_m": 0.0,
           "mount": "floor",
           "wall": null,
           "source": "estimated",
-          "uncertainty_m": 0.27,
+          "uncertainty_m": 0.46,
           "label": "Foundation pad",
           "label_key": "lbl_concrete_pad",
           "real_color": null,
@@ -946,7 +937,7 @@
           "removable": false,
           "meta": {
             "surface_type": "grass",
-            "raw_label": "Rear-left lawn beside walkway"
+            "raw_label": "Flat Lawn Past Basement Window"
           }
         },
         {
@@ -954,8 +945,8 @@
           "tag": "①",
           "type": "device",
           "shape": "rect",
-          "x_m": 1.3,
-          "y_m": 2.128,
+          "x_m": 1.0,
+          "y_m": 1.8,
           "x2_m": null,
           "y2_m": null,
           "w_m": 0.6,
@@ -987,8 +978,8 @@
           "tag": null,
           "type": "service_zone",
           "shape": "rect",
-          "x_m": 1.3,
-          "y_m": 2.128,
+          "x_m": 1.0,
+          "y_m": 1.8,
           "x2_m": null,
           "y2_m": null,
           "w_m": 2.6,
@@ -1017,18 +1008,18 @@
           "type": "obstacle",
           "shape": "rect",
           "x_m": 0.0,
-          "y_m": 0.2,
+          "y_m": 1.4,
           "x2_m": null,
           "y2_m": null,
-          "w_m": 0.85,
-          "d_m": 11.8,
+          "w_m": 0.55,
+          "d_m": 6.1,
           "diameter_m": null,
           "h_m": null,
           "elevation_base_m": 0.0,
           "mount": "floor",
           "wall": null,
           "source": "estimated",
-          "uncertainty_m": 0.15,
+          "uncertainty_m": 0.18,
           "label": "Paved walkway",
           "label_key": "lbl_walkway",
           "real_color": null,
@@ -1044,19 +1035,47 @@
           "tag": null,
           "type": "obstacle",
           "shape": "rect",
-          "x_m": 0.0,
-          "y_m": 10.8,
+          "x_m": 3.4,
+          "y_m": 0.4,
           "x2_m": null,
           "y2_m": null,
-          "w_m": 0.45,
-          "d_m": 1.2,
+          "w_m": 1.2,
+          "d_m": 6.9,
           "diameter_m": null,
           "h_m": null,
           "elevation_base_m": 0.0,
           "mount": "floor",
           "wall": null,
           "source": "estimated",
-          "uncertainty_m": 0.15,
+          "uncertainty_m": 0.18,
+          "label": "Hedge",
+          "label_key": "lbl_hedge",
+          "real_color": null,
+          "unit_scope": "site",
+          "facing_deg": null,
+          "removable": true,
+          "meta": {
+            "obstacle_type": "vegetation"
+          }
+        },
+        {
+          "id": "obstacle-3",
+          "tag": null,
+          "type": "obstacle",
+          "shape": "rect",
+          "x_m": 0.0,
+          "y_m": 6.8,
+          "x2_m": null,
+          "y2_m": null,
+          "w_m": 0.55,
+          "d_m": 0.7,
+          "diameter_m": null,
+          "h_m": null,
+          "elevation_base_m": 0.0,
+          "mount": "floor",
+          "wall": null,
+          "source": "estimated",
+          "uncertainty_m": 0.18,
           "label": "Entry step",
           "label_key": "lbl_stairs",
           "real_color": null,
@@ -1068,17 +1087,17 @@
           }
         },
         {
-          "id": "obstacle-3",
+          "id": "obstacle-4",
           "tag": null,
           "type": "obstacle",
           "shape": "circle",
-          "x_m": 0.075,
-          "y_m": 0.775,
+          "x_m": 0.09,
+          "y_m": 1.64,
           "x2_m": null,
           "y2_m": null,
-          "w_m": 0.15,
-          "d_m": 0.15,
-          "diameter_m": 0.15,
+          "w_m": 0.18,
+          "d_m": 0.18,
+          "diameter_m": 0.18,
           "h_m": null,
           "elevation_base_m": 0.0,
           "mount": "wall",
@@ -1096,43 +1115,15 @@
           }
         },
         {
-          "id": "obstacle-4",
-          "tag": null,
-          "type": "obstacle",
-          "shape": "rect",
-          "x_m": 3.7,
-          "y_m": 0.5,
-          "x2_m": null,
-          "y2_m": null,
-          "w_m": 1.3,
-          "d_m": 11.5,
-          "diameter_m": null,
-          "h_m": null,
-          "elevation_base_m": 0.0,
-          "mount": "floor",
-          "wall": null,
-          "source": "estimated",
-          "uncertainty_m": 0.15,
-          "label": "Hedge",
-          "label_key": "lbl_hedge",
-          "real_color": null,
-          "unit_scope": "site",
-          "facing_deg": null,
-          "removable": true,
-          "meta": {
-            "obstacle_type": "vegetation"
-          }
-        },
-        {
           "id": "opening-1",
           "tag": null,
           "type": "opening",
           "shape": "point",
           "x_m": 0.0,
-          "y_m": 7.5,
+          "y_m": 5.6,
           "x2_m": null,
           "y2_m": null,
-          "w_m": 1.0,
+          "w_m": 0.85,
           "d_m": null,
           "diameter_m": null,
           "h_m": null,
@@ -1158,7 +1149,7 @@
           "type": "hazard",
           "shape": "circle",
           "x_m": 0.0,
-          "y_m": 7.5,
+          "y_m": 5.6,
           "x2_m": null,
           "y2_m": null,
           "w_m": 2.0,
@@ -1187,10 +1178,10 @@
           "type": "opening",
           "shape": "point",
           "x_m": 0.0,
-          "y_m": 6.2,
+          "y_m": 4.7,
           "x2_m": null,
           "y2_m": null,
-          "w_m": 0.2,
+          "w_m": 0.25,
           "d_m": null,
           "diameter_m": null,
           "h_m": null,
@@ -1216,7 +1207,7 @@
           "type": "hazard",
           "shape": "circle",
           "x_m": 0.0,
-          "y_m": 6.2,
+          "y_m": 4.7,
           "x2_m": null,
           "y2_m": null,
           "w_m": 2.0,
@@ -1244,8 +1235,8 @@
           "tag": null,
           "type": "viewpoint",
           "shape": "point",
-          "x_m": 2.2,
-          "y_m": 12.0,
+          "x_m": 2.1,
+          "y_m": 7.2,
           "x2_m": null,
           "y2_m": null,
           "w_m": null,
@@ -1256,7 +1247,7 @@
           "mount": "none",
           "wall": null,
           "source": "estimated",
-          "uncertainty_m": 0.15,
+          "uncertainty_m": 0.18,
           "label": "Viewpoint",
           "label_key": "lbl_viewpoint",
           "real_color": null,
@@ -1264,8 +1255,8 @@
           "facing_deg": null,
           "removable": false,
           "meta": {
-            "look_at_x_m": 2.5,
-            "look_at_y_m": 0.0
+            "look_at_x_m": 2.0,
+            "look_at_y_m": 1.5
           }
         }
       ],
@@ -1306,21 +1297,21 @@
       "scale_anchors": [
         {
           "id": "anchor-1",
-          "name": "Basement window (Kellerfenster)",
-          "size_m": 1.0,
-          "rationale": "Standard ~1.0 m wide horizontal basement window along the left exterior wall calibrates wall depth and foreground scale."
+          "name": "Concrete footpath slabs",
+          "size_m": 0.5,
+          "rationale": "Standard ~50 × 50 cm German footpath slabs (~12 slabs visible along facade ≈ 6.0 m)."
         },
         {
           "id": "anchor-2",
-          "name": "Paved walkway slabs",
-          "size_m": 0.8,
-          "rationale": "Two-course concrete paving strip (~0.8 m combined width) along the house plinth calibrates lateral width."
+          "name": "Basement window (Kellerfenster)",
+          "size_m": 0.85,
+          "rationale": "Typical German residential basement window width ~80–90 cm."
         },
         {
           "id": "anchor-3",
-          "name": "Wooden vertical picket fence",
+          "name": "Wooden boundary fence",
           "size_m": 1.8,
-          "rationale": "Standard ~1.8 m tall rear wooden boundary fence calibrates background width and vertical scale."
+          "rationale": "Standard 1.80 m privacy fence anchors depth and yard width (~4.6 m)."
         }
       ],
       "device_summary": {
@@ -1352,7 +1343,7 @@
       "schema_version": "1.0",
       "locale": "en",
       "project": "Reonic Heat Pump Site Plan",
-      "date_iso": "2026-11-28",
+      "date_iso": "2026-11-29",
       "revision": "Rev 1.0",
       "canvas_px": {
         "width": 1600,
@@ -1364,44 +1355,46 @@
         "panel_x0": 1210,
         "panel_x1": 1580
       },
-      "px_per_m": 59.0,
+      "px_per_m": 92.0,
+      "elevation_px_per_m": 92.0,
       "origin_px": {
-        "x": 480.5,
-        "y": 158.0
+        "x": 416.4,
+        "y": 167.0
       },
-      "print_scale_label": "1:75",
+      "print_scale_label": "1:50",
+      "elevation_print_scale_label": "1:50",
       "room": {
         "site_id": "side_yard_lawn",
-        "title": "Flat Side Yard Lawn with House Exterior Wall",
+        "title": "Side Yard Lawn (Single Basement Window)",
         "unit_role": "outdoor",
-        "width_m": 5.0,
-        "depth_m": 12.0,
+        "width_m": 4.6,
+        "depth_m": 7.5,
         "ceiling_m": null,
-        "uncertainty_pct": 15,
-        "ground_slope_deg": 0.0,
-        "neighbor_boundary_distance_m": 4.5
+        "uncertainty_pct": 18,
+        "ground_slope_deg": 1.0,
+        "neighbor_boundary_distance_m": 3.8
       },
       "verdict": "FITS_WITH_PREP",
       "verdict_checks": [
         {
           "id": "chk-pad",
           "rule_key": "check_pad_size",
-          "available_m": 1.5,
+          "available_m": 2.3,
           "required_m": 1.1,
-          "margin_m": 0.7,
-          "uncertainty_m": 0.27,
+          "margin_m": 1.2,
+          "uncertainty_m": 0.46,
           "status": "OK",
-          "detail": "~1.50×1.80 vs 0.54×1.10 m"
+          "detail": "~2.55×2.30 vs 0.54×1.10 m"
         },
         {
           "id": "chk-service",
           "rule_key": "check_service_clearance",
-          "available_m": 3.11,
+          "available_m": 3.01,
           "required_m": 1.5,
-          "margin_m": 1.61,
-          "uncertainty_m": 0.45,
+          "margin_m": 1.51,
+          "uncertainty_m": 0.34,
           "status": "OK",
-          "detail": "~3.11 m vs 1.50 m"
+          "detail": "~3.01 m vs 1.50 m"
         },
         {
           "id": "chk-wall",
@@ -1409,35 +1402,35 @@
           "available_m": 0.4,
           "required_m": 0.4,
           "margin_m": 0.0,
-          "uncertainty_m": 0.15,
+          "uncertainty_m": 0.18,
           "status": "VERIFY",
-          "detail": "0.40 m req. (±0.15 m)"
+          "detail": "0.40 m req. (±0.18 m)"
         },
         {
           "id": "chk-r290",
           "rule_key": "check_r290_clearance",
-          "available_m": 3.24,
+          "available_m": 2.08,
           "required_m": 1.0,
-          "margin_m": 2.24,
-          "uncertainty_m": 0.45,
+          "margin_m": 1.08,
+          "uncertainty_m": 0.34,
           "status": "OK",
-          "detail": "~3.24 m vs 1.00 m"
+          "detail": "~2.08 m vs 1.00 m"
         },
         {
           "id": "chk-neighbor",
           "rule_key": "check_acoustic_setback",
-          "available_m": 4.5,
+          "available_m": 3.8,
           "required_m": 3.0,
-          "margin_m": 1.5,
-          "uncertainty_m": 0.67,
+          "margin_m": 0.8,
+          "uncertainty_m": 0.68,
           "status": "OK",
-          "detail": "~4.50 m vs 3.00 m"
+          "detail": "~3.80 m vs 3.00 m"
         }
       ],
       "prep_steps": [
-        "Excavate turf and pour frost-proof concrete foundation strips or pad with condensate soakaway",
-        "Route insulated refrigerant/heating pipes under walkway into basement wall",
-        "Maintain >=1.5 m distance from basement window and wall vent"
+        "Pour frost-free concrete strip foundation with gravel condensate soakaway",
+        "Core-drill insulated hydronic pipe wall penetration behind downspout",
+        "Pour level concrete strip foundation / frost-free plinth with condensate gravel drain"
       ],
       "tape_measurements": [
         "Measure distance from unit to basement window & vent",
@@ -1452,9 +1445,9 @@
           "type": "wall",
           "shape": "line",
           "x_m": 0.0,
-          "y_m": 0.5,
+          "y_m": 1.4,
           "x2_m": 0.0,
-          "y2_m": 12.0,
+          "y2_m": 7.5,
           "w_m": null,
           "d_m": null,
           "diameter_m": null,
@@ -1463,8 +1456,8 @@
           "mount": "none",
           "wall": null,
           "source": "estimated",
-          "uncertainty_m": 0.15,
-          "label": "House exterior wall",
+          "uncertainty_m": 0.18,
+          "label": "House Exterior Wall",
           "label_key": null,
           "real_color": null,
           "unit_scope": "site",
@@ -1480,9 +1473,9 @@
           "type": "wall",
           "shape": "line",
           "x_m": 0.0,
-          "y_m": 0.2,
-          "x2_m": 4.5,
-          "y2_m": 0.2,
+          "y_m": 0.0,
+          "x2_m": 4.6,
+          "y2_m": 0.0,
           "w_m": null,
           "d_m": null,
           "diameter_m": null,
@@ -1491,8 +1484,8 @@
           "mount": "none",
           "wall": null,
           "source": "estimated",
-          "uncertainty_m": 0.15,
-          "label": "Rear wooden fence",
+          "uncertainty_m": 0.18,
+          "label": "Neighbor Fence Boundary",
           "label_key": null,
           "real_color": null,
           "unit_scope": "site",
@@ -1507,19 +1500,19 @@
           "tag": null,
           "type": "pad",
           "shape": "rect",
-          "x_m": 0.95,
+          "x_m": 0.65,
           "y_m": 1.8,
           "x2_m": null,
           "y2_m": null,
-          "w_m": 1.5,
-          "d_m": 1.8,
+          "w_m": 2.55,
+          "d_m": 2.3,
           "diameter_m": null,
           "h_m": null,
           "elevation_base_m": 0.0,
           "mount": "floor",
           "wall": null,
           "source": "estimated",
-          "uncertainty_m": 0.27,
+          "uncertainty_m": 0.46,
           "label": "Foundation pad",
           "label_key": "lbl_concrete_pad",
           "real_color": null,
@@ -1528,7 +1521,7 @@
           "removable": false,
           "meta": {
             "surface_type": "grass",
-            "raw_label": "Rear-left lawn beside walkway"
+            "raw_label": "Flat Lawn Past Basement Window"
           }
         },
         {
@@ -1536,8 +1529,8 @@
           "tag": "①",
           "type": "device",
           "shape": "rect",
-          "x_m": 1.35,
-          "y_m": 2.15,
+          "x_m": 1.05,
+          "y_m": 1.8,
           "x2_m": null,
           "y2_m": null,
           "w_m": 0.54,
@@ -1569,8 +1562,8 @@
           "tag": null,
           "type": "service_zone",
           "shape": "rect",
-          "x_m": 1.35,
-          "y_m": 2.15,
+          "x_m": 1.05,
+          "y_m": 1.8,
           "x2_m": null,
           "y2_m": null,
           "w_m": 2.04,
@@ -1599,18 +1592,18 @@
           "type": "obstacle",
           "shape": "rect",
           "x_m": 0.0,
-          "y_m": 0.2,
+          "y_m": 1.4,
           "x2_m": null,
           "y2_m": null,
-          "w_m": 0.85,
-          "d_m": 11.8,
+          "w_m": 0.55,
+          "d_m": 6.1,
           "diameter_m": null,
           "h_m": null,
           "elevation_base_m": 0.0,
           "mount": "floor",
           "wall": null,
           "source": "estimated",
-          "uncertainty_m": 0.15,
+          "uncertainty_m": 0.18,
           "label": "Paved walkway",
           "label_key": "lbl_walkway",
           "real_color": null,
@@ -1626,19 +1619,47 @@
           "tag": null,
           "type": "obstacle",
           "shape": "rect",
-          "x_m": 0.0,
-          "y_m": 10.8,
+          "x_m": 3.4,
+          "y_m": 0.4,
           "x2_m": null,
           "y2_m": null,
-          "w_m": 0.45,
-          "d_m": 1.2,
+          "w_m": 1.2,
+          "d_m": 6.9,
           "diameter_m": null,
           "h_m": null,
           "elevation_base_m": 0.0,
           "mount": "floor",
           "wall": null,
           "source": "estimated",
-          "uncertainty_m": 0.15,
+          "uncertainty_m": 0.18,
+          "label": "Hedge",
+          "label_key": "lbl_hedge",
+          "real_color": null,
+          "unit_scope": "site",
+          "facing_deg": null,
+          "removable": true,
+          "meta": {
+            "obstacle_type": "vegetation"
+          }
+        },
+        {
+          "id": "obstacle-3",
+          "tag": null,
+          "type": "obstacle",
+          "shape": "rect",
+          "x_m": 0.0,
+          "y_m": 6.8,
+          "x2_m": null,
+          "y2_m": null,
+          "w_m": 0.55,
+          "d_m": 0.7,
+          "diameter_m": null,
+          "h_m": null,
+          "elevation_base_m": 0.0,
+          "mount": "floor",
+          "wall": null,
+          "source": "estimated",
+          "uncertainty_m": 0.18,
           "label": "Entry step",
           "label_key": "lbl_stairs",
           "real_color": null,
@@ -1650,17 +1671,17 @@
           }
         },
         {
-          "id": "obstacle-3",
+          "id": "obstacle-4",
           "tag": null,
           "type": "obstacle",
           "shape": "circle",
-          "x_m": 0.075,
-          "y_m": 0.775,
+          "x_m": 0.09,
+          "y_m": 1.64,
           "x2_m": null,
           "y2_m": null,
-          "w_m": 0.15,
-          "d_m": 0.15,
-          "diameter_m": 0.15,
+          "w_m": 0.18,
+          "d_m": 0.18,
+          "diameter_m": 0.18,
           "h_m": null,
           "elevation_base_m": 0.0,
           "mount": "wall",
@@ -1678,43 +1699,15 @@
           }
         },
         {
-          "id": "obstacle-4",
-          "tag": null,
-          "type": "obstacle",
-          "shape": "rect",
-          "x_m": 3.7,
-          "y_m": 0.5,
-          "x2_m": null,
-          "y2_m": null,
-          "w_m": 1.3,
-          "d_m": 11.5,
-          "diameter_m": null,
-          "h_m": null,
-          "elevation_base_m": 0.0,
-          "mount": "floor",
-          "wall": null,
-          "source": "estimated",
-          "uncertainty_m": 0.15,
-          "label": "Hedge",
-          "label_key": "lbl_hedge",
-          "real_color": null,
-          "unit_scope": "site",
-          "facing_deg": null,
-          "removable": true,
-          "meta": {
-            "obstacle_type": "vegetation"
-          }
-        },
-        {
           "id": "opening-1",
           "tag": null,
           "type": "opening",
           "shape": "point",
           "x_m": 0.0,
-          "y_m": 7.5,
+          "y_m": 5.6,
           "x2_m": null,
           "y2_m": null,
-          "w_m": 1.0,
+          "w_m": 0.85,
           "d_m": null,
           "diameter_m": null,
           "h_m": null,
@@ -1740,7 +1733,7 @@
           "type": "hazard",
           "shape": "circle",
           "x_m": 0.0,
-          "y_m": 7.5,
+          "y_m": 5.6,
           "x2_m": null,
           "y2_m": null,
           "w_m": 2.0,
@@ -1769,10 +1762,10 @@
           "type": "opening",
           "shape": "point",
           "x_m": 0.0,
-          "y_m": 6.2,
+          "y_m": 4.7,
           "x2_m": null,
           "y2_m": null,
-          "w_m": 0.2,
+          "w_m": 0.25,
           "d_m": null,
           "diameter_m": null,
           "h_m": null,
@@ -1798,7 +1791,7 @@
           "type": "hazard",
           "shape": "circle",
           "x_m": 0.0,
-          "y_m": 6.2,
+          "y_m": 4.7,
           "x2_m": null,
           "y2_m": null,
           "w_m": 2.0,
@@ -1826,8 +1819,8 @@
           "tag": null,
           "type": "viewpoint",
           "shape": "point",
-          "x_m": 2.2,
-          "y_m": 12.0,
+          "x_m": 2.1,
+          "y_m": 7.2,
           "x2_m": null,
           "y2_m": null,
           "w_m": null,
@@ -1838,7 +1831,7 @@
           "mount": "none",
           "wall": null,
           "source": "estimated",
-          "uncertainty_m": 0.15,
+          "uncertainty_m": 0.18,
           "label": "Viewpoint",
           "label_key": "lbl_viewpoint",
           "real_color": null,
@@ -1846,8 +1839,8 @@
           "facing_deg": null,
           "removable": false,
           "meta": {
-            "look_at_x_m": 2.5,
-            "look_at_y_m": 0.0
+            "look_at_x_m": 2.0,
+            "look_at_y_m": 1.5
           }
         }
       ],
@@ -1888,21 +1881,21 @@
       "scale_anchors": [
         {
           "id": "anchor-1",
-          "name": "Basement window (Kellerfenster)",
-          "size_m": 1.0,
-          "rationale": "Standard ~1.0 m wide horizontal basement window along the left exterior wall calibrates wall depth and foreground scale."
+          "name": "Concrete footpath slabs",
+          "size_m": 0.5,
+          "rationale": "Standard ~50 × 50 cm German footpath slabs (~12 slabs visible along facade ≈ 6.0 m)."
         },
         {
           "id": "anchor-2",
-          "name": "Paved walkway slabs",
-          "size_m": 0.8,
-          "rationale": "Two-course concrete paving strip (~0.8 m combined width) along the house plinth calibrates lateral width."
+          "name": "Basement window (Kellerfenster)",
+          "size_m": 0.85,
+          "rationale": "Typical German residential basement window width ~80–90 cm."
         },
         {
           "id": "anchor-3",
-          "name": "Wooden vertical picket fence",
+          "name": "Wooden boundary fence",
           "size_m": 1.8,
-          "rationale": "Standard ~1.8 m tall rear wooden boundary fence calibrates background width and vertical scale."
+          "rationale": "Standard 1.80 m privacy fence anchors depth and yard width (~4.6 m)."
         }
       ],
       "device_summary": {
@@ -1934,7 +1927,7 @@
       "schema_version": "1.0",
       "locale": "en",
       "project": "Reonic Heat Pump Site Plan",
-      "date_iso": "2026-11-28",
+      "date_iso": "2026-11-29",
       "revision": "Rev 1.0",
       "canvas_px": {
         "width": 1600,
@@ -1946,44 +1939,46 @@
         "panel_x0": 1210,
         "panel_x1": 1580
       },
-      "px_per_m": 59.0,
+      "px_per_m": 92.0,
+      "elevation_px_per_m": 92.0,
       "origin_px": {
-        "x": 480.5,
-        "y": 158.0
+        "x": 416.4,
+        "y": 167.0
       },
-      "print_scale_label": "1:75",
+      "print_scale_label": "1:50",
+      "elevation_print_scale_label": "1:50",
       "room": {
         "site_id": "side_yard_lawn",
-        "title": "Flat Side Yard Lawn with House Exterior Wall",
+        "title": "Side Yard Lawn (Single Basement Window)",
         "unit_role": "outdoor",
-        "width_m": 5.0,
-        "depth_m": 12.0,
+        "width_m": 4.6,
+        "depth_m": 7.5,
         "ceiling_m": null,
-        "uncertainty_pct": 15,
-        "ground_slope_deg": 0.0,
-        "neighbor_boundary_distance_m": 4.5
+        "uncertainty_pct": 18,
+        "ground_slope_deg": 1.0,
+        "neighbor_boundary_distance_m": 3.8
       },
       "verdict": "FITS_WITH_PREP",
       "verdict_checks": [
         {
           "id": "chk-pad",
           "rule_key": "check_pad_size",
-          "available_m": 1.5,
+          "available_m": 2.3,
           "required_m": 1.17,
-          "margin_m": 0.63,
-          "uncertainty_m": 0.27,
+          "margin_m": 1.13,
+          "uncertainty_m": 0.46,
           "status": "OK",
-          "detail": "~1.50×1.80 vs 0.73×1.17 m"
+          "detail": "~2.55×2.30 vs 0.73×1.17 m"
         },
         {
           "id": "chk-service",
           "rule_key": "check_service_clearance",
-          "available_m": 2.92,
+          "available_m": 2.82,
           "required_m": 2.0,
-          "margin_m": 0.92,
-          "uncertainty_m": 0.45,
+          "margin_m": 0.82,
+          "uncertainty_m": 0.34,
           "status": "OK",
-          "detail": "~2.92 m vs 2.00 m"
+          "detail": "~2.82 m vs 2.00 m"
         },
         {
           "id": "chk-wall",
@@ -1991,35 +1986,35 @@
           "available_m": 0.4,
           "required_m": 0.4,
           "margin_m": 0.0,
-          "uncertainty_m": 0.15,
+          "uncertainty_m": 0.18,
           "status": "VERIFY",
-          "detail": "0.40 m req. (±0.15 m)"
+          "detail": "0.40 m req. (±0.18 m)"
         },
         {
           "id": "chk-r290",
           "rule_key": "check_r290_clearance",
-          "available_m": 3.21,
+          "available_m": 2.02,
           "required_m": 1.0,
-          "margin_m": 2.21,
-          "uncertainty_m": 0.45,
+          "margin_m": 1.02,
+          "uncertainty_m": 0.34,
           "status": "OK",
-          "detail": "~3.21 m vs 1.00 m"
+          "detail": "~2.02 m vs 1.00 m"
         },
         {
           "id": "chk-neighbor",
           "rule_key": "check_acoustic_setback",
-          "available_m": 4.5,
+          "available_m": 3.8,
           "required_m": 3.0,
-          "margin_m": 1.5,
-          "uncertainty_m": 0.67,
+          "margin_m": 0.8,
+          "uncertainty_m": 0.68,
           "status": "OK",
-          "detail": "~4.50 m vs 3.00 m"
+          "detail": "~3.80 m vs 3.00 m"
         }
       ],
       "prep_steps": [
-        "Excavate turf and pour frost-proof concrete foundation strips or pad with condensate soakaway",
-        "Route insulated refrigerant/heating pipes under walkway into basement wall",
-        "Maintain >=1.5 m distance from basement window and wall vent"
+        "Pour frost-free concrete strip foundation with gravel condensate soakaway",
+        "Core-drill insulated hydronic pipe wall penetration behind downspout",
+        "Pour level concrete strip foundation / frost-free plinth with condensate gravel drain"
       ],
       "tape_measurements": [
         "Measure distance from unit to basement window & vent",
@@ -2034,9 +2029,9 @@
           "type": "wall",
           "shape": "line",
           "x_m": 0.0,
-          "y_m": 0.5,
+          "y_m": 1.4,
           "x2_m": 0.0,
-          "y2_m": 12.0,
+          "y2_m": 7.5,
           "w_m": null,
           "d_m": null,
           "diameter_m": null,
@@ -2045,8 +2040,8 @@
           "mount": "none",
           "wall": null,
           "source": "estimated",
-          "uncertainty_m": 0.15,
-          "label": "House exterior wall",
+          "uncertainty_m": 0.18,
+          "label": "House Exterior Wall",
           "label_key": null,
           "real_color": null,
           "unit_scope": "site",
@@ -2062,9 +2057,9 @@
           "type": "wall",
           "shape": "line",
           "x_m": 0.0,
-          "y_m": 0.2,
-          "x2_m": 4.5,
-          "y2_m": 0.2,
+          "y_m": 0.0,
+          "x2_m": 4.6,
+          "y2_m": 0.0,
           "w_m": null,
           "d_m": null,
           "diameter_m": null,
@@ -2073,8 +2068,8 @@
           "mount": "none",
           "wall": null,
           "source": "estimated",
-          "uncertainty_m": 0.15,
-          "label": "Rear wooden fence",
+          "uncertainty_m": 0.18,
+          "label": "Neighbor Fence Boundary",
           "label_key": null,
           "real_color": null,
           "unit_scope": "site",
@@ -2089,19 +2084,19 @@
           "tag": null,
           "type": "pad",
           "shape": "rect",
-          "x_m": 0.95,
+          "x_m": 0.65,
           "y_m": 1.8,
           "x2_m": null,
           "y2_m": null,
-          "w_m": 1.5,
-          "d_m": 1.8,
+          "w_m": 2.55,
+          "d_m": 2.3,
           "diameter_m": null,
           "h_m": null,
           "elevation_base_m": 0.0,
           "mount": "floor",
           "wall": null,
           "source": "estimated",
-          "uncertainty_m": 0.27,
+          "uncertainty_m": 0.46,
           "label": "Foundation pad",
           "label_key": "lbl_concrete_pad",
           "real_color": null,
@@ -2110,7 +2105,7 @@
           "removable": false,
           "meta": {
             "surface_type": "grass",
-            "raw_label": "Rear-left lawn beside walkway"
+            "raw_label": "Flat Lawn Past Basement Window"
           }
         },
         {
@@ -2118,8 +2113,8 @@
           "tag": "①",
           "type": "device",
           "shape": "rect",
-          "x_m": 1.35,
-          "y_m": 2.115,
+          "x_m": 1.05,
+          "y_m": 1.8,
           "x2_m": null,
           "y2_m": null,
           "w_m": 0.727,
@@ -2151,8 +2146,8 @@
           "tag": null,
           "type": "service_zone",
           "shape": "rect",
-          "x_m": 1.35,
-          "y_m": 2.115,
+          "x_m": 1.05,
+          "y_m": 1.8,
           "x2_m": null,
           "y2_m": null,
           "w_m": 2.727,
@@ -2181,18 +2176,18 @@
           "type": "obstacle",
           "shape": "rect",
           "x_m": 0.0,
-          "y_m": 0.2,
+          "y_m": 1.4,
           "x2_m": null,
           "y2_m": null,
-          "w_m": 0.85,
-          "d_m": 11.8,
+          "w_m": 0.55,
+          "d_m": 6.1,
           "diameter_m": null,
           "h_m": null,
           "elevation_base_m": 0.0,
           "mount": "floor",
           "wall": null,
           "source": "estimated",
-          "uncertainty_m": 0.15,
+          "uncertainty_m": 0.18,
           "label": "Paved walkway",
           "label_key": "lbl_walkway",
           "real_color": null,
@@ -2208,19 +2203,47 @@
           "tag": null,
           "type": "obstacle",
           "shape": "rect",
-          "x_m": 0.0,
-          "y_m": 10.8,
+          "x_m": 3.4,
+          "y_m": 0.4,
           "x2_m": null,
           "y2_m": null,
-          "w_m": 0.45,
-          "d_m": 1.2,
+          "w_m": 1.2,
+          "d_m": 6.9,
           "diameter_m": null,
           "h_m": null,
           "elevation_base_m": 0.0,
           "mount": "floor",
           "wall": null,
           "source": "estimated",
-          "uncertainty_m": 0.15,
+          "uncertainty_m": 0.18,
+          "label": "Hedge",
+          "label_key": "lbl_hedge",
+          "real_color": null,
+          "unit_scope": "site",
+          "facing_deg": null,
+          "removable": true,
+          "meta": {
+            "obstacle_type": "vegetation"
+          }
+        },
+        {
+          "id": "obstacle-3",
+          "tag": null,
+          "type": "obstacle",
+          "shape": "rect",
+          "x_m": 0.0,
+          "y_m": 6.8,
+          "x2_m": null,
+          "y2_m": null,
+          "w_m": 0.55,
+          "d_m": 0.7,
+          "diameter_m": null,
+          "h_m": null,
+          "elevation_base_m": 0.0,
+          "mount": "floor",
+          "wall": null,
+          "source": "estimated",
+          "uncertainty_m": 0.18,
           "label": "Entry step",
           "label_key": "lbl_stairs",
           "real_color": null,
@@ -2232,17 +2255,17 @@
           }
         },
         {
-          "id": "obstacle-3",
+          "id": "obstacle-4",
           "tag": null,
           "type": "obstacle",
           "shape": "circle",
-          "x_m": 0.075,
-          "y_m": 0.775,
+          "x_m": 0.09,
+          "y_m": 1.64,
           "x2_m": null,
           "y2_m": null,
-          "w_m": 0.15,
-          "d_m": 0.15,
-          "diameter_m": 0.15,
+          "w_m": 0.18,
+          "d_m": 0.18,
+          "diameter_m": 0.18,
           "h_m": null,
           "elevation_base_m": 0.0,
           "mount": "wall",
@@ -2260,43 +2283,15 @@
           }
         },
         {
-          "id": "obstacle-4",
-          "tag": null,
-          "type": "obstacle",
-          "shape": "rect",
-          "x_m": 3.7,
-          "y_m": 0.5,
-          "x2_m": null,
-          "y2_m": null,
-          "w_m": 1.3,
-          "d_m": 11.5,
-          "diameter_m": null,
-          "h_m": null,
-          "elevation_base_m": 0.0,
-          "mount": "floor",
-          "wall": null,
-          "source": "estimated",
-          "uncertainty_m": 0.15,
-          "label": "Hedge",
-          "label_key": "lbl_hedge",
-          "real_color": null,
-          "unit_scope": "site",
-          "facing_deg": null,
-          "removable": true,
-          "meta": {
-            "obstacle_type": "vegetation"
-          }
-        },
-        {
           "id": "opening-1",
           "tag": null,
           "type": "opening",
           "shape": "point",
           "x_m": 0.0,
-          "y_m": 7.5,
+          "y_m": 5.6,
           "x2_m": null,
           "y2_m": null,
-          "w_m": 1.0,
+          "w_m": 0.85,
           "d_m": null,
           "diameter_m": null,
           "h_m": null,
@@ -2322,7 +2317,7 @@
           "type": "hazard",
           "shape": "circle",
           "x_m": 0.0,
-          "y_m": 7.5,
+          "y_m": 5.6,
           "x2_m": null,
           "y2_m": null,
           "w_m": 2.0,
@@ -2351,10 +2346,10 @@
           "type": "opening",
           "shape": "point",
           "x_m": 0.0,
-          "y_m": 6.2,
+          "y_m": 4.7,
           "x2_m": null,
           "y2_m": null,
-          "w_m": 0.2,
+          "w_m": 0.25,
           "d_m": null,
           "diameter_m": null,
           "h_m": null,
@@ -2380,7 +2375,7 @@
           "type": "hazard",
           "shape": "circle",
           "x_m": 0.0,
-          "y_m": 6.2,
+          "y_m": 4.7,
           "x2_m": null,
           "y2_m": null,
           "w_m": 2.0,
@@ -2408,8 +2403,8 @@
           "tag": null,
           "type": "viewpoint",
           "shape": "point",
-          "x_m": 2.2,
-          "y_m": 12.0,
+          "x_m": 2.1,
+          "y_m": 7.2,
           "x2_m": null,
           "y2_m": null,
           "w_m": null,
@@ -2420,7 +2415,7 @@
           "mount": "none",
           "wall": null,
           "source": "estimated",
-          "uncertainty_m": 0.15,
+          "uncertainty_m": 0.18,
           "label": "Viewpoint",
           "label_key": "lbl_viewpoint",
           "real_color": null,
@@ -2428,8 +2423,8 @@
           "facing_deg": null,
           "removable": false,
           "meta": {
-            "look_at_x_m": 2.5,
-            "look_at_y_m": 0.0
+            "look_at_x_m": 2.0,
+            "look_at_y_m": 1.5
           }
         }
       ],
@@ -2470,21 +2465,21 @@
       "scale_anchors": [
         {
           "id": "anchor-1",
-          "name": "Basement window (Kellerfenster)",
-          "size_m": 1.0,
-          "rationale": "Standard ~1.0 m wide horizontal basement window along the left exterior wall calibrates wall depth and foreground scale."
+          "name": "Concrete footpath slabs",
+          "size_m": 0.5,
+          "rationale": "Standard ~50 × 50 cm German footpath slabs (~12 slabs visible along facade ≈ 6.0 m)."
         },
         {
           "id": "anchor-2",
-          "name": "Paved walkway slabs",
-          "size_m": 0.8,
-          "rationale": "Two-course concrete paving strip (~0.8 m combined width) along the house plinth calibrates lateral width."
+          "name": "Basement window (Kellerfenster)",
+          "size_m": 0.85,
+          "rationale": "Typical German residential basement window width ~80–90 cm."
         },
         {
           "id": "anchor-3",
-          "name": "Wooden vertical picket fence",
+          "name": "Wooden boundary fence",
           "size_m": 1.8,
-          "rationale": "Standard ~1.8 m tall rear wooden boundary fence calibrates background width and vertical scale."
+          "rationale": "Standard 1.80 m privacy fence anchors depth and yard width (~4.6 m)."
         }
       ],
       "device_summary": {
@@ -2516,7 +2511,7 @@
       "schema_version": "1.0",
       "locale": "en",
       "project": "Reonic Heat Pump Site Plan",
-      "date_iso": "2026-11-28",
+      "date_iso": "2026-11-29",
       "revision": "Rev 1.0",
       "canvas_px": {
         "width": 1600,
@@ -2528,44 +2523,46 @@
         "panel_x0": 1210,
         "panel_x1": 1580
       },
-      "px_per_m": 59.0,
+      "px_per_m": 92.0,
+      "elevation_px_per_m": 92.0,
       "origin_px": {
-        "x": 480.5,
-        "y": 158.0
+        "x": 416.4,
+        "y": 167.0
       },
-      "print_scale_label": "1:75",
+      "print_scale_label": "1:50",
+      "elevation_print_scale_label": "1:50",
       "room": {
         "site_id": "side_yard_lawn",
-        "title": "Flat Side Yard Lawn with House Exterior Wall",
+        "title": "Side Yard Lawn (Single Basement Window)",
         "unit_role": "outdoor",
-        "width_m": 5.0,
-        "depth_m": 12.0,
+        "width_m": 4.6,
+        "depth_m": 7.5,
         "ceiling_m": null,
-        "uncertainty_pct": 15,
-        "ground_slope_deg": 0.0,
-        "neighbor_boundary_distance_m": 4.5
+        "uncertainty_pct": 18,
+        "ground_slope_deg": 1.0,
+        "neighbor_boundary_distance_m": 3.8
       },
       "verdict": "FITS_WITH_PREP",
       "verdict_checks": [
         {
           "id": "chk-pad",
           "rule_key": "check_pad_size",
-          "available_m": 1.5,
+          "available_m": 2.3,
           "required_m": 1.1,
-          "margin_m": 0.7,
-          "uncertainty_m": 0.27,
+          "margin_m": 1.2,
+          "uncertainty_m": 0.46,
           "status": "OK",
-          "detail": "~1.50×1.80 vs 0.45×1.10 m"
+          "detail": "~2.55×2.30 vs 0.45×1.10 m"
         },
         {
           "id": "chk-service",
           "rule_key": "check_service_clearance",
-          "available_m": 3.3,
+          "available_m": 3.2,
           "required_m": 2.0,
-          "margin_m": 1.3,
-          "uncertainty_m": 0.45,
+          "margin_m": 1.2,
+          "uncertainty_m": 0.34,
           "status": "OK",
-          "detail": "~3.30 m vs 2.00 m"
+          "detail": "~3.20 m vs 2.00 m"
         },
         {
           "id": "chk-wall",
@@ -2573,35 +2570,35 @@
           "available_m": 0.3,
           "required_m": 0.3,
           "margin_m": 0.0,
-          "uncertainty_m": 0.15,
+          "uncertainty_m": 0.18,
           "status": "VERIFY",
-          "detail": "0.30 m req. (±0.15 m)"
+          "detail": "0.30 m req. (±0.18 m)"
         },
         {
           "id": "chk-r290",
           "rule_key": "check_r290_clearance",
-          "available_m": 3.2,
+          "available_m": 2.03,
           "required_m": 1.0,
-          "margin_m": 2.2,
-          "uncertainty_m": 0.45,
+          "margin_m": 1.03,
+          "uncertainty_m": 0.34,
           "status": "OK",
-          "detail": "~3.20 m vs 1.00 m"
+          "detail": "~2.03 m vs 1.00 m"
         },
         {
           "id": "chk-neighbor",
           "rule_key": "check_acoustic_setback",
-          "available_m": 4.5,
+          "available_m": 3.8,
           "required_m": 3.0,
-          "margin_m": 1.5,
-          "uncertainty_m": 0.67,
+          "margin_m": 0.8,
+          "uncertainty_m": 0.68,
           "status": "OK",
-          "detail": "~4.50 m vs 3.00 m"
+          "detail": "~3.80 m vs 3.00 m"
         }
       ],
       "prep_steps": [
-        "Excavate turf and pour frost-proof concrete foundation strips or pad with condensate soakaway",
-        "Route insulated refrigerant/heating pipes under walkway into basement wall",
-        "Maintain >=1.5 m distance from basement window and wall vent"
+        "Pour frost-free concrete strip foundation with gravel condensate soakaway",
+        "Core-drill insulated hydronic pipe wall penetration behind downspout",
+        "Pour level concrete strip foundation / frost-free plinth with condensate gravel drain"
       ],
       "tape_measurements": [
         "Measure distance from unit to basement window & vent",
@@ -2616,9 +2613,9 @@
           "type": "wall",
           "shape": "line",
           "x_m": 0.0,
-          "y_m": 0.5,
+          "y_m": 1.4,
           "x2_m": 0.0,
-          "y2_m": 12.0,
+          "y2_m": 7.5,
           "w_m": null,
           "d_m": null,
           "diameter_m": null,
@@ -2627,8 +2624,8 @@
           "mount": "none",
           "wall": null,
           "source": "estimated",
-          "uncertainty_m": 0.15,
-          "label": "House exterior wall",
+          "uncertainty_m": 0.18,
+          "label": "House Exterior Wall",
           "label_key": null,
           "real_color": null,
           "unit_scope": "site",
@@ -2644,9 +2641,9 @@
           "type": "wall",
           "shape": "line",
           "x_m": 0.0,
-          "y_m": 0.2,
-          "x2_m": 4.5,
-          "y2_m": 0.2,
+          "y_m": 0.0,
+          "x2_m": 4.6,
+          "y2_m": 0.0,
           "w_m": null,
           "d_m": null,
           "diameter_m": null,
@@ -2655,8 +2652,8 @@
           "mount": "none",
           "wall": null,
           "source": "estimated",
-          "uncertainty_m": 0.15,
-          "label": "Rear wooden fence",
+          "uncertainty_m": 0.18,
+          "label": "Neighbor Fence Boundary",
           "label_key": null,
           "real_color": null,
           "unit_scope": "site",
@@ -2671,19 +2668,19 @@
           "tag": null,
           "type": "pad",
           "shape": "rect",
-          "x_m": 0.95,
+          "x_m": 0.65,
           "y_m": 1.8,
           "x2_m": null,
           "y2_m": null,
-          "w_m": 1.5,
-          "d_m": 1.8,
+          "w_m": 2.55,
+          "d_m": 2.3,
           "diameter_m": null,
           "h_m": null,
           "elevation_base_m": 0.0,
           "mount": "floor",
           "wall": null,
           "source": "estimated",
-          "uncertainty_m": 0.27,
+          "uncertainty_m": 0.46,
           "label": "Foundation pad",
           "label_key": "lbl_concrete_pad",
           "real_color": null,
@@ -2692,7 +2689,7 @@
           "removable": false,
           "meta": {
             "surface_type": "grass",
-            "raw_label": "Rear-left lawn beside walkway"
+            "raw_label": "Flat Lawn Past Basement Window"
           }
         },
         {
@@ -2700,8 +2697,8 @@
           "tag": "①",
           "type": "device",
           "shape": "rect",
-          "x_m": 1.25,
-          "y_m": 2.148,
+          "x_m": 0.95,
+          "y_m": 1.8,
           "x2_m": null,
           "y2_m": null,
           "w_m": 0.45,
@@ -2733,8 +2730,8 @@
           "tag": null,
           "type": "service_zone",
           "shape": "rect",
-          "x_m": 1.25,
-          "y_m": 2.148,
+          "x_m": 0.95,
+          "y_m": 1.8,
           "x2_m": null,
           "y2_m": null,
           "w_m": 2.45,
@@ -2763,18 +2760,18 @@
           "type": "obstacle",
           "shape": "rect",
           "x_m": 0.0,
-          "y_m": 0.2,
+          "y_m": 1.4,
           "x2_m": null,
           "y2_m": null,
-          "w_m": 0.85,
-          "d_m": 11.8,
+          "w_m": 0.55,
+          "d_m": 6.1,
           "diameter_m": null,
           "h_m": null,
           "elevation_base_m": 0.0,
           "mount": "floor",
           "wall": null,
           "source": "estimated",
-          "uncertainty_m": 0.15,
+          "uncertainty_m": 0.18,
           "label": "Paved walkway",
           "label_key": "lbl_walkway",
           "real_color": null,
@@ -2790,19 +2787,47 @@
           "tag": null,
           "type": "obstacle",
           "shape": "rect",
-          "x_m": 0.0,
-          "y_m": 10.8,
+          "x_m": 3.4,
+          "y_m": 0.4,
           "x2_m": null,
           "y2_m": null,
-          "w_m": 0.45,
-          "d_m": 1.2,
+          "w_m": 1.2,
+          "d_m": 6.9,
           "diameter_m": null,
           "h_m": null,
           "elevation_base_m": 0.0,
           "mount": "floor",
           "wall": null,
           "source": "estimated",
-          "uncertainty_m": 0.15,
+          "uncertainty_m": 0.18,
+          "label": "Hedge",
+          "label_key": "lbl_hedge",
+          "real_color": null,
+          "unit_scope": "site",
+          "facing_deg": null,
+          "removable": true,
+          "meta": {
+            "obstacle_type": "vegetation"
+          }
+        },
+        {
+          "id": "obstacle-3",
+          "tag": null,
+          "type": "obstacle",
+          "shape": "rect",
+          "x_m": 0.0,
+          "y_m": 6.8,
+          "x2_m": null,
+          "y2_m": null,
+          "w_m": 0.55,
+          "d_m": 0.7,
+          "diameter_m": null,
+          "h_m": null,
+          "elevation_base_m": 0.0,
+          "mount": "floor",
+          "wall": null,
+          "source": "estimated",
+          "uncertainty_m": 0.18,
           "label": "Entry step",
           "label_key": "lbl_stairs",
           "real_color": null,
@@ -2814,17 +2839,17 @@
           }
         },
         {
-          "id": "obstacle-3",
+          "id": "obstacle-4",
           "tag": null,
           "type": "obstacle",
           "shape": "circle",
-          "x_m": 0.075,
-          "y_m": 0.775,
+          "x_m": 0.09,
+          "y_m": 1.64,
           "x2_m": null,
           "y2_m": null,
-          "w_m": 0.15,
-          "d_m": 0.15,
-          "diameter_m": 0.15,
+          "w_m": 0.18,
+          "d_m": 0.18,
+          "diameter_m": 0.18,
           "h_m": null,
           "elevation_base_m": 0.0,
           "mount": "wall",
@@ -2842,43 +2867,15 @@
           }
         },
         {
-          "id": "obstacle-4",
-          "tag": null,
-          "type": "obstacle",
-          "shape": "rect",
-          "x_m": 3.7,
-          "y_m": 0.5,
-          "x2_m": null,
-          "y2_m": null,
-          "w_m": 1.3,
-          "d_m": 11.5,
-          "diameter_m": null,
-          "h_m": null,
-          "elevation_base_m": 0.0,
-          "mount": "floor",
-          "wall": null,
-          "source": "estimated",
-          "uncertainty_m": 0.15,
-          "label": "Hedge",
-          "label_key": "lbl_hedge",
-          "real_color": null,
-          "unit_scope": "site",
-          "facing_deg": null,
-          "removable": true,
-          "meta": {
-            "obstacle_type": "vegetation"
-          }
-        },
-        {
           "id": "opening-1",
           "tag": null,
           "type": "opening",
           "shape": "point",
           "x_m": 0.0,
-          "y_m": 7.5,
+          "y_m": 5.6,
           "x2_m": null,
           "y2_m": null,
-          "w_m": 1.0,
+          "w_m": 0.85,
           "d_m": null,
           "diameter_m": null,
           "h_m": null,
@@ -2904,7 +2901,7 @@
           "type": "hazard",
           "shape": "circle",
           "x_m": 0.0,
-          "y_m": 7.5,
+          "y_m": 5.6,
           "x2_m": null,
           "y2_m": null,
           "w_m": 2.0,
@@ -2933,10 +2930,10 @@
           "type": "opening",
           "shape": "point",
           "x_m": 0.0,
-          "y_m": 6.2,
+          "y_m": 4.7,
           "x2_m": null,
           "y2_m": null,
-          "w_m": 0.2,
+          "w_m": 0.25,
           "d_m": null,
           "diameter_m": null,
           "h_m": null,
@@ -2962,7 +2959,7 @@
           "type": "hazard",
           "shape": "circle",
           "x_m": 0.0,
-          "y_m": 6.2,
+          "y_m": 4.7,
           "x2_m": null,
           "y2_m": null,
           "w_m": 2.0,
@@ -2990,8 +2987,8 @@
           "tag": null,
           "type": "viewpoint",
           "shape": "point",
-          "x_m": 2.2,
-          "y_m": 12.0,
+          "x_m": 2.1,
+          "y_m": 7.2,
           "x2_m": null,
           "y2_m": null,
           "w_m": null,
@@ -3002,7 +2999,7 @@
           "mount": "none",
           "wall": null,
           "source": "estimated",
-          "uncertainty_m": 0.15,
+          "uncertainty_m": 0.18,
           "label": "Viewpoint",
           "label_key": "lbl_viewpoint",
           "real_color": null,
@@ -3010,8 +3007,8 @@
           "facing_deg": null,
           "removable": false,
           "meta": {
-            "look_at_x_m": 2.5,
-            "look_at_y_m": 0.0
+            "look_at_x_m": 2.0,
+            "look_at_y_m": 1.5
           }
         }
       ],
@@ -3052,21 +3049,21 @@
       "scale_anchors": [
         {
           "id": "anchor-1",
-          "name": "Basement window (Kellerfenster)",
-          "size_m": 1.0,
-          "rationale": "Standard ~1.0 m wide horizontal basement window along the left exterior wall calibrates wall depth and foreground scale."
+          "name": "Concrete footpath slabs",
+          "size_m": 0.5,
+          "rationale": "Standard ~50 × 50 cm German footpath slabs (~12 slabs visible along facade ≈ 6.0 m)."
         },
         {
           "id": "anchor-2",
-          "name": "Paved walkway slabs",
-          "size_m": 0.8,
-          "rationale": "Two-course concrete paving strip (~0.8 m combined width) along the house plinth calibrates lateral width."
+          "name": "Basement window (Kellerfenster)",
+          "size_m": 0.85,
+          "rationale": "Typical German residential basement window width ~80–90 cm."
         },
         {
           "id": "anchor-3",
-          "name": "Wooden vertical picket fence",
+          "name": "Wooden boundary fence",
           "size_m": 1.8,
-          "rationale": "Standard ~1.8 m tall rear wooden boundary fence calibrates background width and vertical scale."
+          "rationale": "Standard 1.80 m privacy fence anchors depth and yard width (~4.6 m)."
         }
       ],
       "device_summary": {
@@ -3098,7 +3095,7 @@
       "schema_version": "1.0",
       "locale": "en",
       "project": "Reonic Heat Pump Site Plan",
-      "date_iso": "2026-11-28",
+      "date_iso": "2026-11-29",
       "revision": "Rev 1.0",
       "canvas_px": {
         "width": 1600,
@@ -3110,44 +3107,46 @@
         "panel_x0": 1210,
         "panel_x1": 1580
       },
-      "px_per_m": 59.0,
+      "px_per_m": 92.0,
+      "elevation_px_per_m": 92.0,
       "origin_px": {
-        "x": 480.5,
-        "y": 158.0
+        "x": 416.4,
+        "y": 167.0
       },
-      "print_scale_label": "1:75",
+      "print_scale_label": "1:50",
+      "elevation_print_scale_label": "1:50",
       "room": {
         "site_id": "side_yard_lawn",
-        "title": "Flat Side Yard Lawn with House Exterior Wall",
+        "title": "Side Yard Lawn (Single Basement Window)",
         "unit_role": "outdoor",
-        "width_m": 5.0,
-        "depth_m": 12.0,
+        "width_m": 4.6,
+        "depth_m": 7.5,
         "ceiling_m": null,
-        "uncertainty_pct": 15,
-        "ground_slope_deg": 0.0,
-        "neighbor_boundary_distance_m": 4.5
+        "uncertainty_pct": 18,
+        "ground_slope_deg": 1.0,
+        "neighbor_boundary_distance_m": 3.8
       },
       "verdict": "FITS_WITH_PREP",
       "verdict_checks": [
         {
           "id": "chk-pad",
           "rule_key": "check_pad_size",
-          "available_m": 1.5,
+          "available_m": 2.3,
           "required_m": 1.27,
-          "margin_m": 0.53,
-          "uncertainty_m": 0.27,
+          "margin_m": 1.03,
+          "uncertainty_m": 0.46,
           "status": "OK",
-          "detail": "~1.50×1.80 vs 0.53×1.27 m"
+          "detail": "~2.55×2.30 vs 0.53×1.27 m"
         },
         {
           "id": "chk-service",
           "rule_key": "check_service_clearance",
-          "available_m": 3.22,
+          "available_m": 3.12,
           "required_m": 1.5,
-          "margin_m": 1.72,
-          "uncertainty_m": 0.45,
+          "margin_m": 1.62,
+          "uncertainty_m": 0.34,
           "status": "OK",
-          "detail": "~3.22 m vs 1.50 m"
+          "detail": "~3.12 m vs 1.50 m"
         },
         {
           "id": "chk-wall",
@@ -3155,35 +3154,35 @@
           "available_m": 0.3,
           "required_m": 0.3,
           "margin_m": 0.0,
-          "uncertainty_m": 0.15,
+          "uncertainty_m": 0.18,
           "status": "VERIFY",
-          "detail": "0.30 m req. (±0.15 m)"
+          "detail": "0.30 m req. (±0.18 m)"
         },
         {
           "id": "chk-r290",
           "rule_key": "check_r290_clearance",
-          "available_m": 3.13,
+          "available_m": 1.46,
           "required_m": 0.0,
-          "margin_m": 3.13,
-          "uncertainty_m": 0.45,
+          "margin_m": 1.46,
+          "uncertainty_m": 0.34,
           "status": "OK",
-          "detail": "~3.13 m vs 0.00 m"
+          "detail": "~1.46 m vs 0.00 m"
         },
         {
           "id": "chk-neighbor",
           "rule_key": "check_acoustic_setback",
-          "available_m": 4.5,
+          "available_m": 3.8,
           "required_m": 3.0,
-          "margin_m": 1.5,
-          "uncertainty_m": 0.67,
+          "margin_m": 0.8,
+          "uncertainty_m": 0.68,
           "status": "OK",
-          "detail": "~4.50 m vs 3.00 m"
+          "detail": "~3.80 m vs 3.00 m"
         }
       ],
       "prep_steps": [
-        "Excavate turf and pour frost-proof concrete foundation strips or pad with condensate soakaway",
-        "Route insulated refrigerant/heating pipes under walkway into basement wall",
-        "Maintain >=1.5 m distance from basement window and wall vent"
+        "Pour frost-free concrete strip foundation with gravel condensate soakaway",
+        "Core-drill insulated hydronic pipe wall penetration behind downspout",
+        "Pour level concrete strip foundation / frost-free plinth with condensate gravel drain"
       ],
       "tape_measurements": [
         "Measure distance from unit to basement window & vent",
@@ -3198,9 +3197,9 @@
           "type": "wall",
           "shape": "line",
           "x_m": 0.0,
-          "y_m": 0.5,
+          "y_m": 1.4,
           "x2_m": 0.0,
-          "y2_m": 12.0,
+          "y2_m": 7.5,
           "w_m": null,
           "d_m": null,
           "diameter_m": null,
@@ -3209,8 +3208,8 @@
           "mount": "none",
           "wall": null,
           "source": "estimated",
-          "uncertainty_m": 0.15,
-          "label": "House exterior wall",
+          "uncertainty_m": 0.18,
+          "label": "House Exterior Wall",
           "label_key": null,
           "real_color": null,
           "unit_scope": "site",
@@ -3226,9 +3225,9 @@
           "type": "wall",
           "shape": "line",
           "x_m": 0.0,
-          "y_m": 0.2,
-          "x2_m": 4.5,
-          "y2_m": 0.2,
+          "y_m": 0.0,
+          "x2_m": 4.6,
+          "y2_m": 0.0,
           "w_m": null,
           "d_m": null,
           "diameter_m": null,
@@ -3237,8 +3236,8 @@
           "mount": "none",
           "wall": null,
           "source": "estimated",
-          "uncertainty_m": 0.15,
-          "label": "Rear wooden fence",
+          "uncertainty_m": 0.18,
+          "label": "Neighbor Fence Boundary",
           "label_key": null,
           "real_color": null,
           "unit_scope": "site",
@@ -3253,19 +3252,19 @@
           "tag": null,
           "type": "pad",
           "shape": "rect",
-          "x_m": 0.95,
+          "x_m": 0.65,
           "y_m": 1.8,
           "x2_m": null,
           "y2_m": null,
-          "w_m": 1.5,
-          "d_m": 1.8,
+          "w_m": 2.55,
+          "d_m": 2.3,
           "diameter_m": null,
           "h_m": null,
           "elevation_base_m": 0.0,
           "mount": "floor",
           "wall": null,
           "source": "estimated",
-          "uncertainty_m": 0.27,
+          "uncertainty_m": 0.46,
           "label": "Foundation pad",
           "label_key": "lbl_concrete_pad",
           "real_color": null,
@@ -3274,7 +3273,7 @@
           "removable": false,
           "meta": {
             "surface_type": "grass",
-            "raw_label": "Rear-left lawn beside walkway"
+            "raw_label": "Flat Lawn Past Basement Window"
           }
         },
         {
@@ -3282,8 +3281,8 @@
           "tag": "①",
           "type": "device",
           "shape": "rect",
-          "x_m": 1.25,
-          "y_m": 2.065,
+          "x_m": 0.95,
+          "y_m": 2.315,
           "x2_m": null,
           "y2_m": null,
           "w_m": 0.533,
@@ -3315,8 +3314,8 @@
           "tag": null,
           "type": "service_zone",
           "shape": "rect",
-          "x_m": 1.25,
-          "y_m": 2.065,
+          "x_m": 0.95,
+          "y_m": 2.315,
           "x2_m": null,
           "y2_m": null,
           "w_m": 2.033,
@@ -3345,18 +3344,18 @@
           "type": "obstacle",
           "shape": "rect",
           "x_m": 0.0,
-          "y_m": 0.2,
+          "y_m": 1.4,
           "x2_m": null,
           "y2_m": null,
-          "w_m": 0.85,
-          "d_m": 11.8,
+          "w_m": 0.55,
+          "d_m": 6.1,
           "diameter_m": null,
           "h_m": null,
           "elevation_base_m": 0.0,
           "mount": "floor",
           "wall": null,
           "source": "estimated",
-          "uncertainty_m": 0.15,
+          "uncertainty_m": 0.18,
           "label": "Paved walkway",
           "label_key": "lbl_walkway",
           "real_color": null,
@@ -3372,19 +3371,47 @@
           "tag": null,
           "type": "obstacle",
           "shape": "rect",
-          "x_m": 0.0,
-          "y_m": 10.8,
+          "x_m": 3.4,
+          "y_m": 0.4,
           "x2_m": null,
           "y2_m": null,
-          "w_m": 0.45,
-          "d_m": 1.2,
+          "w_m": 1.2,
+          "d_m": 6.9,
           "diameter_m": null,
           "h_m": null,
           "elevation_base_m": 0.0,
           "mount": "floor",
           "wall": null,
           "source": "estimated",
-          "uncertainty_m": 0.15,
+          "uncertainty_m": 0.18,
+          "label": "Hedge",
+          "label_key": "lbl_hedge",
+          "real_color": null,
+          "unit_scope": "site",
+          "facing_deg": null,
+          "removable": true,
+          "meta": {
+            "obstacle_type": "vegetation"
+          }
+        },
+        {
+          "id": "obstacle-3",
+          "tag": null,
+          "type": "obstacle",
+          "shape": "rect",
+          "x_m": 0.0,
+          "y_m": 6.8,
+          "x2_m": null,
+          "y2_m": null,
+          "w_m": 0.55,
+          "d_m": 0.7,
+          "diameter_m": null,
+          "h_m": null,
+          "elevation_base_m": 0.0,
+          "mount": "floor",
+          "wall": null,
+          "source": "estimated",
+          "uncertainty_m": 0.18,
           "label": "Entry step",
           "label_key": "lbl_stairs",
           "real_color": null,
@@ -3396,17 +3423,17 @@
           }
         },
         {
-          "id": "obstacle-3",
+          "id": "obstacle-4",
           "tag": null,
           "type": "obstacle",
           "shape": "circle",
-          "x_m": 0.075,
-          "y_m": 0.775,
+          "x_m": 0.09,
+          "y_m": 1.64,
           "x2_m": null,
           "y2_m": null,
-          "w_m": 0.15,
-          "d_m": 0.15,
-          "diameter_m": 0.15,
+          "w_m": 0.18,
+          "d_m": 0.18,
+          "diameter_m": 0.18,
           "h_m": null,
           "elevation_base_m": 0.0,
           "mount": "wall",
@@ -3424,43 +3451,15 @@
           }
         },
         {
-          "id": "obstacle-4",
-          "tag": null,
-          "type": "obstacle",
-          "shape": "rect",
-          "x_m": 3.7,
-          "y_m": 0.5,
-          "x2_m": null,
-          "y2_m": null,
-          "w_m": 1.3,
-          "d_m": 11.5,
-          "diameter_m": null,
-          "h_m": null,
-          "elevation_base_m": 0.0,
-          "mount": "floor",
-          "wall": null,
-          "source": "estimated",
-          "uncertainty_m": 0.15,
-          "label": "Hedge",
-          "label_key": "lbl_hedge",
-          "real_color": null,
-          "unit_scope": "site",
-          "facing_deg": null,
-          "removable": true,
-          "meta": {
-            "obstacle_type": "vegetation"
-          }
-        },
-        {
           "id": "opening-1",
           "tag": null,
           "type": "opening",
           "shape": "point",
           "x_m": 0.0,
-          "y_m": 7.5,
+          "y_m": 5.6,
           "x2_m": null,
           "y2_m": null,
-          "w_m": 1.0,
+          "w_m": 0.85,
           "d_m": null,
           "diameter_m": null,
           "h_m": null,
@@ -3486,7 +3485,7 @@
           "type": "hazard",
           "shape": "circle",
           "x_m": 0.0,
-          "y_m": 7.5,
+          "y_m": 5.6,
           "x2_m": null,
           "y2_m": null,
           "w_m": 2.0,
@@ -3515,10 +3514,10 @@
           "type": "opening",
           "shape": "point",
           "x_m": 0.0,
-          "y_m": 6.2,
+          "y_m": 4.7,
           "x2_m": null,
           "y2_m": null,
-          "w_m": 0.2,
+          "w_m": 0.25,
           "d_m": null,
           "diameter_m": null,
           "h_m": null,
@@ -3544,7 +3543,7 @@
           "type": "hazard",
           "shape": "circle",
           "x_m": 0.0,
-          "y_m": 6.2,
+          "y_m": 4.7,
           "x2_m": null,
           "y2_m": null,
           "w_m": 2.0,
@@ -3572,8 +3571,8 @@
           "tag": null,
           "type": "viewpoint",
           "shape": "point",
-          "x_m": 2.2,
-          "y_m": 12.0,
+          "x_m": 2.1,
+          "y_m": 7.2,
           "x2_m": null,
           "y2_m": null,
           "w_m": null,
@@ -3584,7 +3583,7 @@
           "mount": "none",
           "wall": null,
           "source": "estimated",
-          "uncertainty_m": 0.15,
+          "uncertainty_m": 0.18,
           "label": "Viewpoint",
           "label_key": "lbl_viewpoint",
           "real_color": null,
@@ -3592,8 +3591,8 @@
           "facing_deg": null,
           "removable": false,
           "meta": {
-            "look_at_x_m": 2.5,
-            "look_at_y_m": 0.0
+            "look_at_x_m": 2.0,
+            "look_at_y_m": 1.5
           }
         }
       ],
@@ -3634,21 +3633,21 @@
       "scale_anchors": [
         {
           "id": "anchor-1",
-          "name": "Basement window (Kellerfenster)",
-          "size_m": 1.0,
-          "rationale": "Standard ~1.0 m wide horizontal basement window along the left exterior wall calibrates wall depth and foreground scale."
+          "name": "Concrete footpath slabs",
+          "size_m": 0.5,
+          "rationale": "Standard ~50 × 50 cm German footpath slabs (~12 slabs visible along facade ≈ 6.0 m)."
         },
         {
           "id": "anchor-2",
-          "name": "Paved walkway slabs",
-          "size_m": 0.8,
-          "rationale": "Two-course concrete paving strip (~0.8 m combined width) along the house plinth calibrates lateral width."
+          "name": "Basement window (Kellerfenster)",
+          "size_m": 0.85,
+          "rationale": "Typical German residential basement window width ~80–90 cm."
         },
         {
           "id": "anchor-3",
-          "name": "Wooden vertical picket fence",
+          "name": "Wooden boundary fence",
           "size_m": 1.8,
-          "rationale": "Standard ~1.8 m tall rear wooden boundary fence calibrates background width and vertical scale."
+          "rationale": "Standard 1.80 m privacy fence anchors depth and yard width (~4.6 m)."
         }
       ],
       "device_summary": {
@@ -3680,7 +3679,7 @@
       "schema_version": "1.0",
       "locale": "en",
       "project": "Reonic Heat Pump Site Plan",
-      "date_iso": "2026-11-28",
+      "date_iso": "2026-11-29",
       "revision": "Rev 1.0",
       "canvas_px": {
         "width": 1600,
@@ -3692,44 +3691,46 @@
         "panel_x0": 1210,
         "panel_x1": 1580
       },
-      "px_per_m": 59.0,
+      "px_per_m": 92.0,
+      "elevation_px_per_m": 92.0,
       "origin_px": {
-        "x": 480.5,
-        "y": 158.0
+        "x": 416.4,
+        "y": 167.0
       },
-      "print_scale_label": "1:75",
+      "print_scale_label": "1:50",
+      "elevation_print_scale_label": "1:50",
       "room": {
         "site_id": "side_yard_lawn",
-        "title": "Flat Side Yard Lawn with House Exterior Wall",
+        "title": "Side Yard Lawn (Single Basement Window)",
         "unit_role": "outdoor",
-        "width_m": 5.0,
-        "depth_m": 12.0,
+        "width_m": 4.6,
+        "depth_m": 7.5,
         "ceiling_m": null,
-        "uncertainty_pct": 15,
-        "ground_slope_deg": 0.0,
-        "neighbor_boundary_distance_m": 4.5
+        "uncertainty_pct": 18,
+        "ground_slope_deg": 1.0,
+        "neighbor_boundary_distance_m": 3.8
       },
       "verdict": "FITS_WITH_PREP",
       "verdict_checks": [
         {
           "id": "chk-pad",
           "rule_key": "check_pad_size",
-          "available_m": 1.5,
+          "available_m": 2.3,
           "required_m": 1.14,
-          "margin_m": 0.66,
-          "uncertainty_m": 0.27,
+          "margin_m": 1.16,
+          "uncertainty_m": 0.46,
           "status": "OK",
-          "detail": "~1.50×1.80 vs 0.60×1.14 m"
+          "detail": "~2.55×2.30 vs 0.60×1.14 m"
         },
         {
           "id": "chk-service",
           "rule_key": "check_service_clearance",
-          "available_m": 3.1,
+          "available_m": 3.0,
           "required_m": 2.5,
-          "margin_m": 0.6,
-          "uncertainty_m": 0.45,
+          "margin_m": 0.5,
+          "uncertainty_m": 0.34,
           "status": "OK",
-          "detail": "~3.10 m vs 2.50 m"
+          "detail": "~3.00 m vs 2.50 m"
         },
         {
           "id": "chk-wall",
@@ -3737,35 +3738,35 @@
           "available_m": 0.35,
           "required_m": 0.35,
           "margin_m": 0.0,
-          "uncertainty_m": 0.15,
+          "uncertainty_m": 0.18,
           "status": "VERIFY",
-          "detail": "0.35 m req. (±0.15 m)"
+          "detail": "0.35 m req. (±0.18 m)"
         },
         {
           "id": "chk-r290",
           "rule_key": "check_r290_clearance",
-          "available_m": 3.2,
+          "available_m": 2.02,
           "required_m": 1.0,
-          "margin_m": 2.2,
-          "uncertainty_m": 0.45,
+          "margin_m": 1.02,
+          "uncertainty_m": 0.34,
           "status": "OK",
-          "detail": "~3.20 m vs 1.00 m"
+          "detail": "~2.02 m vs 1.00 m"
         },
         {
           "id": "chk-neighbor",
           "rule_key": "check_acoustic_setback",
-          "available_m": 4.5,
+          "available_m": 3.8,
           "required_m": 3.0,
-          "margin_m": 1.5,
-          "uncertainty_m": 0.67,
+          "margin_m": 0.8,
+          "uncertainty_m": 0.68,
           "status": "OK",
-          "detail": "~4.50 m vs 3.00 m"
+          "detail": "~3.80 m vs 3.00 m"
         }
       ],
       "prep_steps": [
-        "Excavate turf and pour frost-proof concrete foundation strips or pad with condensate soakaway",
-        "Route insulated refrigerant/heating pipes under walkway into basement wall",
-        "Maintain >=1.5 m distance from basement window and wall vent"
+        "Pour frost-free concrete strip foundation with gravel condensate soakaway",
+        "Core-drill insulated hydronic pipe wall penetration behind downspout",
+        "Pour level concrete strip foundation / frost-free plinth with condensate gravel drain"
       ],
       "tape_measurements": [
         "Measure distance from unit to basement window & vent",
@@ -3780,9 +3781,9 @@
           "type": "wall",
           "shape": "line",
           "x_m": 0.0,
-          "y_m": 0.5,
+          "y_m": 1.4,
           "x2_m": 0.0,
-          "y2_m": 12.0,
+          "y2_m": 7.5,
           "w_m": null,
           "d_m": null,
           "diameter_m": null,
@@ -3791,8 +3792,8 @@
           "mount": "none",
           "wall": null,
           "source": "estimated",
-          "uncertainty_m": 0.15,
-          "label": "House exterior wall",
+          "uncertainty_m": 0.18,
+          "label": "House Exterior Wall",
           "label_key": null,
           "real_color": null,
           "unit_scope": "site",
@@ -3808,9 +3809,9 @@
           "type": "wall",
           "shape": "line",
           "x_m": 0.0,
-          "y_m": 0.2,
-          "x2_m": 4.5,
-          "y2_m": 0.2,
+          "y_m": 0.0,
+          "x2_m": 4.6,
+          "y2_m": 0.0,
           "w_m": null,
           "d_m": null,
           "diameter_m": null,
@@ -3819,8 +3820,8 @@
           "mount": "none",
           "wall": null,
           "source": "estimated",
-          "uncertainty_m": 0.15,
-          "label": "Rear wooden fence",
+          "uncertainty_m": 0.18,
+          "label": "Neighbor Fence Boundary",
           "label_key": null,
           "real_color": null,
           "unit_scope": "site",
@@ -3835,19 +3836,19 @@
           "tag": null,
           "type": "pad",
           "shape": "rect",
-          "x_m": 0.95,
+          "x_m": 0.65,
           "y_m": 1.8,
           "x2_m": null,
           "y2_m": null,
-          "w_m": 1.5,
-          "d_m": 1.8,
+          "w_m": 2.55,
+          "d_m": 2.3,
           "diameter_m": null,
           "h_m": null,
           "elevation_base_m": 0.0,
           "mount": "floor",
           "wall": null,
           "source": "estimated",
-          "uncertainty_m": 0.27,
+          "uncertainty_m": 0.46,
           "label": "Foundation pad",
           "label_key": "lbl_concrete_pad",
           "real_color": null,
@@ -3856,7 +3857,7 @@
           "removable": false,
           "meta": {
             "surface_type": "grass",
-            "raw_label": "Rear-left lawn beside walkway"
+            "raw_label": "Flat Lawn Past Basement Window"
           }
         },
         {
@@ -3864,8 +3865,8 @@
           "tag": "①",
           "type": "device",
           "shape": "rect",
-          "x_m": 1.3,
-          "y_m": 2.128,
+          "x_m": 1.0,
+          "y_m": 1.8,
           "x2_m": null,
           "y2_m": null,
           "w_m": 0.6,
@@ -3897,8 +3898,8 @@
           "tag": null,
           "type": "service_zone",
           "shape": "rect",
-          "x_m": 1.3,
-          "y_m": 2.128,
+          "x_m": 1.0,
+          "y_m": 1.8,
           "x2_m": null,
           "y2_m": null,
           "w_m": 3.1,
@@ -3927,18 +3928,18 @@
           "type": "obstacle",
           "shape": "rect",
           "x_m": 0.0,
-          "y_m": 0.2,
+          "y_m": 1.4,
           "x2_m": null,
           "y2_m": null,
-          "w_m": 0.85,
-          "d_m": 11.8,
+          "w_m": 0.55,
+          "d_m": 6.1,
           "diameter_m": null,
           "h_m": null,
           "elevation_base_m": 0.0,
           "mount": "floor",
           "wall": null,
           "source": "estimated",
-          "uncertainty_m": 0.15,
+          "uncertainty_m": 0.18,
           "label": "Paved walkway",
           "label_key": "lbl_walkway",
           "real_color": null,
@@ -3954,19 +3955,47 @@
           "tag": null,
           "type": "obstacle",
           "shape": "rect",
-          "x_m": 0.0,
-          "y_m": 10.8,
+          "x_m": 3.4,
+          "y_m": 0.4,
           "x2_m": null,
           "y2_m": null,
-          "w_m": 0.45,
-          "d_m": 1.2,
+          "w_m": 1.2,
+          "d_m": 6.9,
           "diameter_m": null,
           "h_m": null,
           "elevation_base_m": 0.0,
           "mount": "floor",
           "wall": null,
           "source": "estimated",
-          "uncertainty_m": 0.15,
+          "uncertainty_m": 0.18,
+          "label": "Hedge",
+          "label_key": "lbl_hedge",
+          "real_color": null,
+          "unit_scope": "site",
+          "facing_deg": null,
+          "removable": true,
+          "meta": {
+            "obstacle_type": "vegetation"
+          }
+        },
+        {
+          "id": "obstacle-3",
+          "tag": null,
+          "type": "obstacle",
+          "shape": "rect",
+          "x_m": 0.0,
+          "y_m": 6.8,
+          "x2_m": null,
+          "y2_m": null,
+          "w_m": 0.55,
+          "d_m": 0.7,
+          "diameter_m": null,
+          "h_m": null,
+          "elevation_base_m": 0.0,
+          "mount": "floor",
+          "wall": null,
+          "source": "estimated",
+          "uncertainty_m": 0.18,
           "label": "Entry step",
           "label_key": "lbl_stairs",
           "real_color": null,
@@ -3978,17 +4007,17 @@
           }
         },
         {
-          "id": "obstacle-3",
+          "id": "obstacle-4",
           "tag": null,
           "type": "obstacle",
           "shape": "circle",
-          "x_m": 0.075,
-          "y_m": 0.775,
+          "x_m": 0.09,
+          "y_m": 1.64,
           "x2_m": null,
           "y2_m": null,
-          "w_m": 0.15,
-          "d_m": 0.15,
-          "diameter_m": 0.15,
+          "w_m": 0.18,
+          "d_m": 0.18,
+          "diameter_m": 0.18,
           "h_m": null,
           "elevation_base_m": 0.0,
           "mount": "wall",
@@ -4006,43 +4035,15 @@
           }
         },
         {
-          "id": "obstacle-4",
-          "tag": null,
-          "type": "obstacle",
-          "shape": "rect",
-          "x_m": 3.7,
-          "y_m": 0.5,
-          "x2_m": null,
-          "y2_m": null,
-          "w_m": 1.3,
-          "d_m": 11.5,
-          "diameter_m": null,
-          "h_m": null,
-          "elevation_base_m": 0.0,
-          "mount": "floor",
-          "wall": null,
-          "source": "estimated",
-          "uncertainty_m": 0.15,
-          "label": "Hedge",
-          "label_key": "lbl_hedge",
-          "real_color": null,
-          "unit_scope": "site",
-          "facing_deg": null,
-          "removable": true,
-          "meta": {
-            "obstacle_type": "vegetation"
-          }
-        },
-        {
           "id": "opening-1",
           "tag": null,
           "type": "opening",
           "shape": "point",
           "x_m": 0.0,
-          "y_m": 7.5,
+          "y_m": 5.6,
           "x2_m": null,
           "y2_m": null,
-          "w_m": 1.0,
+          "w_m": 0.85,
           "d_m": null,
           "diameter_m": null,
           "h_m": null,
@@ -4068,7 +4069,7 @@
           "type": "hazard",
           "shape": "circle",
           "x_m": 0.0,
-          "y_m": 7.5,
+          "y_m": 5.6,
           "x2_m": null,
           "y2_m": null,
           "w_m": 2.0,
@@ -4097,10 +4098,10 @@
           "type": "opening",
           "shape": "point",
           "x_m": 0.0,
-          "y_m": 6.2,
+          "y_m": 4.7,
           "x2_m": null,
           "y2_m": null,
-          "w_m": 0.2,
+          "w_m": 0.25,
           "d_m": null,
           "diameter_m": null,
           "h_m": null,
@@ -4126,7 +4127,7 @@
           "type": "hazard",
           "shape": "circle",
           "x_m": 0.0,
-          "y_m": 6.2,
+          "y_m": 4.7,
           "x2_m": null,
           "y2_m": null,
           "w_m": 2.0,
@@ -4154,8 +4155,8 @@
           "tag": null,
           "type": "viewpoint",
           "shape": "point",
-          "x_m": 2.2,
-          "y_m": 12.0,
+          "x_m": 2.1,
+          "y_m": 7.2,
           "x2_m": null,
           "y2_m": null,
           "w_m": null,
@@ -4166,7 +4167,7 @@
           "mount": "none",
           "wall": null,
           "source": "estimated",
-          "uncertainty_m": 0.15,
+          "uncertainty_m": 0.18,
           "label": "Viewpoint",
           "label_key": "lbl_viewpoint",
           "real_color": null,
@@ -4174,8 +4175,8 @@
           "facing_deg": null,
           "removable": false,
           "meta": {
-            "look_at_x_m": 2.5,
-            "look_at_y_m": 0.0
+            "look_at_x_m": 2.0,
+            "look_at_y_m": 1.5
           }
         }
       ],
@@ -4216,21 +4217,21 @@
       "scale_anchors": [
         {
           "id": "anchor-1",
-          "name": "Basement window (Kellerfenster)",
-          "size_m": 1.0,
-          "rationale": "Standard ~1.0 m wide horizontal basement window along the left exterior wall calibrates wall depth and foreground scale."
+          "name": "Concrete footpath slabs",
+          "size_m": 0.5,
+          "rationale": "Standard ~50 × 50 cm German footpath slabs (~12 slabs visible along facade ≈ 6.0 m)."
         },
         {
           "id": "anchor-2",
-          "name": "Paved walkway slabs",
-          "size_m": 0.8,
-          "rationale": "Two-course concrete paving strip (~0.8 m combined width) along the house plinth calibrates lateral width."
+          "name": "Basement window (Kellerfenster)",
+          "size_m": 0.85,
+          "rationale": "Typical German residential basement window width ~80–90 cm."
         },
         {
           "id": "anchor-3",
-          "name": "Wooden vertical picket fence",
+          "name": "Wooden boundary fence",
           "size_m": 1.8,
-          "rationale": "Standard ~1.8 m tall rear wooden boundary fence calibrates background width and vertical scale."
+          "rationale": "Standard 1.80 m privacy fence anchors depth and yard width (~4.6 m)."
         }
       ],
       "device_summary": {
@@ -4262,7 +4263,7 @@
       "schema_version": "1.0",
       "locale": "en",
       "project": "Reonic Heat Pump Site Plan",
-      "date_iso": "2026-11-28",
+      "date_iso": "2026-11-29",
       "revision": "Rev 1.0",
       "canvas_px": {
         "width": 1600,
@@ -4274,44 +4275,46 @@
         "panel_x0": 1210,
         "panel_x1": 1580
       },
-      "px_per_m": 59.0,
+      "px_per_m": 92.0,
+      "elevation_px_per_m": 92.0,
       "origin_px": {
-        "x": 480.5,
-        "y": 158.0
+        "x": 416.4,
+        "y": 167.0
       },
-      "print_scale_label": "1:75",
+      "print_scale_label": "1:50",
+      "elevation_print_scale_label": "1:50",
       "room": {
         "site_id": "side_yard_lawn",
-        "title": "Flat Side Yard Lawn with House Exterior Wall",
+        "title": "Side Yard Lawn (Single Basement Window)",
         "unit_role": "outdoor",
-        "width_m": 5.0,
-        "depth_m": 12.0,
+        "width_m": 4.6,
+        "depth_m": 7.5,
         "ceiling_m": null,
-        "uncertainty_pct": 15,
-        "ground_slope_deg": 0.0,
-        "neighbor_boundary_distance_m": 4.5
+        "uncertainty_pct": 18,
+        "ground_slope_deg": 1.0,
+        "neighbor_boundary_distance_m": 3.8
       },
       "verdict": "FITS_WITH_PREP",
       "verdict_checks": [
         {
           "id": "chk-pad",
           "rule_key": "check_pad_size",
-          "available_m": 1.5,
+          "available_m": 2.3,
           "required_m": 1.1,
-          "margin_m": 0.7,
-          "uncertainty_m": 0.27,
+          "margin_m": 1.2,
+          "uncertainty_m": 0.46,
           "status": "OK",
-          "detail": "~1.50×1.80 vs 0.45×1.10 m"
+          "detail": "~2.55×2.30 vs 0.45×1.10 m"
         },
         {
           "id": "chk-service",
           "rule_key": "check_service_clearance",
-          "available_m": 3.3,
+          "available_m": 3.2,
           "required_m": 1.5,
-          "margin_m": 1.8,
-          "uncertainty_m": 0.45,
+          "margin_m": 1.7,
+          "uncertainty_m": 0.34,
           "status": "OK",
-          "detail": "~3.30 m vs 1.50 m"
+          "detail": "~3.20 m vs 1.50 m"
         },
         {
           "id": "chk-wall",
@@ -4319,35 +4322,35 @@
           "available_m": 0.3,
           "required_m": 0.3,
           "margin_m": 0.0,
-          "uncertainty_m": 0.15,
+          "uncertainty_m": 0.18,
           "status": "VERIFY",
-          "detail": "0.30 m req. (±0.15 m)"
+          "detail": "0.30 m req. (±0.18 m)"
         },
         {
           "id": "chk-r290",
           "rule_key": "check_r290_clearance",
-          "available_m": 3.2,
+          "available_m": 2.03,
           "required_m": 1.0,
-          "margin_m": 2.2,
-          "uncertainty_m": 0.45,
+          "margin_m": 1.03,
+          "uncertainty_m": 0.34,
           "status": "OK",
-          "detail": "~3.20 m vs 1.00 m"
+          "detail": "~2.03 m vs 1.00 m"
         },
         {
           "id": "chk-neighbor",
           "rule_key": "check_acoustic_setback",
-          "available_m": 4.5,
+          "available_m": 3.8,
           "required_m": 3.0,
-          "margin_m": 1.5,
-          "uncertainty_m": 0.67,
+          "margin_m": 0.8,
+          "uncertainty_m": 0.68,
           "status": "OK",
-          "detail": "~4.50 m vs 3.00 m"
+          "detail": "~3.80 m vs 3.00 m"
         }
       ],
       "prep_steps": [
-        "Excavate turf and pour frost-proof concrete foundation strips or pad with condensate soakaway",
-        "Route insulated refrigerant/heating pipes under walkway into basement wall",
-        "Maintain >=1.5 m distance from basement window and wall vent"
+        "Pour frost-free concrete strip foundation with gravel condensate soakaway",
+        "Core-drill insulated hydronic pipe wall penetration behind downspout",
+        "Pour level concrete strip foundation / frost-free plinth with condensate gravel drain"
       ],
       "tape_measurements": [
         "Measure distance from unit to basement window & vent",
@@ -4362,9 +4365,9 @@
           "type": "wall",
           "shape": "line",
           "x_m": 0.0,
-          "y_m": 0.5,
+          "y_m": 1.4,
           "x2_m": 0.0,
-          "y2_m": 12.0,
+          "y2_m": 7.5,
           "w_m": null,
           "d_m": null,
           "diameter_m": null,
@@ -4373,8 +4376,8 @@
           "mount": "none",
           "wall": null,
           "source": "estimated",
-          "uncertainty_m": 0.15,
-          "label": "House exterior wall",
+          "uncertainty_m": 0.18,
+          "label": "House Exterior Wall",
           "label_key": null,
           "real_color": null,
           "unit_scope": "site",
@@ -4390,9 +4393,9 @@
           "type": "wall",
           "shape": "line",
           "x_m": 0.0,
-          "y_m": 0.2,
-          "x2_m": 4.5,
-          "y2_m": 0.2,
+          "y_m": 0.0,
+          "x2_m": 4.6,
+          "y2_m": 0.0,
           "w_m": null,
           "d_m": null,
           "diameter_m": null,
@@ -4401,8 +4404,8 @@
           "mount": "none",
           "wall": null,
           "source": "estimated",
-          "uncertainty_m": 0.15,
-          "label": "Rear wooden fence",
+          "uncertainty_m": 0.18,
+          "label": "Neighbor Fence Boundary",
           "label_key": null,
           "real_color": null,
           "unit_scope": "site",
@@ -4417,19 +4420,19 @@
           "tag": null,
           "type": "pad",
           "shape": "rect",
-          "x_m": 0.95,
+          "x_m": 0.65,
           "y_m": 1.8,
           "x2_m": null,
           "y2_m": null,
-          "w_m": 1.5,
-          "d_m": 1.8,
+          "w_m": 2.55,
+          "d_m": 2.3,
           "diameter_m": null,
           "h_m": null,
           "elevation_base_m": 0.0,
           "mount": "floor",
           "wall": null,
           "source": "estimated",
-          "uncertainty_m": 0.27,
+          "uncertainty_m": 0.46,
           "label": "Foundation pad",
           "label_key": "lbl_concrete_pad",
           "real_color": null,
@@ -4438,7 +4441,7 @@
           "removable": false,
           "meta": {
             "surface_type": "grass",
-            "raw_label": "Rear-left lawn beside walkway"
+            "raw_label": "Flat Lawn Past Basement Window"
           }
         },
         {
@@ -4446,8 +4449,8 @@
           "tag": "①",
           "type": "device",
           "shape": "rect",
-          "x_m": 1.25,
-          "y_m": 2.148,
+          "x_m": 0.95,
+          "y_m": 1.8,
           "x2_m": null,
           "y2_m": null,
           "w_m": 0.454,
@@ -4479,8 +4482,8 @@
           "tag": null,
           "type": "service_zone",
           "shape": "rect",
-          "x_m": 1.25,
-          "y_m": 2.148,
+          "x_m": 0.95,
+          "y_m": 1.8,
           "x2_m": null,
           "y2_m": null,
           "w_m": 1.954,
@@ -4509,18 +4512,18 @@
           "type": "obstacle",
           "shape": "rect",
           "x_m": 0.0,
-          "y_m": 0.2,
+          "y_m": 1.4,
           "x2_m": null,
           "y2_m": null,
-          "w_m": 0.85,
-          "d_m": 11.8,
+          "w_m": 0.55,
+          "d_m": 6.1,
           "diameter_m": null,
           "h_m": null,
           "elevation_base_m": 0.0,
           "mount": "floor",
           "wall": null,
           "source": "estimated",
-          "uncertainty_m": 0.15,
+          "uncertainty_m": 0.18,
           "label": "Paved walkway",
           "label_key": "lbl_walkway",
           "real_color": null,
@@ -4536,19 +4539,47 @@
           "tag": null,
           "type": "obstacle",
           "shape": "rect",
-          "x_m": 0.0,
-          "y_m": 10.8,
+          "x_m": 3.4,
+          "y_m": 0.4,
           "x2_m": null,
           "y2_m": null,
-          "w_m": 0.45,
-          "d_m": 1.2,
+          "w_m": 1.2,
+          "d_m": 6.9,
           "diameter_m": null,
           "h_m": null,
           "elevation_base_m": 0.0,
           "mount": "floor",
           "wall": null,
           "source": "estimated",
-          "uncertainty_m": 0.15,
+          "uncertainty_m": 0.18,
+          "label": "Hedge",
+          "label_key": "lbl_hedge",
+          "real_color": null,
+          "unit_scope": "site",
+          "facing_deg": null,
+          "removable": true,
+          "meta": {
+            "obstacle_type": "vegetation"
+          }
+        },
+        {
+          "id": "obstacle-3",
+          "tag": null,
+          "type": "obstacle",
+          "shape": "rect",
+          "x_m": 0.0,
+          "y_m": 6.8,
+          "x2_m": null,
+          "y2_m": null,
+          "w_m": 0.55,
+          "d_m": 0.7,
+          "diameter_m": null,
+          "h_m": null,
+          "elevation_base_m": 0.0,
+          "mount": "floor",
+          "wall": null,
+          "source": "estimated",
+          "uncertainty_m": 0.18,
           "label": "Entry step",
           "label_key": "lbl_stairs",
           "real_color": null,
@@ -4560,17 +4591,17 @@
           }
         },
         {
-          "id": "obstacle-3",
+          "id": "obstacle-4",
           "tag": null,
           "type": "obstacle",
           "shape": "circle",
-          "x_m": 0.075,
-          "y_m": 0.775,
+          "x_m": 0.09,
+          "y_m": 1.64,
           "x2_m": null,
           "y2_m": null,
-          "w_m": 0.15,
-          "d_m": 0.15,
-          "diameter_m": 0.15,
+          "w_m": 0.18,
+          "d_m": 0.18,
+          "diameter_m": 0.18,
           "h_m": null,
           "elevation_base_m": 0.0,
           "mount": "wall",
@@ -4588,43 +4619,15 @@
           }
         },
         {
-          "id": "obstacle-4",
-          "tag": null,
-          "type": "obstacle",
-          "shape": "rect",
-          "x_m": 3.7,
-          "y_m": 0.5,
-          "x2_m": null,
-          "y2_m": null,
-          "w_m": 1.3,
-          "d_m": 11.5,
-          "diameter_m": null,
-          "h_m": null,
-          "elevation_base_m": 0.0,
-          "mount": "floor",
-          "wall": null,
-          "source": "estimated",
-          "uncertainty_m": 0.15,
-          "label": "Hedge",
-          "label_key": "lbl_hedge",
-          "real_color": null,
-          "unit_scope": "site",
-          "facing_deg": null,
-          "removable": true,
-          "meta": {
-            "obstacle_type": "vegetation"
-          }
-        },
-        {
           "id": "opening-1",
           "tag": null,
           "type": "opening",
           "shape": "point",
           "x_m": 0.0,
-          "y_m": 7.5,
+          "y_m": 5.6,
           "x2_m": null,
           "y2_m": null,
-          "w_m": 1.0,
+          "w_m": 0.85,
           "d_m": null,
           "diameter_m": null,
           "h_m": null,
@@ -4650,7 +4653,7 @@
           "type": "hazard",
           "shape": "circle",
           "x_m": 0.0,
-          "y_m": 7.5,
+          "y_m": 5.6,
           "x2_m": null,
           "y2_m": null,
           "w_m": 2.0,
@@ -4679,10 +4682,10 @@
           "type": "opening",
           "shape": "point",
           "x_m": 0.0,
-          "y_m": 6.2,
+          "y_m": 4.7,
           "x2_m": null,
           "y2_m": null,
-          "w_m": 0.2,
+          "w_m": 0.25,
           "d_m": null,
           "diameter_m": null,
           "h_m": null,
@@ -4708,7 +4711,7 @@
           "type": "hazard",
           "shape": "circle",
           "x_m": 0.0,
-          "y_m": 6.2,
+          "y_m": 4.7,
           "x2_m": null,
           "y2_m": null,
           "w_m": 2.0,
@@ -4736,8 +4739,8 @@
           "tag": null,
           "type": "viewpoint",
           "shape": "point",
-          "x_m": 2.2,
-          "y_m": 12.0,
+          "x_m": 2.1,
+          "y_m": 7.2,
           "x2_m": null,
           "y2_m": null,
           "w_m": null,
@@ -4748,7 +4751,7 @@
           "mount": "none",
           "wall": null,
           "source": "estimated",
-          "uncertainty_m": 0.15,
+          "uncertainty_m": 0.18,
           "label": "Viewpoint",
           "label_key": "lbl_viewpoint",
           "real_color": null,
@@ -4756,8 +4759,8 @@
           "facing_deg": null,
           "removable": false,
           "meta": {
-            "look_at_x_m": 2.5,
-            "look_at_y_m": 0.0
+            "look_at_x_m": 2.0,
+            "look_at_y_m": 1.5
           }
         }
       ],
@@ -4798,21 +4801,21 @@
       "scale_anchors": [
         {
           "id": "anchor-1",
-          "name": "Basement window (Kellerfenster)",
-          "size_m": 1.0,
-          "rationale": "Standard ~1.0 m wide horizontal basement window along the left exterior wall calibrates wall depth and foreground scale."
+          "name": "Concrete footpath slabs",
+          "size_m": 0.5,
+          "rationale": "Standard ~50 × 50 cm German footpath slabs (~12 slabs visible along facade ≈ 6.0 m)."
         },
         {
           "id": "anchor-2",
-          "name": "Paved walkway slabs",
-          "size_m": 0.8,
-          "rationale": "Two-course concrete paving strip (~0.8 m combined width) along the house plinth calibrates lateral width."
+          "name": "Basement window (Kellerfenster)",
+          "size_m": 0.85,
+          "rationale": "Typical German residential basement window width ~80–90 cm."
         },
         {
           "id": "anchor-3",
-          "name": "Wooden vertical picket fence",
+          "name": "Wooden boundary fence",
           "size_m": 1.8,
-          "rationale": "Standard ~1.8 m tall rear wooden boundary fence calibrates background width and vertical scale."
+          "rationale": "Standard 1.80 m privacy fence anchors depth and yard width (~4.6 m)."
         }
       ],
       "device_summary": {
@@ -4844,7 +4847,7 @@
       "schema_version": "1.0",
       "locale": "en",
       "project": "Reonic Heat Pump Site Plan",
-      "date_iso": "2026-11-28",
+      "date_iso": "2026-11-29",
       "revision": "Rev 1.0",
       "canvas_px": {
         "width": 1600,
@@ -4856,44 +4859,46 @@
         "panel_x0": 1210,
         "panel_x1": 1580
       },
-      "px_per_m": 59.0,
+      "px_per_m": 92.0,
+      "elevation_px_per_m": 92.0,
       "origin_px": {
-        "x": 480.5,
-        "y": 158.0
+        "x": 416.4,
+        "y": 167.0
       },
-      "print_scale_label": "1:75",
+      "print_scale_label": "1:50",
+      "elevation_print_scale_label": "1:50",
       "room": {
         "site_id": "side_yard_lawn",
-        "title": "Flat Side Yard Lawn with House Exterior Wall",
+        "title": "Side Yard Lawn (Single Basement Window)",
         "unit_role": "outdoor",
-        "width_m": 5.0,
-        "depth_m": 12.0,
+        "width_m": 4.6,
+        "depth_m": 7.5,
         "ceiling_m": null,
-        "uncertainty_pct": 15,
-        "ground_slope_deg": 0.0,
-        "neighbor_boundary_distance_m": 4.5
+        "uncertainty_pct": 18,
+        "ground_slope_deg": 1.0,
+        "neighbor_boundary_distance_m": 3.8
       },
       "verdict": "FITS_WITH_PREP",
       "verdict_checks": [
         {
           "id": "chk-pad",
           "rule_key": "check_pad_size",
-          "available_m": 1.5,
+          "available_m": 2.3,
           "required_m": 1.17,
-          "margin_m": 0.63,
-          "uncertainty_m": 0.27,
+          "margin_m": 1.13,
+          "uncertainty_m": 0.46,
           "status": "OK",
-          "detail": "~1.50×1.80 vs 0.73×1.17 m"
+          "detail": "~2.55×2.30 vs 0.73×1.17 m"
         },
         {
           "id": "chk-service",
           "rule_key": "check_service_clearance",
-          "available_m": 2.92,
+          "available_m": 2.82,
           "required_m": 2.5,
-          "margin_m": 0.42,
-          "uncertainty_m": 0.45,
+          "margin_m": 0.32,
+          "uncertainty_m": 0.34,
           "status": "VERIFY",
-          "detail": "~2.92 m vs 2.50 m"
+          "detail": "~2.82 m vs 2.50 m"
         },
         {
           "id": "chk-wall",
@@ -4901,35 +4906,35 @@
           "available_m": 0.4,
           "required_m": 0.4,
           "margin_m": 0.0,
-          "uncertainty_m": 0.15,
+          "uncertainty_m": 0.18,
           "status": "VERIFY",
-          "detail": "0.40 m req. (±0.15 m)"
+          "detail": "0.40 m req. (±0.18 m)"
         },
         {
           "id": "chk-r290",
           "rule_key": "check_r290_clearance",
-          "available_m": 3.21,
+          "available_m": 2.02,
           "required_m": 1.0,
-          "margin_m": 2.21,
-          "uncertainty_m": 0.45,
+          "margin_m": 1.02,
+          "uncertainty_m": 0.34,
           "status": "OK",
-          "detail": "~3.21 m vs 1.00 m"
+          "detail": "~2.02 m vs 1.00 m"
         },
         {
           "id": "chk-neighbor",
           "rule_key": "check_acoustic_setback",
-          "available_m": 4.5,
+          "available_m": 3.8,
           "required_m": 3.0,
-          "margin_m": 1.5,
-          "uncertainty_m": 0.67,
+          "margin_m": 0.8,
+          "uncertainty_m": 0.68,
           "status": "OK",
-          "detail": "~4.50 m vs 3.00 m"
+          "detail": "~3.80 m vs 3.00 m"
         }
       ],
       "prep_steps": [
-        "Excavate turf and pour frost-proof concrete foundation strips or pad with condensate soakaway",
-        "Route insulated refrigerant/heating pipes under walkway into basement wall",
-        "Maintain >=1.5 m distance from basement window and wall vent"
+        "Pour frost-free concrete strip foundation with gravel condensate soakaway",
+        "Core-drill insulated hydronic pipe wall penetration behind downspout",
+        "Pour level concrete strip foundation / frost-free plinth with condensate gravel drain"
       ],
       "tape_measurements": [
         "Measure distance from unit to basement window & vent",
@@ -4944,9 +4949,9 @@
           "type": "wall",
           "shape": "line",
           "x_m": 0.0,
-          "y_m": 0.5,
+          "y_m": 1.4,
           "x2_m": 0.0,
-          "y2_m": 12.0,
+          "y2_m": 7.5,
           "w_m": null,
           "d_m": null,
           "diameter_m": null,
@@ -4955,8 +4960,8 @@
           "mount": "none",
           "wall": null,
           "source": "estimated",
-          "uncertainty_m": 0.15,
-          "label": "House exterior wall",
+          "uncertainty_m": 0.18,
+          "label": "House Exterior Wall",
           "label_key": null,
           "real_color": null,
           "unit_scope": "site",
@@ -4972,9 +4977,9 @@
           "type": "wall",
           "shape": "line",
           "x_m": 0.0,
-          "y_m": 0.2,
-          "x2_m": 4.5,
-          "y2_m": 0.2,
+          "y_m": 0.0,
+          "x2_m": 4.6,
+          "y2_m": 0.0,
           "w_m": null,
           "d_m": null,
           "diameter_m": null,
@@ -4983,8 +4988,8 @@
           "mount": "none",
           "wall": null,
           "source": "estimated",
-          "uncertainty_m": 0.15,
-          "label": "Rear wooden fence",
+          "uncertainty_m": 0.18,
+          "label": "Neighbor Fence Boundary",
           "label_key": null,
           "real_color": null,
           "unit_scope": "site",
@@ -4999,19 +5004,19 @@
           "tag": null,
           "type": "pad",
           "shape": "rect",
-          "x_m": 0.95,
+          "x_m": 0.65,
           "y_m": 1.8,
           "x2_m": null,
           "y2_m": null,
-          "w_m": 1.5,
-          "d_m": 1.8,
+          "w_m": 2.55,
+          "d_m": 2.3,
           "diameter_m": null,
           "h_m": null,
           "elevation_base_m": 0.0,
           "mount": "floor",
           "wall": null,
           "source": "estimated",
-          "uncertainty_m": 0.27,
+          "uncertainty_m": 0.46,
           "label": "Foundation pad",
           "label_key": "lbl_concrete_pad",
           "real_color": null,
@@ -5020,7 +5025,7 @@
           "removable": false,
           "meta": {
             "surface_type": "grass",
-            "raw_label": "Rear-left lawn beside walkway"
+            "raw_label": "Flat Lawn Past Basement Window"
           }
         },
         {
@@ -5028,8 +5033,8 @@
           "tag": "①",
           "type": "device",
           "shape": "rect",
-          "x_m": 1.35,
-          "y_m": 2.115,
+          "x_m": 1.05,
+          "y_m": 1.8,
           "x2_m": null,
           "y2_m": null,
           "w_m": 0.727,
@@ -5061,8 +5066,8 @@
           "tag": null,
           "type": "service_zone",
           "shape": "rect",
-          "x_m": 1.35,
-          "y_m": 2.115,
+          "x_m": 1.05,
+          "y_m": 1.8,
           "x2_m": null,
           "y2_m": null,
           "w_m": 3.227,
@@ -5091,18 +5096,18 @@
           "type": "obstacle",
           "shape": "rect",
           "x_m": 0.0,
-          "y_m": 0.2,
+          "y_m": 1.4,
           "x2_m": null,
           "y2_m": null,
-          "w_m": 0.85,
-          "d_m": 11.8,
+          "w_m": 0.55,
+          "d_m": 6.1,
           "diameter_m": null,
           "h_m": null,
           "elevation_base_m": 0.0,
           "mount": "floor",
           "wall": null,
           "source": "estimated",
-          "uncertainty_m": 0.15,
+          "uncertainty_m": 0.18,
           "label": "Paved walkway",
           "label_key": "lbl_walkway",
           "real_color": null,
@@ -5118,19 +5123,47 @@
           "tag": null,
           "type": "obstacle",
           "shape": "rect",
-          "x_m": 0.0,
-          "y_m": 10.8,
+          "x_m": 3.4,
+          "y_m": 0.4,
           "x2_m": null,
           "y2_m": null,
-          "w_m": 0.45,
-          "d_m": 1.2,
+          "w_m": 1.2,
+          "d_m": 6.9,
           "diameter_m": null,
           "h_m": null,
           "elevation_base_m": 0.0,
           "mount": "floor",
           "wall": null,
           "source": "estimated",
-          "uncertainty_m": 0.15,
+          "uncertainty_m": 0.18,
+          "label": "Hedge",
+          "label_key": "lbl_hedge",
+          "real_color": null,
+          "unit_scope": "site",
+          "facing_deg": null,
+          "removable": true,
+          "meta": {
+            "obstacle_type": "vegetation"
+          }
+        },
+        {
+          "id": "obstacle-3",
+          "tag": null,
+          "type": "obstacle",
+          "shape": "rect",
+          "x_m": 0.0,
+          "y_m": 6.8,
+          "x2_m": null,
+          "y2_m": null,
+          "w_m": 0.55,
+          "d_m": 0.7,
+          "diameter_m": null,
+          "h_m": null,
+          "elevation_base_m": 0.0,
+          "mount": "floor",
+          "wall": null,
+          "source": "estimated",
+          "uncertainty_m": 0.18,
           "label": "Entry step",
           "label_key": "lbl_stairs",
           "real_color": null,
@@ -5142,17 +5175,17 @@
           }
         },
         {
-          "id": "obstacle-3",
+          "id": "obstacle-4",
           "tag": null,
           "type": "obstacle",
           "shape": "circle",
-          "x_m": 0.075,
-          "y_m": 0.775,
+          "x_m": 0.09,
+          "y_m": 1.64,
           "x2_m": null,
           "y2_m": null,
-          "w_m": 0.15,
-          "d_m": 0.15,
-          "diameter_m": 0.15,
+          "w_m": 0.18,
+          "d_m": 0.18,
+          "diameter_m": 0.18,
           "h_m": null,
           "elevation_base_m": 0.0,
           "mount": "wall",
@@ -5170,43 +5203,15 @@
           }
         },
         {
-          "id": "obstacle-4",
-          "tag": null,
-          "type": "obstacle",
-          "shape": "rect",
-          "x_m": 3.7,
-          "y_m": 0.5,
-          "x2_m": null,
-          "y2_m": null,
-          "w_m": 1.3,
-          "d_m": 11.5,
-          "diameter_m": null,
-          "h_m": null,
-          "elevation_base_m": 0.0,
-          "mount": "floor",
-          "wall": null,
-          "source": "estimated",
-          "uncertainty_m": 0.15,
-          "label": "Hedge",
-          "label_key": "lbl_hedge",
-          "real_color": null,
-          "unit_scope": "site",
-          "facing_deg": null,
-          "removable": true,
-          "meta": {
-            "obstacle_type": "vegetation"
-          }
-        },
-        {
           "id": "opening-1",
           "tag": null,
           "type": "opening",
           "shape": "point",
           "x_m": 0.0,
-          "y_m": 7.5,
+          "y_m": 5.6,
           "x2_m": null,
           "y2_m": null,
-          "w_m": 1.0,
+          "w_m": 0.85,
           "d_m": null,
           "diameter_m": null,
           "h_m": null,
@@ -5232,7 +5237,7 @@
           "type": "hazard",
           "shape": "circle",
           "x_m": 0.0,
-          "y_m": 7.5,
+          "y_m": 5.6,
           "x2_m": null,
           "y2_m": null,
           "w_m": 2.0,
@@ -5261,10 +5266,10 @@
           "type": "opening",
           "shape": "point",
           "x_m": 0.0,
-          "y_m": 6.2,
+          "y_m": 4.7,
           "x2_m": null,
           "y2_m": null,
-          "w_m": 0.2,
+          "w_m": 0.25,
           "d_m": null,
           "diameter_m": null,
           "h_m": null,
@@ -5290,7 +5295,7 @@
           "type": "hazard",
           "shape": "circle",
           "x_m": 0.0,
-          "y_m": 6.2,
+          "y_m": 4.7,
           "x2_m": null,
           "y2_m": null,
           "w_m": 2.0,
@@ -5318,8 +5323,8 @@
           "tag": null,
           "type": "viewpoint",
           "shape": "point",
-          "x_m": 2.2,
-          "y_m": 12.0,
+          "x_m": 2.1,
+          "y_m": 7.2,
           "x2_m": null,
           "y2_m": null,
           "w_m": null,
@@ -5330,7 +5335,7 @@
           "mount": "none",
           "wall": null,
           "source": "estimated",
-          "uncertainty_m": 0.15,
+          "uncertainty_m": 0.18,
           "label": "Viewpoint",
           "label_key": "lbl_viewpoint",
           "real_color": null,
@@ -5338,8 +5343,8 @@
           "facing_deg": null,
           "removable": false,
           "meta": {
-            "look_at_x_m": 2.5,
-            "look_at_y_m": 0.0
+            "look_at_x_m": 2.0,
+            "look_at_y_m": 1.5
           }
         }
       ],
@@ -5380,21 +5385,21 @@
       "scale_anchors": [
         {
           "id": "anchor-1",
-          "name": "Basement window (Kellerfenster)",
-          "size_m": 1.0,
-          "rationale": "Standard ~1.0 m wide horizontal basement window along the left exterior wall calibrates wall depth and foreground scale."
+          "name": "Concrete footpath slabs",
+          "size_m": 0.5,
+          "rationale": "Standard ~50 × 50 cm German footpath slabs (~12 slabs visible along facade ≈ 6.0 m)."
         },
         {
           "id": "anchor-2",
-          "name": "Paved walkway slabs",
-          "size_m": 0.8,
-          "rationale": "Two-course concrete paving strip (~0.8 m combined width) along the house plinth calibrates lateral width."
+          "name": "Basement window (Kellerfenster)",
+          "size_m": 0.85,
+          "rationale": "Typical German residential basement window width ~80–90 cm."
         },
         {
           "id": "anchor-3",
-          "name": "Wooden vertical picket fence",
+          "name": "Wooden boundary fence",
           "size_m": 1.8,
-          "rationale": "Standard ~1.8 m tall rear wooden boundary fence calibrates background width and vertical scale."
+          "rationale": "Standard 1.80 m privacy fence anchors depth and yard width (~4.6 m)."
         }
       ],
       "device_summary": {
@@ -5522,6 +5527,7 @@
       ]
     }
   },
+  "visual_critic": null,
   "transcript": {
     "transcript_filename": "mock_transcript_1_specified_viessmann.json",
     "meeting_name": "Site Visit 1 - Side Yard Outdoor Unit (Viessmann Vitocal 250-A 10 kW Specified)",
@@ -5641,12 +5647,17 @@
     "verdict_label": "Possible with Prep",
     "selection_mode": "matched_from_transcript",
     "selection_reason": "Selected from transcript (mock_transcript_1_specified_viessmann.json): Matches transcript load (~10 kW vs 10 kW unit); Matches transcript refrigerant (R290); Matches requested brand (Viessmann); Supports 70 °C high flow temp for radiators.",
-    "verdict_headline": "Matched Viessmann Vitocal 250-A AWO-E-AC 251.A10 from transcript in 'Rear-left lawn beside walkway'.",
+    "verdict_headline": "Matched Viessmann Vitocal 250-A AWO-E-AC 251.A10 from transcript in 'Flat Lawn Past Basement Window'.",
     "checks": [
       {
         "rule": "Physical Footprint",
         "status": "pass",
-        "detail": "Unit (1.14 × 0.60 × 1.38 m) fits inside 'Rear-left lawn beside walkway' (~1.5 × 1.8 m)."
+        "detail": "Unit (1.14 × 0.60 × 1.38 m) fits inside 'Flat Lawn Past Basement Window' (~2.5 × 2.3 m)."
+      },
+      {
+        "rule": "Mounting Surface Compatibility",
+        "status": "pass",
+        "detail": "Mount type ('floor') is compatible with 'grass' zone 'Flat Lawn Past Basement Window'."
       },
       {
         "rule": "Airflow & Service Clearance",
@@ -5656,7 +5667,7 @@
       {
         "rule": "R290 Safety Protection Zone",
         "status": "pass",
-        "detail": "Closest ground-level opening is ~3.20 m away (meets >= 1.0 m R290 clearance)."
+        "detail": "Closest ground-level opening is ~2.02 m away (meets >= 1.0 m R290 clearance)."
       },
       {
         "rule": "Acoustic / TA Lärm Setback",
@@ -5671,7 +5682,7 @@
       {
         "rule": "Site Preparation",
         "status": "warn",
-        "detail": "Excavate turf and pour frost-proof concrete foundation strips or pad with condensate soakaway; Route insulated refrigerant/heating pipes under walkway into basement wall; Maintain >=1.5 m distance from basement window and wall vent; Pour level concrete strip foundation / frost-free plinth with condensate gravel drain."
+        "detail": "Pour frost-free concrete strip foundation with gravel condensate soakaway; Core-drill insulated hydronic pipe wall penetration behind downspout; Pour level concrete strip foundation / frost-free plinth with condensate gravel drain."
       }
     ],
     "copilot_flags": [
@@ -5744,36 +5755,40 @@
           "Matches requested brand (Viessmann)",
           "Supports 70 °C high flow temp for radiators"
         ],
-        "zone_label": "Rear-left lawn beside walkway",
+        "zone_label": "Flat Lawn Past Basement Window",
         "placed_rect_m": {
-          "x": 1.3,
-          "y": 2.128,
+          "x": 1.0,
+          "y": 1.8,
           "w": 0.6,
           "h": 1.144
         },
         "clearance_envelope_m": {
-          "x": 0.95,
-          "y": 1.628,
+          "x": 0.65,
+          "y": 1.3,
           "w": 2.95,
           "h": 2.144
         },
         "unit_facing_deg": 0,
         "r290_radius_m": 1.0,
-        "min_r290_opening_distance_m": 3.2,
+        "min_r290_opening_distance_m": 2.02,
         "prep_steps": [
-          "Excavate turf and pour frost-proof concrete foundation strips or pad with condensate soakaway",
-          "Route insulated refrigerant/heating pipes under walkway into basement wall",
-          "Maintain >=1.5 m distance from basement window and wall vent",
+          "Pour frost-free concrete strip foundation with gravel condensate soakaway",
+          "Core-drill insulated hydronic pipe wall penetration behind downspout",
           "Pour level concrete strip foundation / frost-free plinth with condensate gravel drain"
         ],
-        "photo_placement_description": "On the flat green lawn immediately to the right of the concrete walkway in the mid-background, well past the basement window and small wall vent and ~2 m in front of the rear wooden fence, with the fan grille facing right toward the open lawn.",
+        "photo_placement_description": "On the flat green lawn immediately to the right of the narrow concrete footpath, positioned further back along the light-grey house wall near the back corner downspout (clearly past the foreground basement window and small vent), facing right across the open lawn",
         "visual_description": "tall modern Viessmann Vitocal 250-A outdoor heat pump unit with distinctive diamond-textured anthracite-grey Vitographite front casing and dark vertical louvered side vents, sitting on a poured concrete base",
         "notes": "High-flow retrofit specialist (up to 70 °C) for older radiator-heated German homes; tall 1.38 m cabinet.",
         "checks": [
           {
             "rule": "Physical Footprint",
             "status": "pass",
-            "detail": "Unit (1.14 × 0.60 × 1.38 m) fits inside 'Rear-left lawn beside walkway' (~1.5 × 1.8 m)."
+            "detail": "Unit (1.14 × 0.60 × 1.38 m) fits inside 'Flat Lawn Past Basement Window' (~2.5 × 2.3 m)."
+          },
+          {
+            "rule": "Mounting Surface Compatibility",
+            "status": "pass",
+            "detail": "Mount type ('floor') is compatible with 'grass' zone 'Flat Lawn Past Basement Window'."
           },
           {
             "rule": "Airflow & Service Clearance",
@@ -5783,7 +5798,7 @@
           {
             "rule": "R290 Safety Protection Zone",
             "status": "pass",
-            "detail": "Closest ground-level opening is ~3.20 m away (meets >= 1.0 m R290 clearance)."
+            "detail": "Closest ground-level opening is ~2.02 m away (meets >= 1.0 m R290 clearance)."
           },
           {
             "rule": "Acoustic / TA Lärm Setback",
@@ -5798,7 +5813,7 @@
           {
             "rule": "Site Preparation",
             "status": "warn",
-            "detail": "Excavate turf and pour frost-proof concrete foundation strips or pad with condensate soakaway; Route insulated refrigerant/heating pipes under walkway into basement wall; Maintain >=1.5 m distance from basement window and wall vent; Pour level concrete strip foundation / frost-free plinth with condensate gravel drain."
+            "detail": "Pour frost-free concrete strip foundation with gravel condensate soakaway; Core-drill insulated hydronic pipe wall penetration behind downspout; Pour level concrete strip foundation / frost-free plinth with condensate gravel drain."
           }
         ]
       },
@@ -5838,36 +5853,40 @@
           "Matches transcript refrigerant (R290)",
           "Supports 75 °C high flow temp for radiators"
         ],
-        "zone_label": "Rear-left lawn beside walkway",
+        "zone_label": "Flat Lawn Past Basement Window",
         "placed_rect_m": {
-          "x": 1.35,
-          "y": 2.15,
+          "x": 1.05,
+          "y": 1.8,
           "w": 0.54,
           "h": 1.1
         },
         "clearance_envelope_m": {
-          "x": 0.95,
-          "y": 1.65,
+          "x": 0.65,
+          "y": 1.3,
           "w": 2.44,
           "h": 2.1
         },
         "unit_facing_deg": 0,
         "r290_radius_m": 1.0,
-        "min_r290_opening_distance_m": 3.24,
+        "min_r290_opening_distance_m": 2.08,
         "prep_steps": [
-          "Excavate turf and pour frost-proof concrete foundation strips or pad with condensate soakaway",
-          "Route insulated refrigerant/heating pipes under walkway into basement wall",
-          "Maintain >=1.5 m distance from basement window and wall vent",
+          "Pour frost-free concrete strip foundation with gravel condensate soakaway",
+          "Core-drill insulated hydronic pipe wall penetration behind downspout",
           "Pour level concrete strip foundation / frost-free plinth with condensate gravel drain"
         ],
-        "photo_placement_description": "On the flat green lawn immediately to the right of the concrete walkway in the mid-background, well past the basement window and small wall vent and ~2 m in front of the rear wooden fence, with the fan grille facing right toward the open lawn.",
+        "photo_placement_description": "On the flat green lawn immediately to the right of the narrow concrete footpath, positioned further back along the light-grey house wall near the back corner downspout (clearly past the foreground basement window and small vent), facing right across the open lawn",
         "visual_description": "modern sleek Bosch Compress 5800i AW outdoor heat pump unit with clean dark charcoal horizontal slatted front panel hiding the fan, metallic silver-grey side housing, mounted on a low concrete plinth pad",
         "notes": "Ultra-quiet (42 dB(A) ErP) — best choice when close to neighbor boundaries/fences.",
         "checks": [
           {
             "rule": "Physical Footprint",
             "status": "pass",
-            "detail": "Unit (1.10 × 0.54 × 0.80 m) fits inside 'Rear-left lawn beside walkway' (~1.5 × 1.8 m)."
+            "detail": "Unit (1.10 × 0.54 × 0.80 m) fits inside 'Flat Lawn Past Basement Window' (~2.5 × 2.3 m)."
+          },
+          {
+            "rule": "Mounting Surface Compatibility",
+            "status": "pass",
+            "detail": "Mount type ('floor') is compatible with 'grass' zone 'Flat Lawn Past Basement Window'."
           },
           {
             "rule": "Airflow & Service Clearance",
@@ -5877,7 +5896,7 @@
           {
             "rule": "R290 Safety Protection Zone",
             "status": "pass",
-            "detail": "Closest ground-level opening is ~3.24 m away (meets >= 1.0 m R290 clearance)."
+            "detail": "Closest ground-level opening is ~2.08 m away (meets >= 1.0 m R290 clearance)."
           },
           {
             "rule": "Acoustic / TA Lärm Setback",
@@ -5892,7 +5911,7 @@
           {
             "rule": "Site Preparation",
             "status": "warn",
-            "detail": "Excavate turf and pour frost-proof concrete foundation strips or pad with condensate soakaway; Route insulated refrigerant/heating pipes under walkway into basement wall; Maintain >=1.5 m distance from basement window and wall vent; Pour level concrete strip foundation / frost-free plinth with condensate gravel drain."
+            "detail": "Pour frost-free concrete strip foundation with gravel condensate soakaway; Core-drill insulated hydronic pipe wall penetration behind downspout; Pour level concrete strip foundation / frost-free plinth with condensate gravel drain."
           }
         ]
       },
@@ -5932,36 +5951,40 @@
           "Matches transcript refrigerant (R290)",
           "Supports 75 °C high flow temp for radiators"
         ],
-        "zone_label": "Rear-left lawn beside walkway",
+        "zone_label": "Flat Lawn Past Basement Window",
         "placed_rect_m": {
-          "x": 1.35,
-          "y": 2.115,
+          "x": 1.05,
+          "y": 1.8,
           "w": 0.727,
           "h": 1.17
         },
         "clearance_envelope_m": {
-          "x": 0.95,
-          "y": 1.615,
+          "x": 0.65,
+          "y": 1.3,
           "w": 3.127,
           "h": 2.17
         },
         "unit_facing_deg": 0,
         "r290_radius_m": 1.0,
-        "min_r290_opening_distance_m": 3.21,
+        "min_r290_opening_distance_m": 2.02,
         "prep_steps": [
-          "Excavate turf and pour frost-proof concrete foundation strips or pad with condensate soakaway",
-          "Route insulated refrigerant/heating pipes under walkway into basement wall",
-          "Maintain >=1.5 m distance from basement window and wall vent",
+          "Pour frost-free concrete strip foundation with gravel condensate soakaway",
+          "Core-drill insulated hydronic pipe wall penetration behind downspout",
           "Pour level concrete strip foundation / frost-free plinth with condensate gravel drain"
         ],
-        "photo_placement_description": "On the flat green lawn immediately to the right of the concrete walkway in the mid-background, well past the basement window and small wall vent and ~2 m in front of the rear wooden fence, with the fan grille facing right toward the open lawn.",
+        "photo_placement_description": "On the flat green lawn immediately to the right of the narrow concrete footpath, positioned further back along the light-grey house wall near the back corner downspout (clearly past the foreground basement window and small vent), facing right across the open lawn",
         "visual_description": "Stiebel Eltron WPL-A outdoor air-source heat pump with clean matte silver-grey housing, dark grey recessed front air grille, sturdy minimalist German industrial casing on a concrete slab",
         "notes": "Robust all-season performance with deeper footprint (727 mm).",
         "checks": [
           {
             "rule": "Physical Footprint",
             "status": "pass",
-            "detail": "Unit (1.17 × 0.73 × 0.96 m) fits inside 'Rear-left lawn beside walkway' (~1.5 × 1.8 m)."
+            "detail": "Unit (1.17 × 0.73 × 0.96 m) fits inside 'Flat Lawn Past Basement Window' (~2.5 × 2.3 m)."
+          },
+          {
+            "rule": "Mounting Surface Compatibility",
+            "status": "pass",
+            "detail": "Mount type ('floor') is compatible with 'grass' zone 'Flat Lawn Past Basement Window'."
           },
           {
             "rule": "Airflow & Service Clearance",
@@ -5971,7 +5994,7 @@
           {
             "rule": "R290 Safety Protection Zone",
             "status": "pass",
-            "detail": "Closest ground-level opening is ~3.21 m away (meets >= 1.0 m R290 clearance)."
+            "detail": "Closest ground-level opening is ~2.02 m away (meets >= 1.0 m R290 clearance)."
           },
           {
             "rule": "Acoustic / TA Lärm Setback",
@@ -5986,7 +6009,7 @@
           {
             "rule": "Site Preparation",
             "status": "warn",
-            "detail": "Excavate turf and pour frost-proof concrete foundation strips or pad with condensate soakaway; Route insulated refrigerant/heating pipes under walkway into basement wall; Maintain >=1.5 m distance from basement window and wall vent; Pour level concrete strip foundation / frost-free plinth with condensate gravel drain."
+            "detail": "Pour frost-free concrete strip foundation with gravel condensate soakaway; Core-drill insulated hydronic pipe wall penetration behind downspout; Pour level concrete strip foundation / frost-free plinth with condensate gravel drain."
           }
         ]
       },
@@ -6026,36 +6049,40 @@
           "Matches transcript refrigerant (R290)",
           "Supports 75 °C high flow temp for radiators"
         ],
-        "zone_label": "Rear-left lawn beside walkway",
+        "zone_label": "Flat Lawn Past Basement Window",
         "placed_rect_m": {
-          "x": 1.25,
-          "y": 2.148,
+          "x": 0.95,
+          "y": 1.8,
           "w": 0.45,
           "h": 1.104
         },
         "clearance_envelope_m": {
-          "x": 0.95,
-          "y": 1.648,
+          "x": 0.65,
+          "y": 1.3,
           "w": 2.75,
           "h": 2.104
         },
         "unit_facing_deg": 0,
         "r290_radius_m": 1.0,
-        "min_r290_opening_distance_m": 3.2,
+        "min_r290_opening_distance_m": 2.03,
         "prep_steps": [
-          "Excavate turf and pour frost-proof concrete foundation strips or pad with condensate soakaway",
-          "Route insulated refrigerant/heating pipes under walkway into basement wall",
-          "Maintain >=1.5 m distance from basement window and wall vent",
+          "Pour frost-free concrete strip foundation with gravel condensate soakaway",
+          "Core-drill insulated hydronic pipe wall penetration behind downspout",
           "Pour level concrete strip foundation / frost-free plinth with condensate gravel drain"
         ],
-        "photo_placement_description": "On the flat green lawn immediately to the right of the concrete walkway in the mid-background, well past the basement window and small wall vent and ~2 m in front of the rear wooden fence, with the fan grille facing right toward the open lawn.",
+        "photo_placement_description": "On the flat green lawn immediately to the right of the narrow concrete footpath, positioned further back along the light-grey house wall near the back corner downspout (clearly past the foreground basement window and small vent), facing right across the open lawn",
         "visual_description": "tall dual-fan dark anthracite-grey Vaillant aroTHERM plus outdoor heat pump unit with two stacked black circular fan grilles on the front face, mounted on dark support rails",
         "notes": "High-capacity dual-fan unit; slim 450 mm depth, requires generous neighbor noise clearance.",
         "checks": [
           {
             "rule": "Physical Footprint",
             "status": "pass",
-            "detail": "Unit (1.10 × 0.45 × 1.56 m) fits inside 'Rear-left lawn beside walkway' (~1.5 × 1.8 m)."
+            "detail": "Unit (1.10 × 0.45 × 1.56 m) fits inside 'Flat Lawn Past Basement Window' (~2.5 × 2.3 m)."
+          },
+          {
+            "rule": "Mounting Surface Compatibility",
+            "status": "pass",
+            "detail": "Mount type ('floor') is compatible with 'grass' zone 'Flat Lawn Past Basement Window'."
           },
           {
             "rule": "Airflow & Service Clearance",
@@ -6065,7 +6092,7 @@
           {
             "rule": "R290 Safety Protection Zone",
             "status": "pass",
-            "detail": "Closest ground-level opening is ~3.20 m away (meets >= 1.0 m R290 clearance)."
+            "detail": "Closest ground-level opening is ~2.03 m away (meets >= 1.0 m R290 clearance)."
           },
           {
             "rule": "Acoustic / TA Lärm Setback",
@@ -6080,7 +6107,7 @@
           {
             "rule": "Site Preparation",
             "status": "warn",
-            "detail": "Excavate turf and pour frost-proof concrete foundation strips or pad with condensate soakaway; Route insulated refrigerant/heating pipes under walkway into basement wall; Maintain >=1.5 m distance from basement window and wall vent; Pour level concrete strip foundation / frost-free plinth with condensate gravel drain."
+            "detail": "Pour frost-free concrete strip foundation with gravel condensate soakaway; Core-drill insulated hydronic pipe wall penetration behind downspout; Pour level concrete strip foundation / frost-free plinth with condensate gravel drain."
           }
         ]
       },
@@ -6119,36 +6146,40 @@
         "transcript_match_notes": [
           "Supports 70 °C high flow temp for radiators"
         ],
-        "zone_label": "Rear-left lawn beside walkway",
+        "zone_label": "Flat Lawn Past Basement Window",
         "placed_rect_m": {
-          "x": 1.25,
-          "y": 2.065,
+          "x": 0.95,
+          "y": 2.315,
           "w": 0.533,
           "h": 1.27
         },
         "clearance_envelope_m": {
-          "x": 0.95,
-          "y": 1.565,
+          "x": 0.65,
+          "y": 1.815,
           "w": 2.333,
           "h": 2.27
         },
         "unit_facing_deg": 0,
         "r290_radius_m": 0.0,
-        "min_r290_opening_distance_m": 3.13,
+        "min_r290_opening_distance_m": 1.46,
         "prep_steps": [
-          "Excavate turf and pour frost-proof concrete foundation strips or pad with condensate soakaway",
-          "Route insulated refrigerant/heating pipes under walkway into basement wall",
-          "Maintain >=1.5 m distance from basement window and wall vent",
+          "Pour frost-free concrete strip foundation with gravel condensate soakaway",
+          "Core-drill insulated hydronic pipe wall penetration behind downspout",
           "Pour level concrete strip foundation / frost-free plinth with condensate gravel drain"
         ],
-        "photo_placement_description": "On the flat green lawn immediately to the right of the concrete walkway in the mid-background, well past the basement window and small wall vent and ~2 m in front of the rear wooden fence, with the fan grille facing right toward the open lawn.",
+        "photo_placement_description": "On the flat green lawn immediately to the right of the narrow concrete footpath, positioned further back along the light-grey house wall near the back corner downspout (clearly past the foreground basement window and small vent), facing right across the open lawn",
         "visual_description": "Daikin Altherma 3 H HT outdoor heat pump unit with sleek horizontal black slatted front grille and matte dark grey casing, set on a concrete foundation pad",
         "notes": "R32 refrigerant (no propane basement-window protection zone); useful fallback when windows block all R290 zones.",
         "checks": [
           {
             "rule": "Physical Footprint",
             "status": "pass",
-            "detail": "Unit (1.27 × 0.53 × 1.00 m) fits inside 'Rear-left lawn beside walkway' (~1.5 × 1.8 m)."
+            "detail": "Unit (1.27 × 0.53 × 1.00 m) fits inside 'Flat Lawn Past Basement Window' (~2.5 × 2.3 m)."
+          },
+          {
+            "rule": "Mounting Surface Compatibility",
+            "status": "pass",
+            "detail": "Mount type ('floor') is compatible with 'grass' zone 'Flat Lawn Past Basement Window'."
           },
           {
             "rule": "Airflow & Service Clearance",
@@ -6178,7 +6209,7 @@
           {
             "rule": "Site Preparation",
             "status": "warn",
-            "detail": "Excavate turf and pour frost-proof concrete foundation strips or pad with condensate soakaway; Route insulated refrigerant/heating pipes under walkway into basement wall; Maintain >=1.5 m distance from basement window and wall vent; Pour level concrete strip foundation / frost-free plinth with condensate gravel drain."
+            "detail": "Pour frost-free concrete strip foundation with gravel condensate soakaway; Core-drill insulated hydronic pipe wall penetration behind downspout; Pour level concrete strip foundation / frost-free plinth with condensate gravel drain."
           }
         ]
       },
@@ -6219,36 +6250,40 @@
           "Matches requested brand (Viessmann)",
           "Supports 70 °C high flow temp for radiators"
         ],
-        "zone_label": "Rear-left lawn beside walkway",
+        "zone_label": "Flat Lawn Past Basement Window",
         "placed_rect_m": {
-          "x": 1.3,
-          "y": 2.128,
+          "x": 1.0,
+          "y": 1.8,
           "w": 0.6,
           "h": 1.144
         },
         "clearance_envelope_m": {
-          "x": 0.95,
-          "y": 1.628,
+          "x": 0.65,
+          "y": 1.3,
           "w": 3.45,
           "h": 2.144
         },
         "unit_facing_deg": 0,
         "r290_radius_m": 1.0,
-        "min_r290_opening_distance_m": 3.2,
+        "min_r290_opening_distance_m": 2.02,
         "prep_steps": [
-          "Excavate turf and pour frost-proof concrete foundation strips or pad with condensate soakaway",
-          "Route insulated refrigerant/heating pipes under walkway into basement wall",
-          "Maintain >=1.5 m distance from basement window and wall vent",
+          "Pour frost-free concrete strip foundation with gravel condensate soakaway",
+          "Core-drill insulated hydronic pipe wall penetration behind downspout",
           "Pour level concrete strip foundation / frost-free plinth with condensate gravel drain"
         ],
-        "photo_placement_description": "On the flat green lawn immediately to the right of the concrete walkway in the mid-background, well past the basement window and small wall vent and ~2 m in front of the rear wooden fence, with the fan grille facing right toward the open lawn.",
+        "photo_placement_description": "On the flat green lawn immediately to the right of the narrow concrete footpath, positioned further back along the light-grey house wall near the back corner downspout (clearly past the foreground basement window and small vent), facing right across the open lawn",
         "visual_description": "large high-capacity Viessmann Vitocal 250-A 19 kW outdoor heat pump with diamond-textured anthracite-grey Vitographite front casing and dark vertical louvered side vents on a concrete foundation",
         "notes": "18.5–19 kW flagship R290 retrofit heat pump for large radiator-heated older buildings (up to 70 °C flow).",
         "checks": [
           {
             "rule": "Physical Footprint",
             "status": "pass",
-            "detail": "Unit (1.14 × 0.60 × 1.38 m) fits inside 'Rear-left lawn beside walkway' (~1.5 × 1.8 m)."
+            "detail": "Unit (1.14 × 0.60 × 1.38 m) fits inside 'Flat Lawn Past Basement Window' (~2.5 × 2.3 m)."
+          },
+          {
+            "rule": "Mounting Surface Compatibility",
+            "status": "pass",
+            "detail": "Mount type ('floor') is compatible with 'grass' zone 'Flat Lawn Past Basement Window'."
           },
           {
             "rule": "Airflow & Service Clearance",
@@ -6258,7 +6293,7 @@
           {
             "rule": "R290 Safety Protection Zone",
             "status": "pass",
-            "detail": "Closest ground-level opening is ~3.20 m away (meets >= 1.0 m R290 clearance)."
+            "detail": "Closest ground-level opening is ~2.02 m away (meets >= 1.0 m R290 clearance)."
           },
           {
             "rule": "Acoustic / TA Lärm Setback",
@@ -6273,7 +6308,7 @@
           {
             "rule": "Site Preparation",
             "status": "warn",
-            "detail": "Excavate turf and pour frost-proof concrete foundation strips or pad with condensate soakaway; Route insulated refrigerant/heating pipes under walkway into basement wall; Maintain >=1.5 m distance from basement window and wall vent; Pour level concrete strip foundation / frost-free plinth with condensate gravel drain."
+            "detail": "Pour frost-free concrete strip foundation with gravel condensate soakaway; Core-drill insulated hydronic pipe wall penetration behind downspout; Pour level concrete strip foundation / frost-free plinth with condensate gravel drain."
           }
         ]
       },
@@ -6313,36 +6348,40 @@
           "Matches transcript refrigerant (R290)",
           "Supports 75 °C high flow temp for radiators"
         ],
-        "zone_label": "Rear-left lawn beside walkway",
+        "zone_label": "Flat Lawn Past Basement Window",
         "placed_rect_m": {
-          "x": 1.25,
-          "y": 2.148,
+          "x": 0.95,
+          "y": 1.8,
           "w": 0.454,
           "h": 1.104
         },
         "clearance_envelope_m": {
-          "x": 0.95,
-          "y": 1.648,
+          "x": 0.65,
+          "y": 1.3,
           "w": 2.254,
           "h": 2.104
         },
         "unit_facing_deg": 0,
         "r290_radius_m": 1.0,
-        "min_r290_opening_distance_m": 3.2,
+        "min_r290_opening_distance_m": 2.03,
         "prep_steps": [
-          "Excavate turf and pour frost-proof concrete foundation strips or pad with condensate soakaway",
-          "Route insulated refrigerant/heating pipes under walkway into basement wall",
-          "Maintain >=1.5 m distance from basement window and wall vent",
+          "Pour frost-free concrete strip foundation with gravel condensate soakaway",
+          "Core-drill insulated hydronic pipe wall penetration behind downspout",
           "Pour level concrete strip foundation / frost-free plinth with condensate gravel drain"
         ],
-        "photo_placement_description": "On the flat green lawn immediately to the right of the concrete walkway in the mid-background, well past the basement window and small wall vent and ~2 m in front of the rear wooden fence, with the fan grille facing right toward the open lawn.",
+        "photo_placement_description": "On the flat green lawn immediately to the right of the narrow concrete footpath, positioned further back along the light-grey house wall near the back corner downspout (clearly past the foreground basement window and small vent), facing right across the open lawn",
         "visual_description": "compact dark anthracite-grey rectangular monoblock outdoor air-to-water heat pump (Vaillant aroTHERM plus style) with a single large black circular horizontal fan grille on the front left, matte grey louvered metal casing, standing on two low dark rubber/concrete mounting rails",
         "notes": "Very compact footprint and quietest small R290 monoblock; ideal for tight side yards.",
         "checks": [
           {
             "rule": "Physical Footprint",
             "status": "pass",
-            "detail": "Unit (1.10 × 0.45 × 0.75 m) fits inside 'Rear-left lawn beside walkway' (~1.5 × 1.8 m)."
+            "detail": "Unit (1.10 × 0.45 × 0.75 m) fits inside 'Flat Lawn Past Basement Window' (~2.5 × 2.3 m)."
+          },
+          {
+            "rule": "Mounting Surface Compatibility",
+            "status": "pass",
+            "detail": "Mount type ('floor') is compatible with 'grass' zone 'Flat Lawn Past Basement Window'."
           },
           {
             "rule": "Airflow & Service Clearance",
@@ -6352,7 +6391,7 @@
           {
             "rule": "R290 Safety Protection Zone",
             "status": "pass",
-            "detail": "Closest ground-level opening is ~3.20 m away (meets >= 1.0 m R290 clearance)."
+            "detail": "Closest ground-level opening is ~2.03 m away (meets >= 1.0 m R290 clearance)."
           },
           {
             "rule": "Acoustic / TA Lärm Setback",
@@ -6367,7 +6406,7 @@
           {
             "rule": "Site Preparation",
             "status": "warn",
-            "detail": "Excavate turf and pour frost-proof concrete foundation strips or pad with condensate soakaway; Route insulated refrigerant/heating pipes under walkway into basement wall; Maintain >=1.5 m distance from basement window and wall vent; Pour level concrete strip foundation / frost-free plinth with condensate gravel drain."
+            "detail": "Pour frost-free concrete strip foundation with gravel condensate soakaway; Core-drill insulated hydronic pipe wall penetration behind downspout; Pour level concrete strip foundation / frost-free plinth with condensate gravel drain."
           }
         ]
       },
@@ -6407,36 +6446,40 @@
           "Matches transcript refrigerant (R290)",
           "Supports 75 °C high flow temp for radiators"
         ],
-        "zone_label": "Rear-left lawn beside walkway",
+        "zone_label": "Flat Lawn Past Basement Window",
         "placed_rect_m": {
-          "x": 1.35,
-          "y": 2.115,
+          "x": 1.05,
+          "y": 1.8,
           "w": 0.727,
           "h": 1.17
         },
         "clearance_envelope_m": {
-          "x": 0.95,
-          "y": 1.615,
+          "x": 0.65,
+          "y": 1.3,
           "w": 3.627,
           "h": 2.17
         },
         "unit_facing_deg": 0,
         "r290_radius_m": 1.0,
-        "min_r290_opening_distance_m": 3.21,
+        "min_r290_opening_distance_m": 2.02,
         "prep_steps": [
-          "Excavate turf and pour frost-proof concrete foundation strips or pad with condensate soakaway",
-          "Route insulated refrigerant/heating pipes under walkway into basement wall",
-          "Maintain >=1.5 m distance from basement window and wall vent",
+          "Pour frost-free concrete strip foundation with gravel condensate soakaway",
+          "Core-drill insulated hydronic pipe wall penetration behind downspout",
           "Pour level concrete strip foundation / frost-free plinth with condensate gravel drain"
         ],
-        "photo_placement_description": "On the flat green lawn immediately to the right of the concrete walkway in the mid-background, well past the basement window and small wall vent and ~2 m in front of the rear wooden fence, with the fan grille facing right toward the open lawn.",
+        "photo_placement_description": "On the flat green lawn immediately to the right of the narrow concrete footpath, positioned further back along the light-grey house wall near the back corner downspout (clearly past the foreground basement window and small vent), facing right across the open lawn",
         "visual_description": "large tall Stiebel Eltron WPL-A 17 outdoor air-source heat pump with clean matte silver-grey housing and dark grey front air grille, sitting on a heavy-duty concrete plinth",
         "notes": "High-output R290 unit (16.5 kW) suited for large 220–340 m² uninsulated or multi-floor homes.",
         "checks": [
           {
             "rule": "Physical Footprint",
             "status": "pass",
-            "detail": "Unit (1.17 × 0.73 × 1.36 m) fits inside 'Rear-left lawn beside walkway' (~1.5 × 1.8 m)."
+            "detail": "Unit (1.17 × 0.73 × 1.36 m) fits inside 'Flat Lawn Past Basement Window' (~2.5 × 2.3 m)."
+          },
+          {
+            "rule": "Mounting Surface Compatibility",
+            "status": "pass",
+            "detail": "Mount type ('floor') is compatible with 'grass' zone 'Flat Lawn Past Basement Window'."
           },
           {
             "rule": "Airflow & Service Clearance",
@@ -6446,7 +6489,7 @@
           {
             "rule": "R290 Safety Protection Zone",
             "status": "pass",
-            "detail": "Closest ground-level opening is ~3.21 m away (meets >= 1.0 m R290 clearance)."
+            "detail": "Closest ground-level opening is ~2.02 m away (meets >= 1.0 m R290 clearance)."
           },
           {
             "rule": "Acoustic / TA Lärm Setback",
@@ -6461,7 +6504,7 @@
           {
             "rule": "Site Preparation",
             "status": "warn",
-            "detail": "Excavate turf and pour frost-proof concrete foundation strips or pad with condensate soakaway; Route insulated refrigerant/heating pipes under walkway into basement wall; Maintain >=1.5 m distance from basement window and wall vent; Pour level concrete strip foundation / frost-free plinth with condensate gravel drain."
+            "detail": "Pour frost-free concrete strip foundation with gravel condensate soakaway; Core-drill insulated hydronic pipe wall penetration behind downspout; Pour level concrete strip foundation / frost-free plinth with condensate gravel drain."
           }
         ]
       }
@@ -6504,36 +6547,40 @@
         "Matches requested brand (Viessmann)",
         "Supports 70 °C high flow temp for radiators"
       ],
-      "zone_label": "Rear-left lawn beside walkway",
+      "zone_label": "Flat Lawn Past Basement Window",
       "placed_rect_m": {
-        "x": 1.3,
-        "y": 2.128,
+        "x": 1.0,
+        "y": 1.8,
         "w": 0.6,
         "h": 1.144
       },
       "clearance_envelope_m": {
-        "x": 0.95,
-        "y": 1.628,
+        "x": 0.65,
+        "y": 1.3,
         "w": 2.95,
         "h": 2.144
       },
       "unit_facing_deg": 0,
       "r290_radius_m": 1.0,
-      "min_r290_opening_distance_m": 3.2,
+      "min_r290_opening_distance_m": 2.02,
       "prep_steps": [
-        "Excavate turf and pour frost-proof concrete foundation strips or pad with condensate soakaway",
-        "Route insulated refrigerant/heating pipes under walkway into basement wall",
-        "Maintain >=1.5 m distance from basement window and wall vent",
+        "Pour frost-free concrete strip foundation with gravel condensate soakaway",
+        "Core-drill insulated hydronic pipe wall penetration behind downspout",
         "Pour level concrete strip foundation / frost-free plinth with condensate gravel drain"
       ],
-      "photo_placement_description": "On the flat green lawn immediately to the right of the concrete walkway in the mid-background, well past the basement window and small wall vent and ~2 m in front of the rear wooden fence, with the fan grille facing right toward the open lawn.",
+      "photo_placement_description": "On the flat green lawn immediately to the right of the narrow concrete footpath, positioned further back along the light-grey house wall near the back corner downspout (clearly past the foreground basement window and small vent), facing right across the open lawn",
       "visual_description": "tall modern Viessmann Vitocal 250-A outdoor heat pump unit with distinctive diamond-textured anthracite-grey Vitographite front casing and dark vertical louvered side vents, sitting on a poured concrete base",
       "notes": "High-flow retrofit specialist (up to 70 °C) for older radiator-heated German homes; tall 1.38 m cabinet.",
       "checks": [
         {
           "rule": "Physical Footprint",
           "status": "pass",
-          "detail": "Unit (1.14 × 0.60 × 1.38 m) fits inside 'Rear-left lawn beside walkway' (~1.5 × 1.8 m)."
+          "detail": "Unit (1.14 × 0.60 × 1.38 m) fits inside 'Flat Lawn Past Basement Window' (~2.5 × 2.3 m)."
+        },
+        {
+          "rule": "Mounting Surface Compatibility",
+          "status": "pass",
+          "detail": "Mount type ('floor') is compatible with 'grass' zone 'Flat Lawn Past Basement Window'."
         },
         {
           "rule": "Airflow & Service Clearance",
@@ -6543,7 +6590,7 @@
         {
           "rule": "R290 Safety Protection Zone",
           "status": "pass",
-          "detail": "Closest ground-level opening is ~3.20 m away (meets >= 1.0 m R290 clearance)."
+          "detail": "Closest ground-level opening is ~2.02 m away (meets >= 1.0 m R290 clearance)."
         },
         {
           "rule": "Acoustic / TA Lärm Setback",
@@ -6558,7 +6605,7 @@
         {
           "rule": "Site Preparation",
           "status": "warn",
-          "detail": "Excavate turf and pour frost-proof concrete foundation strips or pad with condensate soakaway; Route insulated refrigerant/heating pipes under walkway into basement wall; Maintain >=1.5 m distance from basement window and wall vent; Pour level concrete strip foundation / frost-free plinth with condensate gravel drain."
+          "detail": "Pour frost-free concrete strip foundation with gravel condensate soakaway; Core-drill insulated hydronic pipe wall penetration behind downspout; Pour level concrete strip foundation / frost-free plinth with condensate gravel drain."
         }
       ]
     }
@@ -6603,17 +6650,17 @@
       "viessmann-vitocal-250-a-10": "renders/side_yard_lawn_placed.jpg"
     }
   },
-  "nano_banana_prompt": "Edit this photograph photorealistically to show an installed Viessmann Vitocal 250-A AWO-E-AC 251.A10 (1144 mm wide × 600 mm deep × 1382 mm tall). Unit appearance: tall modern Viessmann Vitocal 250-A outdoor heat pump unit with distinctive diamond-textured anthracite-grey Vitographite front casing and dark vertical louvered side vents, sitting on a poured concrete base, sitting level on dark anti-vibration feet atop a neat low light-grey concrete strip foundation, with hydronic pipes routed cleanly straight down underground beneath the concrete pad (do NOT draw any pipes floating in mid-air or crossing over paved footpaths/walkways). Exact placement location: On the flat green lawn immediately to the right of the concrete walkway in the mid-background, well past the basement window and small wall vent and ~2 m in front of the rear wooden fence, with the fan grille facing right toward the open lawn.. Keep exact realistic physical scale relative to the surrounding windows, floor tiles, paving slabs, and house proportions. Match the original photo's natural lighting, color temperature, camera lens perspective, sharpness, and ground contact shadows seamlessly. Do NOT alter, move, or remove the house walls, windows, fences, sky, existing tiles, or background scenery.",
+  "nano_banana_prompt": "Edit this photograph photorealistically to show an installed Viessmann Vitocal 250-A AWO-E-AC 251.A10 (1144 mm wide × 600 mm deep × 1382 mm tall). Unit appearance: tall modern Viessmann Vitocal 250-A outdoor heat pump unit with distinctive diamond-textured anthracite-grey Vitographite front casing and dark vertical louvered side vents, sitting on a poured concrete base, sitting level on dark anti-vibration feet atop a neat low light-grey concrete strip foundation, with hydronic pipes routed cleanly straight down underground beneath the concrete pad (do NOT draw any pipes floating in mid-air or crossing over paved footpaths/walkways). Exact placement location: On the flat green lawn immediately to the right of the narrow concrete footpath, positioned further back along the light-grey house wall near the back corner downspout (clearly past the foreground basement window and small vent), facing right across the open lawn. Keep exact realistic physical scale relative to the surrounding windows, floor tiles, paving slabs, and house proportions. Match the original photo's natural lighting, color temperature, camera lens perspective, sharpness, and ground contact shadows seamlessly. Do NOT alter, move, or remove the house walls, windows, fences, sky, existing tiles, or background scenery.",
   "technical_drawing_prompt": "The attached image is the MASTER DRAWING. Produce a polished technical-drawing rendition of it.\nThis is a re-style, not a redesign. Someone will overlay your output on the master to check it.\n\nKEEP EXACTLY (do not move, resize, add or remove):\n- Canvas size and aspect ratio, margins, the position of the plan area and the side panel.\n- Every wall, rectangle, circle, dimension line, grid line, tick and the scale bar, at the same pixel position and size.\n- Every text string, copied character for character: numbers, units, decimal separators, tags (①②③), “~” signs.\n  Do not translate, round, rephrase or add any text.\n- The legend entries and their colours/line styles, and which element uses which style.\n- The verdict, the schedule rows and the elevation view as given.\n\nYOU MAY CHANGE ONLY:\n- Line quality: crisp CAD line weights (walls heavy, objects medium, dimensions/grid thin).\n- Hatching and fill rendering, subtle paper texture, clean technical typography.\n- Small symbol detail INSIDE an object's outline (e.g. connection stubs on the hydrobox,\n  a tank dome), without crossing its outline.\n\nFORBIDDEN:\n- New objects, pipes, arrows, people, furniture, labels or numbers not in the master.\n- Perspective, 3D, shadows that change outlines, cropping, rotating or zooming.\n- Moving labels “for better layout”.\n\nIf something in the master looks wrong, reproduce it anyway. Correctness is checked upstream.\nStyle: light print — white paper, black/grey linework, colour only where the master uses it.",
   "model_prompts": {
-    "viessmann-vitocal-250-a-10": "Edit this photograph photorealistically to show an installed Viessmann Vitocal 250-A AWO-E-AC 251.A10 (1144 mm wide × 600 mm deep × 1382 mm tall). Unit appearance: tall modern Viessmann Vitocal 250-A outdoor heat pump unit with distinctive diamond-textured anthracite-grey Vitographite front casing and dark vertical louvered side vents, sitting on a poured concrete base, sitting level on dark anti-vibration feet atop a neat low light-grey concrete strip foundation, with hydronic pipes routed cleanly straight down underground beneath the concrete pad (do NOT draw any pipes floating in mid-air or crossing over paved footpaths/walkways). Exact placement location: On the flat green lawn immediately to the right of the concrete walkway in the mid-background, well past the basement window and small wall vent and ~2 m in front of the rear wooden fence, with the fan grille facing right toward the open lawn.. Keep exact realistic physical scale relative to the surrounding windows, floor tiles, paving slabs, and house proportions. Match the original photo's natural lighting, color temperature, camera lens perspective, sharpness, and ground contact shadows seamlessly. Do NOT alter, move, or remove the house walls, windows, fences, sky, existing tiles, or background scenery.",
-    "bosch-compress-5800i-aw-7": "Edit this photograph photorealistically to show an installed Bosch Compress 5800i AW 7 OR-S (1100 mm wide × 540 mm deep × 800 mm tall). Unit appearance: modern sleek Bosch Compress 5800i AW outdoor heat pump unit with clean dark charcoal horizontal slatted front panel hiding the fan, metallic silver-grey side housing, mounted on a low concrete plinth pad, sitting level on dark anti-vibration feet atop a neat low light-grey concrete strip foundation, with hydronic pipes routed cleanly straight down underground beneath the concrete pad (do NOT draw any pipes floating in mid-air or crossing over paved footpaths/walkways). Exact placement location: On the flat green lawn immediately to the right of the concrete walkway in the mid-background, well past the basement window and small wall vent and ~2 m in front of the rear wooden fence, with the fan grille facing right toward the open lawn.. Keep exact realistic physical scale relative to the surrounding windows, floor tiles, paving slabs, and house proportions. Match the original photo's natural lighting, color temperature, camera lens perspective, sharpness, and ground contact shadows seamlessly. Do NOT alter, move, or remove the house walls, windows, fences, sky, existing tiles, or background scenery.",
-    "stiebel-eltron-wpl-a-07-hk-230-plus": "Edit this photograph photorealistically to show an installed Stiebel Eltron WPL-A 07 HK 230 Plus (1170 mm wide × 727 mm deep × 960 mm tall). Unit appearance: Stiebel Eltron WPL-A outdoor air-source heat pump with clean matte silver-grey housing, dark grey recessed front air grille, sturdy minimalist German industrial casing on a concrete slab, sitting level on dark anti-vibration feet atop a neat low light-grey concrete strip foundation, with hydronic pipes routed cleanly straight down underground beneath the concrete pad (do NOT draw any pipes floating in mid-air or crossing over paved footpaths/walkways). Exact placement location: On the flat green lawn immediately to the right of the concrete walkway in the mid-background, well past the basement window and small wall vent and ~2 m in front of the rear wooden fence, with the fan grille facing right toward the open lawn.. Keep exact realistic physical scale relative to the surrounding windows, floor tiles, paving slabs, and house proportions. Match the original photo's natural lighting, color temperature, camera lens perspective, sharpness, and ground contact shadows seamlessly. Do NOT alter, move, or remove the house walls, windows, fences, sky, existing tiles, or background scenery.",
-    "vaillant-arotherm-plus-vwl-125-6": "Edit this photograph photorealistically to show an installed Vaillant aroTHERM plus VWL 125/6 A (1104 mm wide × 450 mm deep × 1565 mm tall). Unit appearance: tall dual-fan dark anthracite-grey Vaillant aroTHERM plus outdoor heat pump unit with two stacked black circular fan grilles on the front face, mounted on dark support rails, sitting level on dark anti-vibration feet atop a neat low light-grey concrete strip foundation, with hydronic pipes routed cleanly straight down underground beneath the concrete pad (do NOT draw any pipes floating in mid-air or crossing over paved footpaths/walkways). Exact placement location: On the flat green lawn immediately to the right of the concrete walkway in the mid-background, well past the basement window and small wall vent and ~2 m in front of the rear wooden fence, with the fan grille facing right toward the open lawn.. Keep exact realistic physical scale relative to the surrounding windows, floor tiles, paving slabs, and house proportions. Match the original photo's natural lighting, color temperature, camera lens perspective, sharpness, and ground contact shadows seamlessly. Do NOT alter, move, or remove the house walls, windows, fences, sky, existing tiles, or background scenery.",
-    "daikin-altherma-3-h-ht-14": "Edit this photograph photorealistically to show an installed Daikin Altherma 3 H HT EPRA14DV3 (1270 mm wide × 533 mm deep × 1003 mm tall). Unit appearance: Daikin Altherma 3 H HT outdoor heat pump unit with sleek horizontal black slatted front grille and matte dark grey casing, set on a concrete foundation pad, sitting level on dark anti-vibration feet atop a neat low light-grey concrete strip foundation, with hydronic pipes routed cleanly straight down underground beneath the concrete pad (do NOT draw any pipes floating in mid-air or crossing over paved footpaths/walkways). Exact placement location: On the flat green lawn immediately to the right of the concrete walkway in the mid-background, well past the basement window and small wall vent and ~2 m in front of the rear wooden fence, with the fan grille facing right toward the open lawn.. Keep exact realistic physical scale relative to the surrounding windows, floor tiles, paving slabs, and house proportions. Match the original photo's natural lighting, color temperature, camera lens perspective, sharpness, and ground contact shadows seamlessly. Do NOT alter, move, or remove the house walls, windows, fences, sky, existing tiles, or background scenery.",
-    "viessmann-vitocal-250-a-19": "Edit this photograph photorealistically to show an installed Viessmann Vitocal 250-A AWO-E-AC 251.A19 (1144 mm wide × 600 mm deep × 1382 mm tall). Unit appearance: large high-capacity Viessmann Vitocal 250-A 19 kW outdoor heat pump with diamond-textured anthracite-grey Vitographite front casing and dark vertical louvered side vents on a concrete foundation, sitting level on dark anti-vibration feet atop a neat low light-grey concrete strip foundation, with hydronic pipes routed cleanly straight down underground beneath the concrete pad (do NOT draw any pipes floating in mid-air or crossing over paved footpaths/walkways). Exact placement location: On the flat green lawn immediately to the right of the concrete walkway in the mid-background, well past the basement window and small wall vent and ~2 m in front of the rear wooden fence, with the fan grille facing right toward the open lawn.. Keep exact realistic physical scale relative to the surrounding windows, floor tiles, paving slabs, and house proportions. Match the original photo's natural lighting, color temperature, camera lens perspective, sharpness, and ground contact shadows seamlessly. Do NOT alter, move, or remove the house walls, windows, fences, sky, existing tiles, or background scenery.",
-    "vaillant-arotherm-plus-vwl-55-6": "Edit this photograph photorealistically to show an installed Vaillant aroTHERM plus VWL 55/6 A (1104 mm wide × 454 mm deep × 750 mm tall). Unit appearance: compact dark anthracite-grey rectangular monoblock outdoor air-to-water heat pump (Vaillant aroTHERM plus style) with a single large black circular horizontal fan grille on the front left, matte grey louvered metal casing, standing on two low dark rubber/concrete mounting rails, sitting level on dark anti-vibration feet atop a neat low light-grey concrete strip foundation, with hydronic pipes routed cleanly straight down underground beneath the concrete pad (do NOT draw any pipes floating in mid-air or crossing over paved footpaths/walkways). Exact placement location: On the flat green lawn immediately to the right of the concrete walkway in the mid-background, well past the basement window and small wall vent and ~2 m in front of the rear wooden fence, with the fan grille facing right toward the open lawn.. Keep exact realistic physical scale relative to the surrounding windows, floor tiles, paving slabs, and house proportions. Match the original photo's natural lighting, color temperature, camera lens perspective, sharpness, and ground contact shadows seamlessly. Do NOT alter, move, or remove the house walls, windows, fences, sky, existing tiles, or background scenery.",
-    "stiebel-eltron-wpl-a-17-hk-230-plus": "Edit this photograph photorealistically to show an installed Stiebel Eltron WPL-A 17 HK 230 Plus (1170 mm wide × 727 mm deep × 1365 mm tall). Unit appearance: large tall Stiebel Eltron WPL-A 17 outdoor air-source heat pump with clean matte silver-grey housing and dark grey front air grille, sitting on a heavy-duty concrete plinth, sitting level on dark anti-vibration feet atop a neat low light-grey concrete strip foundation, with hydronic pipes routed cleanly straight down underground beneath the concrete pad (do NOT draw any pipes floating in mid-air or crossing over paved footpaths/walkways). Exact placement location: On the flat green lawn immediately to the right of the concrete walkway in the mid-background, well past the basement window and small wall vent and ~2 m in front of the rear wooden fence, with the fan grille facing right toward the open lawn.. Keep exact realistic physical scale relative to the surrounding windows, floor tiles, paving slabs, and house proportions. Match the original photo's natural lighting, color temperature, camera lens perspective, sharpness, and ground contact shadows seamlessly. Do NOT alter, move, or remove the house walls, windows, fences, sky, existing tiles, or background scenery."
+    "viessmann-vitocal-250-a-10": "Edit this photograph photorealistically to show an installed Viessmann Vitocal 250-A AWO-E-AC 251.A10 (1144 mm wide × 600 mm deep × 1382 mm tall). Unit appearance: tall modern Viessmann Vitocal 250-A outdoor heat pump unit with distinctive diamond-textured anthracite-grey Vitographite front casing and dark vertical louvered side vents, sitting on a poured concrete base, sitting level on dark anti-vibration feet atop a neat low light-grey concrete strip foundation, with hydronic pipes routed cleanly straight down underground beneath the concrete pad (do NOT draw any pipes floating in mid-air or crossing over paved footpaths/walkways). Exact placement location: On the flat green lawn immediately to the right of the narrow concrete footpath, positioned further back along the light-grey house wall near the back corner downspout (clearly past the foreground basement window and small vent), facing right across the open lawn. Keep exact realistic physical scale relative to the surrounding windows, floor tiles, paving slabs, and house proportions. Match the original photo's natural lighting, color temperature, camera lens perspective, sharpness, and ground contact shadows seamlessly. Do NOT alter, move, or remove the house walls, windows, fences, sky, existing tiles, or background scenery.",
+    "bosch-compress-5800i-aw-7": "Edit this photograph photorealistically to show an installed Bosch Compress 5800i AW 7 OR-S (1100 mm wide × 540 mm deep × 800 mm tall). Unit appearance: modern sleek Bosch Compress 5800i AW outdoor heat pump unit with clean dark charcoal horizontal slatted front panel hiding the fan, metallic silver-grey side housing, mounted on a low concrete plinth pad, sitting level on dark anti-vibration feet atop a neat low light-grey concrete strip foundation, with hydronic pipes routed cleanly straight down underground beneath the concrete pad (do NOT draw any pipes floating in mid-air or crossing over paved footpaths/walkways). Exact placement location: On the flat green lawn immediately to the right of the narrow concrete footpath, positioned further back along the light-grey house wall near the back corner downspout (clearly past the foreground basement window and small vent), facing right across the open lawn. Keep exact realistic physical scale relative to the surrounding windows, floor tiles, paving slabs, and house proportions. Match the original photo's natural lighting, color temperature, camera lens perspective, sharpness, and ground contact shadows seamlessly. Do NOT alter, move, or remove the house walls, windows, fences, sky, existing tiles, or background scenery.",
+    "stiebel-eltron-wpl-a-07-hk-230-plus": "Edit this photograph photorealistically to show an installed Stiebel Eltron WPL-A 07 HK 230 Plus (1170 mm wide × 727 mm deep × 960 mm tall). Unit appearance: Stiebel Eltron WPL-A outdoor air-source heat pump with clean matte silver-grey housing, dark grey recessed front air grille, sturdy minimalist German industrial casing on a concrete slab, sitting level on dark anti-vibration feet atop a neat low light-grey concrete strip foundation, with hydronic pipes routed cleanly straight down underground beneath the concrete pad (do NOT draw any pipes floating in mid-air or crossing over paved footpaths/walkways). Exact placement location: On the flat green lawn immediately to the right of the narrow concrete footpath, positioned further back along the light-grey house wall near the back corner downspout (clearly past the foreground basement window and small vent), facing right across the open lawn. Keep exact realistic physical scale relative to the surrounding windows, floor tiles, paving slabs, and house proportions. Match the original photo's natural lighting, color temperature, camera lens perspective, sharpness, and ground contact shadows seamlessly. Do NOT alter, move, or remove the house walls, windows, fences, sky, existing tiles, or background scenery.",
+    "vaillant-arotherm-plus-vwl-125-6": "Edit this photograph photorealistically to show an installed Vaillant aroTHERM plus VWL 125/6 A (1104 mm wide × 450 mm deep × 1565 mm tall). Unit appearance: tall dual-fan dark anthracite-grey Vaillant aroTHERM plus outdoor heat pump unit with two stacked black circular fan grilles on the front face, mounted on dark support rails, sitting level on dark anti-vibration feet atop a neat low light-grey concrete strip foundation, with hydronic pipes routed cleanly straight down underground beneath the concrete pad (do NOT draw any pipes floating in mid-air or crossing over paved footpaths/walkways). Exact placement location: On the flat green lawn immediately to the right of the narrow concrete footpath, positioned further back along the light-grey house wall near the back corner downspout (clearly past the foreground basement window and small vent), facing right across the open lawn. Keep exact realistic physical scale relative to the surrounding windows, floor tiles, paving slabs, and house proportions. Match the original photo's natural lighting, color temperature, camera lens perspective, sharpness, and ground contact shadows seamlessly. Do NOT alter, move, or remove the house walls, windows, fences, sky, existing tiles, or background scenery.",
+    "daikin-altherma-3-h-ht-14": "Edit this photograph photorealistically to show an installed Daikin Altherma 3 H HT EPRA14DV3 (1270 mm wide × 533 mm deep × 1003 mm tall). Unit appearance: Daikin Altherma 3 H HT outdoor heat pump unit with sleek horizontal black slatted front grille and matte dark grey casing, set on a concrete foundation pad, sitting level on dark anti-vibration feet atop a neat low light-grey concrete strip foundation, with hydronic pipes routed cleanly straight down underground beneath the concrete pad (do NOT draw any pipes floating in mid-air or crossing over paved footpaths/walkways). Exact placement location: On the flat green lawn immediately to the right of the narrow concrete footpath, positioned further back along the light-grey house wall near the back corner downspout (clearly past the foreground basement window and small vent), facing right across the open lawn. Keep exact realistic physical scale relative to the surrounding windows, floor tiles, paving slabs, and house proportions. Match the original photo's natural lighting, color temperature, camera lens perspective, sharpness, and ground contact shadows seamlessly. Do NOT alter, move, or remove the house walls, windows, fences, sky, existing tiles, or background scenery.",
+    "viessmann-vitocal-250-a-19": "Edit this photograph photorealistically to show an installed Viessmann Vitocal 250-A AWO-E-AC 251.A19 (1144 mm wide × 600 mm deep × 1382 mm tall). Unit appearance: large high-capacity Viessmann Vitocal 250-A 19 kW outdoor heat pump with diamond-textured anthracite-grey Vitographite front casing and dark vertical louvered side vents on a concrete foundation, sitting level on dark anti-vibration feet atop a neat low light-grey concrete strip foundation, with hydronic pipes routed cleanly straight down underground beneath the concrete pad (do NOT draw any pipes floating in mid-air or crossing over paved footpaths/walkways). Exact placement location: On the flat green lawn immediately to the right of the narrow concrete footpath, positioned further back along the light-grey house wall near the back corner downspout (clearly past the foreground basement window and small vent), facing right across the open lawn. Keep exact realistic physical scale relative to the surrounding windows, floor tiles, paving slabs, and house proportions. Match the original photo's natural lighting, color temperature, camera lens perspective, sharpness, and ground contact shadows seamlessly. Do NOT alter, move, or remove the house walls, windows, fences, sky, existing tiles, or background scenery.",
+    "vaillant-arotherm-plus-vwl-55-6": "Edit this photograph photorealistically to show an installed Vaillant aroTHERM plus VWL 55/6 A (1104 mm wide × 454 mm deep × 750 mm tall). Unit appearance: compact dark anthracite-grey rectangular monoblock outdoor air-to-water heat pump (Vaillant aroTHERM plus style) with a single large black circular horizontal fan grille on the front left, matte grey louvered metal casing, standing on two low dark rubber/concrete mounting rails, sitting level on dark anti-vibration feet atop a neat low light-grey concrete strip foundation, with hydronic pipes routed cleanly straight down underground beneath the concrete pad (do NOT draw any pipes floating in mid-air or crossing over paved footpaths/walkways). Exact placement location: On the flat green lawn immediately to the right of the narrow concrete footpath, positioned further back along the light-grey house wall near the back corner downspout (clearly past the foreground basement window and small vent), facing right across the open lawn. Keep exact realistic physical scale relative to the surrounding windows, floor tiles, paving slabs, and house proportions. Match the original photo's natural lighting, color temperature, camera lens perspective, sharpness, and ground contact shadows seamlessly. Do NOT alter, move, or remove the house walls, windows, fences, sky, existing tiles, or background scenery.",
+    "stiebel-eltron-wpl-a-17-hk-230-plus": "Edit this photograph photorealistically to show an installed Stiebel Eltron WPL-A 17 HK 230 Plus (1170 mm wide × 727 mm deep × 1365 mm tall). Unit appearance: large tall Stiebel Eltron WPL-A 17 outdoor air-source heat pump with clean matte silver-grey housing and dark grey front air grille, sitting on a heavy-duty concrete plinth, sitting level on dark anti-vibration feet atop a neat low light-grey concrete strip foundation, with hydronic pipes routed cleanly straight down underground beneath the concrete pad (do NOT draw any pipes floating in mid-air or crossing over paved footpaths/walkways). Exact placement location: On the flat green lawn immediately to the right of the narrow concrete footpath, positioned further back along the light-grey house wall near the back corner downspout (clearly past the foreground basement window and small vent), facing right across the open lawn. Keep exact realistic physical scale relative to the surrounding windows, floor tiles, paving slabs, and house proportions. Match the original photo's natural lighting, color temperature, camera lens perspective, sharpness, and ground contact shadows seamlessly. Do NOT alter, move, or remove the house walls, windows, fences, sky, existing tiles, or background scenery."
   },
   "model_technical_drawing_prompts": {
     "viessmann-vitocal-250-a-10": "The attached image is the MASTER DRAWING. Produce a polished technical-drawing rendition of it.\nThis is a re-style, not a redesign. Someone will overlay your output on the master to check it.\n\nKEEP EXACTLY (do not move, resize, add or remove):\n- Canvas size and aspect ratio, margins, the position of the plan area and the side panel.\n- Every wall, rectangle, circle, dimension line, grid line, tick and the scale bar, at the same pixel position and size.\n- Every text string, copied character for character: numbers, units, decimal separators, tags (①②③), “~” signs.\n  Do not translate, round, rephrase or add any text.\n- The legend entries and their colours/line styles, and which element uses which style.\n- The verdict, the schedule rows and the elevation view as given.\n\nYOU MAY CHANGE ONLY:\n- Line quality: crisp CAD line weights (walls heavy, objects medium, dimensions/grid thin).\n- Hatching and fill rendering, subtle paper texture, clean technical typography.\n- Small symbol detail INSIDE an object's outline (e.g. connection stubs on the hydrobox,\n  a tank dome), without crossing its outline.\n\nFORBIDDEN:\n- New objects, pipes, arrows, people, furniture, labels or numbers not in the master.\n- Perspective, 3D, shadows that change outlines, cropping, rotating or zooming.\n- Moving labels “for better layout”.\n\nIf something in the master looks wrong, reproduce it anyway. Correctness is checked upstream.\nStyle: light print — white paper, black/grey linework, colour only where the master uses it.",

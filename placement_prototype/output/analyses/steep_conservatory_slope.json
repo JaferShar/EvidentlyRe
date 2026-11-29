@@ -3,12 +3,14 @@
   "scene": {
     "site_id": "steep_conservatory_slope",
     "image_filename": "Gemini_Generated_Image_63anpk63anpk63an.jpeg",
-    "title": "Steep Eroded Embankment and Overgrown Thicket Below Glass Conservatory",
+    "title": "Sloped Embankment & Glass Conservatory",
+    "photo_adequacy": "sufficient",
+    "missing_context": [],
     "scene_category": "outdoor_yard",
     "target_unit_role": "outdoor",
-    "summary": "Unbuildable outdoor hillside yard below a detached house with an attached glass conservatory. A steep eroded dirt and rubble embankment runs directly beneath the house plinth on the left and center, while a dense overgrown bramble and evergreen thicket occupies the entire right and foreground area. No level, stable, or accessible ground exists for heat pump installation without major excavation, retaining wall construction, and vegetation clearing.",
-    "area_width_m": 12.0,
-    "area_depth_m": 10.0,
+    "summary": "Steep, uneven muddy soil embankment (~28° grade) covered in dense thorny brambles and overgrown evergreens directly adjacent to a corner glass conservatory. No level load-bearing surface, severe airflow obstruction, and high vibration/noise impact against the glass structure.",
+    "area_width_m": 6.0,
+    "area_depth_m": 6.5,
     "ceiling_height_m": null,
     "roof_pitch_deg": null,
     "roof_azimuth_deg": null,
@@ -16,146 +18,116 @@
     "shading_pct": null,
     "measurement_confidence": "low",
     "measurement_uncertainty_pct": 25,
-    "ground_slope_deg": 32.0,
-    "neighbor_boundary_distance_m": 8.0,
+    "ground_slope_deg": 28.0,
+    "neighbor_boundary_distance_m": 5.5,
     "camera_pose_2d": {
-      "x_m": 5.8,
-      "y_m": 9.5,
-      "look_at_x_m": 5.0,
-      "look_at_y_m": 3.8
+      "x_m": 1.8,
+      "y_m": 6.2,
+      "look_at_x_m": 3.0,
+      "look_at_y_m": 2.2
     },
     "scale_anchors": [
       {
-        "object_name": "Gable wall ground-floor window",
-        "estimated_size_m": 1.0,
-        "rationale": "Standard German residential casement window width (~1.0 m) on the left exterior wall anchors the vertical and horizontal scale of the house facade."
-      },
-      {
-        "object_name": "Glass conservatory front glazing bays",
+        "object_name": "Glass conservatory glazing bays",
         "estimated_size_m": 2.2,
-        "rationale": "Two standard conservatory glass panels (~1.1 m each) indicate the width of the conservatory projection and nearby slope footprint."
+        "rationale": "Standard ~2.1–2.3 m tall conservatory panels anchor elevation drop and slope grade."
       },
       {
-        "object_name": "Gable roof eaves and two-story facade",
-        "estimated_size_m": 6.0,
-        "rationale": "Two-story residential gable wall height (~6.0 m to ridge/eaves transition) calibrates overall depth and distance across the yard."
+        "object_name": "Ground-floor window",
+        "estimated_size_m": 1.1,
+        "rationale": "Standard ~1.1 m window on left gable wall confirms facade width (~5.5 m)."
       }
     ],
     "walls": [
       {
-        "label": "House Left Gable Wall",
-        "x1_m": 2.0,
-        "y1_m": 1.8,
-        "x2_m": 4.2,
-        "y2_m": 5.2,
+        "label": "House Gable Wall",
+        "x1_m": 0.5,
+        "y1_m": 1.2,
+        "x2_m": 2.4,
+        "y2_m": 2.8,
         "wall_type": "exterior_house"
       },
       {
-        "label": "House Rear-Right Exterior Wall",
-        "x1_m": 4.2,
-        "y1_m": 5.2,
-        "x2_m": 7.6,
-        "y2_m": 2.2,
-        "wall_type": "exterior_house"
-      },
-      {
-        "label": "Glass Conservatory Front-Left Wall",
-        "x1_m": 4.4,
-        "y1_m": 5.0,
-        "x2_m": 5.5,
-        "y2_m": 5.8,
-        "wall_type": "glass_conservatory"
-      },
-      {
-        "label": "Glass Conservatory Right Wall",
-        "x1_m": 5.5,
-        "y1_m": 5.8,
-        "x2_m": 7.3,
-        "y2_m": 4.1,
+        "label": "Glass Conservatory",
+        "x1_m": 2.4,
+        "y1_m": 2.8,
+        "x2_m": 4.6,
+        "y2_m": 1.4,
         "wall_type": "glass_conservatory"
       }
     ],
     "openings": [
       {
-        "label": "Gable Ground-Floor Window",
+        "label": "Conservatory Glazing",
         "opening_type": "window",
-        "x_m": 2.6,
-        "y_m": 2.7,
-        "width_m": 1.0,
-        "wall_side": "left",
-        "triggers_r290_exclusion": false
-      },
-      {
-        "label": "Conservatory Glazing Front",
-        "opening_type": "window",
-        "x_m": 5.0,
-        "y_m": 5.4,
+        "x_m": 3.5,
+        "y_m": 2.1,
         "width_m": 2.2,
-        "wall_side": "bottom",
+        "wall_side": "top",
         "triggers_r290_exclusion": true
       }
     ],
     "obstacles": [
       {
-        "label": "Steep Eroded Dirt and Rubble Embankment",
+        "label": "Steep Unstable Embankment (~28°)",
         "obstacle_type": "slope_embankment",
-        "x_m": 0.4,
-        "y_m": 2.5,
-        "width_m": 5.2,
-        "depth_m": 7.0,
+        "x_m": 0.2,
+        "y_m": 2.6,
+        "width_m": 3.1,
+        "depth_m": 3.6,
         "removable": false,
-        "prep_note": "Requires engineered retaining wall, excavation, and compacted foundation pad before any equipment placement."
+        "prep_note": "Requires engineered retaining wall & excavation.",
+        "photo_polygon": []
       },
       {
-        "label": "Dense Bramble and Evergreen Thicket",
+        "label": "Dense Brambles & Evergreens",
         "obstacle_type": "vegetation",
-        "x_m": 4.2,
-        "y_m": 3.5,
-        "width_m": 7.4,
-        "depth_m": 6.2,
+        "x_m": 2.8,
+        "y_m": 2.2,
+        "width_m": 3.0,
+        "depth_m": 3.8,
         "removable": true,
-        "prep_note": "Heavy brush clearing and root removal required to assess underlying grade and provide service access."
+        "prep_note": "Heavy brush clearing needed; slope remains underneath.",
+        "photo_polygon": []
       }
     ],
     "candidate_zones": [],
     "hard_blockers": [
-      "Steep ~32-degree eroded dirt and rubble embankment directly beneath the house plinth with no level ground.",
-      "Dense overgrown bramble and conifer thicket blocking access and occupying the foreground and right yard.",
-      "Attached glass conservatory occupies the main sheltered wall corner, preventing wall-adjacent placement without structural decking or retaining work.",
-      "No stable crane or hand-truck access path for transporting a heavy monobloc outdoor unit."
+      "Steep unstable earth embankment (~28° slope) cannot support a 100–210 kg unit without engineered retaining-wall civil works",
+      "Dense thorny brambles and overgrown shrubs completely obstruct airflow intake, discharge, and service access",
+      "Corner glass conservatory leaves no vibration-safe wall routing or compliant R290 opening clearance"
     ],
+    "plane_quad": [],
     "photo_boxes": [
       {
-        "label": "Steep Eroded Embankment",
+        "label": "BLOCKER: ~28° Unstable Embankment",
         "kind": "blocker",
-        "x": 0.0,
-        "y": 0.48,
-        "w": 0.44,
-        "h": 0.52
+        "x": 0.02,
+        "y": 0.5,
+        "w": 0.39,
+        "h": 0.46,
+        "polygon": [],
+        "linked_element_label": null
       },
       {
-        "label": "Dense Overgrown Thicket",
-        "kind": "blocker",
-        "x": 0.37,
-        "y": 0.23,
-        "w": 0.63,
-        "h": 0.77
-      },
-      {
-        "label": "Glass Conservatory",
+        "label": "Glass Conservatory (No Wall Route)",
         "kind": "r290_hazard",
         "x": 0.39,
-        "y": 0.19,
-        "w": 0.23,
-        "h": 0.38
+        "y": 0.2,
+        "w": 0.24,
+        "h": 0.35,
+        "polygon": [],
+        "linked_element_label": null
       },
       {
-        "label": "Gable Ground-Floor Window",
-        "kind": "reference",
-        "x": 0.2,
+        "label": "BLOCKER: Dense Brambles & Thicket",
+        "kind": "blocker",
+        "x": 0.64,
         "y": 0.32,
-        "w": 0.025,
-        "h": 0.11
+        "w": 0.33,
+        "h": 0.62,
+        "polygon": [],
+        "linked_element_label": null
       }
     ]
   },
@@ -163,7 +135,7 @@
     "schema_version": "1.0",
     "locale": "en",
     "project": "Reonic Heat Pump Site Plan",
-    "date_iso": "2026-11-28",
+    "date_iso": "2026-11-29",
     "revision": "Rev 1.0",
     "canvas_px": {
       "width": 1600,
@@ -175,22 +147,24 @@
       "panel_x0": 1210,
       "panel_x1": 1580
     },
-    "px_per_m": 71.0,
+    "px_per_m": 102.0,
+    "elevation_px_per_m": 102.0,
     "origin_px": {
-      "x": 202.0,
-      "y": 157.0
+      "x": 322.0,
+      "y": 180.5
     },
-    "print_scale_label": "1:75",
+    "print_scale_label": "1:50",
+    "elevation_print_scale_label": "1:50",
     "room": {
       "site_id": "steep_conservatory_slope",
-      "title": "Steep Eroded Embankment and Overgrown Thicket Below Glass Conservatory",
+      "title": "Sloped Embankment & Glass Conservatory",
       "unit_role": "outdoor",
-      "width_m": 12.0,
-      "depth_m": 10.0,
+      "width_m": 6.0,
+      "depth_m": 6.5,
       "ceiling_m": null,
       "uncertainty_pct": 25,
-      "ground_slope_deg": 32.0,
-      "neighbor_boundary_distance_m": 8.0
+      "ground_slope_deg": 28.0,
+      "neighbor_boundary_distance_m": 5.5
     },
     "verdict": "DOES_NOT_FIT",
     "verdict_checks": [
@@ -200,9 +174,9 @@
         "available_m": 0.0,
         "required_m": 1.5,
         "margin_m": -1.5,
-        "uncertainty_m": 0.75,
+        "uncertainty_m": 0.41,
         "status": "FAIL",
-        "detail": "Steep ~32-degree eroded dirt and rubble embankment directly beneath the house plinth with no level ground."
+        "detail": "Steep unstable earth embankment (~28° slope) cannot support a 100–210 kg unit without engineered retaining-wall civil works"
       }
     ],
     "prep_steps": [],
@@ -210,9 +184,9 @@
       "Survey alternative flat wall away from steep embankment"
     ],
     "hard_blockers": [
-      "Steep ~32-degree eroded dirt and rubble embankment directly beneath the house plinth with no level ground.",
-      "Dense overgrown bramble and conifer thicket blocking access and occupying the foreground and right yard.",
-      "Attached glass conservatory occupies the main sheltered wall corner, preventing wall-adjacent placement without structural decking or retaining work."
+      "Steep unstable earth embankment (~28° slope) cannot support a 100–210 kg unit without engineered retaining-wall civil works",
+      "Dense thorny brambles and overgrown shrubs completely obstruct airflow intake, discharge, and service access",
+      "Corner glass conservatory leaves no vibration-safe wall routing or compliant R290 opening clearance"
     ],
     "elements": [
       {
@@ -220,10 +194,10 @@
         "tag": null,
         "type": "wall",
         "shape": "line",
-        "x_m": 2.0,
-        "y_m": 1.8,
-        "x2_m": 4.2,
-        "y2_m": 5.2,
+        "x_m": 0.5,
+        "y_m": 1.2,
+        "x2_m": 2.4,
+        "y2_m": 2.8,
         "w_m": null,
         "d_m": null,
         "diameter_m": null,
@@ -233,7 +207,7 @@
         "wall": null,
         "source": "estimated",
         "uncertainty_m": 0.25,
-        "label": "House Left Gable Wall",
+        "label": "House Gable Wall",
         "label_key": null,
         "real_color": null,
         "unit_scope": "site",
@@ -248,10 +222,10 @@
         "tag": null,
         "type": "wall",
         "shape": "line",
-        "x_m": 4.2,
-        "y_m": 5.2,
-        "x2_m": 7.6,
-        "y2_m": 2.2,
+        "x_m": 2.4,
+        "y_m": 2.8,
+        "x2_m": 4.6,
+        "y2_m": 1.4,
         "w_m": null,
         "d_m": null,
         "diameter_m": null,
@@ -261,63 +235,7 @@
         "wall": null,
         "source": "estimated",
         "uncertainty_m": 0.25,
-        "label": "House Rear-Right Exterior Wall",
-        "label_key": null,
-        "real_color": null,
-        "unit_scope": "site",
-        "facing_deg": null,
-        "removable": false,
-        "meta": {
-          "wall_type": "exterior_house"
-        }
-      },
-      {
-        "id": "wall-3",
-        "tag": null,
-        "type": "wall",
-        "shape": "line",
-        "x_m": 4.4,
-        "y_m": 5.0,
-        "x2_m": 5.5,
-        "y2_m": 5.8,
-        "w_m": null,
-        "d_m": null,
-        "diameter_m": null,
-        "h_m": null,
-        "elevation_base_m": 0.0,
-        "mount": "none",
-        "wall": null,
-        "source": "estimated",
-        "uncertainty_m": 0.25,
-        "label": "Glass Conservatory Front-Left Wall",
-        "label_key": null,
-        "real_color": null,
-        "unit_scope": "site",
-        "facing_deg": null,
-        "removable": false,
-        "meta": {
-          "wall_type": "glass_conservatory"
-        }
-      },
-      {
-        "id": "wall-4",
-        "tag": null,
-        "type": "wall",
-        "shape": "line",
-        "x_m": 5.5,
-        "y_m": 5.8,
-        "x2_m": 7.3,
-        "y2_m": 4.1,
-        "w_m": null,
-        "d_m": null,
-        "diameter_m": null,
-        "h_m": null,
-        "elevation_base_m": 0.0,
-        "mount": "none",
-        "wall": null,
-        "source": "estimated",
-        "uncertainty_m": 0.25,
-        "label": "Glass Conservatory Right Wall",
+        "label": "Glass Conservatory",
         "label_key": null,
         "real_color": null,
         "unit_scope": "site",
@@ -332,12 +250,12 @@
         "tag": "①",
         "type": "hazard",
         "shape": "rect",
-        "x_m": 0.4,
-        "y_m": 2.5,
+        "x_m": 0.2,
+        "y_m": 2.6,
         "x2_m": null,
         "y2_m": null,
-        "w_m": 5.2,
-        "d_m": 7.0,
+        "w_m": 3.1,
+        "d_m": 3.6,
         "diameter_m": null,
         "h_m": null,
         "elevation_base_m": 0.0,
@@ -360,12 +278,12 @@
         "tag": null,
         "type": "obstacle",
         "shape": "rect",
-        "x_m": 4.2,
-        "y_m": 3.5,
+        "x_m": 2.8,
+        "y_m": 2.2,
         "x2_m": null,
         "y2_m": null,
-        "w_m": 7.4,
-        "d_m": 6.2,
+        "w_m": 3.0,
+        "d_m": 3.8,
         "diameter_m": null,
         "h_m": null,
         "elevation_base_m": 0.0,
@@ -388,37 +306,8 @@
         "tag": null,
         "type": "opening",
         "shape": "point",
-        "x_m": 2.6,
-        "y_m": 2.7,
-        "x2_m": null,
-        "y2_m": null,
-        "w_m": 1.0,
-        "d_m": null,
-        "diameter_m": null,
-        "h_m": null,
-        "elevation_base_m": 0.0,
-        "mount": "wall",
-        "wall": "left",
-        "source": "estimated",
-        "uncertainty_m": 0.25,
-        "label": "Window",
-        "label_key": "lbl_window",
-        "real_color": null,
-        "unit_scope": "site",
-        "facing_deg": null,
-        "removable": false,
-        "meta": {
-          "opening_type": "window",
-          "triggers_r290_exclusion": false
-        }
-      },
-      {
-        "id": "opening-2",
-        "tag": null,
-        "type": "opening",
-        "shape": "point",
-        "x_m": 5.0,
-        "y_m": 5.4,
+        "x_m": 3.5,
+        "y_m": 2.1,
         "x2_m": null,
         "y2_m": null,
         "w_m": 2.2,
@@ -427,7 +316,7 @@
         "h_m": null,
         "elevation_base_m": 0.0,
         "mount": "wall",
-        "wall": "bottom",
+        "wall": "top",
         "source": "estimated",
         "uncertainty_m": 0.55,
         "label": "Window",
@@ -442,12 +331,12 @@
         }
       },
       {
-        "id": "hazard-r290-2",
+        "id": "hazard-r290-1",
         "tag": null,
         "type": "hazard",
         "shape": "circle",
-        "x_m": 5.0,
-        "y_m": 5.4,
+        "x_m": 3.5,
+        "y_m": 2.1,
         "x2_m": null,
         "y2_m": null,
         "w_m": 2.0,
@@ -467,7 +356,7 @@
         "removable": false,
         "meta": {
           "radius_m": 1.0,
-          "opening_id": "opening-2"
+          "opening_id": "opening-1"
         }
       },
       {
@@ -475,8 +364,8 @@
         "tag": null,
         "type": "viewpoint",
         "shape": "point",
-        "x_m": 5.8,
-        "y_m": 9.5,
+        "x_m": 1.8,
+        "y_m": 6.2,
         "x2_m": null,
         "y2_m": null,
         "w_m": null,
@@ -495,8 +384,8 @@
         "facing_deg": null,
         "removable": false,
         "meta": {
-          "look_at_x_m": 5.0,
-          "look_at_y_m": 3.8
+          "look_at_x_m": 3.0,
+          "look_at_y_m": 2.2
         }
       }
     ],
@@ -505,21 +394,15 @@
     "scale_anchors": [
       {
         "id": "anchor-1",
-        "name": "Gable wall ground-floor window",
-        "size_m": 1.0,
-        "rationale": "Standard German residential casement window width (~1.0 m) on the left exterior wall anchors the vertical and horizontal scale of the house facade."
+        "name": "Glass conservatory glazing bays",
+        "size_m": 2.2,
+        "rationale": "Standard ~2.1–2.3 m tall conservatory panels anchor elevation drop and slope grade."
       },
       {
         "id": "anchor-2",
-        "name": "Glass conservatory front glazing bays",
-        "size_m": 2.2,
-        "rationale": "Two standard conservatory glass panels (~1.1 m each) indicate the width of the conservatory projection and nearby slope footprint."
-      },
-      {
-        "id": "anchor-3",
-        "name": "Gable roof eaves and two-story facade",
-        "size_m": 6.0,
-        "rationale": "Two-story residential gable wall height (~6.0 m to ridge/eaves transition) calibrates overall depth and distance across the yard."
+        "name": "Ground-floor window",
+        "size_m": 1.1,
+        "rationale": "Standard ~1.1 m window on left gable wall confirms facade width (~5.5 m)."
       }
     ],
     "device_summary": null
@@ -528,6 +411,7 @@
   "validation_issues": [],
   "model_validation_issues": {},
   "ocr_reports": {},
+  "visual_critic": null,
   "transcript": {
     "transcript_filename": "mock_transcript_4_not_possible.json",
     "meeting_name": "Site Visit 4 - Conservatory Embankment (Unfeasible Location Requested)",
@@ -644,12 +528,12 @@
     "verdict_label": "Not Possible",
     "selection_mode": "blocked",
     "selection_reason": "Hard site blockers prevent safe placement regardless of model choice.",
-    "verdict_headline": "Steep ~32-degree eroded dirt and rubble embankment directly beneath the house plinth with no level ground.",
+    "verdict_headline": "Steep unstable earth embankment (~28° slope) cannot support a 100–210 kg unit without engineered retaining-wall civil works",
     "checks": [
       {
         "rule": "Ground Flatness & Foundation",
         "status": "fail",
-        "detail": "Estimated slope ~32° exceeds safe level pad limit (<=10°) without major retaining earthworks."
+        "detail": "Estimated slope ~28° exceeds safe level pad limit (<=10°) without major retaining earthworks."
       },
       {
         "rule": "Available Clear Footprint",
@@ -659,22 +543,17 @@
       {
         "rule": "Site Constraint",
         "status": "fail",
-        "detail": "Steep ~32-degree eroded dirt and rubble embankment directly beneath the house plinth with no level ground."
+        "detail": "Steep unstable earth embankment (~28° slope) cannot support a 100–210 kg unit without engineered retaining-wall civil works"
       },
       {
         "rule": "Site Constraint",
         "status": "fail",
-        "detail": "Dense overgrown bramble and conifer thicket blocking access and occupying the foreground and right yard."
+        "detail": "Dense thorny brambles and overgrown shrubs completely obstruct airflow intake, discharge, and service access"
       },
       {
         "rule": "Site Constraint",
         "status": "fail",
-        "detail": "Attached glass conservatory occupies the main sheltered wall corner, preventing wall-adjacent placement without structural decking or retaining work."
-      },
-      {
-        "rule": "Site Constraint",
-        "status": "fail",
-        "detail": "No stable crane or hand-truck access path for transporting a heavy monobloc outdoor unit."
+        "detail": "Corner glass conservatory leaves no vibration-safe wall routing or compliant R290 opening clearance"
       }
     ],
     "copilot_flags": [
@@ -720,9 +599,9 @@
         "flag_type": "conflicting",
         "severity": "high",
         "title": "Terrain conflict: transcript implies buildable ground vs. steep slope in photo",
-        "detail": "Transcript describes 'Customer requested placing a 200-kg R290 outdoor unit (Vaillant aroTHERM plus 12 kW) at the back corner of the house on a garden bank next to the glass conservatory so it is hidden from the street. Consultant assessed the spot as a very steep, eroded dirt slope covered in dense brambles right up against the glass conservatory, requiring major retaining-wall civil works and complete brush clearing, with remaining noise and opening issues against the conservatory. Customer requested logging this corner in the feasibility report as unfeasible before looking for an alternative side of the house.', but photo Gemini_Generated_Image_63anpk63anpk63an.jpeg shows an unstable ~32° embankment with heavy brush.",
+        "detail": "Transcript describes 'Customer requested placing a 200-kg R290 outdoor unit (Vaillant aroTHERM plus 12 kW) at the back corner of the house on a garden bank next to the glass conservatory so it is hidden from the street. Consultant assessed the spot as a very steep, eroded dirt slope covered in dense brambles right up against the glass conservatory, requiring major retaining-wall civil works and complete brush clearing, with remaining noise and opening issues against the conservatory. Customer requested logging this corner in the feasibility report as unfeasible before looking for an alternative side of the house.', but photo Gemini_Generated_Image_63anpk63anpk63an.jpeg shows an unstable ~28° embankment with heavy brush.",
         "evidence": [
-          "Photo slope estimate: ~32°",
+          "Photo slope estimate: ~28°",
           "Transcript: Customer requested placing a 200-kg R290 outdoor unit (Vaillant aroTHERM plus 12 kW) at the back corner of the house on a garden bank next to the glass conservatory so it is hidden from the street. Consultant assessed the spot as a very steep, eroded dirt slope covered in dense brambles right up against the glass conservatory, requiring major retaining-wall civil works and complete brush clearing, with remaining noise and opening issues against the conservatory. Customer requested logging this corner in the feasibility report as unfeasible before looking for an alternative side of the house."
         ]
       },
@@ -732,7 +611,7 @@
         "title": "Overlooked R290 safety hazard: ground-level openings visible in photo",
         "detail": "Transcript specifies R290 (propane) refrigerant without mentioning window/vent clearances, but photo reveals 1 ground-level opening(s) requiring >= 1.0 m exclusion zone.",
         "evidence": [
-          "Photo openings: Conservatory Glazing Front"
+          "Photo openings: Conservatory Glazing"
         ]
       }
     ],
@@ -743,7 +622,7 @@
     "original_image": "originals/steep_conservatory_slope.jpeg",
     "blueprint_svg": "blueprints/steep_conservatory_slope.svg",
     "model_blueprints": {},
-    "technical_drawing": "drawings/steep_conservatory_slope_technical.jpg",
+    "technical_drawing": "drawings/steep_conservatory_slope_technical_raster.png",
     "model_drawings": {},
     "overlay_image": "renders/steep_conservatory_slope_overlay.jpg",
     "model_overlays": {},

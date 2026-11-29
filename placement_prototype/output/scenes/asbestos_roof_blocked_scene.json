@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "locale": "en",
   "project": "Reonic Solar PV Site Plan",
-  "date_iso": "2026-11-28",
+  "date_iso": "2026-11-29",
   "revision": "Rev 1.0",
   "canvas_px": {
     "width": 1600,
@@ -15,11 +15,13 @@
     "panel_x1": 1580
   },
   "px_per_m": 102.0,
+  "elevation_px_per_m": 102.0,
   "origin_px": {
     "x": 245.5,
     "y": 277.4
   },
   "print_scale_label": "1:50",
+  "elevation_print_scale_label": "1:50",
   "room": {
     "site_id": "asbestos_roof_blocked",
     "title": "Corrugated Fiber-Cement Roof (Asbestos Ban)",

@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "locale": "en",
   "project": "Reonic Solar PV Site Plan",
-  "date_iso": "2026-11-28",
+  "date_iso": "2026-11-29",
   "revision": "Rev 1.0",
   "canvas_px": {
     "width": 1600,
@@ -14,12 +14,14 @@
     "panel_x0": 1210,
     "panel_x1": 1580
   },
-  "px_per_m": 85.0,
+  "px_per_m": 83.0,
+  "elevation_px_per_m": 83.0,
   "origin_px": {
-    "x": 169.0,
-    "y": 248.5
+    "x": 179.8,
+    "y": 254.7
   },
   "print_scale_label": "1:75",
+  "elevation_print_scale_label": "1:75",
   "room": {
     "site_id": "pitched_roof_solar",
     "title": "Pitched Gable Roof — Solar PV Array (2 Skylights)",
@@ -36,12 +38,12 @@
     {
       "id": "chk-pv-array",
       "rule_key": "check_pv_array",
-      "available_m": 25.1,
-      "required_m": 25.2,
+      "available_m": 23.31,
+      "required_m": 23.4,
       "margin_m": null,
       "uncertainty_m": 0.0,
       "status": "OK",
-      "detail": "14× (5.88 kWp)"
+      "detail": "13× (5.46 kWp)"
     },
     {
       "id": "chk-pv-setbacks",
@@ -234,7 +236,7 @@
       "wall": null,
       "source": "manufacturer",
       "uncertainty_m": 0.0,
-      "label": "14× Meyer Burger PV array",
+      "label": "13× Meyer Burger PV array",
       "label_key": "lbl_pv_array",
       "real_color": null,
       "unit_scope": "roof_pv",
@@ -245,6 +247,24 @@
         "modules": [
           {
             "x": 0.635,
+            "y": 0.497,
+            "w": 1.041,
+            "h": 1.722
+          },
+          {
+            "x": 1.696,
+            "y": 0.497,
+            "w": 1.041,
+            "h": 1.722
+          },
+          {
+            "x": 2.757,
+            "y": 0.497,
+            "w": 1.041,
+            "h": 1.722
+          },
+          {
+            "x": 8.062,
             "y": 0.497,
             "w": 1.041,
             "h": 1.722
@@ -262,7 +282,13 @@
             "h": 1.722
           },
           {
-            "x": 8.062,
+            "x": 1.696,
+            "y": 2.239,
+            "w": 1.041,
+            "h": 1.722
+          },
+          {
+            "x": 2.757,
             "y": 2.239,
             "w": 1.041,
             "h": 1.722
@@ -292,48 +318,18 @@
             "h": 1.722
           },
           {
-            "x": 3.818,
-            "y": 3.981,
-            "w": 1.041,
-            "h": 1.722
-          },
-          {
-            "x": 4.879,
-            "y": 3.981,
-            "w": 1.041,
-            "h": 1.722
-          },
-          {
-            "x": 5.94,
-            "y": 3.981,
-            "w": 1.041,
-            "h": 1.722
-          },
-          {
-            "x": 7.001,
-            "y": 3.981,
-            "w": 1.041,
-            "h": 1.722
-          },
-          {
-            "x": 8.062,
-            "y": 3.981,
-            "w": 1.041,
-            "h": 1.722
-          },
-          {
             "x": 9.123,
             "y": 3.981,
             "w": 1.041,
             "h": 1.722
           }
         ],
-        "module_count": 14,
+        "module_count": 13,
         "orientation": "portrait",
         "module_length_mm": 1722,
         "module_width_mm": 1041,
         "module_depth_mm": 35,
-        "array_kwp": 5.88
+        "array_kwp": 5.46
       }
     },
     {
@@ -370,12 +366,12 @@
       "tag": null,
       "type": "obstacle",
       "shape": "rect",
-      "x_m": 2.7,
-      "y_m": 2.3,
+      "x_m": 4.74,
+      "y_m": 3.79,
       "x2_m": null,
       "y2_m": null,
-      "w_m": 1.0,
-      "d_m": 1.2,
+      "w_m": 1.2,
+      "d_m": 1.07,
       "diameter_m": null,
       "h_m": null,
       "elevation_base_m": 0.0,
@@ -398,12 +394,12 @@
       "tag": null,
       "type": "obstacle",
       "shape": "rect",
-      "x_m": 5.8,
-      "y_m": 2.3,
+      "x_m": 6.86,
+      "y_m": 3.74,
       "x2_m": null,
       "y2_m": null,
-      "w_m": 1.0,
-      "d_m": 1.2,
+      "w_m": 1.35,
+      "d_m": 1.14,
       "diameter_m": null,
       "h_m": null,
       "elevation_base_m": 0.0,
@@ -426,12 +422,12 @@
       "tag": null,
       "type": "obstacle",
       "shape": "rect",
-      "x_m": 7.7,
-      "y_m": 0.5,
+      "x_m": 5.87,
+      "y_m": 0.65,
       "x2_m": null,
       "y2_m": null,
-      "w_m": 0.75,
-      "d_m": 0.75,
+      "w_m": 1.3,
+      "d_m": 0.94,
       "diameter_m": null,
       "h_m": null,
       "elevation_base_m": 0.0,
@@ -447,6 +443,34 @@
       "removable": false,
       "meta": {
         "obstacle_type": "chimney"
+      }
+    },
+    {
+      "id": "obstacle-4",
+      "tag": null,
+      "type": "obstacle",
+      "shape": "rect",
+      "x_m": 4.97,
+      "y_m": 0.83,
+      "x2_m": null,
+      "y2_m": null,
+      "w_m": 0.75,
+      "d_m": 0.59,
+      "diameter_m": null,
+      "h_m": null,
+      "elevation_base_m": 0.0,
+      "mount": "floor",
+      "wall": null,
+      "source": "estimated",
+      "uncertainty_m": 0.15,
+      "label": "Roof hatch",
+      "label_key": "lbl_roof_hatch",
+      "real_color": null,
+      "unit_scope": "site",
+      "facing_deg": null,
+      "removable": false,
+      "meta": {
+        "obstacle_type": "roof_hatch"
       }
     },
     {
@@ -483,7 +507,7 @@
     {
       "id": "device-pv-array",
       "tag": "①",
-      "name": "14× Meyer Burger",
+      "name": "13× Meyer Burger",
       "dims_mm_text": "1722×1041×35",
       "mount": "roof",
       "source": "manufacturer",
@@ -495,14 +519,14 @@
       "id": "spec-pv-output",
       "metric_key": "row_pv_output",
       "unit_scope": "roof_pv",
-      "value_text": "5.88 kWp (14× 420 Wp)",
+      "value_text": "5.46 kWp (13× 420 Wp)",
       "source": "manufacturer"
     },
     {
       "id": "spec-weight",
       "metric_key": "row_weight",
       "unit_scope": "roof_pv",
-      "value_text": "342 kg (24.4 kg/mod)",
+      "value_text": "317 kg (24.4 kg/mod)",
       "source": "manufacturer"
     },
     {
@@ -558,11 +582,11 @@
       "rail_standoff": 110,
       "fire_wall_setback_lbo": 500
     },
-    "rated_power_kw": 5.88,
-    "module_count": 14,
+    "rated_power_kw": 5.46,
+    "module_count": 13,
     "orientation": "portrait",
     "refrigerant": "Heterojunction (HJT) Glass-Glass",
-    "weight_kg": 341.6,
+    "weight_kg": 317.2,
     "sound_power_dba": 0.0,
     "facing_deg": 90
   }
