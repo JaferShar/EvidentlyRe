@@ -38,6 +38,7 @@ from blueprint_svg import render_blueprint_from_scene_spec
 from build_report import build_html_report
 from demo_scenes import get_demo_scenes
 from feasibility_engine import evaluate_site
+from homography import sync_scene_with_homography
 from i18n import normalize_locale
 from photo_overlay import generate_photo_overlay
 from scene_spec import build_scene_spec_from_analysis
@@ -48,6 +49,12 @@ from technical_drawing import (
     generate_technical_drawing_nano_banana,
 )
 from transcript_extractor import extract_transcript_requirements
+from visual_critic import (
+    OverlayCriticReport,
+    RenderCriticReport,
+    run_detect_and_verify_loop,
+    verify_placement_render_with_critic,
+)
 
 ROOT = Path(__file__).resolve().parent.parent
 WORKSPACE_ROOT = ROOT.parent
@@ -59,6 +66,7 @@ OUT_DIR = ROOT / "output"
 ANALYSES_DIR = OUT_DIR / "analyses"
 SCENES_DIR = OUT_DIR / "scenes"
 OCR_DIR = OUT_DIR / "ocr"
+CRITIC_DIR = OUT_DIR / "critic"
 TRANSCRIPT_CACHE_DIR = OUT_DIR / "transcripts"
 BLUEPRINTS_DIR = OUT_DIR / "blueprints"
 DRAWINGS_DIR = OUT_DIR / "drawings"
@@ -90,21 +98,38 @@ Coordinate frame convention (CRITICAL):
 - Left of map (X = 0) = left side of photo; Right (X = area_width_m) = right side of photo.
 
 Instructions:
+0. FIRST — Photo Adequacy & Framing Gate (CRITICAL):
+   - Evaluate whether the target mounting surface AND at least one boundary/floor reference are clearly visible.
+   - Set `photo_adequacy`:
+     * `"sufficient"` when the mounting surface, adjacent clearances, and a floor/edge reference are clearly visible.
+     * `"partial_verify"` when a boundary edge is partially cropped and needs on-site tape verification.
+     * `"insufficient_framing"` when the photo is a tight close-up (e.g. an open electrical meter cabinet filling
+       the frame with no visible adjacent wall or floor space). In this case, populate `missing_context` with exact
+       retake instructions (e.g. "Adjacent wall and floor not visible — step back 2 m and re-shoot wide"), leave
+       `candidate_zones` empty, and DO NOT hallucinate unseen room spans or place equipment over live breakers!
 1. Classify `scene_category` and `target_unit_role`:
    - Outdoor yard / house exterior wall -> `outdoor_yard`, role `outdoor`
    - Pitched or flat roof surface -> `roof`, role `roof_pv` (also estimate `roof_pitch_deg`, `roof_azimuth_deg`, `roof_material`, and `shading_pct`)
    - Basement boiler room / utility room -> `indoor_technical_room`, role `indoor` (or `pv_inverter` beside meter cabinet / `pv_battery` in clear dry corner)
-   - Close-up meter reading or non-placement shot -> appropriate category, role `none`
+   - Close-up meter reading or non-placement shot -> `electrical_cabinet` or `not_applicable`, role `none` (or `pv_inverter` with `photo_adequacy="insufficient_framing"`)
 2. Identify 2–3 visible standard-size `scale_anchors` (roof tiles, skylights, floor tiles, paving slabs, doors, windows,
    boilers, meter cabinets, sockets, fences) and use them to estimate `area_width_m`, `area_depth_m`, and `ceiling_height_m` (indoor only).
 3. Detect all exterior/interior `walls` (or `roof_ridge`/`roof_eave`/`roof_gable`/`roof_parapet`), `openings` (flag `triggers_r290_exclusion=true` for every
-   ground-level basement window / Kellerfenster, light well, door, or drain/vent outdoors!), and `obstacles` (including `skylight`, `chimney`, `dormer`, `vent_pipe`, `roof_hatch`, `meter_cabinet`).
+   ground-level basement window / Kellerfenster, light well, door, or drain/vent outdoors!), and individual `obstacles`
+   (give EVERY skylight, chimney, dormer, vent_pipe, roof_hatch, meter_cabinet its own separate entry AND its own normalized [0..1] 4-point `photo_polygon`!).
 4. Estimate `ground_slope_deg` (0 for flat floors/lawns; >15 for steep embankments) and `neighbor_boundary_distance_m` outdoors.
 5. Propose 0–2 realistic `candidate_zones` where equipment could physically sit while avoiding walkways,
-   slopes, skylights, and R290 window zones. If the site is unbuildable (e.g. steep embankment, suspected asbestos Welleternit roof, severe shading),
-   return an empty `candidate_zones` list and clear `hard_blockers`.
+   slopes, skylights, and R290 window zones. Set `supports_floor_mount=true` on a `masonry_wall` zone ONLY if clear,
+   unobstructed load-bearing floor space directly beneath that wall is clearly visible in the photo. If the site is unbuildable
+   (e.g. steep embankment, suspected asbestos Welleternit roof, severe shading), return an empty `candidate_zones` list and clear `hard_blockers`.
 6. For `unit_facing_deg`: 0 = front faces right (+X), 90 = front faces down (+Y toward camera), 180 = left (-X), 270 = up (-Y).
-7. Populate `photo_boxes` with normalized [0..1] bounding boxes (`x, y, w, h`) inside the photo for the target placement zone (`kind="target_placement"`), any R290-sensitive openings (`kind="r290_hazard"`), and major blockers (`kind="blocker"`).
+7. Perspective Grounding (`plane_quad` & `photo_boxes`):
+   - For roofs, walls, and flat floors, ALWAYS provide `plane_quad` as the 4 exact normalized [0..1] corners of the
+     primary plane in clockwise order `[top_left, top_right, bottom_right, bottom_left]`
+     (for roofs: `[top_left_ridge, top_right_ridge, bottom_right_eave, bottom_left_eave]`).
+   - Populate `photo_boxes` with normalized [0..1] `polygon` vertices (preferred for tilted/perspective planes) and/or
+     `(x, y, w, h)` for the target placement zone (`kind="target_placement"`), each R290 opening (`kind="r290_hazard"`),
+     and major blockers (`kind="blocker"`). Never let a placement polygon spill into the sky, gable wall, or breakers.
 """
 
 
@@ -205,6 +230,7 @@ def render_with_nano_banana(
     scene: SceneAnalysis,
     primary: dict[str, Any],
     out_path: Path,
+    extra_guidance: str = "",
 ) -> Path:
     """Call `gemini-nano-banana-2.1` via Interactions API to edit the site photo."""
     from google import genai  # Requires google-genai>=3.5.0
@@ -212,6 +238,8 @@ def render_with_nano_banana(
     client = genai.Client()
     b64_data, mime = _encode_image_b64(image_path)
     edit_prompt = build_nano_banana_prompt(scene, primary)
+    if extra_guidance:
+        edit_prompt = f"{edit_prompt} IMPORTANT CORRECTION: {extra_guidance}"
 
     inputs: list[dict[str, Any]] = [
         {
@@ -258,6 +286,8 @@ def process_scene(
     transcript_reqs: TranscriptRequirements | None = None,
     live_nano_banana: bool = False,
     live_technical_drawings: bool = False,
+    enable_visual_critic: bool = True,
+    overlay_critic_report: OverlayCriticReport | None = None,
     force_render: bool = False,
     locale: str = "en",
 ) -> dict[str, Any]:
@@ -265,10 +295,14 @@ def process_scene(
     ANALYSES_DIR.mkdir(parents=True, exist_ok=True)
     SCENES_DIR.mkdir(parents=True, exist_ok=True)
     OCR_DIR.mkdir(parents=True, exist_ok=True)
+    CRITIC_DIR.mkdir(parents=True, exist_ok=True)
     BLUEPRINTS_DIR.mkdir(parents=True, exist_ok=True)
     DRAWINGS_DIR.mkdir(parents=True, exist_ok=True)
     RENDERS_DIR.mkdir(parents=True, exist_ok=True)
     ORIGINALS_DIR.mkdir(parents=True, exist_ok=True)
+
+    # Lock photo obstacle polygons and CAD obstacle geometry via 2D homography whenever plane_quad is present
+    scene = sync_scene_with_homography(scene)
 
     # Copy original into output/originals so index.html is completely self-contained
     orig_copy = ORIGINALS_DIR / f"{scene.site_id}{source_image.suffix.lower()}"
@@ -336,7 +370,7 @@ def process_scene(
             except Exception:
                 pass
 
-        if source_image.exists() and scene.photo_boxes:
+        if source_image.exists() and (scene.photo_boxes or len(scene.plane_quad) == 4):
             m_ov_path = RENDERS_DIR / f"{scene.site_id}__{mid}_overlay.jpg"
             generate_photo_overlay(source_image, scene, feasibility, m_ov_path, model_override=m)
             model_overlays[mid] = f"renders/{m_ov_path.name}"
@@ -408,13 +442,14 @@ def process_scene(
     # Stage 3b: Primary annotated spatial placement / constraint overlay on original photo
     overlay_path = RENDERS_DIR / f"{scene.site_id}_overlay.jpg"
     overlay_rel: str | None = None
-    if source_image.exists() and scene.photo_boxes:
+    if source_image.exists() and (scene.photo_boxes or len(scene.plane_quad) == 4 or feasibility.get("verdict") == "needs_wider_photo"):
         generate_photo_overlay(source_image, scene, feasibility, overlay_path)
         overlay_rel = f"renders/{overlay_path.name}"
 
-    # Stage 4: Nano Banana photorealistic render (only when feasible)
+    # Stage 4: Nano Banana photorealistic render (only when feasible) + Pass-2 Render Visual Critic
     render_rel: str | None = None
     nano_prompt: str | None = None
+    render_critic_report: RenderCriticReport | None = None
 
     existing_render = None
     for ext in (".png", ".jpg", ".jpeg"):
@@ -431,7 +466,26 @@ def process_scene(
         elif live_nano_banana and (existing_render is None or force_render):
             out_img = RENDERS_DIR / f"{scene.site_id}__{pid}_placed.jpg"
             print(f"[NANO BANANA] Generating placed render for {scene.site_id} ({primary['manufacturer']} {primary['model']})...")
-            render_with_nano_banana(source_image, overlay_path if overlay_rel else None, scene, primary, out_img)
+            ov_guide = overlay_path if overlay_rel else None
+            render_with_nano_banana(source_image, ov_guide, scene, primary, out_img)
+            if enable_visual_critic:
+                render_critic_report = verify_placement_render_with_critic(
+                    source_image, ov_guide, out_img, scene, primary
+                )
+                if not render_critic_report.passed and render_critic_report.retry_guidance:
+                    print(f"[VISUAL CRITIC] Retrying Nano Banana render for {scene.site_id}: {render_critic_report.retry_guidance}")
+                    render_with_nano_banana(
+                        source_image,
+                        ov_guide,
+                        scene,
+                        primary,
+                        out_img,
+                        extra_guidance=render_critic_report.retry_guidance,
+                    )
+                    render_critic_report = verify_placement_render_with_critic(
+                        source_image, ov_guide, out_img, scene, primary
+                    )
+                    render_critic_report.retries_used = 1
             # Keep legacy primary filename synced too
             shutil.copy2(out_img, RENDERS_DIR / f"{scene.site_id}_placed.jpg")
             render_rel = f"renders/{out_img.name}"
@@ -439,6 +493,16 @@ def process_scene(
         elif existing_render is not None:
             render_rel = f"renders/{existing_render.name}"
             model_renders.setdefault(pid, render_rel)
+
+    visual_critic_payload: dict[str, Any] = {}
+    if overlay_critic_report is not None:
+        visual_critic_payload["overlay"] = overlay_critic_report.model_dump()
+    if render_critic_report is not None:
+        visual_critic_payload["render"] = render_critic_report.model_dump()
+    if visual_critic_payload:
+        (CRITIC_DIR / f"{scene.site_id}_critic.json").write_text(
+            json.dumps(visual_critic_payload, indent=2, ensure_ascii=False), encoding="utf-8"
+        )
 
     record = {
         "locale": loc,
@@ -448,6 +512,7 @@ def process_scene(
         "validation_issues": primary_issues,
         "model_validation_issues": model_issues,
         "ocr_reports": ocr_reports,
+        "visual_critic": visual_critic_payload or None,
         "transcript": transcript_reqs.model_dump() if transcript_reqs else None,
         "feasibility": feasibility,
         "assets": {
@@ -508,6 +573,7 @@ def main() -> None:
     parser.add_argument("--transcript", type=str, default=None, help="Path to a Reonic meeting transcript JSON to ground heat pump selection.")
     parser.add_argument("--images", nargs="*", help="One or more image file paths to analyze in live mode.")
     parser.add_argument("--locale", choices=["en", "de"], default="en", help="Plan language & decimal locale (en | de, default en).")
+    parser.add_argument("--no-visual-critic", action="store_true", help="Skip Pass-2 visual critic verification loop in live mode.")
     parser.add_argument("--force", action="store_true", help="Overwrite existing cached renders/analyses.")
     args = parser.parse_args()
 
@@ -551,8 +617,15 @@ def main() -> None:
             if not img_path.exists():
                 raise FileNotFoundError(f"Image not found: {img_path}")
             site_id = _slugify(img_path.stem)
-            print(f"[GEMINI] Analyzing {img_path.name} with {ANALYSIS_MODEL}...")
-            scene = analyze_image_with_gemini(img_path, site_id)
+            overlay_critic_rep: OverlayCriticReport | None = None
+            if args.no_visual_critic:
+                print(f"[GEMINI] Analyzing {img_path.name} with {ANALYSIS_MODEL}...")
+                scene = analyze_image_with_gemini(img_path, site_id)
+            else:
+                print(f"[GEMINI] Detect + Pass-2 Visual Critic loop for {img_path.name}...")
+                scene, overlay_critic_rep = run_detect_and_verify_loop(
+                    img_path, site_id, catalog, analyze_fn=analyze_image_with_gemini
+                )
             records.append(
                 process_scene(
                     scene,
@@ -561,6 +634,8 @@ def main() -> None:
                     transcript_reqs=t_reqs,
                     live_nano_banana=use_live,
                     live_technical_drawings=use_tech_drawings,
+                    enable_visual_critic=not args.no_visual_critic,
+                    overlay_critic_report=overlay_critic_rep,
                     force_render=args.force,
                     locale=args.locale,
                 )
@@ -575,10 +650,17 @@ def main() -> None:
                     src_img = alt_img
             cached_analysis = ANALYSES_DIR / f"{demo_scene.site_id}.json"
 
+            overlay_critic_rep = None
             if use_live and not args.skip_vision:
-                print(f"[GEMINI] Live-analyzing {src_img.name} with {ANALYSIS_MODEL}...")
-                scene = analyze_image_with_gemini(src_img, demo_scene.site_id)
-            elif cached_analysis.exists():
+                if args.no_visual_critic:
+                    print(f"[GEMINI] Live-analyzing {src_img.name} with {ANALYSIS_MODEL}...")
+                    scene = analyze_image_with_gemini(src_img, demo_scene.site_id)
+                else:
+                    print(f"[GEMINI] Live Detect + Pass-2 Visual Critic for {src_img.name}...")
+                    scene, overlay_critic_rep = run_detect_and_verify_loop(
+                        src_img, demo_scene.site_id, catalog, analyze_fn=analyze_image_with_gemini
+                    )
+            elif cached_analysis.exists() and not args.force:
                 scene = SceneAnalysis.model_validate(
                     json.loads(cached_analysis.read_text(encoding="utf-8"))["scene"]
                 )
@@ -596,6 +678,8 @@ def main() -> None:
                     transcript_reqs=t_reqs,
                     live_nano_banana=use_live,
                     live_technical_drawings=use_tech_drawings,
+                    enable_visual_critic=not args.no_visual_critic,
+                    overlay_critic_report=overlay_critic_rep,
                     force_render=args.force,
                     locale=args.locale,
                 )
