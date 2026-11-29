@@ -3,7 +3,14 @@
 from __future__ import annotations
 
 from typing import Literal, Optional
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
+
+
+class Point2D(BaseModel):
+    """Normalized [0..1] 2D image coordinate (origin top-left)."""
+
+    x: float = Field(ge=0.0, le=1.0)
+    y: float = Field(ge=0.0, le=1.0)
 
 
 class ScaleAnchor(BaseModel):
@@ -71,6 +78,10 @@ class Obstacle(BaseModel):
     depth_m: float
     removable: bool = False
     prep_note: str = ""
+    photo_polygon: list[Point2D] = Field(
+        default_factory=list,
+        description="Optional normalized [0..1] polygon corners of this obstacle in the original photo for homography projection into CAD coordinates.",
+    )
 
 
 class CandidateZone(BaseModel):
@@ -95,6 +106,10 @@ class CandidateZone(BaseModel):
         description="Direction the front (air discharge/service face) points in top-down SVG coords: 0=right(+X), 90=down(+Y), 180=left(-X), 270=up(-Y).",
     )
     needs_concrete_pad: bool = False
+    supports_floor_mount: Optional[bool] = Field(
+        default=None,
+        description="Whether verified clear load-bearing floor space sits beneath this zone (required before placing floor-standing units on a 'masonry_wall' zone).",
+    )
     prep_required: list[str] = Field(default_factory=list)
     photo_placement_description: str = Field(
         description="Precise visual description of where the unit sits inside the original photograph for image editing."
@@ -109,20 +124,51 @@ class CameraPose2D(BaseModel):
 
 
 class PhotoBox(BaseModel):
-    """Normalized [0..1] bounding box in the original photo for visual overlays and guided Nano Banana editing."""
+    """Normalized [0..1] bounding box or perspective polygon in the original photo for visual overlays and guided Nano Banana editing."""
 
     label: str
     kind: Literal["target_placement", "r290_hazard", "blocker", "reference"]
-    x: float = Field(ge=0.0, le=1.0)
-    y: float = Field(ge=0.0, le=1.0)
-    w: float = Field(ge=0.0, le=1.0)
-    h: float = Field(ge=0.0, le=1.0)
+    x: float = Field(default=0.0, ge=0.0, le=1.0)
+    y: float = Field(default=0.0, ge=0.0, le=1.0)
+    w: float = Field(default=0.0, ge=0.0, le=1.0)
+    h: float = Field(default=0.0, ge=0.0, le=1.0)
+    polygon: list[Point2D] = Field(
+        default_factory=list,
+        description="Optional normalized [0..1] perspective polygon vertices (e.g. 4 corners [TL, TR, BR, BL]). Takes precedence over axis-aligned (x, y, w, h) when rendered.",
+    )
+    linked_element_label: Optional[str] = Field(
+        default=None,
+        description="Optional matching obstacle or opening label to lock this photo region with top-down CAD geometry.",
+    )
+
+    @model_validator(mode="after")
+    def _sync_bbox_from_polygon(self) -> "PhotoBox":
+        if len(self.polygon) >= 3 and self.w == 0.0 and self.h == 0.0:
+            xs = [p.x for p in self.polygon]
+            ys = [p.y for p in self.polygon]
+            self.x = max(0.0, min(1.0, min(xs)))
+            self.y = max(0.0, min(1.0, min(ys)))
+            self.w = max(0.0, min(1.0 - self.x, max(xs) - self.x))
+            self.h = max(0.0, min(1.0 - self.y, max(ys) - self.y))
+        return self
 
 
 class SceneAnalysis(BaseModel):
     site_id: str
     image_filename: str
     title: str
+    photo_adequacy: Literal["sufficient", "partial_verify", "insufficient_framing"] = Field(
+        default="sufficient",
+        description=(
+            "First-stage framing adequacy gate: 'sufficient' when the target mounting surface and at least one "
+            "boundary/floor reference are clearly visible; 'partial_verify' when edges are cropped and need tape check; "
+            "'insufficient_framing' for close-ups (e.g. open meter cabinet) where no clear mounting surface/floor is visible."
+        ),
+    )
+    missing_context: list[str] = Field(
+        default_factory=list,
+        description="Actionable retake notes when photo_adequacy != 'sufficient' (e.g. 'Adjacent wall and floor not visible — step back 2 m and re-shoot wide').",
+    )
     scene_category: Literal[
         "outdoor_yard",
         "indoor_technical_room",
@@ -163,9 +209,17 @@ class SceneAnalysis(BaseModel):
     obstacles: list[Obstacle] = Field(default_factory=list)
     candidate_zones: list[CandidateZone] = Field(default_factory=list)
     hard_blockers: list[str] = Field(default_factory=list)
+    plane_quad: list[Point2D] = Field(
+        default_factory=list,
+        description=(
+            "Optional 4 normalized [0..1] corner points [top_left, top_right, bottom_right, bottom_left] "
+            "of the primary installation plane (e.g. [TL_ridge, TR_ridge, BR_eave, BL_eave] for roofs, or "
+            "wall/floor corners) used to compute a 2D homography between the photo and CAD map."
+        ),
+    )
     photo_boxes: list[PhotoBox] = Field(
         default_factory=list,
-        description="Normalized [0..1] photo bounding boxes marking target placement zone, R290 windows, and blockers.",
+        description="Normalized [0..1] photo bounding boxes or perspective polygons marking target placement zone, R290 windows, and blockers.",
     )
 
 
