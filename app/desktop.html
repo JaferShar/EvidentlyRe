@@ -41,6 +41,10 @@
       </div>
 
       <div class="topbar-right">
+        <button type="button" class="sync-pill" id="btn-local-sync-info" title="View Phone LAN URL & Live Sync status">
+          <span class="sync-dot" id="sync-status-dot"></span>
+          <span id="sync-status-label">Connecting…</span>
+        </button>
         <span class="schema-chip" title="Target Reonic checklist schema">h360Offer · AI Pipeline</span>
         <div class="consultant-pill">
           <span class="avatar-dot">LM</span>
@@ -171,6 +175,24 @@
         <img id="photo-modal-img" alt="Site photo preview" />
       </div>
       <div class="photo-modal-tags" id="photo-modal-tags"></div>
+    </div>
+  </div>
+
+  <!-- LOCAL PHONE SYNC MODAL -->
+  <div class="modal-backdrop hidden" id="local-sync-modal" role="dialog" aria-modal="true" aria-labelledby="local-sync-title">
+    <div class="modal-card sync-modal-card">
+      <div class="modal-header">
+        <div>
+          <h2 id="local-sync-title">Connect Phone on Local Wi-Fi</h2>
+          <p class="modal-subtitle">When you tap <strong>End Appraisal</strong> on your phone, the transcript and photos appear here automatically.</p>
+        </div>
+        <button type="button" class="icon-close" id="btn-close-sync-modal" aria-label="Close">✕</button>
+      </div>
+      <div class="sync-modal-body" id="local-sync-body"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn-primary" id="btn-copy-phone-url">Copy Phone URL</button>
+        <button type="button" class="btn-ghost" id="btn-done-sync-modal">Done</button>
+      </div>
     </div>
   </div>
 

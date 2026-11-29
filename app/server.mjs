@@ -5,7 +5,9 @@
  * Zero external dependencies — uses Node.js 24 built-in http, crypto, and WebSocket.
  */
 import http from 'node:http';
+import https from 'node:https';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
@@ -17,11 +19,40 @@ const APP_DIR = __dirname;
 const ROOT_DIR = path.resolve(APP_DIR, '..');
 const IMAGES_DIR = path.join(ROOT_DIR, 'Hackathon Images');
 const DATA_DIR = path.join(ROOT_DIR, 'data_reonic_big_hack');
+const CERTS_DIR = path.join(APP_DIR, 'certs');
+const SYNC_DIR = path.join(APP_DIR, 'synced_appraisals');
+const SYNC_INDEX_PATH = path.join(SYNC_DIR, 'index.json');
+const SYNC_MEDIA_DIR = path.join(SYNC_DIR, 'media');
 const ENV_PATH = path.join(ROOT_DIR, '.env');
 
 const PORT = Number(process.env.PORT || 8081);
+const HTTPS_PORT = Number(process.env.HTTPS_PORT || 8443);
+const TLS_KEY_PATH = process.env.TLS_KEY_PATH || path.join(CERTS_DIR, 'local-key.pem');
+const TLS_CERT_PATH = process.env.TLS_CERT_PATH || path.join(CERTS_DIR, 'local-cert.pem');
+const TLS_CA_PATH = process.env.TLS_CA_PATH || path.join(CERTS_DIR, 'reonic-local-ca.pem');
 const GRADIUM_REGION = (process.env.GRADIUM_REGION || 'eu').toLowerCase();
 const GRADIUM_ASR_URL = `wss://${GRADIUM_REGION}.api.gradium.ai/api/speech/asr`;
+
+function getLanIpv4Addresses() {
+  const ifaces = os.networkInterfaces();
+  const ips = [];
+  for (const [name, entries] of Object.entries(ifaces)) {
+    for (const entry of entries || []) {
+      if (entry.family !== 'IPv4' || entry.internal) continue;
+      if (entry.address.startsWith('169.254.')) continue;
+      ips.push({ name, address: entry.address });
+    }
+  }
+  const score = (n) => {
+    const low = n.toLowerCase();
+    if (/wi-?fi|wlan|airport|en0/.test(low)) return 0;
+    if (/vethernet|wsl|virtual|vbox|vmware|docker|hyper-v|loopback/.test(low)) return 3;
+    if (/ethernet/.test(low)) return 1;
+    return 2;
+  };
+  ips.sort((a, b) => score(a.name) - score(b.name));
+  return ips;
+}
 
 function loadEnvFile(filePath) {
   const vars = {};
@@ -68,7 +99,7 @@ function sendJson(res, status, obj) {
     'Content-Type': 'application/json; charset=utf-8',
     'Cache-Control': 'no-store',
     'Access-Control-Allow-Origin': '*',
-    'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+    'Access-Control-Allow-Methods': 'GET, POST, DELETE, OPTIONS',
     'Access-Control-Allow-Headers': 'Content-Type',
   });
   res.end(JSON.stringify(obj));
@@ -1201,6 +1232,13 @@ function resolveStaticPath(urlPath) {
     return null;
   }
 
+  if (clean.startsWith('/synced-media/')) {
+    const rel = clean.slice('/synced-media/'.length).replace(/^\/+/, '');
+    const resolved = path.resolve(SYNC_MEDIA_DIR, rel);
+    if (resolved.startsWith(path.resolve(SYNC_MEDIA_DIR))) return resolved;
+    return null;
+  }
+
   const rel = clean.replace(/^\/+/, '');
   const candidate = path.resolve(APP_DIR, rel);
   if (candidate.startsWith(path.resolve(APP_DIR)) && fs.existsSync(candidate) && fs.statSync(candidate).isFile()) {
@@ -1524,20 +1562,308 @@ function handleGradiumProxy(req, socket, head) {
 }
 
 // ============================================================
-// HTTP Server
+// Local Phone -> Desktop Appraisal Sync Store & SSE Hub
 // ============================================================
-const server = http.createServer((req, res) => {
+const syncedAppraisals = new Map();
+const sseClients = new Set();
+let httpsActive = false;
+
+function sanitizeSlug(raw, fallback = 'item') {
+  const clean = String(raw || '')
+    .replace(/[^a-zA-Z0-9_-]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 64);
+  return clean || fallback;
+}
+
+function loadSyncedAppraisalsFromDisk() {
+  try {
+    if (!fs.existsSync(SYNC_INDEX_PATH)) return;
+    const parsed = JSON.parse(fs.readFileSync(SYNC_INDEX_PATH, 'utf8'));
+    const list = Array.isArray(parsed) ? parsed : Array.isArray(parsed?.appraisals) ? parsed.appraisals : [];
+    for (const item of list) {
+      if (item && typeof item.id === 'string' && item.id) {
+        syncedAppraisals.set(item.id, item);
+      }
+    }
+  } catch (err) {
+    console.warn('[sync] Could not load synced_appraisals/index.json:', err.message);
+  }
+}
+
+function persistSyncedAppraisalsToDisk() {
+  fs.mkdirSync(SYNC_DIR, { recursive: true });
+  const list = listSyncedAppraisals();
+  const tmpPath = `${SYNC_INDEX_PATH}.tmp`;
+  fs.writeFileSync(tmpPath, JSON.stringify({ appraisals: list }, null, 2), 'utf8');
+  fs.renameSync(tmpPath, SYNC_INDEX_PATH);
+}
+
+function listSyncedAppraisals() {
+  return Array.from(syncedAppraisals.values()).sort((a, b) => {
+    const ta = Date.parse(a.updatedAt || a.createdAt || '') || 0;
+    const tb = Date.parse(b.updatedAt || b.createdAt || '') || 0;
+    return tb - ta;
+  });
+}
+
+function saveDataUrlMediaToDisk(appraisalId, mediaId, dataUrl) {
+  const match = String(dataUrl || '').match(/^data:(image\/(jpeg|jpg|png|webp));base64,(.+)$/i);
+  if (!match) return null;
+  const rawExt = match[2].toLowerCase();
+  const ext = rawExt === 'jpeg' ? 'jpg' : rawExt;
+  const b64 = match[3];
+  const buf = Buffer.from(b64, 'base64');
+  if (buf.length === 0) return null;
+
+  const safeAppraisal = sanitizeSlug(appraisalId, 'session');
+  const safeMedia = sanitizeSlug(mediaId, `photo-${Date.now()}`);
+  const folder = path.join(SYNC_MEDIA_DIR, safeAppraisal);
+  fs.mkdirSync(folder, { recursive: true });
+  const filename = `${safeMedia}.${ext}`;
+  fs.writeFileSync(path.join(folder, filename), buf);
+  return `/synced-media/${encodeURIComponent(safeAppraisal)}/${encodeURIComponent(filename)}`;
+}
+
+function upsertSyncedAppraisal(body) {
+  const nowIso = new Date().toISOString();
+  const id = sanitizeSlug(body?.id || `phone-${Date.now()}`, `phone-${Date.now()}`);
+  const existing = syncedAppraisals.get(id);
+
+  const rawSegments = Array.isArray(body?.segments) ? body.segments : [];
+  const segments = rawSegments
+    .map((s, idx) => ({
+      id: String(s?.id || `seg-${idx + 1}`),
+      timeSeconds: Math.max(0, Math.round(Number(s?.timeSeconds) || 0)),
+      speaker: String(s?.speaker || 'Appraiser').trim() || 'Appraiser',
+      role: String(s?.role || 'Appraiser').trim() || 'Appraiser',
+      text: String(s?.text || '').trim(),
+      status: String(s?.status || 'provisional'),
+      confidence: typeof s?.confidence === 'number' ? clamp01(s.confidence, 0.75) : null,
+      needsReview: Boolean(s?.needsReview),
+      reviewed: Boolean(s?.reviewed),
+      reason: s?.reason ? String(s.reason) : '',
+      calibrationSource: s?.calibrationSource ? String(s.calibrationSource) : '',
+    }))
+    .filter((s) => s.text.length > 0);
+
+  const rawMedia = Array.isArray(body?.media) ? body.media : [];
+  const media = rawMedia
+    .map((m, idx) => {
+      const mid = sanitizeSlug(m?.id || `med-${idx + 1}`, `med-${idx + 1}`);
+      let url = String(m?.url || '').trim();
+      if (url.startsWith('data:image/')) {
+        const saved = saveDataUrlMediaToDisk(id, mid, url);
+        if (saved) url = saved;
+      } else if (m?.dataUrl && String(m.dataUrl).startsWith('data:image/')) {
+        const saved = saveDataUrlMediaToDisk(id, mid, m.dataUrl);
+        if (saved) url = saved;
+      }
+      return {
+        id: mid,
+        type: m?.type === 'video' ? 'video' : 'photo',
+        url,
+        timeSeconds: Math.max(0, Math.round(Number(m?.timeSeconds) || 0)),
+        durationSec: m?.durationSec != null ? Number(m.durationSec) : null,
+        tag: String(m?.tag || '').trim(),
+      };
+    })
+    .filter((m) => m.url && !m.url.startsWith('blob:'));
+
+  const brief =
+    body?.brief && typeof body.brief === 'object'
+      ? {
+          task: String(body.brief.task || '').trim(),
+          ownerName: String(body.brief.ownerName || '').trim(),
+          address: String(body.brief.address || '').trim(),
+          transcript: String(body.brief.transcript || '').trim(),
+          hasVoiceAnchor: Boolean(body.brief.hasVoiceAnchor),
+        }
+      : existing?.brief || null;
+
+  const siteName =
+    String(body?.siteName || body?.meetingName || brief?.address || existing?.siteName || 'Field Site Appraisal').trim();
+  const ownerName =
+    String(body?.ownerName || brief?.ownerName || existing?.ownerName || '').trim();
+  const address =
+    String(body?.address || brief?.address || siteName || existing?.address || '').trim();
+
+  const record = {
+    id,
+    source: 'phone',
+    siteName,
+    ownerName,
+    address,
+    task: String(body?.task || brief?.task || existing?.task || '').trim(),
+    consultant: String(body?.consultant || existing?.consultant || 'Lukas Meyer').trim(),
+    durationSeconds: Math.max(0, Math.round(Number(body?.durationSeconds ?? existing?.durationSeconds ?? 0))),
+    createdAt: existing?.createdAt || body?.createdAt || nowIso,
+    updatedAt: nowIso,
+    syncStage: String(body?.syncStage || (body?.verifiedByGemini ? 'verified' : 'stopped')),
+    verifiedByGemini: Boolean(body?.verifiedByGemini),
+    verificationNote: String(body?.verificationNote || existing?.verificationNote || '').trim(),
+    brief,
+    segments,
+    media,
+  };
+
+  syncedAppraisals.set(id, record);
+  persistSyncedAppraisalsToDisk();
+  const clientsNotified = broadcastSseEvent('appraisal_upsert', { appraisal: record });
+  console.log(
+    `[sync] Upserted ${id} ("${record.siteName}", stage=${record.syncStage}, turns=${record.segments.length}, media=${record.media.length}) -> ${clientsNotified} desktop client(s)`
+  );
+  return { appraisal: record, clientsNotified };
+}
+
+function deleteSyncedAppraisal(id) {
+  const safeId = sanitizeSlug(id, '');
+  if (!safeId || !syncedAppraisals.has(safeId)) return false;
+  syncedAppraisals.delete(safeId);
+  persistSyncedAppraisalsToDisk();
+  try {
+    fs.rmSync(path.join(SYNC_MEDIA_DIR, safeId), { recursive: true, force: true });
+  } catch {
+    // ignore cleanup errors
+  }
+  broadcastSseEvent('appraisal_delete', { id: safeId });
+  return true;
+}
+
+function broadcastSseEvent(eventName, data) {
+  const payload = `event: ${eventName}\ndata: ${JSON.stringify(data)}\n\n`;
+  let delivered = 0;
+  for (const client of Array.from(sseClients)) {
+    try {
+      client.res.write(payload);
+      delivered += 1;
+    } catch {
+      clearInterval(client.heartbeat);
+      sseClients.delete(client);
+    }
+  }
+  return delivered;
+}
+
+function buildLocalNetworkInfo() {
+  const lanIps = getLanIpv4Addresses();
+  const primaryLanIp = lanIps[0]?.address || '127.0.0.1';
+  const hasLocalCa = fs.existsSync(TLS_CA_PATH);
+  const phoneUrl = httpsActive
+    ? `https://${primaryLanIp}:${HTTPS_PORT}/phone`
+    : `http://${primaryLanIp}:${PORT}/phone`;
+  const desktopUrl = `http://localhost:${PORT}/desktop`;
+  const caDownloadUrl = hasLocalCa ? `http://${primaryLanIp}:${PORT}/api/local-ca.crt` : null;
+  return {
+    ok: true,
+    httpPort: PORT,
+    httpsPort: httpsActive ? HTTPS_PORT : null,
+    httpsEnabled: httpsActive,
+    hasLocalCa,
+    lanIps,
+    primaryLanIp,
+    phoneUrl,
+    desktopUrl,
+    caDownloadUrl,
+    syncedCount: syncedAppraisals.size,
+  };
+}
+
+function handleSseStream(req, res) {
+  res.writeHead(200, {
+    'Content-Type': 'text/event-stream; charset=utf-8',
+    'Cache-Control': 'no-cache, no-transform',
+    Connection: 'keep-alive',
+    'X-Accel-Buffering': 'no',
+    'Access-Control-Allow-Origin': '*',
+  });
+
+  res.write(': connected\n\n');
+  res.write(`event: hello\ndata: ${JSON.stringify(buildLocalNetworkInfo())}\n\n`);
+
+  const heartbeat = setInterval(() => {
+    try {
+      res.write(': ping\n\n');
+    } catch {
+      clearInterval(heartbeat);
+      sseClients.delete(client);
+    }
+  }, 25000);
+
+  const client = { res, heartbeat };
+  sseClients.add(client);
+
+  req.on('close', () => {
+    clearInterval(heartbeat);
+    sseClients.delete(client);
+  });
+}
+
+async function handleSyncAppraisalPost(req, res) {
+  try {
+    const body = await readJsonBody(req, 40 * 1024 * 1024);
+    const { appraisal, clientsNotified } = upsertSyncedAppraisal(body);
+    return sendJson(res, 200, { ok: true, appraisal, clientsNotified });
+  } catch (err) {
+    console.error('[sync] Failed to save appraisal:', err.message);
+    return sendJson(res, 400, { ok: false, error: err.message });
+  }
+}
+
+loadSyncedAppraisalsFromDisk();
+
+// ============================================================
+// HTTP + Optional Local HTTPS Server
+// ============================================================
+function handleHttpRequest(req, res) {
   const urlPath = (req.url || '/').split('?')[0];
 
   if (req.method === 'OPTIONS') {
     res.writeHead(204, {
       'Access-Control-Allow-Origin': '*',
-      'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+      'Access-Control-Allow-Methods': 'GET, POST, DELETE, OPTIONS',
       'Access-Control-Allow-Headers': 'Content-Type',
       'Access-Control-Max-Age': '86400',
     });
     res.end();
     return;
+  }
+
+  // Local LAN info & CA cert download for phone setup
+  if (req.method === 'GET' && urlPath === '/api/local-info') {
+    return sendJson(res, 200, buildLocalNetworkInfo());
+  }
+  if (req.method === 'GET' && urlPath === '/api/local-ca.crt') {
+    if (!fs.existsSync(TLS_CA_PATH)) {
+      res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+      res.end('Local CA not generated yet. Run: node app/setup-local-https.mjs');
+      return;
+    }
+    res.writeHead(200, {
+      'Content-Type': 'application/x-x509-ca-cert',
+      'Content-Disposition': 'attachment; filename="reonic-local-ca.crt"',
+      'Cache-Control': 'no-store',
+    });
+    fs.createReadStream(TLS_CA_PATH).pipe(res);
+    return;
+  }
+
+  // Phone -> Desktop real-time appraisal sync endpoints
+  if (req.method === 'GET' && urlPath === '/api/appraisals/stream') {
+    handleSseStream(req, res);
+    return;
+  }
+  if (req.method === 'GET' && urlPath === '/api/appraisals') {
+    return sendJson(res, 200, { ok: true, appraisals: listSyncedAppraisals() });
+  }
+  if (req.method === 'POST' && urlPath === '/api/appraisals') {
+    handleSyncAppraisalPost(req, res);
+    return;
+  }
+  if (req.method === 'DELETE' && urlPath.startsWith('/api/appraisals/')) {
+    const id = decodeURIComponent(urlPath.slice('/api/appraisals/'.length));
+    const deleted = deleteSyncedAppraisal(id);
+    return sendJson(res, deleted ? 200 : 404, { ok: deleted, id });
   }
 
   // Health/config endpoint so the frontend knows Gradium + Gemini proxy is live
@@ -1592,22 +1918,70 @@ const server = http.createServer((req, res) => {
     'Cache-Control': 'no-store',
   });
   fs.createReadStream(filePath).pipe(res);
-});
+}
 
-server.on('upgrade', (req, socket, head) => {
+function handleUpgrade(req, socket, head) {
   const urlPath = (req.url || '').split('?')[0];
   if (urlPath === '/ws/gradium-stt') {
     handleGradiumProxy(req, socket, head);
   } else {
     socket.destroy();
   }
-});
+}
+
+const server = http.createServer(handleHttpRequest);
+server.on('upgrade', handleUpgrade);
+
+let httpsServer = null;
+const hasTlsCerts = fs.existsSync(TLS_KEY_PATH) && fs.existsSync(TLS_CERT_PATH);
+if (hasTlsCerts) {
+  try {
+    httpsServer = https.createServer(
+      {
+        key: fs.readFileSync(TLS_KEY_PATH),
+        cert: fs.readFileSync(TLS_CERT_PATH),
+      },
+      handleHttpRequest
+    );
+    httpsServer.on('upgrade', handleUpgrade);
+  } catch (err) {
+    console.warn(`[tls] Failed to load local HTTPS certs: ${err.message}`);
+    httpsServer = null;
+  }
+}
+
+function printStartupBanner() {
+  const configured = Boolean(getGradiumApiKey());
+  const info = buildLocalNetworkInfo();
+  console.log(`Reonic Field Appraisal (/phone) + Smart Checklist (/checklist) + Desktop (/desktop) running:`);
+  console.log(`  Desktop (PC):     http://localhost:${PORT}/desktop`);
+  console.log(`  Checklist (PC):   http://localhost:${PORT}/checklist`);
+  console.log(`  Phone (PC test):  http://localhost:${PORT}/phone`);
+  if (httpsActive) {
+    console.log(`  Phone (LAN HTTPS): ${info.phoneUrl}`);
+    if (info.caDownloadUrl) {
+      console.log(`  Local CA Cert:     ${info.caDownloadUrl}`);
+    }
+  } else {
+    console.log(`  Phone (LAN HTTP):  http://${info.primaryLanIp}:${PORT}/phone`);
+    console.log(`  Tip: Mobile mic/camera requires HTTPS on LAN. Run: node app/setup-local-https.mjs`);
+  }
+  console.log(`Synced phone appraisals loaded: ${syncedAppraisals.size}`);
+  console.log(`Gradium API key loaded from .env: ${configured ? 'YES' : 'NO'} (region=${GRADIUM_REGION})`);
+}
 
 server.listen(PORT, '0.0.0.0', () => {
-  const configured = Boolean(getGradiumApiKey());
-  console.log(`Reonic Field Appraisal (/phone) + Smart Checklist (/checklist) + Desktop (/desktop) running at:`);
-  console.log(`  Checklist: http://localhost:${PORT}/checklist`);
-  console.log(`  Phone:     http://localhost:${PORT}/phone`);
-  console.log(`  Desktop:   http://localhost:${PORT}/desktop`);
-  console.log(`Gradium API key loaded from .env: ${configured ? 'YES' : 'NO'} (region=${GRADIUM_REGION})`);
+  if (httpsServer) {
+    httpsServer.listen(HTTPS_PORT, '0.0.0.0', () => {
+      httpsActive = true;
+      printStartupBanner();
+    });
+    httpsServer.on('error', (err) => {
+      console.warn(`[tls] Could not listen on HTTPS port ${HTTPS_PORT}: ${err.message}`);
+      httpsActive = false;
+      printStartupBanner();
+    });
+  } else {
+    printStartupBanner();
+  }
 });

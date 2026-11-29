@@ -319,6 +319,14 @@
             </div>
           </div>
 
+          <div class="summary-verify-card hidden" id="summary-sync-card">
+            <div class="summary-verify-row">
+              <span class="summary-verify-spinner hidden" id="summary-sync-spinner"></span>
+              <span class="summary-verify-title" id="summary-sync-title">Syncing to Desktop…</span>
+            </div>
+            <p class="summary-verify-note hidden" id="summary-sync-note"></p>
+          </div>
+
           <div class="summary-verify-card hidden" id="summary-verify-card">
             <div class="summary-verify-row">
               <span class="summary-verify-spinner hidden" id="summary-verify-spinner"></span>
@@ -329,6 +337,7 @@
 
           <div class="summary-actions">
             <button type="button" class="btn-primary-full" id="btn-review">Review transcript</button>
+            <button type="button" class="btn-secondary-full" id="btn-resync-desktop">Send to Desktop Again</button>
             <button type="button" class="btn-secondary-full" id="btn-summary-verify">Verify Speakers with Gemini</button>
             <button type="button" class="btn-secondary-full" id="btn-export">Export JSON</button>
             <button type="button" class="btn-ghost-full" id="btn-new">New appraisal</button>
