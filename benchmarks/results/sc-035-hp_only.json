@@ -1,0 +1,684 @@
+{
+  "scenarioId": "sc-035-hp_only",
+  "index": 35,
+  "archetype": "hp_only",
+  "subtype": "hp_only_no_grid",
+  "language": "en",
+  "heavyNoise": false,
+  "evaluatedAt": "2026-11-29T06:51:53.948Z",
+  "timingsMs": {
+    "stage0Ms": 473,
+    "stage1Ms": 54697,
+    "stage2Ms": 576,
+    "totalMs": 55748
+  },
+  "questionCountStage2": 50,
+  "usage": {
+    "stage0": {
+      "total_tokens": 6151,
+      "total_input_tokens": 6151,
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 751
+        },
+        {
+          "modality": "image",
+          "tokens": 5400
+        }
+      ],
+      "total_output_tokens": 0
+    },
+    "stage1": {
+      "total_tokens": 19903,
+      "total_input_tokens": 8034,
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 2634
+        },
+        {
+          "modality": "image",
+          "tokens": 5400
+        }
+      ],
+      "total_cached_tokens": 0,
+      "total_output_tokens": 3379,
+      "output_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 3379
+        }
+      ],
+      "total_tool_use_tokens": 0,
+      "total_thought_tokens": 8490,
+      "initial_input_tokens": 8034
+    },
+    "stage2": {
+      "total_tokens": 10411,
+      "total_input_tokens": 10411,
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 5011
+        },
+        {
+          "modality": "image",
+          "tokens": 5400
+        }
+      ],
+      "total_output_tokens": 0
+    }
+  },
+  "domains": {
+    "pvRelevant": false,
+    "hpRelevant": true,
+    "gridRelevant": false,
+    "pvProb": 0.036,
+    "hpProb": 0.958,
+    "gridProb": 0.081,
+    "heuristicPv": false,
+    "heuristicHp": true,
+    "heuristicGrid": false,
+    "method": "gemini-decision-1"
+  },
+  "relevantBlockIds": [
+    "blk-hp"
+  ],
+  "removedBlocks": [
+    {
+      "blockId": "blk-pv",
+      "blockName": "PV"
+    },
+    {
+      "blockId": "blk-grid-pv",
+      "blockName": "Step 1 - Grid operator registration (PV system)"
+    },
+    {
+      "blockId": "blk-grid-hp",
+      "blockName": "Step 1 - Grid operator registration (Heat pump)"
+    }
+  ],
+  "summary": "Deduced 14 checklist items from the transcript and 5 site photos. Identified 3 contradictions: (1) homeowner claimed hot water is supplied solely by electric instantaneous water heaters, whereas photo ph-1 clearly shows a floor-standing hot water storage tank connected to the boiler piping; (2) related hot water supply notes require verification of this tank; and (3) consultant stated the outdoor heat pump location is over 60 m detached from neighbors, whereas photo ph-5 shows an adjacent building less than 5 m away across a narrow gravel passage (and ph-4 also shows a nearby neighbor house well under 50 m). Missing items are the boiler nameplate close-up photo and solar thermal collector photos (not applicable as no solar thermal system is installed).",
+  "results": [
+    {
+      "itemId": "b4da743f-5a00-4b3f-b8d5-2a2760ad8a3a",
+      "status": "contradiction",
+      "value": "Hot water storage tank",
+      "values": [
+        "Hot water storage tank"
+      ],
+      "matchedPhotoIds": [
+        "ph-1"
+      ],
+      "source": "both",
+      "confidence": 7,
+      "evidenceQuote": "[00:44] Homeowner: Hot water is supplied solely by electric instantaneous water heaters.",
+      "visualNote": "Photo ph-1 shows a cylindrical floor-standing hot water storage tank in the boiler room connected via copper piping below the gas boiler.",
+      "spokenValue": "Instantaneous water heater",
+      "spokenReason": "Homeowner stated hot water is supplied solely by electric instantaneous water heaters.",
+      "photoValue": "Hot water storage tank",
+      "photoReason": "Photo ph-1 clearly shows a floor-standing hot water storage tank connected to the heating piping in the boiler room.",
+      "recommendedValue": "Hot water storage tank",
+      "missingHint": "",
+      "rawStage1Confidence": 68,
+      "preGuardrailConfidence": 7,
+      "guardrailCapped": false,
+      "contradictionProb": null,
+      "missingProb": null,
+      "probabilities": {
+        "Hot water storage tank": 0.103,
+        "Instantaneous water heater": 0.957
+      },
+      "groundingChecks": {
+        "quoteGrounded": true,
+        "quoteOverlap": 1,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "1de0a7b5-efbc-484b-8b99-b7894753754a",
+      "status": "auto_filled",
+      "value": "No",
+      "values": [],
+      "matchedPhotoIds": [
+        "ph-4"
+      ],
+      "source": "both",
+      "confidence": 99,
+      "evidenceQuote": "[01:13] Homeowner: No solar thermal system on the house.",
+      "visualNote": "Photo ph-4 shows the pitched roof with only a skylight window and no solar thermal collectors.",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "",
+      "rawStage1Confidence": 96,
+      "preGuardrailConfidence": 99,
+      "guardrailCapped": false,
+      "contradictionProb": 0.113,
+      "missingProb": 0.008,
+      "probabilities": {
+        "Yes": 0.002,
+        "No": 0.99,
+        "Missing / Unclear": 0.008
+      },
+      "groundingChecks": {
+        "quoteGrounded": true,
+        "quoteOverlap": 1,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "4a8e978c-35ba-49ef-b311-dc0b423a03d7",
+      "status": "missing",
+      "value": "",
+      "values": [],
+      "matchedPhotoIds": [],
+      "source": "none",
+      "confidence": 0,
+      "evidenceQuote": "[01:13] Homeowner: No solar thermal system on the house.",
+      "visualNote": "Photo ph-4 confirms there are no solar thermal collectors on the roof.",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "No solar thermal collectors are present on the roof (confirmed in transcript and ph-4); confirm N/A or skip.",
+      "rawStage1Confidence": 0,
+      "preGuardrailConfidence": 0,
+      "guardrailCapped": false,
+      "contradictionProb": null,
+      "missingProb": null,
+      "probabilities": {
+        "ph-1": 0.04,
+        "ph-2": 0.044,
+        "ph-3": 0.035,
+        "ph-4": 0.056,
+        "ph-5": 0.057
+      },
+      "groundingChecks": {
+        "quoteGrounded": true,
+        "quoteOverlap": 1,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "aeea755f-d220-41f8-9175-f22d35fbc349",
+      "status": "contradiction",
+      "value": "Verify whether the existing floor-standing hot water storage tank in ph-1 is still active or decommissioned, and confirm any electric instantaneous water heaters.",
+      "values": [],
+      "matchedPhotoIds": [
+        "ph-1"
+      ],
+      "source": "both",
+      "confidence": 58,
+      "evidenceQuote": "[00:44] Homeowner: Hot water is supplied solely by electric instantaneous water heaters.",
+      "visualNote": "Photo ph-1 shows an older rusted floor-standing hot water tank with front access covers and copper piping connected near the boiler.",
+      "spokenValue": "Solely electric instantaneous water heaters",
+      "spokenReason": "Homeowner stated hot water comes solely from electric instantaneous water heaters.",
+      "photoValue": "Connected floor-standing hot water storage tank visible in boiler room",
+      "photoReason": "Photo ph-1 shows a cylindrical hot water storage tank still piped into the boiler room installation.",
+      "recommendedValue": "Verify on site whether the tank in ph-1 is in use or decommissioned, and record tank volume or instantaneous heater details.",
+      "missingHint": "",
+      "rawStage1Confidence": 65,
+      "preGuardrailConfidence": 58,
+      "guardrailCapped": false,
+      "contradictionProb": null,
+      "missingProb": 0.069,
+      "probabilities": {
+        "0": 0.06894303078250771,
+        "1": 0.33627162379261777,
+        "2": 0.3699608892741182,
+        "3": 0.22482445615075636
+      },
+      "groundingChecks": {
+        "quoteGrounded": true,
+        "quoteOverlap": 1,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "a154952f-5a94-4b6b-b528-904b8e5683f7",
+      "status": "auto_filled",
+      "value": "",
+      "values": [],
+      "matchedPhotoIds": [
+        "ph-1",
+        "ph-2"
+      ],
+      "source": "photo",
+      "confidence": 93,
+      "evidenceQuote": "",
+      "visualNote": "Photos ph-1 and ph-2 show the existing wall-mounted gas boiler, yellow gas line, copper piping, and red expansion vessel.",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "",
+      "rawStage1Confidence": 95,
+      "preGuardrailConfidence": 93,
+      "guardrailCapped": false,
+      "contradictionProb": null,
+      "missingProb": null,
+      "probabilities": {
+        "ph-1": 0.935,
+        "ph-2": 0.841,
+        "ph-3": 0.026,
+        "ph-4": 0.057,
+        "ph-5": 0.039
+      },
+      "groundingChecks": {
+        "quoteGrounded": null,
+        "quoteOverlap": null,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "02baa8c8-cfca-40e3-a872-f7e2c1b1221e",
+      "status": "missing",
+      "value": "",
+      "values": [],
+      "matchedPhotoIds": [],
+      "source": "none",
+      "confidence": 0,
+      "evidenceQuote": "",
+      "visualNote": "The small labels on the boiler in ph-1 and ph-2 are too distant and illegible.",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "Take a close-up, legible photo of the current heating system's nameplate showing model, output, and year.",
+      "rawStage1Confidence": 0,
+      "preGuardrailConfidence": 0,
+      "guardrailCapped": false,
+      "contradictionProb": null,
+      "missingProb": null,
+      "probabilities": {
+        "ph-1": 0.228,
+        "ph-2": 0.164,
+        "ph-3": 0.029,
+        "ph-4": 0.02,
+        "ph-5": 0.031
+      },
+      "groundingChecks": {
+        "quoteGrounded": null,
+        "quoteOverlap": null,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "4de79312-09c1-4786-af04-56ff91d32a12",
+      "status": "auto_filled",
+      "value": "91 cm wide, 203 cm ceiling clearance",
+      "values": [],
+      "matchedPhotoIds": [],
+      "source": "transcript",
+      "confidence": 98,
+      "evidenceQuote": "[01:42] Consultant: Measuring the narrowest passage into the boiler room: 91 cm wide and 203 cm ceiling clearance.",
+      "visualNote": "",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "",
+      "rawStage1Confidence": 91,
+      "preGuardrailConfidence": 98,
+      "guardrailCapped": false,
+      "contradictionProb": null,
+      "missingProb": 0.002,
+      "probabilities": {
+        "0": 0.0024989051764309025,
+        "1": 0.007995916825998487,
+        "2": 0.036516498604934555,
+        "3": 0.9529886793926361
+      },
+      "groundingChecks": {
+        "quoteGrounded": true,
+        "quoteOverlap": 1,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "7715652d-e2de-475b-9653-781ce74620f3",
+      "status": "auto_filled",
+      "value": "",
+      "values": [],
+      "matchedPhotoIds": [
+        "ph-1",
+        "ph-2"
+      ],
+      "source": "photo",
+      "confidence": 83,
+      "evidenceQuote": "",
+      "visualNote": "Photos ph-1 and ph-2 document the boiler room wall and floor space where the existing boiler stands and the new indoor unit will be installed.",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "",
+      "rawStage1Confidence": 90,
+      "preGuardrailConfidence": 83,
+      "guardrailCapped": false,
+      "contradictionProb": null,
+      "missingProb": null,
+      "probabilities": {
+        "ph-1": 0.83,
+        "ph-2": 0.717,
+        "ph-3": 0.583,
+        "ph-4": 0.077,
+        "ph-5": 0.098
+      },
+      "groundingChecks": {
+        "quoteGrounded": null,
+        "quoteOverlap": null,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "409f7ad8-414c-4014-9461-a28450eae8d7",
+      "status": "auto_filled",
+      "value": "",
+      "values": [],
+      "matchedPhotoIds": [
+        "ph-3"
+      ],
+      "source": "photo",
+      "confidence": 91,
+      "evidenceQuote": "",
+      "visualNote": "Photo ph-3 shows the interior white-painted block wall with a pencil crosshair marking the planned wall penetration near a copper floor pipe and electrical cable coil.",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "",
+      "rawStage1Confidence": 94,
+      "preGuardrailConfidence": 91,
+      "guardrailCapped": false,
+      "contradictionProb": null,
+      "missingProb": null,
+      "probabilities": {
+        "ph-1": 0.101,
+        "ph-2": 0.197,
+        "ph-3": 0.914,
+        "ph-4": 0.027,
+        "ph-5": 0.155
+      },
+      "groundingChecks": {
+        "quoteGrounded": null,
+        "quoteOverlap": null,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "f2efc498-c270-4a19-8943-9f390c5c98c6",
+      "status": "auto_filled",
+      "value": "Boiler room has concrete walls with moisture staining, a floor drain near the old storage tank (ph-1), limited clear floor space due to stored cardboard boxes, shelving, bicycle, and a Miele washing machine (ph-2). Broken concrete around the copper floor pipe and an adjacent electrical box/cable coil are visible next to the marked wall penetration (ph-3).",
+      "values": [],
+      "matchedPhotoIds": [
+        "ph-1",
+        "ph-2",
+        "ph-3"
+      ],
+      "source": "photo",
+      "confidence": 87,
+      "evidenceQuote": "",
+      "visualNote": "Photos ph-1 to ph-3 show storage clutter, floor drain, damp-stained masonry walls, electrical box, and floor concrete spalling around existing copper piping.",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "",
+      "rawStage1Confidence": 88,
+      "preGuardrailConfidence": 87,
+      "guardrailCapped": false,
+      "contradictionProb": null,
+      "missingProb": 0.008,
+      "probabilities": {
+        "0": 0.007955677388504199,
+        "1": 0.038989227378041065,
+        "2": 0.29493678164630954,
+        "3": 0.6581183135871452
+      },
+      "groundingChecks": {
+        "quoteGrounded": null,
+        "quoteOverlap": null,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "aaa8f15f-fa0b-41ec-bb58-486e92a2e8d9",
+      "status": "auto_filled",
+      "value": "",
+      "values": [],
+      "matchedPhotoIds": [
+        "ph-4",
+        "ph-5"
+      ],
+      "source": "photo",
+      "confidence": 63,
+      "evidenceQuote": "",
+      "visualNote": "Photos ph-4 and ph-5 document the house exterior, paved garden walkway, and the narrow gravel passage between the house and neighboring building.",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "",
+      "rawStage1Confidence": 82,
+      "preGuardrailConfidence": 63,
+      "guardrailCapped": false,
+      "contradictionProb": null,
+      "missingProb": null,
+      "probabilities": {
+        "ph-1": 0.03,
+        "ph-2": 0.032,
+        "ph-3": 0.108,
+        "ph-4": 0.212,
+        "ph-5": 0.629
+      },
+      "groundingChecks": {
+        "quoteGrounded": null,
+        "quoteOverlap": null,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "5dd345d5-89fc-4db5-a60c-31599a7fdf5c",
+      "status": "auto_filled",
+      "value": "",
+      "values": [],
+      "matchedPhotoIds": [
+        "ph-5"
+      ],
+      "source": "photo",
+      "confidence": 65,
+      "evidenceQuote": "",
+      "visualNote": "Photo ph-5 shows the exterior beige wall along the gravel passage where the grey cable and wall penetration opening are located.",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "",
+      "rawStage1Confidence": 87,
+      "preGuardrailConfidence": 65,
+      "guardrailCapped": false,
+      "contradictionProb": null,
+      "missingProb": null,
+      "probabilities": {
+        "ph-1": 0.03,
+        "ph-2": 0.024,
+        "ph-3": 0.117,
+        "ph-4": 0.331,
+        "ph-5": 0.65
+      },
+      "groundingChecks": {
+        "quoteGrounded": null,
+        "quoteOverlap": null,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "a2aa5384-bca5-49f5-8528-3055955fa440",
+      "status": "contradiction",
+      "value": "< 5 m",
+      "values": [],
+      "matchedPhotoIds": [
+        "ph-5",
+        "ph-4"
+      ],
+      "source": "both",
+      "confidence": 3,
+      "evidenceQuote": "[02:11] Consultant: The outdoor heat pump location is over 60 meters away from the nearest neighbor — completely detached.",
+      "visualNote": "Photo ph-5 shows an adjacent white neighboring building with windows only ~2 to 3 m away across a narrow gravel passage; ph-4 also shows a neighboring pitched-roof house immediately beyond the left hedge.",
+      "spokenValue": "Detached (> 50 m)",
+      "spokenReason": "Consultant stated the outdoor heat pump location is over 60 meters away from the nearest neighbor and completely detached.",
+      "photoValue": "< 5 m",
+      "photoReason": "Photo ph-5 clearly shows a neighboring building less than 5 m away from the exterior wall/passage, and ph-4 confirms neighboring residential structures nearby.",
+      "recommendedValue": "< 5 m",
+      "missingHint": "",
+      "rawStage1Confidence": 65,
+      "preGuardrailConfidence": 3,
+      "guardrailCapped": false,
+      "contradictionProb": 0.071,
+      "missingProb": 0.001,
+      "probabilities": {
+        "Detached (> 50 m)": 0.994,
+        "20-50 m": 0.001,
+        "10-20 m": 0.001,
+        "5-10 m": 0.001,
+        "< 5 m": 0.001,
+        "Missing / Unclear": 0.001
+      },
+      "groundingChecks": {
+        "quoteGrounded": true,
+        "quoteOverlap": 1,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "ba7ef50f-a44a-41ce-8ed4-09bac0bfbce0",
+      "status": "auto_filled",
+      "value": "Level paved walkway with outdoor water tap and garden lawn on one side (ph-4); narrow ~2-3 m gravel alley between the house and an adjacent white building with windows, coiled grey cable, low concrete ledge, and garden gate at the rear (ph-5). Confirm exact outdoor unit placement for noise and airflow clearances.",
+      "values": [],
+      "matchedPhotoIds": [
+        "ph-4",
+        "ph-5"
+      ],
+      "source": "photo",
+      "confidence": 82,
+      "evidenceQuote": "",
+      "visualNote": "Photos ph-4 and ph-5 show paved access, lawn, and a very tight gravel passage next to a neighboring building with windows.",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "",
+      "rawStage1Confidence": 86,
+      "preGuardrailConfidence": 82,
+      "guardrailCapped": false,
+      "contradictionProb": null,
+      "missingProb": 0.007,
+      "probabilities": {
+        "0": 0.0067205456790652655,
+        "1": 0.06162335424080602,
+        "2": 0.3882515277860008,
+        "3": 0.5434045722941279
+      },
+      "groundingChecks": {
+        "quoteGrounded": null,
+        "quoteOverlap": null,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    }
+  ],
+  "photoQaPredictions": [
+    {
+      "photoId": "ph-1",
+      "assetKey": "hackathon:Gemini_Generated_Image_lzqddulzqddulzqd.jpeg",
+      "dataset": "hackathon",
+      "category": "obstacle",
+      "gtDefect": "none",
+      "gtIsDefect": true,
+      "defectProb": 0.066,
+      "predIsDefect": false
+    },
+    {
+      "photoId": "ph-2",
+      "assetKey": "hackathon:Gemini_Generated_Image_dp3avydp3avydp3a.jpeg",
+      "dataset": "hackathon",
+      "category": "normal",
+      "gtDefect": "none",
+      "gtIsDefect": false,
+      "defectProb": 0.584,
+      "predIsDefect": true
+    },
+    {
+      "photoId": "ph-3",
+      "assetKey": "hackathon:Gemini_Generated_Image_ts3bdcts3bdcts3b.jpeg",
+      "dataset": "hackathon",
+      "category": "normal",
+      "gtDefect": "none",
+      "gtIsDefect": false,
+      "defectProb": 0.081,
+      "predIsDefect": false
+    },
+    {
+      "photoId": "ph-4",
+      "assetKey": "hackathon:Gemini_Generated_Image_boe3nlboe3nlboe3.jpeg",
+      "dataset": "hackathon",
+      "category": "normal",
+      "gtDefect": "none",
+      "gtIsDefect": false,
+      "defectProb": 0.078,
+      "predIsDefect": false
+    },
+    {
+      "photoId": "ph-5",
+      "assetKey": "hackathon:Gemini_Generated_Image_o3qo1so3qo1so3qo.jpeg",
+      "dataset": "hackathon",
+      "category": "normal",
+      "gtDefect": "none",
+      "gtIsDefect": false,
+      "defectProb": 0.078,
+      "predIsDefect": false
+    }
+  ]
+}

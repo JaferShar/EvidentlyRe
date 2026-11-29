@@ -1,0 +1,1343 @@
+{
+  "scenarioId": "sc-077-missing_info",
+  "index": 77,
+  "archetype": "missing_info",
+  "subtype": "missing_profile_4",
+  "language": "en",
+  "heavyNoise": false,
+  "evaluatedAt": "2026-11-29T06:55:36.992Z",
+  "timingsMs": {
+    "stage0Ms": 593,
+    "stage1Ms": 60655,
+    "stage2Ms": 861,
+    "totalMs": 62112
+  },
+  "questionCountStage2": 110,
+  "usage": {
+    "stage0": {
+      "total_tokens": 7416,
+      "total_input_tokens": 7416,
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 896
+        },
+        {
+          "modality": "image",
+          "tokens": 6520
+        }
+      ],
+      "total_output_tokens": 0
+    },
+    "stage1": {
+      "total_tokens": 26488,
+      "total_input_tokens": 10788,
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 4268
+        },
+        {
+          "modality": "image",
+          "tokens": 6520
+        }
+      ],
+      "total_cached_tokens": 0,
+      "total_output_tokens": 3884,
+      "output_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 3884
+        }
+      ],
+      "total_tool_use_tokens": 0,
+      "total_thought_tokens": 11816,
+      "initial_input_tokens": 10788
+    },
+    "stage2": {
+      "total_tokens": 17445,
+      "total_input_tokens": 17445,
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 10925
+        },
+        {
+          "modality": "image",
+          "tokens": 6520
+        }
+      ],
+      "total_output_tokens": 0
+    }
+  },
+  "domains": {
+    "pvRelevant": true,
+    "hpRelevant": true,
+    "gridRelevant": false,
+    "pvProb": 0.98,
+    "hpProb": 0.98,
+    "gridProb": 0.078,
+    "heuristicPv": true,
+    "heuristicHp": true,
+    "heuristicGrid": false,
+    "method": "gemini-decision-1"
+  },
+  "relevantBlockIds": [
+    "blk-pv",
+    "blk-hp"
+  ],
+  "removedBlocks": [
+    {
+      "blockId": "blk-grid-pv",
+      "blockName": "Step 1 - Grid operator registration (PV system)"
+    },
+    {
+      "blockId": "blk-grid-hp",
+      "blockName": "Step 1 - Grid operator registration (Heat pump)"
+    }
+  ],
+  "summary": "Site appraisal for Tanja Lang covering PV and heat pump planning. Key PV system preferences, project timeline, roof pitch, scaffolding feasibility, hot water tank details, boiler room access dimensions, and neighbor distance were captured from the transcript, while roof surfaces, flat tile type, scaffolding access, existing gas boiler/boiler room, and outdoor heat pump area were matched to the 6 site photos. No contradictions were detected; missing items primarily relate to the electrical meter cabinet, heritage/ownership confirmation, boiler nameplate, and wall penetration locations.",
+  "results": [
+    {
+      "itemId": "6c27d96c-a094-4a04-a792-66b929c22029",
+      "status": "auto_filled",
+      "value": "7-10 kWp",
+      "values": [],
+      "matchedPhotoIds": [],
+      "source": "transcript",
+      "confidence": 98,
+      "evidenceQuote": "[00:38] Homeowner: We're aiming for roughly 8.5 to 9 kWp of solar, with smart energy management.",
+      "visualNote": "",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "",
+      "rawStage1Confidence": 92,
+      "preGuardrailConfidence": 98,
+      "guardrailCapped": false,
+      "contradictionProb": 0.068,
+      "missingProb": 0.002,
+      "probabilities": {
+        "< 5 kWp": 0.001,
+        "5-7 kWp": 0.002,
+        "7-10 kWp": 0.984,
+        "10-15 kWp": 0.004,
+        "As much as possible": 0.007,
+        "Missing / Unclear": 0.002
+      },
+      "groundingChecks": {
+        "quoteGrounded": true,
+        "quoteOverlap": 1,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "b5e75f13-f2fc-4213-8877-e749616d3f8e",
+      "status": "auto_filled",
+      "value": "Yes",
+      "values": [],
+      "matchedPhotoIds": [],
+      "source": "transcript",
+      "confidence": 99,
+      "evidenceQuote": "[00:38] Homeowner: We're aiming for roughly 8.5 to 9 kWp of solar, with smart energy management.",
+      "visualNote": "",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "",
+      "rawStage1Confidence": 92,
+      "preGuardrailConfidence": 99,
+      "guardrailCapped": false,
+      "contradictionProb": 0.116,
+      "missingProb": 0.003,
+      "probabilities": {
+        "Yes": 0.994,
+        "No": 0.002,
+        "Missing / Unclear": 0.003
+      },
+      "groundingChecks": {
+        "quoteGrounded": true,
+        "quoteOverlap": 1,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "9e6950c6-70b7-4121-acb7-f4a348826585",
+      "status": "auto_filled",
+      "value": "In 4-6 months",
+      "values": [],
+      "matchedPhotoIds": [],
+      "source": "transcript",
+      "confidence": 99,
+      "evidenceQuote": "[01:01] Homeowner: We would like to carry out the project in about 4 to 6 months.",
+      "visualNote": "",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "",
+      "rawStage1Confidence": 92,
+      "preGuardrailConfidence": 99,
+      "guardrailCapped": false,
+      "contradictionProb": 0.099,
+      "missingProb": 0.001,
+      "probabilities": {
+        "As soon as possible": 0,
+        "In 2-3 months": 0.001,
+        "In 4-6 months": 0.994,
+        "In 6-12 months": 0.005,
+        "Missing / Unclear": 0.001
+      },
+      "groundingChecks": {
+        "quoteGrounded": true,
+        "quoteOverlap": 1,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "b9ff8b42-c19f-4c29-977e-0a5eaaf41984",
+      "status": "auto_filled",
+      "value": "No",
+      "values": [],
+      "matchedPhotoIds": [],
+      "source": "transcript",
+      "confidence": 100,
+      "evidenceQuote": "[01:01] Homeowner: We have not requested any competing offer yet.",
+      "visualNote": "",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "",
+      "rawStage1Confidence": 92,
+      "preGuardrailConfidence": 100,
+      "guardrailCapped": false,
+      "contradictionProb": 0.106,
+      "missingProb": 0.002,
+      "probabilities": {
+        "Yes": 0.001,
+        "No": 0.997,
+        "Missing / Unclear": 0.002
+      },
+      "groundingChecks": {
+        "quoteGrounded": true,
+        "quoteOverlap": 1,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "3a610b58-00e9-4a9f-8250-dfde30075803",
+      "status": "missing",
+      "value": "",
+      "values": [],
+      "matchedPhotoIds": [],
+      "source": "none",
+      "confidence": 0,
+      "evidenceQuote": "",
+      "visualNote": "",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "Ask the customer if they have any additional wishes or special requirements (e.g., battery storage, wallbox, or module layout).",
+      "rawStage1Confidence": 0,
+      "preGuardrailConfidence": 0,
+      "guardrailCapped": false,
+      "contradictionProb": null,
+      "missingProb": 0.695,
+      "probabilities": {
+        "0": 0.6951333767246639,
+        "1": 0.08914745252405888,
+        "2": 0.07750392798184715,
+        "3": 0.13821524276943015
+      },
+      "groundingChecks": {
+        "quoteGrounded": null,
+        "quoteOverlap": null,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "e38f2040-5ad2-462f-8bc6-6a44b1dc9762",
+      "status": "missing",
+      "value": "",
+      "values": [],
+      "matchedPhotoIds": [],
+      "source": "none",
+      "confidence": 0,
+      "evidenceQuote": "",
+      "visualNote": "",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "Ask the homeowner to confirm whether the building is under heritage protection.",
+      "rawStage1Confidence": 0,
+      "preGuardrailConfidence": 0,
+      "guardrailCapped": false,
+      "contradictionProb": 0.154,
+      "missingProb": 0.326,
+      "probabilities": {
+        "Yes": 0.014,
+        "No": 0.659,
+        "Missing / Unclear": 0.326
+      },
+      "groundingChecks": {
+        "quoteGrounded": null,
+        "quoteOverlap": null,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "f2e029d6-2700-460b-b79b-1c1789c52e39",
+      "status": "missing",
+      "value": "",
+      "values": [],
+      "matchedPhotoIds": [],
+      "source": "none",
+      "confidence": 0,
+      "evidenceQuote": "",
+      "visualNote": "",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "Confirm whether the customer is the legal owner of the property and whether it is their primary residence.",
+      "rawStage1Confidence": 0,
+      "preGuardrailConfidence": 0,
+      "guardrailCapped": false,
+      "contradictionProb": 0.129,
+      "missingProb": 0.592,
+      "probabilities": {
+        "Owner and primary residence": 0.359,
+        "Owner only": 0.026,
+        "Not the owner": 0.023,
+        "Missing / Unclear": 0.592
+      },
+      "groundingChecks": {
+        "quoteGrounded": null,
+        "quoteOverlap": null,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "bd6aa2b7-d067-4bd8-8f8b-f002d9411e13",
+      "status": "auto_filled",
+      "value": "Yes",
+      "values": [],
+      "matchedPhotoIds": [
+        "ph-3",
+        "ph-6"
+      ],
+      "source": "both",
+      "confidence": 99,
+      "evidenceQuote": "[01:24] Consultant: Scaffolding can easily be put up along the clear side access.",
+      "visualNote": "Photos ph-3 and ph-6 show clear, unobstructed side access along the exterior walls.",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "",
+      "rawStage1Confidence": 95,
+      "preGuardrailConfidence": 99,
+      "guardrailCapped": false,
+      "contradictionProb": 0.125,
+      "missingProb": 0.01,
+      "probabilities": {
+        "Yes": 0.987,
+        "No": 0.003,
+        "Missing / Unclear": 0.01
+      },
+      "groundingChecks": {
+        "quoteGrounded": true,
+        "quoteOverlap": 1,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "b3d365c5-3e1b-44f1-a790-d3f8cb089a81",
+      "status": "auto_filled",
+      "value": "",
+      "values": [],
+      "matchedPhotoIds": [
+        "ph-3"
+      ],
+      "source": "photo",
+      "confidence": 86,
+      "evidenceQuote": "[01:24] Consultant: Scaffolding can easily be put up along the clear side access.",
+      "visualNote": "Photo ph-3 documents the paved side walkway and clear wall area along the roof eaves where scaffolding can stand.",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "",
+      "rawStage1Confidence": 90,
+      "preGuardrailConfidence": 86,
+      "guardrailCapped": false,
+      "contradictionProb": null,
+      "missingProb": null,
+      "probabilities": {
+        "ph-1": 0.208,
+        "ph-2": 0.041,
+        "ph-3": 0.862,
+        "ph-4": 0.011,
+        "ph-5": 0.012,
+        "ph-6": 0.721
+      },
+      "groundingChecks": {
+        "quoteGrounded": true,
+        "quoteOverlap": 1,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "c492d8da-7a50-4054-b0ee-6a3420847abf",
+      "status": "missing",
+      "value": "",
+      "values": [],
+      "matchedPhotoIds": [],
+      "source": "none",
+      "confidence": 0,
+      "evidenceQuote": "",
+      "visualNote": "",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "Note any additional relevant building details such as construction year, wall structure, or insulation status.",
+      "rawStage1Confidence": 0,
+      "preGuardrailConfidence": 0,
+      "guardrailCapped": false,
+      "contradictionProb": null,
+      "missingProb": 0.382,
+      "probabilities": {
+        "0": 0.38175818227593183,
+        "1": 0.17097656744705161,
+        "2": 0.17661806713945424,
+        "3": 0.27064718313756225
+      },
+      "groundingChecks": {
+        "quoteGrounded": null,
+        "quoteOverlap": null,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "842e9534-7f80-452a-b4af-4f8159b44e9a",
+      "status": "auto_filled",
+      "value": "",
+      "values": [],
+      "matchedPhotoIds": [
+        "ph-1"
+      ],
+      "source": "photo",
+      "confidence": 95,
+      "evidenceQuote": "",
+      "visualNote": "Drone photo ph-1 clearly documents the main pitched roof surfaces and dormer.",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "",
+      "rawStage1Confidence": 90,
+      "preGuardrailConfidence": 95,
+      "guardrailCapped": false,
+      "contradictionProb": null,
+      "missingProb": null,
+      "probabilities": {
+        "ph-1": 0.95,
+        "ph-2": 0.181,
+        "ph-3": 0.144,
+        "ph-4": 0.026,
+        "ph-5": 0.024,
+        "ph-6": 0.031
+      },
+      "groundingChecks": {
+        "quoteGrounded": null,
+        "quoteOverlap": null,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "c917b002-098d-4a22-bc66-b1846b33a641",
+      "status": "missing",
+      "value": "",
+      "values": [],
+      "matchedPhotoIds": [],
+      "source": "none",
+      "confidence": 0,
+      "evidenceQuote": "",
+      "visualNote": "",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "Confirm which roof surfaces should not be covered with PV modules and upload photos of those areas.",
+      "rawStage1Confidence": 0,
+      "preGuardrailConfidence": 0,
+      "guardrailCapped": false,
+      "contradictionProb": null,
+      "missingProb": null,
+      "probabilities": {
+        "ph-1": 0.847,
+        "ph-2": 0.163,
+        "ph-3": 0.204,
+        "ph-4": 0.017,
+        "ph-5": 0.012,
+        "ph-6": 0.029
+      },
+      "groundingChecks": {
+        "quoteGrounded": null,
+        "quoteOverlap": null,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "faf31360-166e-49e0-b2e1-0448c2138fc5",
+      "status": "auto_filled",
+      "value": "27°",
+      "values": [],
+      "matchedPhotoIds": [],
+      "source": "transcript",
+      "confidence": 98,
+      "evidenceQuote": "[01:24] Consultant: Measured roof pitch is 27°.",
+      "visualNote": "",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "",
+      "rawStage1Confidence": 92,
+      "preGuardrailConfidence": 98,
+      "guardrailCapped": false,
+      "contradictionProb": null,
+      "missingProb": 0.002,
+      "probabilities": {
+        "0": 0.001991865826592471,
+        "1": 0.008140871765154064,
+        "2": 0.044812913261517005,
+        "3": 0.9450543491467365
+      },
+      "groundingChecks": {
+        "quoteGrounded": true,
+        "quoteOverlap": 1,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "d9a11fbf-48f0-41ce-a06a-4ff3ad12a64b",
+      "status": "auto_filled",
+      "value": "Flat tile",
+      "values": [],
+      "matchedPhotoIds": [
+        "ph-2"
+      ],
+      "source": "photo",
+      "confidence": 69,
+      "evidenceQuote": "",
+      "visualNote": "Close-up photo ph-2 shows smooth, flat rectangular dark grey roof tiles without wave profiles.",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "",
+      "rawStage1Confidence": 90,
+      "preGuardrailConfidence": 69,
+      "guardrailCapped": false,
+      "contradictionProb": 0.13,
+      "missingProb": 0.01,
+      "probabilities": {
+        "Beaver tail": 0.009,
+        "Flat tile": 0.689,
+        "Pantile": 0.084,
+        "Frankfurt pan tile": 0.061,
+        "Other": 0.147,
+        "Missing / Unclear": 0.01
+      },
+      "groundingChecks": {
+        "quoteGrounded": null,
+        "quoteOverlap": null,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "8386b490-4831-4fd2-b8b1-2b2029872d15",
+      "status": "auto_filled",
+      "value": "",
+      "values": [],
+      "matchedPhotoIds": [
+        "ph-2"
+      ],
+      "source": "photo",
+      "confidence": 91,
+      "evidenceQuote": "",
+      "visualNote": "Close-up photo ph-2 clearly captures the roof tile profile and overlap right above the gutter.",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "",
+      "rawStage1Confidence": 92,
+      "preGuardrailConfidence": 91,
+      "guardrailCapped": false,
+      "contradictionProb": null,
+      "missingProb": null,
+      "probabilities": {
+        "ph-1": 0.029,
+        "ph-2": 0.906,
+        "ph-3": 0.02,
+        "ph-4": 0.025,
+        "ph-5": 0.01,
+        "ph-6": 0.013
+      },
+      "groundingChecks": {
+        "quoteGrounded": null,
+        "quoteOverlap": null,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "9b1143a1-f60c-4c6a-8344-c20a9f6817ee",
+      "status": "missing",
+      "value": "",
+      "values": [],
+      "matchedPhotoIds": [],
+      "source": "none",
+      "confidence": 0,
+      "evidenceQuote": "",
+      "visualNote": "",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "Open the electrical meter cabinet and take clear photos showing the meters, breakers, and wiring.",
+      "rawStage1Confidence": 0,
+      "preGuardrailConfidence": 0,
+      "guardrailCapped": false,
+      "contradictionProb": null,
+      "missingProb": null,
+      "probabilities": {
+        "ph-1": 0.02,
+        "ph-2": 0.023,
+        "ph-3": 0.046,
+        "ph-4": 0.066,
+        "ph-5": 0.071,
+        "ph-6": 0.02
+      },
+      "groundingChecks": {
+        "quoteGrounded": null,
+        "quoteOverlap": null,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "9e18fc3f-02f8-4064-bc94-9179ee9393de",
+      "status": "missing",
+      "value": "",
+      "values": [],
+      "matchedPhotoIds": [],
+      "source": "none",
+      "confidence": 0,
+      "evidenceQuote": "",
+      "visualNote": "",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "Inspect the open meter cabinet to determine if replacement is required for PV and heat pump connection.",
+      "rawStage1Confidence": 0,
+      "preGuardrailConfidence": 0,
+      "guardrailCapped": false,
+      "contradictionProb": 0.161,
+      "missingProb": 0.606,
+      "probabilities": {
+        "Yes": 0.119,
+        "No": 0.146,
+        "Not sure": 0.128,
+        "Missing / Unclear": 0.606
+      },
+      "groundingChecks": {
+        "quoteGrounded": null,
+        "quoteOverlap": null,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "adf45a2f-3f33-4c4f-a737-c1ea25e40034",
+      "status": "missing",
+      "value": "",
+      "values": [],
+      "matchedPhotoIds": [],
+      "source": "none",
+      "confidence": 0,
+      "evidenceQuote": "",
+      "visualNote": "",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "Read and record the meter number from the electricity meter inside the meter cabinet.",
+      "rawStage1Confidence": 0,
+      "preGuardrailConfidence": 0,
+      "guardrailCapped": false,
+      "contradictionProb": null,
+      "missingProb": 0.825,
+      "probabilities": {
+        "0": 0.8245579718358244,
+        "1": 0.08330591750079881,
+        "2": 0.03607430095922094,
+        "3": 0.05606180970415595
+      },
+      "groundingChecks": {
+        "quoteGrounded": null,
+        "quoteOverlap": null,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "b4da743f-5a00-4b3f-b8d5-2a2760ad8a3a",
+      "status": "auto_filled",
+      "value": "Hot water storage tank",
+      "values": [
+        "Hot water storage tank"
+      ],
+      "matchedPhotoIds": [
+        "ph-4"
+      ],
+      "source": "both",
+      "confidence": 96,
+      "evidenceQuote": "[01:47] Homeowner: Hot water comes from our central 200 L hot water storage tank.",
+      "visualNote": "Photo ph-4 shows the grey floor-standing cylindrical hot water storage tank next to the boiler.",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "",
+      "rawStage1Confidence": 96,
+      "preGuardrailConfidence": 96,
+      "guardrailCapped": false,
+      "contradictionProb": null,
+      "missingProb": null,
+      "probabilities": {
+        "Hot water storage tank": 0.96,
+        "Instantaneous water heater": 0.037
+      },
+      "groundingChecks": {
+        "quoteGrounded": true,
+        "quoteOverlap": 1,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "1de0a7b5-efbc-484b-8b99-b7894753754a",
+      "status": "auto_filled",
+      "value": "No",
+      "values": [],
+      "matchedPhotoIds": [
+        "ph-1",
+        "ph-3"
+      ],
+      "source": "both",
+      "confidence": 97,
+      "evidenceQuote": "[02:10] Homeowner: No solar thermal system on the house.",
+      "visualNote": "Photos ph-1 and ph-3 show roof slopes without any solar thermal collectors.",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "",
+      "rawStage1Confidence": 96,
+      "preGuardrailConfidence": 97,
+      "guardrailCapped": false,
+      "contradictionProb": 0.121,
+      "missingProb": 0.016,
+      "probabilities": {
+        "Yes": 0.015,
+        "No": 0.97,
+        "Missing / Unclear": 0.016
+      },
+      "groundingChecks": {
+        "quoteGrounded": true,
+        "quoteOverlap": 1,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "4a8e978c-35ba-49ef-b311-dc0b423a03d7",
+      "status": "missing",
+      "value": "",
+      "values": [],
+      "matchedPhotoIds": [],
+      "source": "none",
+      "confidence": 0,
+      "evidenceQuote": "[02:10] Homeowner: No solar thermal system on the house.",
+      "visualNote": "",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "Not applicable because the house has no solar thermal system.",
+      "rawStage1Confidence": 0,
+      "preGuardrailConfidence": 0,
+      "guardrailCapped": false,
+      "contradictionProb": null,
+      "missingProb": null,
+      "probabilities": {
+        "ph-1": 0.103,
+        "ph-2": 0.033,
+        "ph-3": 0.082,
+        "ph-4": 0.023,
+        "ph-5": 0.025,
+        "ph-6": 0.063
+      },
+      "groundingChecks": {
+        "quoteGrounded": true,
+        "quoteOverlap": 1,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "aeea755f-d220-41f8-9175-f22d35fbc349",
+      "status": "auto_filled",
+      "value": "Central 200 L hot water storage tank",
+      "values": [],
+      "matchedPhotoIds": [
+        "ph-4"
+      ],
+      "source": "both",
+      "confidence": 96,
+      "evidenceQuote": "[01:47] Homeowner: Hot water comes from our central 200 L hot water storage tank.",
+      "visualNote": "Photo ph-4 shows the floor-standing cylindrical hot water storage tank connected to the boiler piping.",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "",
+      "rawStage1Confidence": 94,
+      "preGuardrailConfidence": 96,
+      "guardrailCapped": false,
+      "contradictionProb": null,
+      "missingProb": 0.003,
+      "probabilities": {
+        "0": 0.002986150775478469,
+        "1": 0.01646403930811717,
+        "2": 0.08024714658272712,
+        "3": 0.9003026633336771
+      },
+      "groundingChecks": {
+        "quoteGrounded": true,
+        "quoteOverlap": 1,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "a154952f-5a94-4b6b-b528-904b8e5683f7",
+      "status": "auto_filled",
+      "value": "",
+      "values": [],
+      "matchedPhotoIds": [
+        "ph-4",
+        "ph-5"
+      ],
+      "source": "photo",
+      "confidence": 91,
+      "evidenceQuote": "",
+      "visualNote": "Photos ph-4 and ph-5 show the existing wall-mounted gas boiler, yellow gas line, red expansion vessel, and hot water tank.",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "",
+      "rawStage1Confidence": 92,
+      "preGuardrailConfidence": 91,
+      "guardrailCapped": false,
+      "contradictionProb": null,
+      "missingProb": null,
+      "probabilities": {
+        "ph-1": 0.01,
+        "ph-2": 0.01,
+        "ph-3": 0.014,
+        "ph-4": 0.91,
+        "ph-5": 0.798,
+        "ph-6": 0.019
+      },
+      "groundingChecks": {
+        "quoteGrounded": null,
+        "quoteOverlap": null,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "02baa8c8-cfca-40e3-a872-f7e2c1b1221e",
+      "status": "missing",
+      "value": "",
+      "values": [],
+      "matchedPhotoIds": [],
+      "source": "none",
+      "confidence": 0,
+      "evidenceQuote": "",
+      "visualNote": "",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "Take a clear close-up photo of the existing heating system's nameplate/rating label.",
+      "rawStage1Confidence": 0,
+      "preGuardrailConfidence": 0,
+      "guardrailCapped": false,
+      "contradictionProb": null,
+      "missingProb": null,
+      "probabilities": {
+        "ph-1": 0.019,
+        "ph-2": 0.029,
+        "ph-3": 0.021,
+        "ph-4": 0.069,
+        "ph-5": 0.121,
+        "ph-6": 0.015
+      },
+      "groundingChecks": {
+        "quoteGrounded": null,
+        "quoteOverlap": null,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "4de79312-09c1-4786-af04-56ff91d32a12",
+      "status": "auto_filled",
+      "value": "89 cm wide, 205 cm ceiling clearance",
+      "values": [],
+      "matchedPhotoIds": [],
+      "source": "transcript",
+      "confidence": 98,
+      "evidenceQuote": "[02:33] Consultant: Measuring the narrowest passage into the boiler room: 89 cm wide and 205 cm ceiling clearance.",
+      "visualNote": "",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "",
+      "rawStage1Confidence": 92,
+      "preGuardrailConfidence": 98,
+      "guardrailCapped": false,
+      "contradictionProb": null,
+      "missingProb": 0.002,
+      "probabilities": {
+        "0": 0.0024377064547277285,
+        "1": 0.00848240839032605,
+        "2": 0.03735133332466148,
+        "3": 0.9517285518302847
+      },
+      "groundingChecks": {
+        "quoteGrounded": true,
+        "quoteOverlap": 1,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "7715652d-e2de-475b-9653-781ce74620f3",
+      "status": "auto_filled",
+      "value": "",
+      "values": [],
+      "matchedPhotoIds": [
+        "ph-4",
+        "ph-5"
+      ],
+      "source": "photo",
+      "confidence": 86,
+      "evidenceQuote": "",
+      "visualNote": "Photos ph-4 and ph-5 document the basement boiler room and floor space around the existing heating equipment.",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "",
+      "rawStage1Confidence": 88,
+      "preGuardrailConfidence": 86,
+      "guardrailCapped": false,
+      "contradictionProb": null,
+      "missingProb": null,
+      "probabilities": {
+        "ph-1": 0.029,
+        "ph-2": 0.025,
+        "ph-3": 0.066,
+        "ph-4": 0.863,
+        "ph-5": 0.807,
+        "ph-6": 0.156
+      },
+      "groundingChecks": {
+        "quoteGrounded": null,
+        "quoteOverlap": null,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "409f7ad8-414c-4014-9461-a28450eae8d7",
+      "status": "missing",
+      "value": "",
+      "values": [],
+      "matchedPhotoIds": [],
+      "source": "none",
+      "confidence": 0,
+      "evidenceQuote": "",
+      "visualNote": "",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "Photograph and mark the exact planned wall penetration point from inside the boiler room.",
+      "rawStage1Confidence": 0,
+      "preGuardrailConfidence": 0,
+      "guardrailCapped": false,
+      "contradictionProb": null,
+      "missingProb": null,
+      "probabilities": {
+        "ph-1": 0.014,
+        "ph-2": 0.027,
+        "ph-3": 0.065,
+        "ph-4": 0.213,
+        "ph-5": 0.155,
+        "ph-6": 0.309
+      },
+      "groundingChecks": {
+        "quoteGrounded": null,
+        "quoteOverlap": null,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "f2efc498-c270-4a19-8943-9f390c5c98c6",
+      "status": "auto_filled",
+      "value": "Boiler room is currently crowded with storage boxes, a bicycle, shelving, and a washing machine that will need clearing for installation.",
+      "values": [],
+      "matchedPhotoIds": [
+        "ph-4",
+        "ph-5"
+      ],
+      "source": "photo",
+      "confidence": 70,
+      "evidenceQuote": "",
+      "visualNote": "Photo ph-5 shows cardboard boxes, a bicycle, metal shelves, and a washing machine occupying floor space around the boiler; ph-4 shows concrete walls and existing piping.",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "",
+      "rawStage1Confidence": 84,
+      "preGuardrailConfidence": 70,
+      "guardrailCapped": false,
+      "contradictionProb": null,
+      "missingProb": 0.059,
+      "probabilities": {
+        "0": 0.05879427360148285,
+        "1": 0.1388553431772325,
+        "2": 0.4517400226470049,
+        "3": 0.3506103605742798
+      },
+      "groundingChecks": {
+        "quoteGrounded": null,
+        "quoteOverlap": null,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "aaa8f15f-fa0b-41ec-bb58-486e92a2e8d9",
+      "status": "auto_filled",
+      "value": "",
+      "values": [],
+      "matchedPhotoIds": [
+        "ph-6"
+      ],
+      "source": "photo",
+      "confidence": 76,
+      "evidenceQuote": "[02:56] Consultant: The outdoor heat pump location is about 14 meters from the neighbor house.",
+      "visualNote": "Photo ph-6 shows the grassy side yard along the exterior wall planned for the outdoor heat pump unit.",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "",
+      "rawStage1Confidence": 90,
+      "preGuardrailConfidence": 76,
+      "guardrailCapped": false,
+      "contradictionProb": null,
+      "missingProb": null,
+      "probabilities": {
+        "ph-1": 0.063,
+        "ph-2": 0.015,
+        "ph-3": 0.282,
+        "ph-4": 0.013,
+        "ph-5": 0.01,
+        "ph-6": 0.758
+      },
+      "groundingChecks": {
+        "quoteGrounded": true,
+        "quoteOverlap": 1,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "5dd345d5-89fc-4db5-a60c-31599a7fdf5c",
+      "status": "missing",
+      "value": "",
+      "values": [],
+      "matchedPhotoIds": [],
+      "source": "none",
+      "confidence": 0,
+      "evidenceQuote": "",
+      "visualNote": "",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "Take a photo from outside marking the exact point on the exterior wall where the core hole will be drilled.",
+      "rawStage1Confidence": 0,
+      "preGuardrailConfidence": 0,
+      "guardrailCapped": false,
+      "contradictionProb": null,
+      "missingProb": null,
+      "probabilities": {
+        "ph-1": 0.031,
+        "ph-2": 0.094,
+        "ph-3": 0.35,
+        "ph-4": 0.031,
+        "ph-5": 0.026,
+        "ph-6": 0.609
+      },
+      "groundingChecks": {
+        "quoteGrounded": null,
+        "quoteOverlap": null,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "a2aa5384-bca5-49f5-8528-3055955fa440",
+      "status": "auto_filled",
+      "value": "10-20 m",
+      "values": [],
+      "matchedPhotoIds": [
+        "ph-6"
+      ],
+      "source": "both",
+      "confidence": 98,
+      "evidenceQuote": "[02:56] Consultant: The outdoor heat pump location is about 14 meters from the neighbor house.",
+      "visualNote": "Photo ph-6 shows the outdoor lawn area with the neighboring house visible beyond the rear wooden fence.",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "",
+      "rawStage1Confidence": 93,
+      "preGuardrailConfidence": 98,
+      "guardrailCapped": false,
+      "contradictionProb": 0.174,
+      "missingProb": 0.006,
+      "probabilities": {
+        "Detached (> 50 m)": 0.002,
+        "20-50 m": 0.006,
+        "10-20 m": 0.98,
+        "5-10 m": 0.006,
+        "< 5 m": 0.001,
+        "Missing / Unclear": 0.006
+      },
+      "groundingChecks": {
+        "quoteGrounded": true,
+        "quoteOverlap": 1,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "ba7ef50f-a44a-41ce-8ed4-09bac0bfbce0",
+      "status": "auto_filled",
+      "value": "Flat grass lawn next to a narrow paved walkway along the exterior wall, bounded by a wooden fence at the back and shrubs on the side.",
+      "values": [],
+      "matchedPhotoIds": [
+        "ph-6"
+      ],
+      "source": "photo",
+      "confidence": 81,
+      "evidenceQuote": "",
+      "visualNote": "Photo ph-6 shows level lawn, a narrow paved path along the house wall, a basement window, a wooden fence, and garden shrubs.",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "",
+      "rawStage1Confidence": 85,
+      "preGuardrailConfidence": 81,
+      "guardrailCapped": false,
+      "contradictionProb": null,
+      "missingProb": 0.017,
+      "probabilities": {
+        "0": 0.01687933596457575,
+        "1": 0.06888584925579573,
+        "2": 0.37314708989133744,
+        "3": 0.541087724888291
+      },
+      "groundingChecks": {
+        "quoteGrounded": null,
+        "quoteOverlap": null,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    }
+  ],
+  "photoQaPredictions": [
+    {
+      "photoId": "ph-1",
+      "assetKey": "rooftop:normal/normal_05_northern_friesenhaus_klinker.jpg",
+      "dataset": "rooftops",
+      "category": "normal",
+      "gtDefect": "none",
+      "gtIsDefect": false,
+      "defectProb": 0.041,
+      "predIsDefect": false
+    },
+    {
+      "photoId": "ph-2",
+      "assetKey": "extra:flat_clay_tile_closeup.jpg",
+      "dataset": "extra",
+      "category": "normal",
+      "gtDefect": "none",
+      "gtIsDefect": false,
+      "defectProb": 0.062,
+      "predIsDefect": false
+    },
+    {
+      "photoId": "ph-3",
+      "assetKey": "hackathon:Gemini_Generated_Image_boe3nlboe3nlboe3.jpeg",
+      "dataset": "hackathon",
+      "category": "normal",
+      "gtDefect": "none",
+      "gtIsDefect": false,
+      "defectProb": 0.065,
+      "predIsDefect": false
+    },
+    {
+      "photoId": "ph-4",
+      "assetKey": "hackathon:Gemini_Generated_Image_xue694xue694xue6.jpeg",
+      "dataset": "hackathon",
+      "category": "normal",
+      "gtDefect": "none",
+      "gtIsDefect": false,
+      "defectProb": 0.073,
+      "predIsDefect": false
+    },
+    {
+      "photoId": "ph-5",
+      "assetKey": "hackathon:Gemini_Generated_Image_dp3avydp3avydp3a.jpeg",
+      "dataset": "hackathon",
+      "category": "normal",
+      "gtDefect": "none",
+      "gtIsDefect": false,
+      "defectProb": 0.267,
+      "predIsDefect": false
+    },
+    {
+      "photoId": "ph-6",
+      "assetKey": "hackathon:Gemini_Generated_Image_5cq8xi5cq8xi5cq8.jpeg",
+      "dataset": "hackathon",
+      "category": "normal",
+      "gtDefect": "none",
+      "gtIsDefect": false,
+      "defectProb": 0.062,
+      "predIsDefect": false
+    }
+  ]
+}

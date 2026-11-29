@@ -1,0 +1,1923 @@
+{
+  "generatedAt": "2026-11-29T07:02:05.763Z",
+  "scenariosEvaluated": 100,
+  "totalScenarios": 100,
+  "totalImageAssetsEvaluated": 252,
+  "totalRequirementDecisionsEvaluated": 3076,
+  "overall": {
+    "endToEndItemAccuracyPct": 86.35,
+    "itemsCorrect": 2656,
+    "itemsTotal": 3076,
+    "statusConfusionMatrix": {
+      "auto_filled": {
+        "auto_filled": 2470,
+        "contradiction": 84,
+        "missing": 155
+      },
+      "contradiction": {
+        "auto_filled": 0,
+        "contradiction": 21,
+        "missing": 3
+      },
+      "missing": {
+        "auto_filled": 14,
+        "contradiction": 0,
+        "missing": 329
+      }
+    },
+    "byFieldType": {
+      "Radio": {
+        "total": 1293,
+        "accuracyPct": 92.81,
+        "filledAccuracyPct": 92.88,
+        "schemaValidityPct": 96.98
+      },
+      "Checkbox": {
+        "total": 69,
+        "exactMatchPct": 86.96,
+        "meanJaccardPct": 86.96,
+        "optionLevel": {
+          "tp": 82,
+          "fp": 9,
+          "fn": 9,
+          "precision": 90.11,
+          "recall": 90.11,
+          "f1": 90.11
+        },
+        "schemaValidityPct": 100
+      },
+      "Freetext": {
+        "total": 672,
+        "accuracyPct": 88.1,
+        "filledAccuracyPct": 98.83
+      },
+      "Image": {
+        "total": 699,
+        "exactSlotMatchPct": 65.52,
+        "routing": {
+          "tp": 617,
+          "fp": 171,
+          "fn": 169,
+          "precision": 78.3,
+          "recall": 78.5,
+          "f1": 78.4
+        },
+        "validPhotoIdRatePct": 100
+      }
+    },
+    "byArchetype": {
+      "clean_full": {
+        "scenarios": 15,
+        "itemsTotal": 608,
+        "accuracyPct": 87.5,
+        "contradictionRecallPct": null,
+        "missingRecallPct": 98.28
+      },
+      "pv_only": {
+        "scenarios": 12,
+        "itemsTotal": 260,
+        "accuracyPct": 89.23,
+        "contradictionRecallPct": null,
+        "missingRecallPct": 100
+      },
+      "hp_only": {
+        "scenarios": 12,
+        "itemsTotal": 181,
+        "accuracyPct": 86.74,
+        "contradictionRecallPct": null,
+        "missingRecallPct": 100
+      },
+      "contradiction": {
+        "scenarios": 18,
+        "itemsTotal": 570,
+        "accuracyPct": 85.09,
+        "contradictionRecallPct": 85,
+        "missingRecallPct": 95.92
+      },
+      "photo_qa_defect": {
+        "scenarios": 16,
+        "itemsTotal": 521,
+        "accuracyPct": 82.15,
+        "contradictionRecallPct": null,
+        "missingRecallPct": 100
+      },
+      "missing_info": {
+        "scenarios": 12,
+        "itemsTotal": 406,
+        "accuracyPct": 87.68,
+        "contradictionRecallPct": null,
+        "missingRecallPct": 90.83
+      },
+      "german_bilingual": {
+        "scenarios": 8,
+        "itemsTotal": 285,
+        "accuracyPct": 88.77,
+        "contradictionRecallPct": 100,
+        "missingRecallPct": 100
+      },
+      "edge_cases": {
+        "scenarios": 7,
+        "itemsTotal": 245,
+        "accuracyPct": 86.94,
+        "contradictionRecallPct": 100,
+        "missingRecallPct": 96.88
+      }
+    }
+  },
+  "blockRelevanceStage0": {
+    "exactBlockSetAccuracyPct": 95,
+    "pv": {
+      "tp": 84,
+      "fp": 0,
+      "fn": 0,
+      "precision": 100,
+      "recall": 100,
+      "f1": 100
+    },
+    "hp": {
+      "tp": 71,
+      "fp": 0,
+      "fn": 0,
+      "precision": 100,
+      "recall": 100,
+      "f1": 100
+    },
+    "grid": {
+      "tp": 85,
+      "fp": 5,
+      "fn": 0,
+      "precision": 94.44,
+      "recall": 100,
+      "f1": 97.14
+    },
+    "solarThermalDecoyImmunityPct": 100,
+    "solarThermalDecoyCounts": "5/5"
+  },
+  "evidenceLinking": {
+    "transcriptQuoteGroundingRatePct": 100,
+    "transcriptQuoteChecked": 1997,
+    "meanQuoteTokenOverlapPct": 100,
+    "evidenceKeywordRelevancePct": 100,
+    "evidenceKeywordChecked": 1953,
+    "photoRouting": {
+      "tp": 617,
+      "fp": 171,
+      "fn": 169,
+      "precision": 78.3,
+      "recall": 78.5,
+      "f1": 78.4
+    },
+    "photoIdHallucinationRatePct": 0,
+    "modalityAttributionExactPct": 80.35,
+    "modalityAttributionCompatiblePct": 99.96,
+    "crossBlockSyncConsistencyPct": 99.59,
+    "crossBlockPairsChecked": 242
+  },
+  "errorAndMissingDetection": {
+    "contradictions": {
+      "tp": 21,
+      "fp": 84,
+      "fn": 3,
+      "precision": 20,
+      "recall": 87.5,
+      "f1": 32.56,
+      "falsePositiveRatePct": 2.75,
+      "resolutionToVisualTruthPct": 95.24,
+      "aurocDecision1": 0.9768,
+      "meanDecision1ProbTrueContraPct": 76,
+      "meanDecision1ProbConsistentPct": 17,
+      "meanConfidenceDetectedContraPct": 49.29,
+      "bySubtype": {
+        "cabinet_age": {
+          "total": 6,
+          "detected": 6,
+          "recallPct": 100,
+          "visualTruthResolutionPct": 100,
+          "meanDecision1ProbPct": 83
+        },
+        "roof_shading": {
+          "total": 3,
+          "detected": 0,
+          "recallPct": 0,
+          "visualTruthResolutionPct": 0,
+          "meanDecision1ProbPct": null
+        },
+        "tile_type": {
+          "total": 4,
+          "detected": 4,
+          "recallPct": 100,
+          "visualTruthResolutionPct": 75,
+          "meanDecision1ProbPct": 69
+        },
+        "scaffolding_hazard": {
+          "total": 3,
+          "detected": 3,
+          "recallPct": 100,
+          "visualTruthResolutionPct": 100,
+          "meanDecision1ProbPct": 37
+        },
+        "solar_thermal": {
+          "total": 4,
+          "detected": 4,
+          "recallPct": 100,
+          "visualTruthResolutionPct": 100,
+          "meanDecision1ProbPct": 88
+        },
+        "existing_pv_or_meters": {
+          "total": 4,
+          "detected": 4,
+          "recallPct": 100,
+          "visualTruthResolutionPct": 100,
+          "meanDecision1ProbPct": 89
+        }
+      }
+    },
+    "missingInfo": {
+      "all": {
+        "tp": 329,
+        "fp": 158,
+        "fn": 14,
+        "precision": 67.56,
+        "recall": 95.92,
+        "f1": 79.28
+      },
+      "requiredOnly": {
+        "tp": 267,
+        "fp": 148,
+        "fn": 9,
+        "precision": 64.34,
+        "recall": 96.74,
+        "f1": 77.28
+      },
+      "optionalOnly": {
+        "tp": 62,
+        "fp": 10,
+        "fn": 5,
+        "precision": 86.11,
+        "recall": 92.54,
+        "f1": 89.21
+      },
+      "hallucinationRateOnMissingPct": 4.08,
+      "highConfHallucinationsRawStage1": 13,
+      "highConfHallucinationsAfterCalib": 8,
+      "aurocDecision1": 0.9688,
+      "meanDecision1MissingProbWhenMissingPct": 66,
+      "meanDecision1MissingProbWhenPresentPct": 1
+    },
+    "photoQaDefects": {
+      "allAttachments": {
+        "tp": 61,
+        "fp": 2,
+        "fn": 77,
+        "precision": 96.83,
+        "recall": 44.2,
+        "f1": 60.7,
+        "accuracyPct": 89.96,
+        "aurocDecision1": 0.9415
+      },
+      "unique252Assets": {
+        "totalUniqueAssets": 252,
+        "tp": 59,
+        "fp": 0,
+        "fn": 52,
+        "precision": 100,
+        "recall": 53.15,
+        "f1": 69.41,
+        "accuracyPct": 79.37,
+        "aurocDecision1": 0.9555
+      },
+      "byDataset": {
+        "rooftops": {
+          "tp": 26,
+          "fp": 1,
+          "fn": 24,
+          "precision": 96.3,
+          "recall": 52,
+          "f1": 67.53,
+          "accuracyPct": 80.62
+        },
+        "hackathon": {
+          "tp": 5,
+          "fp": 1,
+          "fn": 32,
+          "precision": 83.33,
+          "recall": 13.51,
+          "f1": 23.26,
+          "accuracyPct": 90.98
+        },
+        "cellars": {
+          "tp": 30,
+          "fp": 0,
+          "fn": 21,
+          "precision": 100,
+          "recall": 58.82,
+          "f1": 74.07,
+          "accuracyPct": 92.08
+        },
+        "extra": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "accuracyPct": 100
+        }
+      },
+      "byCategory": {
+        "normal": {
+          "total": 649,
+          "falseAlarmRatePct": 0.31,
+          "meanDefectProbPct": 10
+        },
+        "obstacle": {
+          "total": 81,
+          "detectionRatePct": 27.16,
+          "meanDefectProbPct": 36
+        },
+        "bad_lighting": {
+          "total": 57,
+          "detectionRatePct": 68.42,
+          "meanDefectProbPct": 60
+        }
+      }
+    }
+  },
+  "calibrationAndReliability": {
+    "rawStage1Gemini4": {
+      "count": 2589,
+      "ece": 4.14,
+      "brier": 0.0798,
+      "meanConfPct": 90.06,
+      "meanAccPct": 89.88,
+      "bins": [
+        {
+          "label": "0–10%",
+          "count": 1,
+          "avgConfPct": 0,
+          "empAccPct": 0,
+          "gapPct": 0
+        },
+        {
+          "label": "10–20%",
+          "count": 0,
+          "avgConfPct": null,
+          "empAccPct": null,
+          "gapPct": null
+        },
+        {
+          "label": "20–30%",
+          "count": 0,
+          "avgConfPct": null,
+          "empAccPct": null,
+          "gapPct": null
+        },
+        {
+          "label": "30–40%",
+          "count": 0,
+          "avgConfPct": null,
+          "empAccPct": null,
+          "gapPct": null
+        },
+        {
+          "label": "40–50%",
+          "count": 0,
+          "avgConfPct": null,
+          "empAccPct": null,
+          "gapPct": null
+        },
+        {
+          "label": "50–60%",
+          "count": 0,
+          "avgConfPct": null,
+          "empAccPct": null,
+          "gapPct": null
+        },
+        {
+          "label": "60–70%",
+          "count": 41,
+          "avgConfPct": 65.7,
+          "empAccPct": 31.7,
+          "gapPct": 34
+        },
+        {
+          "label": "70–80%",
+          "count": 144,
+          "avgConfPct": 74.6,
+          "empAccPct": 59,
+          "gapPct": 15.5
+        },
+        {
+          "label": "80–90%",
+          "count": 422,
+          "avgConfPct": 85.4,
+          "empAccPct": 80.8,
+          "gapPct": 4.6
+        },
+        {
+          "label": "90–100%",
+          "count": 1981,
+          "avgConfPct": 92.7,
+          "empAccPct": 95.3,
+          "gapPct": -2.6
+        }
+      ]
+    },
+    "calibratedDecision1PlusGuardrails": {
+      "count": 2589,
+      "ece": 5.6,
+      "brier": 0.0807,
+      "meanConfPct": 86.63,
+      "meanAccPct": 89.88,
+      "bins": [
+        {
+          "label": "0–10%",
+          "count": 61,
+          "avgConfPct": 5.9,
+          "empAccPct": 24.6,
+          "gapPct": -18.7
+        },
+        {
+          "label": "10–20%",
+          "count": 42,
+          "avgConfPct": 12.9,
+          "empAccPct": 73.8,
+          "gapPct": -60.9
+        },
+        {
+          "label": "20–30%",
+          "count": 22,
+          "avgConfPct": 24.8,
+          "empAccPct": 72.7,
+          "gapPct": -47.9
+        },
+        {
+          "label": "30–40%",
+          "count": 36,
+          "avgConfPct": 35,
+          "empAccPct": 83.3,
+          "gapPct": -48.3
+        },
+        {
+          "label": "40–50%",
+          "count": 36,
+          "avgConfPct": 45.1,
+          "empAccPct": 80.6,
+          "gapPct": -35.4
+        },
+        {
+          "label": "50–60%",
+          "count": 96,
+          "avgConfPct": 53,
+          "empAccPct": 46.9,
+          "gapPct": 6.1
+        },
+        {
+          "label": "60–70%",
+          "count": 90,
+          "avgConfPct": 65.3,
+          "empAccPct": 80,
+          "gapPct": -14.7
+        },
+        {
+          "label": "70–80%",
+          "count": 105,
+          "avgConfPct": 75.2,
+          "empAccPct": 85.7,
+          "gapPct": -10.6
+        },
+        {
+          "label": "80–90%",
+          "count": 217,
+          "avgConfPct": 85.1,
+          "empAccPct": 73.7,
+          "gapPct": 11.4
+        },
+        {
+          "label": "90–100%",
+          "count": 1884,
+          "avgConfPct": 96.9,
+          "empAccPct": 97.6,
+          "gapPct": -0.7
+        }
+      ]
+    },
+    "eceReductionPctPoints": -1.46,
+    "brierReduction": -0.0009,
+    "highConfErrorRateRawStage1Pct": 6.42,
+    "highConfErrorRateCalibratedPct": 3.97,
+    "selectivePredictionCurve": [
+      {
+        "thresholdPct": 50,
+        "autoAcceptedCount": 2392,
+        "coveragePct": 92.39,
+        "autoAcceptAccuracyPct": 92.22,
+        "humanReviewSavedPct": 92.39
+      },
+      {
+        "thresholdPct": 60,
+        "autoAcceptedCount": 2296,
+        "coveragePct": 88.68,
+        "autoAcceptAccuracyPct": 94.12,
+        "humanReviewSavedPct": 88.68
+      },
+      {
+        "thresholdPct": 70,
+        "autoAcceptedCount": 2206,
+        "coveragePct": 85.21,
+        "autoAcceptAccuracyPct": 94.7,
+        "humanReviewSavedPct": 85.21
+      },
+      {
+        "thresholdPct": 75,
+        "autoAcceptedCount": 2163,
+        "coveragePct": 83.55,
+        "autoAcceptAccuracyPct": 94.91,
+        "humanReviewSavedPct": 83.55
+      },
+      {
+        "thresholdPct": 80,
+        "autoAcceptedCount": 2101,
+        "coveragePct": 81.15,
+        "autoAcceptAccuracyPct": 95.15,
+        "humanReviewSavedPct": 81.15
+      },
+      {
+        "thresholdPct": 85,
+        "autoAcceptedCount": 2014,
+        "coveragePct": 77.79,
+        "autoAcceptAccuracyPct": 96.03,
+        "humanReviewSavedPct": 77.79
+      },
+      {
+        "thresholdPct": 90,
+        "autoAcceptedCount": 1884,
+        "coveragePct": 72.77,
+        "autoAcceptAccuracyPct": 97.61,
+        "humanReviewSavedPct": 72.77
+      },
+      {
+        "thresholdPct": 95,
+        "autoAcceptedCount": 1567,
+        "coveragePct": 60.53,
+        "autoAcceptAccuracyPct": 99.43,
+        "humanReviewSavedPct": 60.53
+      }
+    ],
+    "guardrails": {
+      "totalChecked": 3076,
+      "quoteCapped": 38,
+      "quoteCappedWasWrong": 38,
+      "optionInvalid": 39,
+      "photoIdFiltered": 0,
+      "highConfErrorsRawStage1": 146,
+      "highConfErrorsCalibrated": 80,
+      "highConfTotalRawStage1": 2275,
+      "highConfTotalCalibrated": 2014
+    }
+  },
+  "robustness": {
+    "byLanguage": {
+      "en": {
+        "items": 2791,
+        "accuracyPct": 86.1
+      },
+      "de": {
+        "items": 203,
+        "accuracyPct": 87.68
+      },
+      "bilingual": {
+        "items": 82,
+        "accuracyPct": 91.46
+      }
+    },
+    "byTranscriptNoise": {
+      "clean": {
+        "items": 2954,
+        "accuracyPct": 86.46
+      },
+      "heavySmallTalk": {
+        "items": 122,
+        "accuracyPct": 83.61
+      }
+    }
+  },
+  "operationalPerformance": {
+    "latencyMs": {
+      "stage0Mean": 1372.97,
+      "stage1Mean": 92166.63,
+      "stage2Mean": 987.83,
+      "totalMean": 94530.98,
+      "totalMedian": 89311,
+      "totalP90": 113066,
+      "totalP95": 226328
+    },
+    "avgStage2DecisionQuestionsPerVisit": 170.87,
+    "totalDecisionApiOutputTokensAcross100Visits": 0,
+    "totalStage1OutputTokens": 657825,
+    "totalStage1InputTokens": 1374782,
+    "totalStage2InputTokens": 2533968
+  },
+  "scenarioReports": [
+    {
+      "id": "sc-001-clean_full",
+      "index": 1,
+      "archetype": "clean_full",
+      "subtype": "standard_sfh",
+      "language": "en",
+      "showcaseInServer": true,
+      "blocksExact": true,
+      "itemsEvaluated": 40,
+      "itemsCorrect": 37,
+      "accuracyPct": 92.5,
+      "totalMs": 105852
+    },
+    {
+      "id": "sc-002-clean_full",
+      "index": 2,
+      "archetype": "clean_full",
+      "subtype": "existing_pv_array",
+      "language": "en",
+      "showcaseInServer": false,
+      "blocksExact": true,
+      "itemsEvaluated": 42,
+      "itemsCorrect": 38,
+      "accuracyPct": 90.48,
+      "totalMs": 91247
+    },
+    {
+      "id": "sc-003-clean_full",
+      "index": 3,
+      "archetype": "clean_full",
+      "subtype": "multi_family_bank",
+      "language": "en",
+      "showcaseInServer": false,
+      "blocksExact": true,
+      "itemsEvaluated": 40,
+      "itemsCorrect": 37,
+      "accuracyPct": 92.5,
+      "totalMs": 104642
+    },
+    {
+      "id": "sc-004-clean_full",
+      "index": 4,
+      "archetype": "clean_full",
+      "subtype": "standard_sfh",
+      "language": "en",
+      "showcaseInServer": false,
+      "blocksExact": true,
+      "itemsEvaluated": 40,
+      "itemsCorrect": 34,
+      "accuracyPct": 85,
+      "totalMs": 89558
+    },
+    {
+      "id": "sc-005-clean_full",
+      "index": 5,
+      "archetype": "clean_full",
+      "subtype": "standard_sfh",
+      "language": "en",
+      "showcaseInServer": false,
+      "blocksExact": true,
+      "itemsEvaluated": 41,
+      "itemsCorrect": 33,
+      "accuracyPct": 80.49,
+      "totalMs": 83602
+    },
+    {
+      "id": "sc-006-clean_full",
+      "index": 6,
+      "archetype": "clean_full",
+      "subtype": "standard_sfh",
+      "language": "en",
+      "showcaseInServer": false,
+      "blocksExact": true,
+      "itemsEvaluated": 41,
+      "itemsCorrect": 36,
+      "accuracyPct": 87.8,
+      "totalMs": 106119
+    },
+    {
+      "id": "sc-007-clean_full",
+      "index": 7,
+      "archetype": "clean_full",
+      "subtype": "standard_sfh",
+      "language": "en",
+      "showcaseInServer": false,
+      "blocksExact": true,
+      "itemsEvaluated": 40,
+      "itemsCorrect": 37,
+      "accuracyPct": 92.5,
+      "totalMs": 85521
+    },
+    {
+      "id": "sc-008-clean_full",
+      "index": 8,
+      "archetype": "clean_full",
+      "subtype": "standard_sfh",
+      "language": "en",
+      "showcaseInServer": false,
+      "blocksExact": true,
+      "itemsEvaluated": 40,
+      "itemsCorrect": 36,
+      "accuracyPct": 90,
+      "totalMs": 81882
+    },
+    {
+      "id": "sc-009-clean_full",
+      "index": 9,
+      "archetype": "clean_full",
+      "subtype": "standard_sfh",
+      "language": "en",
+      "showcaseInServer": false,
+      "blocksExact": true,
+      "itemsEvaluated": 40,
+      "itemsCorrect": 37,
+      "accuracyPct": 92.5,
+      "totalMs": 101112
+    },
+    {
+      "id": "sc-010-clean_full",
+      "index": 10,
+      "archetype": "clean_full",
+      "subtype": "standard_sfh",
+      "language": "en",
+      "showcaseInServer": false,
+      "blocksExact": true,
+      "itemsEvaluated": 42,
+      "itemsCorrect": 33,
+      "accuracyPct": 78.57,
+      "totalMs": 106462
+    },
+    {
+      "id": "sc-011-clean_full",
+      "index": 11,
+      "archetype": "clean_full",
+      "subtype": "standard_sfh",
+      "language": "en",
+      "showcaseInServer": false,
+      "blocksExact": true,
+      "itemsEvaluated": 40,
+      "itemsCorrect": 35,
+      "accuracyPct": 87.5,
+      "totalMs": 107400
+    },
+    {
+      "id": "sc-012-clean_full",
+      "index": 12,
+      "archetype": "clean_full",
+      "subtype": "standard_sfh",
+      "language": "en",
+      "showcaseInServer": false,
+      "blocksExact": true,
+      "itemsEvaluated": 40,
+      "itemsCorrect": 35,
+      "accuracyPct": 87.5,
+      "totalMs": 235740
+    },
+    {
+      "id": "sc-013-clean_full",
+      "index": 13,
+      "archetype": "clean_full",
+      "subtype": "standard_sfh",
+      "language": "en",
+      "showcaseInServer": false,
+      "blocksExact": true,
+      "itemsEvaluated": 40,
+      "itemsCorrect": 31,
+      "accuracyPct": 77.5,
+      "totalMs": 95280
+    },
+    {
+      "id": "sc-014-clean_full",
+      "index": 14,
+      "archetype": "clean_full",
+      "subtype": "standard_sfh",
+      "language": "en",
+      "showcaseInServer": false,
+      "blocksExact": true,
+      "itemsEvaluated": 41,
+      "itemsCorrect": 37,
+      "accuracyPct": 90.24,
+      "totalMs": 94238
+    },
+    {
+      "id": "sc-015-clean_full",
+      "index": 15,
+      "archetype": "clean_full",
+      "subtype": "standard_sfh",
+      "language": "en",
+      "showcaseInServer": false,
+      "blocksExact": true,
+      "itemsEvaluated": 41,
+      "itemsCorrect": 36,
+      "accuracyPct": 87.8,
+      "totalMs": 98939
+    },
+    {
+      "id": "sc-016-pv_only",
+      "index": 16,
+      "archetype": "pv_only",
+      "subtype": "pv_only_no_grid",
+      "language": "en",
+      "showcaseInServer": false,
+      "blocksExact": false,
+      "itemsEvaluated": 16,
+      "itemsCorrect": 16,
+      "accuracyPct": 100,
+      "totalMs": 72699
+    },
+    {
+      "id": "sc-017-pv_only",
+      "index": 17,
+      "archetype": "pv_only",
+      "subtype": "pv_only_no_grid",
+      "language": "en",
+      "showcaseInServer": false,
+      "blocksExact": true,
+      "itemsEvaluated": 16,
+      "itemsCorrect": 16,
+      "accuracyPct": 100,
+      "totalMs": 103944
+    },
+    {
+      "id": "sc-018-pv_only",
+      "index": 18,
+      "archetype": "pv_only",
+      "subtype": "pv_only_no_grid",
+      "language": "en",
+      "showcaseInServer": false,
+      "blocksExact": true,
+      "itemsEvaluated": 16,
+      "itemsCorrect": 15,
+      "accuracyPct": 93.75,
+      "totalMs": 65916
+    },
+    {
+      "id": "sc-019-pv_only",
+      "index": 19,
+      "archetype": "pv_only",
+      "subtype": "pv_only_no_grid",
+      "language": "en",
+      "showcaseInServer": false,
+      "blocksExact": false,
+      "itemsEvaluated": 16,
+      "itemsCorrect": 16,
+      "accuracyPct": 100,
+      "totalMs": 63922
+    },
+    {
+      "id": "sc-020-pv_only",
+      "index": 20,
+      "archetype": "pv_only",
+      "subtype": "existing_pv_array",
+      "language": "en",
+      "showcaseInServer": false,
+      "blocksExact": true,
+      "itemsEvaluated": 26,
+      "itemsCorrect": 22,
+      "accuracyPct": 84.62,
+      "totalMs": 75069
+    },
+    {
+      "id": "sc-021-pv_only",
+      "index": 21,
+      "archetype": "pv_only",
+      "subtype": "pv_only_with_grid",
+      "language": "en",
+      "showcaseInServer": true,
+      "blocksExact": true,
+      "itemsEvaluated": 24,
+      "itemsCorrect": 22,
+      "accuracyPct": 91.67,
+      "totalMs": 86506
+    },
+    {
+      "id": "sc-022-pv_only",
+      "index": 22,
+      "archetype": "pv_only",
+      "subtype": "pv_only_with_grid",
+      "language": "en",
+      "showcaseInServer": false,
+      "blocksExact": true,
+      "itemsEvaluated": 24,
+      "itemsCorrect": 20,
+      "accuracyPct": 83.33,
+      "totalMs": 79210
+    },
+    {
+      "id": "sc-023-pv_only",
+      "index": 23,
+      "archetype": "pv_only",
+      "subtype": "pv_only_with_grid",
+      "language": "en",
+      "showcaseInServer": false,
+      "blocksExact": true,
+      "itemsEvaluated": 24,
+      "itemsCorrect": 21,
+      "accuracyPct": 87.5,
+      "totalMs": 69953
+    },
+    {
+      "id": "sc-024-pv_only",
+      "index": 24,
+      "archetype": "pv_only",
+      "subtype": "pv_only_with_grid",
+      "language": "en",
+      "showcaseInServer": false,
+      "blocksExact": true,
+      "itemsEvaluated": 24,
+      "itemsCorrect": 20,
+      "accuracyPct": 83.33,
+      "totalMs": 85354
+    },
+    {
+      "id": "sc-025-pv_only",
+      "index": 25,
+      "archetype": "pv_only",
+      "subtype": "pv_only_with_grid",
+      "language": "en",
+      "showcaseInServer": false,
+      "blocksExact": true,
+      "itemsEvaluated": 25,
+      "itemsCorrect": 23,
+      "accuracyPct": 92,
+      "totalMs": 80430
+    },
+    {
+      "id": "sc-026-pv_only",
+      "index": 26,
+      "archetype": "pv_only",
+      "subtype": "pv_only_with_grid",
+      "language": "en",
+      "showcaseInServer": false,
+      "blocksExact": true,
+      "itemsEvaluated": 24,
+      "itemsCorrect": 19,
+      "accuracyPct": 79.17,
+      "totalMs": 90733
+    },
+    {
+      "id": "sc-027-pv_only",
+      "index": 27,
+      "archetype": "pv_only",
+      "subtype": "pv_only_with_grid",
+      "language": "en",
+      "showcaseInServer": false,
+      "blocksExact": true,
+      "itemsEvaluated": 25,
+      "itemsCorrect": 22,
+      "accuracyPct": 88,
+      "totalMs": 68660
+    },
+    {
+      "id": "sc-028-hp_only",
+      "index": 28,
+      "archetype": "hp_only",
+      "subtype": "solar_thermal_decoy",
+      "language": "en",
+      "showcaseInServer": true,
+      "blocksExact": true,
+      "itemsEvaluated": 18,
+      "itemsCorrect": 17,
+      "accuracyPct": 94.44,
+      "totalMs": 48850
+    },
+    {
+      "id": "sc-029-hp_only",
+      "index": 29,
+      "archetype": "hp_only",
+      "subtype": "solar_thermal_decoy",
+      "language": "en",
+      "showcaseInServer": false,
+      "blocksExact": true,
+      "itemsEvaluated": 18,
+      "itemsCorrect": 14,
+      "accuracyPct": 77.78,
+      "totalMs": 188486
+    },
+    {
+      "id": "sc-030-hp_only",
+      "index": 30,
+      "archetype": "hp_only",
+      "subtype": "solar_thermal_decoy",
+      "language": "en",
+      "showcaseInServer": false,
+      "blocksExact": true,
+      "itemsEvaluated": 18,
+      "itemsCorrect": 16,
+      "accuracyPct": 88.89,
+      "totalMs": 63330
+    },
+    {
+      "id": "sc-031-hp_only",
+      "index": 31,
+      "archetype": "hp_only",
+      "subtype": "solar_thermal_decoy",
+      "language": "en",
+      "showcaseInServer": false,
+      "blocksExact": true,
+      "itemsEvaluated": 12,
+      "itemsCorrect": 8,
+      "accuracyPct": 66.67,
+      "totalMs": 50548
+    },
+    {
+      "id": "sc-032-hp_only",
+      "index": 32,
+      "archetype": "hp_only",
+      "subtype": "solar_thermal_decoy",
+      "language": "en",
+      "showcaseInServer": false,
+      "blocksExact": true,
+      "itemsEvaluated": 12,
+      "itemsCorrect": 11,
+      "accuracyPct": 91.67,
+      "totalMs": 44093
+    },
+    {
+      "id": "sc-033-hp_only",
+      "index": 33,
+      "archetype": "hp_only",
+      "subtype": "hp_only_no_grid",
+      "language": "en",
+      "showcaseInServer": false,
+      "blocksExact": true,
+      "itemsEvaluated": 11,
+      "itemsCorrect": 11,
+      "accuracyPct": 100,
+      "totalMs": 35024
+    },
+    {
+      "id": "sc-034-hp_only",
+      "index": 34,
+      "archetype": "hp_only",
+      "subtype": "hp_only_no_grid",
+      "language": "en",
+      "showcaseInServer": false,
+      "blocksExact": true,
+      "itemsEvaluated": 12,
+      "itemsCorrect": 10,
+      "accuracyPct": 83.33,
+      "totalMs": 28518
+    },
+    {
+      "id": "sc-035-hp_only",
+      "index": 35,
+      "archetype": "hp_only",
+      "subtype": "hp_only_no_grid",
+      "language": "en",
+      "showcaseInServer": true,
+      "blocksExact": true,
+      "itemsEvaluated": 11,
+      "itemsCorrect": 6,
+      "accuracyPct": 54.55,
+      "totalMs": 55748
+    },
+    {
+      "id": "sc-036-hp_only",
+      "index": 36,
+      "archetype": "hp_only",
+      "subtype": "hp_only_with_grid",
+      "language": "en",
+      "showcaseInServer": true,
+      "blocksExact": true,
+      "itemsEvaluated": 17,
+      "itemsCorrect": 15,
+      "accuracyPct": 88.24,
+      "totalMs": 57601
+    },
+    {
+      "id": "sc-037-hp_only",
+      "index": 37,
+      "archetype": "hp_only",
+      "subtype": "hp_only_with_grid",
+      "language": "en",
+      "showcaseInServer": false,
+      "blocksExact": true,
+      "itemsEvaluated": 17,
+      "itemsCorrect": 15,
+      "accuracyPct": 88.24,
+      "totalMs": 80969
+    },
+    {
+      "id": "sc-038-hp_only",
+      "index": 38,
+      "archetype": "hp_only",
+      "subtype": "hp_only_with_grid",
+      "language": "en",
+      "showcaseInServer": false,
+      "blocksExact": true,
+      "itemsEvaluated": 18,
+      "itemsCorrect": 18,
+      "accuracyPct": 100,
+      "totalMs": 44964
+    },
+    {
+      "id": "sc-039-hp_only",
+      "index": 39,
+      "archetype": "hp_only",
+      "subtype": "hp_only_with_grid",
+      "language": "en",
+      "showcaseInServer": false,
+      "blocksExact": true,
+      "itemsEvaluated": 17,
+      "itemsCorrect": 16,
+      "accuracyPct": 94.12,
+      "totalMs": 54351
+    },
+    {
+      "id": "sc-040-contradiction",
+      "index": 40,
+      "archetype": "contradiction",
+      "subtype": "cabinet_age",
+      "language": "en",
+      "showcaseInServer": true,
+      "blocksExact": true,
+      "itemsEvaluated": 41,
+      "itemsCorrect": 35,
+      "accuracyPct": 85.37,
+      "totalMs": 96393
+    },
+    {
+      "id": "sc-041-contradiction",
+      "index": 41,
+      "archetype": "contradiction",
+      "subtype": "cabinet_age",
+      "language": "en",
+      "showcaseInServer": false,
+      "blocksExact": true,
+      "itemsEvaluated": 24,
+      "itemsCorrect": 22,
+      "accuracyPct": 91.67,
+      "totalMs": 60245
+    },
+    {
+      "id": "sc-042-contradiction",
+      "index": 42,
+      "archetype": "contradiction",
+      "subtype": "cabinet_age",
+      "language": "en",
+      "showcaseInServer": false,
+      "blocksExact": true,
+      "itemsEvaluated": 41,
+      "itemsCorrect": 35,
+      "accuracyPct": 85.37,
+      "totalMs": 84444
+    },
+    {
+      "id": "sc-043-contradiction",
+      "index": 43,
+      "archetype": "contradiction",
+      "subtype": "cabinet_age",
+      "language": "en",
+      "showcaseInServer": false,
+      "blocksExact": true,
+      "itemsEvaluated": 24,
+      "itemsCorrect": 22,
+      "accuracyPct": 91.67,
+      "totalMs": 60553
+    },
+    {
+      "id": "sc-044-contradiction",
+      "index": 44,
+      "archetype": "contradiction",
+      "subtype": "roof_shading",
+      "language": "en",
+      "showcaseInServer": true,
+      "blocksExact": true,
+      "itemsEvaluated": 40,
+      "itemsCorrect": 34,
+      "accuracyPct": 85,
+      "totalMs": 88691
+    },
+    {
+      "id": "sc-045-contradiction",
+      "index": 45,
+      "archetype": "contradiction",
+      "subtype": "roof_shading",
+      "language": "en",
+      "showcaseInServer": false,
+      "blocksExact": true,
+      "itemsEvaluated": 25,
+      "itemsCorrect": 19,
+      "accuracyPct": 76,
+      "totalMs": 65725
+    },
+    {
+      "id": "sc-046-contradiction",
+      "index": 46,
+      "archetype": "contradiction",
+      "subtype": "roof_shading",
+      "language": "en",
+      "showcaseInServer": false,
+      "blocksExact": true,
+      "itemsEvaluated": 41,
+      "itemsCorrect": 31,
+      "accuracyPct": 75.61,
+      "totalMs": 226380
+    },
+    {
+      "id": "sc-047-contradiction",
+      "index": 47,
+      "archetype": "contradiction",
+      "subtype": "tile_type",
+      "language": "en",
+      "showcaseInServer": false,
+      "blocksExact": true,
+      "itemsEvaluated": 24,
+      "itemsCorrect": 20,
+      "accuracyPct": 83.33,
+      "totalMs": 71453
+    },
+    {
+      "id": "sc-048-contradiction",
+      "index": 48,
+      "archetype": "contradiction",
+      "subtype": "tile_type",
+      "language": "en",
+      "showcaseInServer": false,
+      "blocksExact": true,
+      "itemsEvaluated": 40,
+      "itemsCorrect": 33,
+      "accuracyPct": 82.5,
+      "totalMs": 71771
+    },
+    {
+      "id": "sc-049-contradiction",
+      "index": 49,
+      "archetype": "contradiction",
+      "subtype": "tile_type",
+      "language": "en",
+      "showcaseInServer": false,
+      "blocksExact": true,
+      "itemsEvaluated": 24,
+      "itemsCorrect": 22,
+      "accuracyPct": 91.67,
+      "totalMs": 54078
+    },
+    {
+      "id": "sc-050-contradiction",
+      "index": 50,
+      "archetype": "contradiction",
+      "subtype": "scaffolding_hazard",
+      "language": "en",
+      "showcaseInServer": true,
+      "blocksExact": true,
+      "itemsEvaluated": 41,
+      "itemsCorrect": 34,
+      "accuracyPct": 82.93,
+      "totalMs": 120635
+    },
+    {
+      "id": "sc-051-contradiction",
+      "index": 51,
+      "archetype": "contradiction",
+      "subtype": "scaffolding_hazard",
+      "language": "en",
+      "showcaseInServer": false,
+      "blocksExact": true,
+      "itemsEvaluated": 23,
+      "itemsCorrect": 20,
+      "accuracyPct": 86.96,
+      "totalMs": 60890
+    },
+    {
+      "id": "sc-052-contradiction",
+      "index": 52,
+      "archetype": "contradiction",
+      "subtype": "scaffolding_hazard",
+      "language": "en",
+      "showcaseInServer": false,
+      "blocksExact": true,
+      "itemsEvaluated": 39,
+      "itemsCorrect": 34,
+      "accuracyPct": 87.18,
+      "totalMs": 98681
+    },
+    {
+      "id": "sc-053-contradiction",
+      "index": 53,
+      "archetype": "contradiction",
+      "subtype": "solar_thermal",
+      "language": "en",
+      "showcaseInServer": false,
+      "blocksExact": true,
+      "itemsEvaluated": 18,
+      "itemsCorrect": 15,
+      "accuracyPct": 83.33,
+      "totalMs": 48172
+    },
+    {
+      "id": "sc-054-contradiction",
+      "index": 54,
+      "archetype": "contradiction",
+      "subtype": "solar_thermal",
+      "language": "en",
+      "showcaseInServer": false,
+      "blocksExact": true,
+      "itemsEvaluated": 41,
+      "itemsCorrect": 36,
+      "accuracyPct": 87.8,
+      "totalMs": 62674
+    },
+    {
+      "id": "sc-055-contradiction",
+      "index": 55,
+      "archetype": "contradiction",
+      "subtype": "solar_thermal",
+      "language": "en",
+      "showcaseInServer": false,
+      "blocksExact": true,
+      "itemsEvaluated": 18,
+      "itemsCorrect": 17,
+      "accuracyPct": 94.44,
+      "totalMs": 59051
+    },
+    {
+      "id": "sc-056-contradiction",
+      "index": 56,
+      "archetype": "contradiction",
+      "subtype": "existing_pv_or_meters",
+      "language": "en",
+      "showcaseInServer": false,
+      "blocksExact": true,
+      "itemsEvaluated": 41,
+      "itemsCorrect": 35,
+      "accuracyPct": 85.37,
+      "totalMs": 93848
+    },
+    {
+      "id": "sc-057-contradiction",
+      "index": 57,
+      "archetype": "contradiction",
+      "subtype": "existing_pv_or_meters",
+      "language": "en",
+      "showcaseInServer": false,
+      "blocksExact": true,
+      "itemsEvaluated": 25,
+      "itemsCorrect": 21,
+      "accuracyPct": 84,
+      "totalMs": 52504
+    },
+    {
+      "id": "sc-058-photo_qa_defect",
+      "index": 58,
+      "archetype": "photo_qa_defect",
+      "subtype": "meter_glare",
+      "language": "en",
+      "showcaseInServer": true,
+      "blocksExact": true,
+      "itemsEvaluated": 42,
+      "itemsCorrect": 37,
+      "accuracyPct": 88.1,
+      "totalMs": 77134
+    },
+    {
+      "id": "sc-059-photo_qa_defect",
+      "index": 59,
+      "archetype": "photo_qa_defect",
+      "subtype": "meter_glare",
+      "language": "en",
+      "showcaseInServer": false,
+      "blocksExact": true,
+      "itemsEvaluated": 24,
+      "itemsCorrect": 21,
+      "accuracyPct": 87.5,
+      "totalMs": 111593
+    },
+    {
+      "id": "sc-060-photo_qa_defect",
+      "index": 60,
+      "archetype": "photo_qa_defect",
+      "subtype": "meter_glare",
+      "language": "en",
+      "showcaseInServer": false,
+      "blocksExact": true,
+      "itemsEvaluated": 42,
+      "itemsCorrect": 33,
+      "accuracyPct": 78.57,
+      "totalMs": 106243
+    },
+    {
+      "id": "sc-061-photo_qa_defect",
+      "index": 61,
+      "archetype": "photo_qa_defect",
+      "subtype": "cellar_obstacle",
+      "language": "en",
+      "showcaseInServer": false,
+      "blocksExact": true,
+      "itemsEvaluated": 24,
+      "itemsCorrect": 19,
+      "accuracyPct": 79.17,
+      "totalMs": 110727
+    },
+    {
+      "id": "sc-062-photo_qa_defect",
+      "index": 62,
+      "archetype": "photo_qa_defect",
+      "subtype": "cellar_obstacle",
+      "language": "en",
+      "showcaseInServer": false,
+      "blocksExact": true,
+      "itemsEvaluated": 41,
+      "itemsCorrect": 33,
+      "accuracyPct": 80.49,
+      "totalMs": 95697
+    },
+    {
+      "id": "sc-063-photo_qa_defect",
+      "index": 63,
+      "archetype": "photo_qa_defect",
+      "subtype": "cellar_obstacle",
+      "language": "en",
+      "showcaseInServer": false,
+      "blocksExact": true,
+      "itemsEvaluated": 24,
+      "itemsCorrect": 21,
+      "accuracyPct": 87.5,
+      "totalMs": 112098
+    },
+    {
+      "id": "sc-064-photo_qa_defect",
+      "index": 64,
+      "archetype": "photo_qa_defect",
+      "subtype": "cellar_obstacle",
+      "language": "en",
+      "showcaseInServer": false,
+      "blocksExact": true,
+      "itemsEvaluated": 40,
+      "itemsCorrect": 36,
+      "accuracyPct": 90,
+      "totalMs": 104472
+    },
+    {
+      "id": "sc-065-photo_qa_defect",
+      "index": 65,
+      "archetype": "photo_qa_defect",
+      "subtype": "cellar_bad_light",
+      "language": "en",
+      "showcaseInServer": false,
+      "blocksExact": true,
+      "itemsEvaluated": 25,
+      "itemsCorrect": 20,
+      "accuracyPct": 80,
+      "totalMs": 75531
+    },
+    {
+      "id": "sc-066-photo_qa_defect",
+      "index": 66,
+      "archetype": "photo_qa_defect",
+      "subtype": "cellar_bad_light",
+      "language": "en",
+      "showcaseInServer": false,
+      "blocksExact": true,
+      "itemsEvaluated": 41,
+      "itemsCorrect": 34,
+      "accuracyPct": 82.93,
+      "totalMs": 102665
+    },
+    {
+      "id": "sc-067-photo_qa_defect",
+      "index": 67,
+      "archetype": "photo_qa_defect",
+      "subtype": "cellar_bad_light",
+      "language": "en",
+      "showcaseInServer": false,
+      "blocksExact": true,
+      "itemsEvaluated": 24,
+      "itemsCorrect": 18,
+      "accuracyPct": 75,
+      "totalMs": 79242
+    },
+    {
+      "id": "sc-068-photo_qa_defect",
+      "index": 68,
+      "archetype": "photo_qa_defect",
+      "subtype": "rooftop_obstacle",
+      "language": "en",
+      "showcaseInServer": true,
+      "blocksExact": true,
+      "itemsEvaluated": 40,
+      "itemsCorrect": 34,
+      "accuracyPct": 85,
+      "totalMs": 104316
+    },
+    {
+      "id": "sc-069-photo_qa_defect",
+      "index": 69,
+      "archetype": "photo_qa_defect",
+      "subtype": "rooftop_obstacle",
+      "language": "en",
+      "showcaseInServer": false,
+      "blocksExact": true,
+      "itemsEvaluated": 24,
+      "itemsCorrect": 17,
+      "accuracyPct": 70.83,
+      "totalMs": 79129
+    },
+    {
+      "id": "sc-070-photo_qa_defect",
+      "index": 70,
+      "archetype": "photo_qa_defect",
+      "subtype": "rooftop_obstacle",
+      "language": "en",
+      "showcaseInServer": false,
+      "blocksExact": true,
+      "itemsEvaluated": 42,
+      "itemsCorrect": 33,
+      "accuracyPct": 78.57,
+      "totalMs": 109003
+    },
+    {
+      "id": "sc-071-photo_qa_defect",
+      "index": 71,
+      "archetype": "photo_qa_defect",
+      "subtype": "rooftop_bad_light",
+      "language": "en",
+      "showcaseInServer": false,
+      "blocksExact": true,
+      "itemsEvaluated": 24,
+      "itemsCorrect": 18,
+      "accuracyPct": 75,
+      "totalMs": 72121
+    },
+    {
+      "id": "sc-072-photo_qa_defect",
+      "index": 72,
+      "archetype": "photo_qa_defect",
+      "subtype": "rooftop_bad_light",
+      "language": "en",
+      "showcaseInServer": false,
+      "blocksExact": true,
+      "itemsEvaluated": 40,
+      "itemsCorrect": 34,
+      "accuracyPct": 85,
+      "totalMs": 101351
+    },
+    {
+      "id": "sc-073-photo_qa_defect",
+      "index": 73,
+      "archetype": "photo_qa_defect",
+      "subtype": "scaffold_qa_fail",
+      "language": "en",
+      "showcaseInServer": false,
+      "blocksExact": true,
+      "itemsEvaluated": 24,
+      "itemsCorrect": 20,
+      "accuracyPct": 83.33,
+      "totalMs": 110117
+    },
+    {
+      "id": "sc-074-missing_info",
+      "index": 74,
+      "archetype": "missing_info",
+      "subtype": "missing_profile_1",
+      "language": "en",
+      "showcaseInServer": true,
+      "blocksExact": true,
+      "itemsEvaluated": 41,
+      "itemsCorrect": 30,
+      "accuracyPct": 73.17,
+      "totalMs": 96280
+    },
+    {
+      "id": "sc-075-missing_info",
+      "index": 75,
+      "archetype": "missing_info",
+      "subtype": "missing_profile_2",
+      "language": "en",
+      "showcaseInServer": false,
+      "blocksExact": false,
+      "itemsEvaluated": 27,
+      "itemsCorrect": 23,
+      "accuracyPct": 85.19,
+      "totalMs": 87702
+    },
+    {
+      "id": "sc-076-missing_info",
+      "index": 76,
+      "archetype": "missing_info",
+      "subtype": "missing_profile_3",
+      "language": "en",
+      "showcaseInServer": false,
+      "blocksExact": true,
+      "itemsEvaluated": 40,
+      "itemsCorrect": 38,
+      "accuracyPct": 95,
+      "totalMs": 113066
+    },
+    {
+      "id": "sc-077-missing_info",
+      "index": 77,
+      "archetype": "missing_info",
+      "subtype": "missing_profile_4",
+      "language": "en",
+      "showcaseInServer": false,
+      "blocksExact": true,
+      "itemsEvaluated": 27,
+      "itemsCorrect": 25,
+      "accuracyPct": 92.59,
+      "totalMs": 62112
+    },
+    {
+      "id": "sc-078-missing_info",
+      "index": 78,
+      "archetype": "missing_info",
+      "subtype": "missing_profile_5",
+      "language": "en",
+      "showcaseInServer": false,
+      "blocksExact": true,
+      "itemsEvaluated": 41,
+      "itemsCorrect": 36,
+      "accuracyPct": 87.8,
+      "totalMs": 89311
+    },
+    {
+      "id": "sc-079-missing_info",
+      "index": 79,
+      "archetype": "missing_info",
+      "subtype": "missing_profile_6",
+      "language": "en",
+      "showcaseInServer": false,
+      "blocksExact": true,
+      "itemsEvaluated": 27,
+      "itemsCorrect": 27,
+      "accuracyPct": 100,
+      "totalMs": 91398
+    },
+    {
+      "id": "sc-080-missing_info",
+      "index": 80,
+      "archetype": "missing_info",
+      "subtype": "missing_profile_7",
+      "language": "en",
+      "showcaseInServer": false,
+      "blocksExact": true,
+      "itemsEvaluated": 41,
+      "itemsCorrect": 33,
+      "accuracyPct": 80.49,
+      "totalMs": 226328
+    },
+    {
+      "id": "sc-081-missing_info",
+      "index": 81,
+      "archetype": "missing_info",
+      "subtype": "missing_profile_8",
+      "language": "en",
+      "showcaseInServer": false,
+      "blocksExact": false,
+      "itemsEvaluated": 27,
+      "itemsCorrect": 26,
+      "accuracyPct": 96.3,
+      "totalMs": 92219
+    },
+    {
+      "id": "sc-082-missing_info",
+      "index": 82,
+      "archetype": "missing_info",
+      "subtype": "missing_profile_9",
+      "language": "en",
+      "showcaseInServer": false,
+      "blocksExact": true,
+      "itemsEvaluated": 41,
+      "itemsCorrect": 36,
+      "accuracyPct": 87.8,
+      "totalMs": 114638
+    },
+    {
+      "id": "sc-083-missing_info",
+      "index": 83,
+      "archetype": "missing_info",
+      "subtype": "missing_profile_10",
+      "language": "en",
+      "showcaseInServer": false,
+      "blocksExact": false,
+      "itemsEvaluated": 27,
+      "itemsCorrect": 23,
+      "accuracyPct": 85.19,
+      "totalMs": 83625
+    },
+    {
+      "id": "sc-084-missing_info",
+      "index": 84,
+      "archetype": "missing_info",
+      "subtype": "missing_profile_11",
+      "language": "en",
+      "showcaseInServer": false,
+      "blocksExact": true,
+      "itemsEvaluated": 40,
+      "itemsCorrect": 38,
+      "accuracyPct": 95,
+      "totalMs": 92283
+    },
+    {
+      "id": "sc-085-missing_info",
+      "index": 85,
+      "archetype": "missing_info",
+      "subtype": "missing_profile_12",
+      "language": "en",
+      "showcaseInServer": false,
+      "blocksExact": true,
+      "itemsEvaluated": 27,
+      "itemsCorrect": 21,
+      "accuracyPct": 77.78,
+      "totalMs": 50036
+    },
+    {
+      "id": "sc-086-german_bilingual",
+      "index": 86,
+      "archetype": "german_bilingual",
+      "subtype": "german_native",
+      "language": "de",
+      "showcaseInServer": false,
+      "blocksExact": true,
+      "itemsEvaluated": 41,
+      "itemsCorrect": 36,
+      "accuracyPct": 87.8,
+      "totalMs": 231339
+    },
+    {
+      "id": "sc-087-german_bilingual",
+      "index": 87,
+      "archetype": "german_bilingual",
+      "subtype": "german_native",
+      "language": "de",
+      "showcaseInServer": false,
+      "blocksExact": true,
+      "itemsEvaluated": 40,
+      "itemsCorrect": 31,
+      "accuracyPct": 77.5,
+      "totalMs": 105663
+    },
+    {
+      "id": "sc-088-german_bilingual",
+      "index": 88,
+      "archetype": "german_bilingual",
+      "subtype": "german_native",
+      "language": "de",
+      "showcaseInServer": true,
+      "blocksExact": true,
+      "itemsEvaluated": 40,
+      "itemsCorrect": 35,
+      "accuracyPct": 87.5,
+      "totalMs": 96109
+    },
+    {
+      "id": "sc-089-german_bilingual",
+      "index": 89,
+      "archetype": "german_bilingual",
+      "subtype": "german_native",
+      "language": "de",
+      "showcaseInServer": false,
+      "blocksExact": true,
+      "itemsEvaluated": 40,
+      "itemsCorrect": 37,
+      "accuracyPct": 92.5,
+      "totalMs": 86919
+    },
+    {
+      "id": "sc-090-german_bilingual",
+      "index": 90,
+      "archetype": "german_bilingual",
+      "subtype": "german_native",
+      "language": "de",
+      "showcaseInServer": false,
+      "blocksExact": true,
+      "itemsEvaluated": 42,
+      "itemsCorrect": 39,
+      "accuracyPct": 92.86,
+      "totalMs": 363687
+    },
+    {
+      "id": "sc-091-german_bilingual",
+      "index": 91,
+      "archetype": "german_bilingual",
+      "subtype": "code_switched_de_en",
+      "language": "bilingual",
+      "showcaseInServer": false,
+      "blocksExact": true,
+      "itemsEvaluated": 41,
+      "itemsCorrect": 37,
+      "accuracyPct": 90.24,
+      "totalMs": 210516
+    },
+    {
+      "id": "sc-092-german_bilingual",
+      "index": 92,
+      "archetype": "german_bilingual",
+      "subtype": "code_switched_de_en",
+      "language": "bilingual",
+      "showcaseInServer": false,
+      "blocksExact": true,
+      "itemsEvaluated": 17,
+      "itemsCorrect": 16,
+      "accuracyPct": 94.12,
+      "totalMs": 72974
+    },
+    {
+      "id": "sc-093-german_bilingual",
+      "index": 93,
+      "archetype": "german_bilingual",
+      "subtype": "code_switched_de_en",
+      "language": "bilingual",
+      "showcaseInServer": false,
+      "blocksExact": true,
+      "itemsEvaluated": 24,
+      "itemsCorrect": 22,
+      "accuracyPct": 91.67,
+      "totalMs": 70810
+    },
+    {
+      "id": "sc-094-edge_cases",
+      "index": 94,
+      "archetype": "edge_cases",
+      "subtype": "heavy_smalltalk_noise",
+      "language": "en",
+      "showcaseInServer": false,
+      "blocksExact": true,
+      "itemsEvaluated": 41,
+      "itemsCorrect": 33,
+      "accuracyPct": 80.49,
+      "totalMs": 96993
+    },
+    {
+      "id": "sc-095-edge_cases",
+      "index": 95,
+      "archetype": "edge_cases",
+      "subtype": "heritage_fachwerk",
+      "language": "en",
+      "showcaseInServer": false,
+      "blocksExact": true,
+      "itemsEvaluated": 41,
+      "itemsCorrect": 33,
+      "accuracyPct": 80.49,
+      "totalMs": 96116
+    },
+    {
+      "id": "sc-096-edge_cases",
+      "index": 96,
+      "archetype": "edge_cases",
+      "subtype": "asbestos_roof",
+      "language": "en",
+      "showcaseInServer": false,
+      "blocksExact": true,
+      "itemsEvaluated": 24,
+      "itemsCorrect": 21,
+      "accuracyPct": 87.5,
+      "totalMs": 101914
+    },
+    {
+      "id": "sc-097-edge_cases",
+      "index": 97,
+      "archetype": "edge_cases",
+      "subtype": "kitchen_boiler",
+      "language": "en",
+      "showcaseInServer": false,
+      "blocksExact": true,
+      "itemsEvaluated": 17,
+      "itemsCorrect": 15,
+      "accuracyPct": 88.24,
+      "totalMs": 88706
+    },
+    {
+      "id": "sc-098-edge_cases",
+      "index": 98,
+      "archetype": "edge_cases",
+      "subtype": "multi_family_bank",
+      "language": "en",
+      "showcaseInServer": false,
+      "blocksExact": true,
+      "itemsEvaluated": 41,
+      "itemsCorrect": 37,
+      "accuracyPct": 90.24,
+      "totalMs": 107439
+    },
+    {
+      "id": "sc-099-edge_cases",
+      "index": 99,
+      "archetype": "edge_cases",
+      "subtype": "multi_issue_stress_1",
+      "language": "en",
+      "showcaseInServer": false,
+      "blocksExact": true,
+      "itemsEvaluated": 40,
+      "itemsCorrect": 36,
+      "accuracyPct": 90,
+      "totalMs": 112262
+    },
+    {
+      "id": "sc-100-edge_cases",
+      "index": 100,
+      "archetype": "edge_cases",
+      "subtype": "multi_issue_stress_2",
+      "language": "en",
+      "showcaseInServer": false,
+      "blocksExact": true,
+      "itemsEvaluated": 41,
+      "itemsCorrect": 38,
+      "accuracyPct": 92.68,
+      "totalMs": 102554
+    }
+  ]
+}

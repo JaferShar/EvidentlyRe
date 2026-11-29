@@ -1,0 +1,1437 @@
+{
+  "scenarioId": "sc-045-contradiction",
+  "index": 45,
+  "archetype": "contradiction",
+  "subtype": "roof_shading",
+  "language": "en",
+  "heavyNoise": false,
+  "evaluatedAt": "2026-11-29T06:52:28.781Z",
+  "timingsMs": {
+    "stage0Ms": 969,
+    "stage1Ms": 63976,
+    "stage2Ms": 772,
+    "totalMs": 65725
+  },
+  "questionCountStage2": 113,
+  "usage": {
+    "stage0": {
+      "total_tokens": 8573,
+      "total_input_tokens": 8573,
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 1021
+        },
+        {
+          "modality": "image",
+          "tokens": 7552
+        }
+      ],
+      "total_output_tokens": 0
+    },
+    "stage1": {
+      "total_tokens": 28710,
+      "total_input_tokens": 12008,
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 4456
+        },
+        {
+          "modality": "image",
+          "tokens": 7552
+        }
+      ],
+      "total_cached_tokens": 0,
+      "total_output_tokens": 7060,
+      "output_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 7060
+        }
+      ],
+      "total_tool_use_tokens": 0,
+      "total_thought_tokens": 9642,
+      "initial_input_tokens": 12008
+    },
+    "stage2": {
+      "total_tokens": 19607,
+      "total_input_tokens": 19607,
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 12055
+        },
+        {
+          "modality": "image",
+          "tokens": 7552
+        }
+      ],
+      "total_output_tokens": 0
+    }
+  },
+  "domains": {
+    "pvRelevant": true,
+    "hpRelevant": false,
+    "gridRelevant": true,
+    "pvProb": 0.971,
+    "hpProb": 0.04,
+    "gridProb": 0.967,
+    "heuristicPv": true,
+    "heuristicHp": false,
+    "heuristicGrid": true,
+    "method": "gemini-decision-1"
+  },
+  "relevantBlockIds": [
+    "blk-pv",
+    "blk-grid-pv"
+  ],
+  "removedBlocks": [
+    {
+      "blockId": "blk-hp",
+      "blockName": "Heat pump"
+    },
+    {
+      "blockId": "blk-grid-hp",
+      "blockName": "Step 1 - Grid operator registration (Heat pump)"
+    }
+  ],
+  "summary": "Deduced 24 auto-filled items, 3 contradictions (roof shading in ph-2 vs. claimed unobstructed sun; existing PV system visible in ph-1 vs. spoken none; spoken meter number 1LOG0010839265 vs. two EMH eHZ meters in ph-5/ph-6), and 7 missing items requiring follow-up.",
+  "results": [
+    {
+      "itemId": "6c27d96c-a094-4a04-a792-66b929c22029",
+      "status": "auto_filled",
+      "value": "< 5 kWp",
+      "values": [],
+      "matchedPhotoIds": [],
+      "source": "transcript",
+      "confidence": 99,
+      "evidenceQuote": "[00:42] Homeowner: We're aiming for a small 4.2 kWp solar setup",
+      "visualNote": "",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "",
+      "rawStage1Confidence": 90,
+      "preGuardrailConfidence": 99,
+      "guardrailCapped": false,
+      "contradictionProb": 0.112,
+      "missingProb": 0.004,
+      "probabilities": {
+        "< 5 kWp": 0.992,
+        "5-7 kWp": 0.001,
+        "7-10 kWp": 0.001,
+        "10-15 kWp": 0,
+        "As much as possible": 0.002,
+        "Missing / Unclear": 0.004
+      },
+      "groundingChecks": {
+        "quoteGrounded": true,
+        "quoteOverlap": 1,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "b5e75f13-f2fc-4213-8877-e749616d3f8e",
+      "status": "auto_filled",
+      "value": "Yes",
+      "values": [],
+      "matchedPhotoIds": [],
+      "source": "transcript",
+      "confidence": 100,
+      "evidenceQuote": "[00:42] Homeowner: We're aiming for a small 4.2 kWp solar setup, with smart energy management.",
+      "visualNote": "",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "",
+      "rawStage1Confidence": 91,
+      "preGuardrailConfidence": 100,
+      "guardrailCapped": false,
+      "contradictionProb": 0.073,
+      "missingProb": 0.004,
+      "probabilities": {
+        "Yes": 0.995,
+        "No": 0.001,
+        "Missing / Unclear": 0.004
+      },
+      "groundingChecks": {
+        "quoteGrounded": true,
+        "quoteOverlap": 1,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "9e6950c6-70b7-4121-acb7-f4a348826585",
+      "status": "auto_filled",
+      "value": "In 4-6 months",
+      "values": [],
+      "matchedPhotoIds": [],
+      "source": "transcript",
+      "confidence": 98,
+      "evidenceQuote": "[01:09] Homeowner: We would like to carry out the project in about 4 to 6 months.",
+      "visualNote": "",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "",
+      "rawStage1Confidence": 92,
+      "preGuardrailConfidence": 98,
+      "guardrailCapped": false,
+      "contradictionProb": 0.094,
+      "missingProb": 0.003,
+      "probabilities": {
+        "As soon as possible": 0.001,
+        "In 2-3 months": 0.002,
+        "In 4-6 months": 0.982,
+        "In 6-12 months": 0.012,
+        "Missing / Unclear": 0.003
+      },
+      "groundingChecks": {
+        "quoteGrounded": true,
+        "quoteOverlap": 1,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "b9ff8b42-c19f-4c29-977e-0a5eaaf41984",
+      "status": "auto_filled",
+      "value": "Yes",
+      "values": [],
+      "matchedPhotoIds": [],
+      "source": "transcript",
+      "confidence": 100,
+      "evidenceQuote": "[01:09] Homeowner: We already received one competing quote.",
+      "visualNote": "",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "",
+      "rawStage1Confidence": 92,
+      "preGuardrailConfidence": 100,
+      "guardrailCapped": false,
+      "contradictionProb": 0.13,
+      "missingProb": 0.002,
+      "probabilities": {
+        "Yes": 0.995,
+        "No": 0.002,
+        "Missing / Unclear": 0.002
+      },
+      "groundingChecks": {
+        "quoteGrounded": true,
+        "quoteOverlap": 1,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "3a610b58-00e9-4a9f-8250-dfde30075803",
+      "status": "auto_filled",
+      "value": "Rooftop solar PV system only; no heat pump (keeping existing heating).",
+      "values": [],
+      "matchedPhotoIds": [],
+      "source": "transcript",
+      "confidence": 91,
+      "evidenceQuote": "[00:15] Homeowner: We only want a rooftop solar PV system — no heat pump at all, we are keeping our existing heating.",
+      "visualNote": "",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "",
+      "rawStage1Confidence": 92,
+      "preGuardrailConfidence": 91,
+      "guardrailCapped": false,
+      "contradictionProb": null,
+      "missingProb": 0.003,
+      "probabilities": {
+        "0": 0.003152417935358379,
+        "1": 0.030765875765220906,
+        "2": 0.20789668712393886,
+        "3": 0.7581850191754819
+      },
+      "groundingChecks": {
+        "quoteGrounded": true,
+        "quoteOverlap": 1,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "e38f2040-5ad2-462f-8bc6-6a44b1dc9762",
+      "status": "auto_filled",
+      "value": "No",
+      "values": [],
+      "matchedPhotoIds": [],
+      "source": "transcript",
+      "confidence": 99,
+      "evidenceQuote": "[01:36] Homeowner: and no, it is not heritage-listed.",
+      "visualNote": "",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "",
+      "rawStage1Confidence": 91,
+      "preGuardrailConfidence": 99,
+      "guardrailCapped": false,
+      "contradictionProb": 0.078,
+      "missingProb": 0.008,
+      "probabilities": {
+        "Yes": 0.001,
+        "No": 0.991,
+        "Missing / Unclear": 0.008
+      },
+      "groundingChecks": {
+        "quoteGrounded": true,
+        "quoteOverlap": 1,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "f2e029d6-2700-460b-b79b-1c1789c52e39",
+      "status": "auto_filled",
+      "value": "Owner and primary residence",
+      "values": [],
+      "matchedPhotoIds": [],
+      "source": "transcript",
+      "confidence": 99,
+      "evidenceQuote": "[01:36] Homeowner: We own the house and live here as our primary residence",
+      "visualNote": "",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "",
+      "rawStage1Confidence": 92,
+      "preGuardrailConfidence": 99,
+      "guardrailCapped": false,
+      "contradictionProb": 0.202,
+      "missingProb": 0.005,
+      "probabilities": {
+        "Owner and primary residence": 0.986,
+        "Owner only": 0.007,
+        "Not the owner": 0.003,
+        "Missing / Unclear": 0.005
+      },
+      "groundingChecks": {
+        "quoteGrounded": true,
+        "quoteOverlap": 1,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "bd6aa2b7-d067-4bd8-8f8b-f002d9411e13",
+      "status": "auto_filled",
+      "value": "Yes",
+      "values": [],
+      "matchedPhotoIds": [
+        "ph-4"
+      ],
+      "source": "both",
+      "confidence": 97,
+      "evidenceQuote": "[02:03] Consultant: Scaffolding can easily be put up along the clear side access.",
+      "visualNote": "ph-4 shows a wide, unobstructed paved walkway and lawn along the exterior wall suitable for scaffolding.",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "",
+      "rawStage1Confidence": 96,
+      "preGuardrailConfidence": 97,
+      "guardrailCapped": false,
+      "contradictionProb": 0.154,
+      "missingProb": 0.025,
+      "probabilities": {
+        "Yes": 0.966,
+        "No": 0.008,
+        "Missing / Unclear": 0.025
+      },
+      "groundingChecks": {
+        "quoteGrounded": true,
+        "quoteOverlap": 1,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "b3d365c5-3e1b-44f1-a790-d3f8cb089a81",
+      "status": "auto_filled",
+      "value": "ph-4",
+      "values": [],
+      "matchedPhotoIds": [
+        "ph-4"
+      ],
+      "source": "photo",
+      "confidence": 90,
+      "evidenceQuote": "[02:03] Consultant: Scaffolding can easily be put up along the clear side access.",
+      "visualNote": "ph-4 documents the paved side walkway and exterior wall area where scaffolding will stand.",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "",
+      "rawStage1Confidence": 92,
+      "preGuardrailConfidence": 90,
+      "guardrailCapped": false,
+      "contradictionProb": null,
+      "missingProb": null,
+      "probabilities": {
+        "ph-1": 0.435,
+        "ph-2": 0.035,
+        "ph-3": 0.028,
+        "ph-4": 0.901,
+        "ph-5": 0.205,
+        "ph-6": 0.01,
+        "ph-7": 0.012
+      },
+      "groundingChecks": {
+        "quoteGrounded": true,
+        "quoteOverlap": 1,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "c492d8da-7a50-4054-b0ee-6a3420847abf",
+      "status": "contradiction",
+      "value": "",
+      "values": [],
+      "matchedPhotoIds": [
+        "ph-2",
+        "ph-4"
+      ],
+      "source": "both",
+      "confidence": 0,
+      "evidenceQuote": "[02:30] Homeowner: Our main roof slope gets full unobstructed sun all afternoon — zero trees or shading anywhere near the roof.",
+      "visualNote": "ph-2 shows a large deciduous tree directly overhanging and heavily shading the roof; ph-4 also shows minor paint peeling near the lower exterior wall.",
+      "spokenValue": "Full unobstructed sun; zero trees or shading near the roof",
+      "spokenReason": "Homeowner stated at [02:30] that the main roof slope has full unobstructed sun with zero trees or shading nearby.",
+      "photoValue": "Heavy tree canopy overhanging and shading the roof (ph-2)",
+      "photoReason": "Drone photo ph-2 clearly shows a large tree canopy overhanging and casting shade over a substantial portion of the roof.",
+      "recommendedValue": "Verify which aerial photo corresponds to the subject property and perform a shading assessment for the tree shown in ph-2.",
+      "missingHint": "",
+      "rawStage1Confidence": 68,
+      "preGuardrailConfidence": 0,
+      "guardrailCapped": false,
+      "contradictionProb": null,
+      "missingProb": 0.245,
+      "probabilities": {
+        "0": 0.24450515658206576,
+        "1": 0.1702651708401441,
+        "2": 0.17097656739998204,
+        "3": 0.41425310517780806
+      },
+      "groundingChecks": {
+        "quoteGrounded": true,
+        "quoteOverlap": 1,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "842e9534-7f80-452a-b4af-4f8159b44e9a",
+      "status": "auto_filled",
+      "value": "ph-1, ph-2",
+      "values": [],
+      "matchedPhotoIds": [
+        "ph-1",
+        "ph-2"
+      ],
+      "source": "photo",
+      "confidence": 74,
+      "evidenceQuote": "",
+      "visualNote": "ph-1 and ph-2 are drone photos documenting roof surfaces (note: ph-1 shows a grey metal standing-seam roof with existing PV, while ph-2 shows a red tiled roof with tree overhang).",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "",
+      "rawStage1Confidence": 82,
+      "preGuardrailConfidence": 74,
+      "guardrailCapped": false,
+      "contradictionProb": null,
+      "missingProb": null,
+      "probabilities": {
+        "ph-1": 0.736,
+        "ph-2": 0.101,
+        "ph-3": 0.363,
+        "ph-4": 0.115,
+        "ph-5": 0.026,
+        "ph-6": 0.01,
+        "ph-7": 0.014
+      },
+      "groundingChecks": {
+        "quoteGrounded": null,
+        "quoteOverlap": null,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "c917b002-098d-4a22-bc66-b1846b33a641",
+      "status": "missing",
+      "value": "",
+      "values": [],
+      "matchedPhotoIds": [],
+      "source": "none",
+      "confidence": 0,
+      "evidenceQuote": "",
+      "visualNote": "",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "Confirm and photograph any roof surfaces that should not be covered (e.g., shaded or north-facing slopes).",
+      "rawStage1Confidence": 0,
+      "preGuardrailConfidence": 0,
+      "guardrailCapped": false,
+      "contradictionProb": null,
+      "missingProb": null,
+      "probabilities": {
+        "ph-1": 0.417,
+        "ph-2": 0.157,
+        "ph-3": 0.43,
+        "ph-4": 0.126,
+        "ph-5": 0.035,
+        "ph-6": 0.015,
+        "ph-7": 0.016
+      },
+      "groundingChecks": {
+        "quoteGrounded": null,
+        "quoteOverlap": null,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "faf31360-166e-49e0-b2e1-0448c2138fc5",
+      "status": "auto_filled",
+      "value": "43°",
+      "values": [],
+      "matchedPhotoIds": [],
+      "source": "transcript",
+      "confidence": 95,
+      "evidenceQuote": "[02:03] Consultant: Measured roof pitch is 43°.",
+      "visualNote": "",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "",
+      "rawStage1Confidence": 92,
+      "preGuardrailConfidence": 95,
+      "guardrailCapped": false,
+      "contradictionProb": null,
+      "missingProb": 0.008,
+      "probabilities": {
+        "0": 0.008052070194490052,
+        "1": 0.027690148540621108,
+        "2": 0.08233548621408002,
+        "3": 0.8819222950508088
+      },
+      "groundingChecks": {
+        "quoteGrounded": true,
+        "quoteOverlap": 1,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "d9a11fbf-48f0-41ce-a06a-4ff3ad12a64b",
+      "status": "auto_filled",
+      "value": "Frankfurt pan tile",
+      "values": [],
+      "matchedPhotoIds": [
+        "ph-3"
+      ],
+      "source": "photo",
+      "confidence": 79,
+      "evidenceQuote": "",
+      "visualNote": "Close-up photo ph-3 shows weathered grey concrete roof tiles with the single-wave and flat-trough profile of a Frankfurt pan tile (note: ph-1 shows metal standing-seam and ph-2 shows red clay tiles).",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "",
+      "rawStage1Confidence": 85,
+      "preGuardrailConfidence": 79,
+      "guardrailCapped": false,
+      "contradictionProb": 0.296,
+      "missingProb": 0.012,
+      "probabilities": {
+        "Beaver tail": 0.014,
+        "Flat tile": 0.023,
+        "Pantile": 0.114,
+        "Frankfurt pan tile": 0.792,
+        "Other": 0.046,
+        "Missing / Unclear": 0.012
+      },
+      "groundingChecks": {
+        "quoteGrounded": null,
+        "quoteOverlap": null,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "8386b490-4831-4fd2-b8b1-2b2029872d15",
+      "status": "auto_filled",
+      "value": "ph-3",
+      "values": [],
+      "matchedPhotoIds": [
+        "ph-3"
+      ],
+      "source": "photo",
+      "confidence": 88,
+      "evidenceQuote": "",
+      "visualNote": "ph-3 provides a close-up view from a ladder showing the roof tile profile at the eaves.",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "",
+      "rawStage1Confidence": 91,
+      "preGuardrailConfidence": 88,
+      "guardrailCapped": false,
+      "contradictionProb": null,
+      "missingProb": null,
+      "probabilities": {
+        "ph-1": 0.013,
+        "ph-2": 0.046,
+        "ph-3": 0.885,
+        "ph-4": 0.015,
+        "ph-5": 0.01,
+        "ph-6": 0.01,
+        "ph-7": 0.01
+      },
+      "groundingChecks": {
+        "quoteGrounded": null,
+        "quoteOverlap": null,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "9b1143a1-f60c-4c6a-8344-c20a9f6817ee",
+      "status": "auto_filled",
+      "value": "ph-5, ph-6",
+      "values": [],
+      "matchedPhotoIds": [
+        "ph-5",
+        "ph-6"
+      ],
+      "source": "photo",
+      "confidence": 97,
+      "evidenceQuote": "",
+      "visualNote": "ph-5 shows the full open white meter cabinet and ph-6 shows a close-up of the two digital eHZ meters inside.",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "",
+      "rawStage1Confidence": 95,
+      "preGuardrailConfidence": 97,
+      "guardrailCapped": false,
+      "contradictionProb": null,
+      "missingProb": null,
+      "probabilities": {
+        "ph-1": 0.027,
+        "ph-2": 0.01,
+        "ph-3": 0.034,
+        "ph-4": 0.024,
+        "ph-5": 0.966,
+        "ph-6": 0.648,
+        "ph-7": 0.021
+      },
+      "groundingChecks": {
+        "quoteGrounded": null,
+        "quoteOverlap": null,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "9e18fc3f-02f8-4064-bc94-9179ee9393de",
+      "status": "auto_filled",
+      "value": "No",
+      "values": [],
+      "matchedPhotoIds": [
+        "ph-5",
+        "ph-6"
+      ],
+      "source": "both",
+      "confidence": 97,
+      "evidenceQuote": "[02:57] Consultant: The modern white meter cabinet has ample reserve space — no replacement needed.",
+      "visualNote": "ph-5 confirms a modern white meter cabinet with SLS switch, modern eHZ meter bays, and open reserve DIN-rail space.",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "",
+      "rawStage1Confidence": 96,
+      "preGuardrailConfidence": 97,
+      "guardrailCapped": false,
+      "contradictionProb": 0.146,
+      "missingProb": 0.008,
+      "probabilities": {
+        "Yes": 0.01,
+        "No": 0.971,
+        "Not sure": 0.011,
+        "Missing / Unclear": 0.008
+      },
+      "groundingChecks": {
+        "quoteGrounded": true,
+        "quoteOverlap": 1,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "adf45a2f-3f33-4c4f-a737-c1ea25e40034",
+      "status": "missing",
+      "value": "",
+      "values": [],
+      "matchedPhotoIds": [],
+      "source": "none",
+      "confidence": 0,
+      "evidenceQuote": "",
+      "visualNote": "No meter cabinet identification number is visible in ph-5 or ph-6.",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "Record the meter cabinet number (if applicable/labeled on the enclosure).",
+      "rawStage1Confidence": 0,
+      "preGuardrailConfidence": 0,
+      "guardrailCapped": false,
+      "contradictionProb": null,
+      "missingProb": 0.362,
+      "probabilities": {
+        "0": 0.3623059206962191,
+        "1": 0.09696802982640824,
+        "2": 0.12536083908438028,
+        "3": 0.41536521039299235
+      },
+      "groundingChecks": {
+        "quoteGrounded": null,
+        "quoteOverlap": null,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "04111cdb-40ae-4417-a193-33ded8e28e7d",
+      "status": "auto_filled",
+      "value": "08.10.1979",
+      "values": [],
+      "matchedPhotoIds": [],
+      "source": "transcript",
+      "confidence": 98,
+      "evidenceQuote": "[03:24] Consultant: My date of birth is 08.10.1979.",
+      "visualNote": "Note: Transcript attributes this utterance to the Consultant; verify it belongs to the customer.",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "",
+      "rawStage1Confidence": 82,
+      "preGuardrailConfidence": 98,
+      "guardrailCapped": false,
+      "contradictionProb": null,
+      "missingProb": 0.004,
+      "probabilities": {
+        "0": 0.003589858937130528,
+        "1": 0.01139378257800529,
+        "2": 0.03291835798875762,
+        "3": 0.9520980004961065
+      },
+      "groundingChecks": {
+        "quoteGrounded": true,
+        "quoteOverlap": 1,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "5b22bc4f-0c46-4db2-acca-80a4c1ad48a5",
+      "status": "auto_filled",
+      "value": "Module 2",
+      "values": [],
+      "matchedPhotoIds": [],
+      "source": "transcript",
+      "confidence": 99,
+      "evidenceQuote": "[03:24] Consultant: For grid operator registration we'll use § 14a EnWG Module 2",
+      "visualNote": "",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "",
+      "rawStage1Confidence": 92,
+      "preGuardrailConfidence": 99,
+      "guardrailCapped": false,
+      "contradictionProb": 0.176,
+      "missingProb": 0.008,
+      "probabilities": {
+        "Module 1": 0.002,
+        "Module 2": 0.99,
+        "Missing / Unclear": 0.008
+      },
+      "groundingChecks": {
+        "quoteGrounded": true,
+        "quoteOverlap": 1,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "f44ea8c2-194d-4f0a-acb8-e9c93513b6d4",
+      "status": "auto_filled",
+      "value": "EEBUS (digital)",
+      "values": [],
+      "matchedPhotoIds": [],
+      "source": "transcript",
+      "confidence": 98,
+      "evidenceQuote": "[03:24] Consultant: For grid operator registration we'll use § 14a EnWG Module 2 with EEBUS (digital).",
+      "visualNote": "",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "",
+      "rawStage1Confidence": 92,
+      "preGuardrailConfidence": 98,
+      "guardrailCapped": false,
+      "contradictionProb": 0.215,
+      "missingProb": 0.015,
+      "probabilities": {
+        "EEBUS (digital)": 0.981,
+        "Relay contact": 0.004,
+        "Missing / Unclear": 0.015
+      },
+      "groundingChecks": {
+        "quoteGrounded": true,
+        "quoteOverlap": 1,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "0c08e347-ba0f-481b-875a-622e45450818",
+      "status": "contradiction",
+      "value": "",
+      "values": [],
+      "matchedPhotoIds": [
+        "ph-1"
+      ],
+      "source": "both",
+      "confidence": 6,
+      "evidenceQuote": "[03:51] Consultant: There is no existing PV system or balcony solar on this property.",
+      "visualNote": "Aerial photo ph-1 clearly shows an existing black solar PV array installed on the upper roof slope.",
+      "spokenValue": "No",
+      "spokenReason": "Consultant stated at [03:51] that there is no existing PV system or balcony solar on this property.",
+      "photoValue": "Yes",
+      "photoReason": "Aerial photo ph-1 clearly depicts solar PV panels already mounted on the upper roof surface.",
+      "recommendedValue": "Yes",
+      "missingHint": "",
+      "rawStage1Confidence": 68,
+      "preGuardrailConfidence": 6,
+      "guardrailCapped": false,
+      "contradictionProb": 0.159,
+      "missingProb": 0.015,
+      "probabilities": {
+        "Yes": 0.008,
+        "No": 0.977,
+        "Missing / Unclear": 0.015
+      },
+      "groundingChecks": {
+        "quoteGrounded": true,
+        "quoteOverlap": 1,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "f730f804-c238-4e42-aa2e-a58745297225",
+      "status": "missing",
+      "value": "",
+      "values": [],
+      "matchedPhotoIds": [],
+      "source": "none",
+      "confidence": 0,
+      "evidenceQuote": "",
+      "visualNote": "ph-1 shows an existing PV array on the upper roof slope, but technical details cannot be determined from the photo.",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "Confirm whether the PV panels in ph-1 belong to this property and record kWp, inverter type, and year installed.",
+      "rawStage1Confidence": 0,
+      "preGuardrailConfidence": 0,
+      "guardrailCapped": false,
+      "contradictionProb": null,
+      "missingProb": 0.792,
+      "probabilities": {
+        "0": 0.7917724701003063,
+        "1": 0.04567878731698145,
+        "2": 0.03404148698704383,
+        "3": 0.12850725559566845
+      },
+      "groundingChecks": {
+        "quoteGrounded": null,
+        "quoteOverlap": null,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "02312763-1094-45f4-89a8-7df62a843f2e",
+      "status": "contradiction",
+      "value": "",
+      "values": [],
+      "matchedPhotoIds": [
+        "ph-5",
+        "ph-6"
+      ],
+      "source": "both",
+      "confidence": 0,
+      "evidenceQuote": "[03:24] Consultant: Meter number is 1LOG0010839265",
+      "visualNote": "ph-5 and ph-6 show two EMH eHZ meters (1EMH...) rather than a single Logarex (1LOG) meter.",
+      "spokenValue": "1LOG0010839265",
+      "spokenReason": "Consultant stated at [03:24] that the meter number is 1LOG0010839265.",
+      "photoValue": "Two EMH eHZ meters (1EMH...)",
+      "photoReason": "ph-6 clearly shows two EMH brand eHZ meters with 1EMH prefixes rather than a 1LOG Logarex meter.",
+      "recommendedValue": "Verify the full serial numbers of both EMH eHZ meters visible in ph-6.",
+      "missingHint": "",
+      "rawStage1Confidence": 65,
+      "preGuardrailConfidence": 0,
+      "guardrailCapped": false,
+      "contradictionProb": null,
+      "missingProb": 0.007,
+      "probabilities": {
+        "0": 0.007476798345315089,
+        "1": 0.030379242447222062,
+        "2": 0.07240494336628787,
+        "3": 0.889739015841175
+      },
+      "groundingChecks": {
+        "quoteGrounded": true,
+        "quoteOverlap": 1,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "28e68255-1c6f-4cec-93a1-f13444060f26",
+      "status": "auto_filled",
+      "value": "Basement utility hallway",
+      "values": [],
+      "matchedPhotoIds": [
+        "ph-5"
+      ],
+      "source": "both",
+      "confidence": 92,
+      "evidenceQuote": "[03:24] Consultant: located in the Basement utility hallway.",
+      "visualNote": "ph-5 shows the meter cabinet mounted on a painted masonry basement wall next to utility piping.",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "",
+      "rawStage1Confidence": 94,
+      "preGuardrailConfidence": 92,
+      "guardrailCapped": false,
+      "contradictionProb": null,
+      "missingProb": 0.012,
+      "probabilities": {
+        "0": 0.012018585249662489,
+        "1": 0.04119525032685532,
+        "2": 0.10795116883351513,
+        "3": 0.838834995589967
+      },
+      "groundingChecks": {
+        "quoteGrounded": true,
+        "quoteOverlap": 1,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "4e92c68d-178d-421d-bfe0-e730784e6feb",
+      "status": "missing",
+      "value": "",
+      "values": [],
+      "matchedPhotoIds": [],
+      "source": "none",
+      "confidence": 0,
+      "evidenceQuote": "",
+      "visualNote": "ph-6 shows two meters, but their full serial digits are not legible at this resolution and merging was not discussed.",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "Confirm whether the two meters in ph-6 will be merged and record both complete meter numbers.",
+      "rawStage1Confidence": 0,
+      "preGuardrailConfidence": 0,
+      "guardrailCapped": false,
+      "contradictionProb": null,
+      "missingProb": 0.696,
+      "probabilities": {
+        "0": 0.6964826266673012,
+        "1": 0.09984300789185915,
+        "2": 0.0643860761994322,
+        "3": 0.13928828924140757
+      },
+      "groundingChecks": {
+        "quoteGrounded": null,
+        "quoteOverlap": null,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "95a7efc3-2acd-4307-a42a-d973f618f6bc",
+      "status": "auto_filled",
+      "value": "Single-family house",
+      "values": [],
+      "matchedPhotoIds": [
+        "ph-1",
+        "ph-2"
+      ],
+      "source": "both",
+      "confidence": 99,
+      "evidenceQuote": "[03:51] Consultant: Property type is Single-family house.",
+      "visualNote": "Both aerial photos ph-1 and ph-2 depict detached single-family residential buildings.",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "",
+      "rawStage1Confidence": 96,
+      "preGuardrailConfidence": 99,
+      "guardrailCapped": false,
+      "contradictionProb": 0.174,
+      "missingProb": 0.003,
+      "probabilities": {
+        "Single-family house": 0.988,
+        "Multi-family house": 0,
+        "Semi-detached house": 0.008,
+        "Apartment": 0,
+        "Barn": 0,
+        "Garage": 0,
+        "Carport": 0,
+        "Missing / Unclear": 0.003
+      },
+      "groundingChecks": {
+        "quoteGrounded": true,
+        "quoteOverlap": 1,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "bbb6898c-dffd-44d9-8e06-a42e5643d9de",
+      "status": "missing",
+      "value": "",
+      "values": [],
+      "matchedPhotoIds": [],
+      "source": "none",
+      "confidence": 0,
+      "evidenceQuote": "",
+      "visualNote": "ph-5 and ph-6 show two separate meters installed in the cabinet, but merging was not mentioned in the transcript.",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "Ask whether the two meters visible in ph-5/ph-6 need to be merged (Zählerzusammenlegung).",
+      "rawStage1Confidence": 0,
+      "preGuardrailConfidence": 0,
+      "guardrailCapped": false,
+      "contradictionProb": 0.177,
+      "missingProb": 0.194,
+      "probabilities": {
+        "Yes": 0.048,
+        "No": 0.758,
+        "Missing / Unclear": 0.194
+      },
+      "groundingChecks": {
+        "quoteGrounded": null,
+        "quoteOverlap": null,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "c72e7218-9c14-4299-84a9-f85a80aee8dc",
+      "status": "missing",
+      "value": "",
+      "values": [],
+      "matchedPhotoIds": [],
+      "source": "none",
+      "confidence": 0,
+      "evidenceQuote": "",
+      "visualNote": "ph-6 shows EMH eHZ meters displaying 1.8.0 only; it is unclear from the photo alone whether they already support bidirectional 2.8.0 metering.",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "Check whether the existing EMH eHZ meters are bidirectional (2.8.0) or if a meter change is required.",
+      "rawStage1Confidence": 0,
+      "preGuardrailConfidence": 0,
+      "guardrailCapped": false,
+      "contradictionProb": 0.123,
+      "missingProb": 0.055,
+      "probabilities": {
+        "Yes": 0.021,
+        "No": 0.924,
+        "Missing / Unclear": 0.055
+      },
+      "groundingChecks": {
+        "quoteGrounded": null,
+        "quoteOverlap": null,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "2541a74d-d6fb-4c29-b866-1a159bdac688",
+      "status": "auto_filled",
+      "value": "ph-6",
+      "values": [],
+      "matchedPhotoIds": [
+        "ph-6"
+      ],
+      "source": "photo",
+      "confidence": 75,
+      "evidenceQuote": "",
+      "visualNote": "ph-6 shows 1.8.0 consumption readings clearly (00024951.8 kWh on left meter and 00010834.2 kWh on right meter), though small barcode serial digits are partially blurred.",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "",
+      "rawStage1Confidence": 84,
+      "preGuardrailConfidence": 75,
+      "guardrailCapped": false,
+      "contradictionProb": null,
+      "missingProb": null,
+      "probabilities": {
+        "ph-1": 0.01,
+        "ph-2": 0.012,
+        "ph-3": 0.01,
+        "ph-4": 0.01,
+        "ph-5": 0.034,
+        "ph-6": 0.751,
+        "ph-7": 0.018
+      },
+      "groundingChecks": {
+        "quoteGrounded": null,
+        "quoteOverlap": null,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "05b94107-b12a-45c5-9682-a538d7f8a6e4",
+      "status": "missing",
+      "value": "",
+      "values": [],
+      "matchedPhotoIds": [],
+      "source": "none",
+      "confidence": 0,
+      "evidenceQuote": "",
+      "visualNote": "ph-6 only displays register 1.8.0 on both meters; no 2.8.0 feed-in reading is shown.",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "If bidirectional meters are present, photograph the 2.8.0 (feed-in) display and readable meter number.",
+      "rawStage1Confidence": 0,
+      "preGuardrailConfidence": 0,
+      "guardrailCapped": false,
+      "contradictionProb": null,
+      "missingProb": null,
+      "probabilities": {
+        "ph-1": 0.01,
+        "ph-2": 0.017,
+        "ph-3": 0.01,
+        "ph-4": 0.013,
+        "ph-5": 0.076,
+        "ph-6": 0.298,
+        "ph-7": 0.013
+      },
+      "groundingChecks": {
+        "quoteGrounded": null,
+        "quoteOverlap": null,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "2dd18f63-5bfd-474b-81d0-f7a8f4ebc287",
+      "status": "auto_filled",
+      "value": "ph-7",
+      "values": [],
+      "matchedPhotoIds": [
+        "ph-7"
+      ],
+      "source": "photo",
+      "confidence": 63,
+      "evidenceQuote": "",
+      "visualNote": "ph-7 shows the closed service connection box (HAK) with warning triangle and supply cable (note: no PV system sticker is visible on the box).",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "",
+      "rawStage1Confidence": 88,
+      "preGuardrailConfidence": 63,
+      "guardrailCapped": false,
+      "contradictionProb": null,
+      "missingProb": null,
+      "probabilities": {
+        "ph-1": 0.01,
+        "ph-2": 0.016,
+        "ph-3": 0.025,
+        "ph-4": 0.013,
+        "ph-5": 0.036,
+        "ph-6": 0.011,
+        "ph-7": 0.63
+      },
+      "groundingChecks": {
+        "quoteGrounded": null,
+        "quoteOverlap": null,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "c53e0089-f574-4d16-87e6-12e4046ac946",
+      "status": "missing",
+      "value": "",
+      "values": [],
+      "matchedPhotoIds": [],
+      "source": "none",
+      "confidence": 0,
+      "evidenceQuote": "",
+      "visualNote": "",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "Obtain and upload a signed power of attorney document including IBAN, BIC, bank, and account holder.",
+      "rawStage1Confidence": 0,
+      "preGuardrailConfidence": 0,
+      "guardrailCapped": false,
+      "contradictionProb": null,
+      "missingProb": null,
+      "probabilities": {
+        "ph-1": 0.01,
+        "ph-2": 0.021,
+        "ph-3": 0.018,
+        "ph-4": 0.016,
+        "ph-5": 0.02,
+        "ph-6": 0.015,
+        "ph-7": 0.01
+      },
+      "groundingChecks": {
+        "quoteGrounded": null,
+        "quoteOverlap": null,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "148134d0-069e-402e-8098-3799af32c279",
+      "status": "auto_filled",
+      "value": "",
+      "values": [
+        "No distracting reflections",
+        "Correct brightness (adjust the brightness settings)",
+        "Important areas photographed from different angles"
+      ],
+      "matchedPhotoIds": [
+        "ph-1",
+        "ph-2",
+        "ph-3",
+        "ph-4",
+        "ph-5",
+        "ph-6",
+        "ph-7"
+      ],
+      "source": "photo",
+      "confidence": 46,
+      "evidenceQuote": "",
+      "visualNote": "Photos are well-lit without distracting reflections and cover overview plus close-up angles (ph-3 includes an aluminum ladder in the foreground).",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "",
+      "rawStage1Confidence": 85,
+      "preGuardrailConfidence": 46,
+      "guardrailCapped": false,
+      "contradictionProb": null,
+      "missingProb": null,
+      "probabilities": {
+        "No distracting reflections": 0.813,
+        "Correct brightness (adjust the brightness settings)": 0.197,
+        "No fingers, shadows or other objects in the picture": 0.437,
+        "Important areas photographed from different angles": 0.268
+      },
+      "groundingChecks": {
+        "quoteGrounded": null,
+        "quoteOverlap": null,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    }
+  ],
+  "photoQaPredictions": [
+    {
+      "photoId": "ph-1",
+      "assetKey": "rooftop:normal/normal_30_split_level_versetztes_pultdach.jpg",
+      "dataset": "rooftops",
+      "category": "normal",
+      "gtDefect": "none",
+      "gtIsDefect": false,
+      "defectProb": 0.048,
+      "predIsDefect": false
+    },
+    {
+      "photoId": "ph-2",
+      "assetKey": "rooftop:obstacle/obstacle_01_oak_canopy_blocking_half_roof.jpg",
+      "dataset": "rooftops",
+      "category": "obstacle",
+      "gtDefect": "tree_canopy_occlusion",
+      "gtIsDefect": true,
+      "defectProb": 0.505,
+      "predIsDefect": true
+    },
+    {
+      "photoId": "ph-3",
+      "assetKey": "hackathon:Gemini_Generated_Image_ud0zlwud0zlwud0z.jpeg",
+      "dataset": "hackathon",
+      "category": "normal",
+      "gtDefect": "none",
+      "gtIsDefect": false,
+      "defectProb": 0.099,
+      "predIsDefect": false
+    },
+    {
+      "photoId": "ph-4",
+      "assetKey": "hackathon:Gemini_Generated_Image_pg4729pg4729pg47.jpeg",
+      "dataset": "hackathon",
+      "category": "normal",
+      "gtDefect": "none",
+      "gtIsDefect": false,
+      "defectProb": 0.076,
+      "predIsDefect": false
+    },
+    {
+      "photoId": "ph-5",
+      "assetKey": "cellar:normal/normal_01_modern_zaehlerschrank_open.jpg",
+      "dataset": "cellars",
+      "category": "normal",
+      "gtDefect": "none",
+      "gtIsDefect": false,
+      "defectProb": 0.052,
+      "predIsDefect": false
+    },
+    {
+      "photoId": "ph-6",
+      "assetKey": "cellar:normal/normal_25_two_digital_ehz_meters_closeup.jpg",
+      "dataset": "cellars",
+      "category": "normal",
+      "gtDefect": "none",
+      "gtIsDefect": false,
+      "defectProb": 0.031,
+      "predIsDefect": false
+    },
+    {
+      "photoId": "ph-7",
+      "assetKey": "cellar:normal/normal_18_hak_close_up_sealed_fuse_box.jpg",
+      "dataset": "cellars",
+      "category": "normal",
+      "gtDefect": "none",
+      "gtIsDefect": false,
+      "defectProb": 0.047,
+      "predIsDefect": false
+    }
+  ]
+}

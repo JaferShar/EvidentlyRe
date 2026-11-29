@@ -1,0 +1,1052 @@
+{
+  "scenarioId": "sc-028-hp_only",
+  "index": 28,
+  "archetype": "hp_only",
+  "subtype": "solar_thermal_decoy",
+  "language": "en",
+  "heavyNoise": false,
+  "evaluatedAt": "2026-11-29T06:50:54.866Z",
+  "timingsMs": {
+    "stage0Ms": 838,
+    "stage1Ms": 47280,
+    "stage2Ms": 729,
+    "totalMs": 48850
+  },
+  "questionCountStage2": 93,
+  "usage": {
+    "stage0": {
+      "total_tokens": 8444,
+      "total_input_tokens": 8444,
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 916
+        },
+        {
+          "modality": "image",
+          "tokens": 7528
+        }
+      ],
+      "total_output_tokens": 0
+    },
+    "stage1": {
+      "total_tokens": 21966,
+      "total_input_tokens": 11005,
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 3477
+        },
+        {
+          "modality": "image",
+          "tokens": 7528
+        }
+      ],
+      "total_cached_tokens": 0,
+      "total_output_tokens": 4806,
+      "output_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 4806
+        }
+      ],
+      "total_tool_use_tokens": 0,
+      "total_thought_tokens": 6155,
+      "initial_input_tokens": 11005
+    },
+    "stage2": {
+      "total_tokens": 16490,
+      "total_input_tokens": 16490,
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 8962
+        },
+        {
+          "modality": "image",
+          "tokens": 7528
+        }
+      ],
+      "total_output_tokens": 0
+    }
+  },
+  "domains": {
+    "pvRelevant": false,
+    "hpRelevant": true,
+    "gridRelevant": true,
+    "pvProb": 0.036,
+    "hpProb": 0.959,
+    "gridProb": 0.96,
+    "heuristicPv": false,
+    "heuristicHp": true,
+    "heuristicGrid": true,
+    "method": "gemini-decision-1"
+  },
+  "relevantBlockIds": [
+    "blk-hp",
+    "blk-grid-hp"
+  ],
+  "removedBlocks": [
+    {
+      "blockId": "blk-pv",
+      "blockName": "PV"
+    },
+    {
+      "blockId": "blk-grid-pv",
+      "blockName": "Step 1 - Grid operator registration (PV system)"
+    }
+  ],
+  "summary": "Deduced 19 of 23 heat pump appraisal items from the site-visit transcript and 7 site photos, with 4 missing items (current boiler nameplate photo, indoor unit location photo, meter application confirmation, and power of attorney).",
+  "results": [
+    {
+      "itemId": "b4da743f-5a00-4b3f-b8d5-2a2760ad8a3a",
+      "status": "auto_filled",
+      "value": "Hot water storage tank",
+      "values": [
+        "Hot water storage tank"
+      ],
+      "matchedPhotoIds": [
+        "ph-2"
+      ],
+      "source": "both",
+      "confidence": 95,
+      "evidenceQuote": "[00:37] Homeowner: Hot water comes from our central 200 L hot water storage tank.",
+      "visualNote": "Large vertical cylindrical storage tanks are visible in the boiler room behind the wood boiler.",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "",
+      "rawStage1Confidence": 96,
+      "preGuardrailConfidence": 95,
+      "guardrailCapped": false,
+      "contradictionProb": null,
+      "missingProb": null,
+      "probabilities": {
+        "Hot water storage tank": 0.941,
+        "Instantaneous water heater": 0.037
+      },
+      "groundingChecks": {
+        "quoteGrounded": true,
+        "quoteOverlap": 1,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "1de0a7b5-efbc-484b-8b99-b7894753754a",
+      "status": "auto_filled",
+      "value": "Yes",
+      "values": [
+        "Yes"
+      ],
+      "matchedPhotoIds": [
+        "ph-1"
+      ],
+      "source": "both",
+      "confidence": 100,
+      "evidenceQuote": "[00:59] Homeowner: Yes, we have existing flat-plate solar thermal collectors on the roof for hot water.",
+      "visualNote": "Two flat-plate solar thermal collectors with copper piping are mounted on the pitched tiled roof.",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "",
+      "rawStage1Confidence": 98,
+      "preGuardrailConfidence": 100,
+      "guardrailCapped": false,
+      "contradictionProb": 0.075,
+      "missingProb": 0.003,
+      "probabilities": {
+        "Yes": 0.996,
+        "No": 0.002,
+        "Missing / Unclear": 0.003
+      },
+      "groundingChecks": {
+        "quoteGrounded": true,
+        "quoteOverlap": 1,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "4a8e978c-35ba-49ef-b311-dc0b423a03d7",
+      "status": "auto_filled",
+      "value": "ph-1",
+      "values": [],
+      "matchedPhotoIds": [
+        "ph-1"
+      ],
+      "source": "both",
+      "confidence": 95,
+      "evidenceQuote": "[00:59] Homeowner: Yes, we have existing flat-plate solar thermal collectors on the roof for hot water.",
+      "visualNote": "Exterior view of the house roof clearly showing two flat-plate solar thermal collectors.",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "",
+      "rawStage1Confidence": 97,
+      "preGuardrailConfidence": 95,
+      "guardrailCapped": false,
+      "contradictionProb": null,
+      "missingProb": null,
+      "probabilities": {
+        "ph-1": 0.948,
+        "ph-2": 0.027,
+        "ph-3": 0.031,
+        "ph-4": 0.029,
+        "ph-5": 0.037,
+        "ph-6": 0.029,
+        "ph-7": 0.029
+      },
+      "groundingChecks": {
+        "quoteGrounded": true,
+        "quoteOverlap": 1,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "aeea755f-d220-41f8-9175-f22d35fbc349",
+      "status": "auto_filled",
+      "value": "Central 200 L hot water storage tank supported by existing flat-plate solar thermal collectors on the roof.",
+      "values": [],
+      "matchedPhotoIds": [
+        "ph-1",
+        "ph-2"
+      ],
+      "source": "both",
+      "confidence": 79,
+      "evidenceQuote": "[00:37] Homeowner: Hot water comes from our central 200 L hot water storage tank. [00:59] Homeowner: Yes, we have existing flat-plate solar thermal collectors on the roof for hot water.",
+      "visualNote": "Roof solar thermal collectors in ph-1 and vertical storage tanks in ph-2.",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "",
+      "rawStage1Confidence": 95,
+      "preGuardrailConfidence": 79,
+      "guardrailCapped": false,
+      "contradictionProb": null,
+      "missingProb": 0.012,
+      "probabilities": {
+        "0": 0.011915369749369423,
+        "1": 0.09425781905385447,
+        "2": 0.41665200043577866,
+        "3": 0.4771748107609974
+      },
+      "groundingChecks": {
+        "quoteGrounded": true,
+        "quoteOverlap": 1,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "a154952f-5a94-4b6b-b528-904b8e5683f7",
+      "status": "auto_filled",
+      "value": "ph-2",
+      "values": [],
+      "matchedPhotoIds": [
+        "ph-2"
+      ],
+      "source": "photo",
+      "confidence": 94,
+      "evidenceQuote": "[00:15] Homeowner: We only want a heat pump to replace our old boiler",
+      "visualNote": "Boiler room showing the existing solid-fuel wood boiler with stacked firewood, flue pipe, red expansion vessel, and two vertical storage tanks.",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "",
+      "rawStage1Confidence": 92,
+      "preGuardrailConfidence": 94,
+      "guardrailCapped": false,
+      "contradictionProb": null,
+      "missingProb": null,
+      "probabilities": {
+        "ph-1": 0.039,
+        "ph-2": 0.942,
+        "ph-3": 0.052,
+        "ph-4": 0.036,
+        "ph-5": 0.033,
+        "ph-6": 0.021,
+        "ph-7": 0.031
+      },
+      "groundingChecks": {
+        "quoteGrounded": true,
+        "quoteOverlap": 1,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "02baa8c8-cfca-40e3-a872-f7e2c1b1221e",
+      "status": "missing",
+      "value": "",
+      "values": [],
+      "matchedPhotoIds": [],
+      "source": "none",
+      "confidence": 0,
+      "evidenceQuote": "",
+      "visualNote": "No close-up photo of the boiler nameplate is included; the label on ph-2 is unreadable at room distance.",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "Take a close-up photo of the existing boiler's nameplate showing model, manufacturer, and output.",
+      "rawStage1Confidence": 0,
+      "preGuardrailConfidence": 0,
+      "guardrailCapped": false,
+      "contradictionProb": null,
+      "missingProb": null,
+      "probabilities": {
+        "ph-1": 0.011,
+        "ph-2": 0.137,
+        "ph-3": 0.117,
+        "ph-4": 0.04,
+        "ph-5": 0.019,
+        "ph-6": 0.02,
+        "ph-7": 0.021
+      },
+      "groundingChecks": {
+        "quoteGrounded": null,
+        "quoteOverlap": null,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "4de79312-09c1-4786-af04-56ff91d32a12",
+      "status": "auto_filled",
+      "value": "84 cm wide and 196 cm ceiling clearance",
+      "values": [],
+      "matchedPhotoIds": [],
+      "source": "transcript",
+      "confidence": 97,
+      "evidenceQuote": "[01:21] Consultant: Measuring the narrowest passage into the boiler room: 84 cm wide and 196 cm ceiling clearance.",
+      "visualNote": "",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "",
+      "rawStage1Confidence": 91,
+      "preGuardrailConfidence": 97,
+      "guardrailCapped": false,
+      "contradictionProb": null,
+      "missingProb": 0.003,
+      "probabilities": {
+        "0": 0.0027544691374055534,
+        "1": 0.010469777296969015,
+        "2": 0.04587547805294621,
+        "3": 0.9409002755126793
+      },
+      "groundingChecks": {
+        "quoteGrounded": true,
+        "quoteOverlap": 1,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "7715652d-e2de-475b-9653-781ce74620f3",
+      "status": "missing",
+      "value": "",
+      "values": [],
+      "matchedPhotoIds": [],
+      "source": "none",
+      "confidence": 0,
+      "evidenceQuote": "",
+      "visualNote": "ph-2 shows the current boiler room overview, but no photo specifically documents or marks the exact placement for the new indoor unit.",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "Take a photo marking the exact planned standing location for the new heat pump's indoor unit.",
+      "rawStage1Confidence": 0,
+      "preGuardrailConfidence": 0,
+      "guardrailCapped": false,
+      "contradictionProb": null,
+      "missingProb": null,
+      "probabilities": {
+        "ph-1": 0.01,
+        "ph-2": 0.874,
+        "ph-3": 0.045,
+        "ph-4": 0.821,
+        "ph-5": 0.151,
+        "ph-6": 0.237,
+        "ph-7": 0.028
+      },
+      "groundingChecks": {
+        "quoteGrounded": null,
+        "quoteOverlap": null,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "409f7ad8-414c-4014-9461-a28450eae8d7",
+      "status": "auto_filled",
+      "value": "ph-4",
+      "values": [],
+      "matchedPhotoIds": [
+        "ph-4"
+      ],
+      "source": "photo",
+      "confidence": 91,
+      "evidenceQuote": "",
+      "visualNote": "Interior white-painted masonry wall near the floor showing a penciled crosshair (+) marking the planned wall penetration beside a copper pipe.",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "",
+      "rawStage1Confidence": 91,
+      "preGuardrailConfidence": 91,
+      "guardrailCapped": false,
+      "contradictionProb": null,
+      "missingProb": null,
+      "probabilities": {
+        "ph-1": 0.017,
+        "ph-2": 0.057,
+        "ph-3": 0.016,
+        "ph-4": 0.908,
+        "ph-5": 0.089,
+        "ph-6": 0.27,
+        "ph-7": 0.01
+      },
+      "groundingChecks": {
+        "quoteGrounded": null,
+        "quoteOverlap": null,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "f2efc498-c270-4a19-8943-9f390c5c98c6",
+      "status": "auto_filled",
+      "value": "Existing wood-fired boiler with two vertical storage tanks and red expansion vessel; underfloor heating manifold (7 circuits labeled including Küche, Wohnen, Bad, Flur) with actuators and wiring box installed in wall cabinet.",
+      "values": [],
+      "matchedPhotoIds": [
+        "ph-2",
+        "ph-3"
+      ],
+      "source": "photo",
+      "confidence": 81,
+      "evidenceQuote": "",
+      "visualNote": "ph-2 shows the boiler room equipment and piping; ph-3 shows a 7-circuit underfloor heating manifold with flow meters and zone actuators.",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "",
+      "rawStage1Confidence": 87,
+      "preGuardrailConfidence": 81,
+      "guardrailCapped": false,
+      "contradictionProb": null,
+      "missingProb": 0.022,
+      "probabilities": {
+        "0": 0.02218516485518226,
+        "1": 0.0687419394066375,
+        "2": 0.36041158077403657,
+        "3": 0.5486613149641436
+      },
+      "groundingChecks": {
+        "quoteGrounded": null,
+        "quoteOverlap": null,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "aaa8f15f-fa0b-41ec-bb58-486e92a2e8d9",
+      "status": "auto_filled",
+      "value": "ph-5",
+      "values": [],
+      "matchedPhotoIds": [
+        "ph-5"
+      ],
+      "source": "photo",
+      "confidence": 68,
+      "evidenceQuote": "[01:43] Consultant: The outdoor heat pump location is about 7 meters from the neighbor wall.",
+      "visualNote": "Grass lawn alongside the house exterior wall and paved path, bordered by a wooden fence and shrubs with neighbouring building in background.",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "",
+      "rawStage1Confidence": 89,
+      "preGuardrailConfidence": 68,
+      "guardrailCapped": false,
+      "contradictionProb": null,
+      "missingProb": null,
+      "probabilities": {
+        "ph-1": 0.049,
+        "ph-2": 0.025,
+        "ph-3": 0.032,
+        "ph-4": 0.027,
+        "ph-5": 0.678,
+        "ph-6": 0.861,
+        "ph-7": 0.012
+      },
+      "groundingChecks": {
+        "quoteGrounded": true,
+        "quoteOverlap": 1,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "5dd345d5-89fc-4db5-a60c-31599a7fdf5c",
+      "status": "auto_filled",
+      "value": "ph-6",
+      "values": [],
+      "matchedPhotoIds": [
+        "ph-6"
+      ],
+      "source": "photo",
+      "confidence": 94,
+      "evidenceQuote": "",
+      "visualNote": "Exterior foundation wall above a basement window grate marked with a white chalk crosshair (+) indicating the planned core drill hole.",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "",
+      "rawStage1Confidence": 92,
+      "preGuardrailConfidence": 94,
+      "guardrailCapped": false,
+      "contradictionProb": null,
+      "missingProb": null,
+      "probabilities": {
+        "ph-1": 0.01,
+        "ph-2": 0.011,
+        "ph-3": 0.01,
+        "ph-4": 0.016,
+        "ph-5": 0.039,
+        "ph-6": 0.939,
+        "ph-7": 0.03
+      },
+      "groundingChecks": {
+        "quoteGrounded": null,
+        "quoteOverlap": null,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "a2aa5384-bca5-49f5-8528-3055955fa440",
+      "status": "auto_filled",
+      "value": "5-10 m",
+      "values": [
+        "5-10 m"
+      ],
+      "matchedPhotoIds": [
+        "ph-5"
+      ],
+      "source": "both",
+      "confidence": 98,
+      "evidenceQuote": "[01:43] Consultant: The outdoor heat pump location is about 7 meters from the neighbor wall.",
+      "visualNote": "ph-5 shows the outdoor lawn area separated from the neighbouring house by a wooden fence and garden strip.",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "",
+      "rawStage1Confidence": 93,
+      "preGuardrailConfidence": 98,
+      "guardrailCapped": false,
+      "contradictionProb": 0.126,
+      "missingProb": 0.006,
+      "probabilities": {
+        "Detached (> 50 m)": 0.003,
+        "20-50 m": 0.003,
+        "10-20 m": 0.007,
+        "5-10 m": 0.977,
+        "< 5 m": 0.004,
+        "Missing / Unclear": 0.006
+      },
+      "groundingChecks": {
+        "quoteGrounded": true,
+        "quoteOverlap": 1,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "ba7ef50f-a44a-41ce-8ed4-09bac0bfbce0",
+      "status": "auto_filled",
+      "value": "Grass lawn next to paved walkway along house wall, wooden fence and bushes, approx. 7 m from neighbor wall; outdoor wall penetration marked above basement window grate.",
+      "values": [],
+      "matchedPhotoIds": [
+        "ph-5",
+        "ph-6"
+      ],
+      "source": "both",
+      "confidence": 82,
+      "evidenceQuote": "[01:43] Consultant: The outdoor heat pump location is about 7 meters from the neighbor wall.",
+      "visualNote": "ph-5 shows lawn, walkway, fence, and bushes; ph-6 shows paved slabs, basement window grate, and existing wall piping nearby.",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "",
+      "rawStage1Confidence": 86,
+      "preGuardrailConfidence": 82,
+      "guardrailCapped": false,
+      "contradictionProb": null,
+      "missingProb": 0.009,
+      "probabilities": {
+        "0": 0.00856162695554004,
+        "1": 0.06129889177654873,
+        "2": 0.38040897880473096,
+        "3": 0.5497305024631803
+      },
+      "groundingChecks": {
+        "quoteGrounded": true,
+        "quoteOverlap": 1,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "6e3005da-1499-4a57-91de-79d6f15719b5",
+      "status": "auto_filled",
+      "value": "01.09.1964",
+      "values": [],
+      "matchedPhotoIds": [],
+      "source": "transcript",
+      "confidence": 96,
+      "evidenceQuote": "[02:05] Consultant: ... My date of birth is 01.09.1964.",
+      "visualNote": "",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "",
+      "rawStage1Confidence": 88,
+      "preGuardrailConfidence": 96,
+      "guardrailCapped": false,
+      "contradictionProb": null,
+      "missingProb": 0.008,
+      "probabilities": {
+        "0": 0.008243443274296184,
+        "1": 0.021731638258214343,
+        "2": 0.04612730798755385,
+        "3": 0.9238976104799357
+      },
+      "groundingChecks": {
+        "quoteGrounded": true,
+        "quoteOverlap": 1,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "493519fa-c6eb-463f-bc3b-1585317f8716",
+      "status": "auto_filled",
+      "value": "Module 1",
+      "values": [
+        "Module 1"
+      ],
+      "matchedPhotoIds": [],
+      "source": "transcript",
+      "confidence": 98,
+      "evidenceQuote": "[02:05] Consultant: For grid operator registration we'll use § 14a EnWG Module 1 with Relay contact.",
+      "visualNote": "",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "",
+      "rawStage1Confidence": 92,
+      "preGuardrailConfidence": 98,
+      "guardrailCapped": false,
+      "contradictionProb": 0.107,
+      "missingProb": 0.016,
+      "probabilities": {
+        "Module 1": 0.98,
+        "Module 2": 0.004,
+        "Missing / Unclear": 0.016
+      },
+      "groundingChecks": {
+        "quoteGrounded": true,
+        "quoteOverlap": 1,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "562091a5-de37-4c4a-93a9-500f85b53a52",
+      "status": "auto_filled",
+      "value": "Relay contact",
+      "values": [
+        "Relay contact"
+      ],
+      "matchedPhotoIds": [],
+      "source": "transcript",
+      "confidence": 100,
+      "evidenceQuote": "[02:05] Consultant: For grid operator registration we'll use § 14a EnWG Module 1 with Relay contact.",
+      "visualNote": "",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "",
+      "rawStage1Confidence": 92,
+      "preGuardrailConfidence": 100,
+      "guardrailCapped": false,
+      "contradictionProb": 0.174,
+      "missingProb": 0.001,
+      "probabilities": {
+        "EEBUS (digital)": 0.001,
+        "Relay contact": 0.998,
+        "Missing / Unclear": 0.001
+      },
+      "groundingChecks": {
+        "quoteGrounded": true,
+        "quoteOverlap": 1,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "8d990f28-3dc4-43fc-9476-e34b06c5bb4f",
+      "status": "auto_filled",
+      "value": "1ESY1110704642",
+      "values": [],
+      "matchedPhotoIds": [],
+      "source": "transcript",
+      "confidence": 97,
+      "evidenceQuote": "[02:05] Consultant: ... Meter number is 1ESY1110704642, located in the Cellar under stairs.",
+      "visualNote": "",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "",
+      "rawStage1Confidence": 90,
+      "preGuardrailConfidence": 97,
+      "guardrailCapped": false,
+      "contradictionProb": null,
+      "missingProb": 0.01,
+      "probabilities": {
+        "0": 0.00965066133513099,
+        "1": 0.015168004377005592,
+        "2": 0.03472407181266607,
+        "3": 0.9404572624751975
+      },
+      "groundingChecks": {
+        "quoteGrounded": true,
+        "quoteOverlap": 1,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "56a5c6e3-8b48-4181-9015-1ba7b54b6282",
+      "status": "auto_filled",
+      "value": "Cellar under stairs",
+      "values": [],
+      "matchedPhotoIds": [],
+      "source": "transcript",
+      "confidence": 97,
+      "evidenceQuote": "[02:05] Consultant: ... Meter number is 1ESY1110704642, located in the Cellar under stairs.",
+      "visualNote": "",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "",
+      "rawStage1Confidence": 91,
+      "preGuardrailConfidence": 97,
+      "guardrailCapped": false,
+      "contradictionProb": null,
+      "missingProb": 0.003,
+      "probabilities": {
+        "0": 0.0032232069873568804,
+        "1": 0.012613650413883074,
+        "2": 0.05542848382351684,
+        "3": 0.9287346587752432
+      },
+      "groundingChecks": {
+        "quoteGrounded": true,
+        "quoteOverlap": 1,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "3f99f655-a4fe-4fc8-87d0-411c9d5083c7",
+      "status": "missing",
+      "value": "",
+      "values": [],
+      "matchedPhotoIds": [],
+      "source": "none",
+      "confidence": 0,
+      "evidenceQuote": "",
+      "visualNote": "",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "Confirm whether a new meter needs to be applied for (Module 1 is selected and an existing meter 1ESY1110704642 is present).",
+      "rawStage1Confidence": 0,
+      "preGuardrailConfidence": 0,
+      "guardrailCapped": false,
+      "contradictionProb": 0.129,
+      "missingProb": 0.158,
+      "probabilities": {
+        "Yes": 0.174,
+        "No": 0.667,
+        "Missing / Unclear": 0.158
+      },
+      "groundingChecks": {
+        "quoteGrounded": null,
+        "quoteOverlap": null,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "8725cdfd-dd2a-4a6f-8de6-a927291132ab",
+      "status": "auto_filled",
+      "value": "ph-7",
+      "values": [],
+      "matchedPhotoIds": [
+        "ph-7"
+      ],
+      "source": "photo",
+      "confidence": 11,
+      "evidenceQuote": "[02:05] Consultant: ... Meter number is 1ESY1110704642",
+      "visualNote": "Digital meter clearly displaying 1.8.0 reading 48312.7 kWh; note that the meter serial number is not visible on the photographed front housing.",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "",
+      "rawStage1Confidence": 82,
+      "preGuardrailConfidence": 11,
+      "guardrailCapped": false,
+      "contradictionProb": null,
+      "missingProb": null,
+      "probabilities": {
+        "ph-1": 0.025,
+        "ph-2": 0.021,
+        "ph-3": 0.013,
+        "ph-4": 0.01,
+        "ph-5": 0.021,
+        "ph-6": 0.019,
+        "ph-7": 0.109
+      },
+      "groundingChecks": {
+        "quoteGrounded": true,
+        "quoteOverlap": 1,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "ddae4772-80e2-452f-b0a7-d32d8fc084e9",
+      "status": "missing",
+      "value": "",
+      "values": [],
+      "matchedPhotoIds": [],
+      "source": "none",
+      "confidence": 0,
+      "evidenceQuote": "",
+      "visualNote": "",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "Upload or photograph the signed power of attorney showing IBAN, BIC, bank, and account holder.",
+      "rawStage1Confidence": 0,
+      "preGuardrailConfidence": 0,
+      "guardrailCapped": false,
+      "contradictionProb": null,
+      "missingProb": null,
+      "probabilities": {
+        "ph-1": 0.018,
+        "ph-2": 0.023,
+        "ph-3": 0.028,
+        "ph-4": 0.025,
+        "ph-5": 0.01,
+        "ph-6": 0.012,
+        "ph-7": 0.016
+      },
+      "groundingChecks": {
+        "quoteGrounded": null,
+        "quoteOverlap": null,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "025b3032-678d-4113-828c-ac733e37f1cf",
+      "status": "auto_filled",
+      "value": "No distracting reflections, Correct brightness (adjust the brightness settings), No fingers, shadows or other objects in the picture, Important areas photographed from different angles",
+      "values": [
+        "No distracting reflections",
+        "Correct brightness (adjust the brightness settings)",
+        "No fingers, shadows or other objects in the picture",
+        "Important areas photographed from different angles"
+      ],
+      "matchedPhotoIds": [
+        "ph-1",
+        "ph-2",
+        "ph-3",
+        "ph-4",
+        "ph-5",
+        "ph-6",
+        "ph-7"
+      ],
+      "source": "photo",
+      "confidence": 47,
+      "evidenceQuote": "",
+      "visualNote": "All 7 photos have balanced brightness, clear readability without obscuring reflections or fingers/shadows, and cover wall penetration from both indoor (ph-4) and outdoor (ph-6) angles.",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "",
+      "rawStage1Confidence": 85,
+      "preGuardrailConfidence": 47,
+      "guardrailCapped": false,
+      "contradictionProb": null,
+      "missingProb": null,
+      "probabilities": {
+        "No distracting reflections": 0.711,
+        "Correct brightness (adjust the brightness settings)": 0.16,
+        "No fingers, shadows or other objects in the picture": 0.745,
+        "Important areas photographed from different angles": 0.261
+      },
+      "groundingChecks": {
+        "quoteGrounded": null,
+        "quoteOverlap": null,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    }
+  ],
+  "photoQaPredictions": [
+    {
+      "photoId": "ph-1",
+      "assetKey": "hackathon:Gemini_Generated_Image_7y7qae7y7qae7y7q.jpeg",
+      "dataset": "hackathon",
+      "category": "normal",
+      "gtDefect": "none",
+      "gtIsDefect": false,
+      "defectProb": 0.047,
+      "predIsDefect": false
+    },
+    {
+      "photoId": "ph-2",
+      "assetKey": "cellar:normal/normal_48_wood_gasification_boiler_rural_cellar.jpg",
+      "dataset": "cellars",
+      "category": "normal",
+      "gtDefect": "none",
+      "gtIsDefect": false,
+      "defectProb": 0.065,
+      "predIsDefect": false
+    },
+    {
+      "photoId": "ph-3",
+      "assetKey": "cellar:normal/normal_16_underfloor_heating_manifold_cabinet.jpg",
+      "dataset": "cellars",
+      "category": "normal",
+      "gtDefect": "none",
+      "gtIsDefect": false,
+      "defectProb": 0.059,
+      "predIsDefect": false
+    },
+    {
+      "photoId": "ph-4",
+      "assetKey": "hackathon:Gemini_Generated_Image_ts3bdcts3bdcts3b.jpeg",
+      "dataset": "hackathon",
+      "category": "normal",
+      "gtDefect": "none",
+      "gtIsDefect": false,
+      "defectProb": 0.058,
+      "predIsDefect": false
+    },
+    {
+      "photoId": "ph-5",
+      "assetKey": "hackathon:Gemini_Generated_Image_5cq8xi5cq8xi5cq8.jpeg",
+      "dataset": "hackathon",
+      "category": "normal",
+      "gtDefect": "none",
+      "gtIsDefect": false,
+      "defectProb": 0.076,
+      "predIsDefect": false
+    },
+    {
+      "photoId": "ph-6",
+      "assetKey": "hackathon:Gemini_Generated_Image_djus69djus69djus.jpeg",
+      "dataset": "hackathon",
+      "category": "normal",
+      "gtDefect": "none",
+      "gtIsDefect": false,
+      "defectProb": 0.068,
+      "predIsDefect": false
+    },
+    {
+      "photoId": "ph-7",
+      "assetKey": "hackathon:Gemini_Generated_Image_r6syotr6syotr6sy.jpeg",
+      "dataset": "hackathon",
+      "category": "normal",
+      "gtDefect": "none",
+      "gtIsDefect": false,
+      "defectProb": 0.035,
+      "predIsDefect": false
+    }
+  ]
+}

@@ -1,0 +1,1063 @@
+{
+  "scenarioId": "sc-029-hp_only",
+  "index": 29,
+  "archetype": "hp_only",
+  "subtype": "solar_thermal_decoy",
+  "language": "en",
+  "heavyNoise": false,
+  "evaluatedAt": "2026-11-29T06:53:14.822Z",
+  "timingsMs": {
+    "stage0Ms": 778,
+    "stage1Ms": 187013,
+    "stage2Ms": 692,
+    "totalMs": 188486
+  },
+  "questionCountStage2": 93,
+  "usage": {
+    "stage0": {
+      "total_tokens": 8481,
+      "total_input_tokens": 8481,
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 921
+        },
+        {
+          "modality": "image",
+          "tokens": 7560
+        }
+      ],
+      "total_output_tokens": 0
+    },
+    "stage1": {
+      "total_tokens": 30440,
+      "total_input_tokens": 11043,
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 3483
+        },
+        {
+          "modality": "image",
+          "tokens": 7560
+        }
+      ],
+      "total_cached_tokens": 8994,
+      "cached_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 2838
+        },
+        {
+          "modality": "image",
+          "tokens": 6156
+        }
+      ],
+      "total_output_tokens": 4324,
+      "output_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 4324
+        }
+      ],
+      "total_tool_use_tokens": 0,
+      "total_thought_tokens": 15073,
+      "initial_input_tokens": 11043
+    },
+    "stage2": {
+      "total_tokens": 16598,
+      "total_input_tokens": 16598,
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 9038
+        },
+        {
+          "modality": "image",
+          "tokens": 7560
+        }
+      ],
+      "total_output_tokens": 0
+    }
+  },
+  "domains": {
+    "pvRelevant": false,
+    "hpRelevant": true,
+    "gridRelevant": true,
+    "pvProb": 0.046,
+    "hpProb": 0.967,
+    "gridProb": 0.96,
+    "heuristicPv": false,
+    "heuristicHp": true,
+    "heuristicGrid": true,
+    "method": "gemini-decision-1"
+  },
+  "relevantBlockIds": [
+    "blk-hp",
+    "blk-grid-hp"
+  ],
+  "removedBlocks": [
+    {
+      "blockId": "blk-pv",
+      "blockName": "PV"
+    },
+    {
+      "blockId": "blk-grid-pv",
+      "blockName": "Step 1 - Grid operator registration (PV system)"
+    }
+  ],
+  "summary": "Deduction completed for all 23 h360Offer heat pump checklist items using the site-visit transcript and 7 site photos. Most technical and registration fields were auto-filled, including solar thermal collectors (ph-1), existing boilers (ph-2, ph-3), interior wall penetration mark (ph-4), outdoor area and narrow neighbour boundary clearance (< 5 m, ph-5, ph-6), and passage dimensions (85 cm x 197 cm). Critical contradictions were detected on the electricity meter: the transcript states meter number 1HAG0210712561 with § 14a EnWG EEBUS control, whereas photo ph-7 shows an old analog Ferraris meter (27519.4 kWh, 220/380V) with porcelain fuses and no visible 1HAG0210712561 meter number. Missing items include the heating system nameplate photo, meter application decision, and power of attorney document.",
+  "results": [
+    {
+      "itemId": "b4da743f-5a00-4b3f-b8d5-2a2760ad8a3a",
+      "status": "auto_filled",
+      "value": "Hot water storage tank",
+      "values": [
+        "Hot water storage tank"
+      ],
+      "matchedPhotoIds": [],
+      "source": "transcript",
+      "confidence": 94,
+      "evidenceQuote": "[00:38] Homeowner: Hot water comes from our central 200 L hot water storage tank.",
+      "visualNote": "No 200 L storage tank is visible in the submitted boiler photos (ph-2, ph-3).",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "",
+      "rawStage1Confidence": 88,
+      "preGuardrailConfidence": 94,
+      "guardrailCapped": false,
+      "contradictionProb": null,
+      "missingProb": null,
+      "probabilities": {
+        "Hot water storage tank": 0.946,
+        "Instantaneous water heater": 0.059
+      },
+      "groundingChecks": {
+        "quoteGrounded": true,
+        "quoteOverlap": 1,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "1de0a7b5-efbc-484b-8b99-b7894753754a",
+      "status": "auto_filled",
+      "value": "Yes",
+      "values": [],
+      "matchedPhotoIds": [
+        "ph-1"
+      ],
+      "source": "both",
+      "confidence": 99,
+      "evidenceQuote": "[01:01] Homeowner: Yes, we have existing flat-plate solar thermal collectors on the roof for hot water.",
+      "visualNote": "Photo ph-1 clearly shows two flat-plate solar thermal collectors mounted on the pitched tiled roof.",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "",
+      "rawStage1Confidence": 98,
+      "preGuardrailConfidence": 99,
+      "guardrailCapped": false,
+      "contradictionProb": 0.108,
+      "missingProb": 0.004,
+      "probabilities": {
+        "Yes": 0.993,
+        "No": 0.003,
+        "Missing / Unclear": 0.004
+      },
+      "groundingChecks": {
+        "quoteGrounded": true,
+        "quoteOverlap": 1,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "4a8e978c-35ba-49ef-b311-dc0b423a03d7",
+      "status": "auto_filled",
+      "value": "ph-1 (IMG_1017.jpg) - Two flat-plate solar thermal collectors on tiled roof",
+      "values": [],
+      "matchedPhotoIds": [
+        "ph-1"
+      ],
+      "source": "both",
+      "confidence": 97,
+      "evidenceQuote": "[01:01] Homeowner: Yes, we have existing flat-plate solar thermal collectors on the roof for hot water.",
+      "visualNote": "Photo ph-1 shows two flat-plate solar thermal collectors with copper piping mounted on roof rails.",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "",
+      "rawStage1Confidence": 98,
+      "preGuardrailConfidence": 97,
+      "guardrailCapped": false,
+      "contradictionProb": null,
+      "missingProb": null,
+      "probabilities": {
+        "ph-1": 0.966,
+        "ph-2": 0.026,
+        "ph-3": 0.021,
+        "ph-4": 0.029,
+        "ph-5": 0.068,
+        "ph-6": 0.03,
+        "ph-7": 0.029
+      },
+      "groundingChecks": {
+        "quoteGrounded": true,
+        "quoteOverlap": 1,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "aeea755f-d220-41f8-9175-f22d35fbc349",
+      "status": "auto_filled",
+      "value": "Central 200 L hot water storage tank supported by existing flat-plate solar thermal collectors on the roof.",
+      "values": [],
+      "matchedPhotoIds": [
+        "ph-1"
+      ],
+      "source": "both",
+      "confidence": 82,
+      "evidenceQuote": "[00:38] Homeowner: Hot water comes from our central 200 L hot water storage tank. [01:01] Homeowner: Yes, we have existing flat-plate solar thermal collectors on the roof for hot water.",
+      "visualNote": "Photo ph-1 confirms two roof-mounted solar thermal collectors; the 200 L storage tank itself is not shown in the photos.",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "",
+      "rawStage1Confidence": 90,
+      "preGuardrailConfidence": 82,
+      "guardrailCapped": false,
+      "contradictionProb": null,
+      "missingProb": 0.011,
+      "probabilities": {
+        "0": 0.01115477961548569,
+        "1": 0.08532025000405982,
+        "2": 0.35029606287913895,
+        "3": 0.5532289075013156
+      },
+      "groundingChecks": {
+        "quoteGrounded": true,
+        "quoteOverlap": 1,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "a154952f-5a94-4b6b-b528-904b8e5683f7",
+      "status": "auto_filled",
+      "value": "ph-3 (IMG_1051.jpg) and ph-2 (IMG_1034.jpg) - Existing wall-mounted boilers",
+      "values": [],
+      "matchedPhotoIds": [
+        "ph-3",
+        "ph-2"
+      ],
+      "source": "both",
+      "confidence": 85,
+      "evidenceQuote": "[00:15] Homeowner: We only want a heat pump to replace our old boiler",
+      "visualNote": "Photo ph-3 shows an older beige wall-mounted boiler with red expansion vessel in the basement boiler room; ph-2 shows a white Vaillant wall-mounted unit inside a kitchen cabinet.",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "",
+      "rawStage1Confidence": 86,
+      "preGuardrailConfidence": 85,
+      "guardrailCapped": false,
+      "contradictionProb": null,
+      "missingProb": null,
+      "probabilities": {
+        "ph-1": 0.055,
+        "ph-2": 0.569,
+        "ph-3": 0.852,
+        "ph-4": 0.061,
+        "ph-5": 0.054,
+        "ph-6": 0.075,
+        "ph-7": 0.026
+      },
+      "groundingChecks": {
+        "quoteGrounded": true,
+        "quoteOverlap": 1,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "02baa8c8-cfca-40e3-a872-f7e2c1b1221e",
+      "status": "missing",
+      "value": "",
+      "values": [],
+      "matchedPhotoIds": [],
+      "source": "none",
+      "confidence": 0,
+      "evidenceQuote": "",
+      "visualNote": "Neither ph-2 (front panel blurred) nor ph-3 (distant room view) shows a legible heating system nameplate.",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "Take a close-up, legible photo of the current heating system's nameplate showing manufacturer, model, and output.",
+      "rawStage1Confidence": 0,
+      "preGuardrailConfidence": 0,
+      "guardrailCapped": false,
+      "contradictionProb": null,
+      "missingProb": null,
+      "probabilities": {
+        "ph-1": 0.018,
+        "ph-2": 0.301,
+        "ph-3": 0.343,
+        "ph-4": 0.029,
+        "ph-5": 0.021,
+        "ph-6": 0.012,
+        "ph-7": 0.01
+      },
+      "groundingChecks": {
+        "quoteGrounded": null,
+        "quoteOverlap": null,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "4de79312-09c1-4786-af04-56ff91d32a12",
+      "status": "auto_filled",
+      "value": "85 cm wide, 197 cm ceiling clearance",
+      "values": [],
+      "matchedPhotoIds": [],
+      "source": "transcript",
+      "confidence": 98,
+      "evidenceQuote": "[01:24] Consultant: Measuring the narrowest passage into the boiler room: 85 cm wide and 197 cm ceiling clearance.",
+      "visualNote": "",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "",
+      "rawStage1Confidence": 92,
+      "preGuardrailConfidence": 98,
+      "guardrailCapped": false,
+      "contradictionProb": null,
+      "missingProb": 0.002,
+      "probabilities": {
+        "0": 0.001982042416755807,
+        "1": 0.008387763044336935,
+        "2": 0.03653358812028671,
+        "3": 0.9530966064186206
+      },
+      "groundingChecks": {
+        "quoteGrounded": true,
+        "quoteOverlap": 1,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "7715652d-e2de-475b-9653-781ce74620f3",
+      "status": "auto_filled",
+      "value": "ph-3 (IMG_1051.jpg) - Basement boiler room",
+      "values": [],
+      "matchedPhotoIds": [
+        "ph-3"
+      ],
+      "source": "both",
+      "confidence": 69,
+      "evidenceQuote": "[01:24] Consultant: Measuring the narrowest passage into the boiler room: 85 cm wide and 197 cm ceiling clearance.",
+      "visualNote": "Photo ph-3 documents the basement boiler room where the existing boiler and piping are located; space is currently obstructed by boxes, shelves, bicycle, and washing machine.",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "",
+      "rawStage1Confidence": 85,
+      "preGuardrailConfidence": 69,
+      "guardrailCapped": false,
+      "contradictionProb": null,
+      "missingProb": null,
+      "probabilities": {
+        "ph-1": 0.021,
+        "ph-2": 0.626,
+        "ph-3": 0.689,
+        "ph-4": 0.542,
+        "ph-5": 0.042,
+        "ph-6": 0.107,
+        "ph-7": 0.022
+      },
+      "groundingChecks": {
+        "quoteGrounded": true,
+        "quoteOverlap": 1,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "409f7ad8-414c-4014-9461-a28450eae8d7",
+      "status": "auto_filled",
+      "value": "ph-4 (IMG_1068.jpg) - Crosshair mark on white painted brick wall",
+      "values": [],
+      "matchedPhotoIds": [
+        "ph-4"
+      ],
+      "source": "photo",
+      "confidence": 93,
+      "evidenceQuote": "",
+      "visualNote": "Photo ph-4 clearly shows a pencil crosshair (+) marked on the white painted interior block wall next to a copper pipe and grey coiled cable.",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "",
+      "rawStage1Confidence": 90,
+      "preGuardrailConfidence": 93,
+      "guardrailCapped": false,
+      "contradictionProb": null,
+      "missingProb": null,
+      "probabilities": {
+        "ph-1": 0.012,
+        "ph-2": 0.064,
+        "ph-3": 0.107,
+        "ph-4": 0.928,
+        "ph-5": 0.034,
+        "ph-6": 0.489,
+        "ph-7": 0.014
+      },
+      "groundingChecks": {
+        "quoteGrounded": null,
+        "quoteOverlap": null,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "f2efc498-c270-4a19-8943-9f390c5c98c6",
+      "status": "auto_filled",
+      "value": "Basement boiler room (ph-3) is heavily cluttered with cardboard boxes, storage shelves, bicycle, and washing machine, with visible moisture staining on concrete floor/walls. Two wall-mounted boilers are pictured (basement boiler in ph-3 and kitchen Vaillant unit in ph-2); confirm whether the kitchen unit remains or is also decommissioned. Wall penetration area (ph-4) sits next to a vertical copper pipe and metal electrical box.",
+      "values": [],
+      "matchedPhotoIds": [
+        "ph-2",
+        "ph-3",
+        "ph-4"
+      ],
+      "source": "photo",
+      "confidence": 66,
+      "evidenceQuote": "",
+      "visualNote": "Observed across ph-2, ph-3, and ph-4.",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "",
+      "rawStage1Confidence": 84,
+      "preGuardrailConfidence": 66,
+      "guardrailCapped": false,
+      "contradictionProb": null,
+      "missingProb": 0.053,
+      "probabilities": {
+        "0": 0.05334904002255749,
+        "1": 0.1964422621577375,
+        "2": 0.47083801811948167,
+        "3": 0.2793706797002234
+      },
+      "groundingChecks": {
+        "quoteGrounded": null,
+        "quoteOverlap": null,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "aaa8f15f-fa0b-41ec-bb58-486e92a2e8d9",
+      "status": "auto_filled",
+      "value": "ph-5 (IMG_1085.jpg) and ph-6 (IMG_1102.jpg) - Exterior side areas of the house",
+      "values": [],
+      "matchedPhotoIds": [
+        "ph-5",
+        "ph-6"
+      ],
+      "source": "both",
+      "confidence": 53,
+      "evidenceQuote": "[01:47] Consultant: The outdoor heat pump location is only about 3.2 meters from the neighbor boundary wall.",
+      "visualNote": "Photo ph-6 shows the narrow gravel side passage directly adjacent to the neighbouring building's wall; ph-5 shows the paved exterior corner and garden hedge of the same house.",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "",
+      "rawStage1Confidence": 82,
+      "preGuardrailConfidence": 53,
+      "guardrailCapped": false,
+      "contradictionProb": null,
+      "missingProb": null,
+      "probabilities": {
+        "ph-1": 0.04,
+        "ph-2": 0.017,
+        "ph-3": 0.024,
+        "ph-4": 0.299,
+        "ph-5": 0.278,
+        "ph-6": 0.526,
+        "ph-7": 0.026
+      },
+      "groundingChecks": {
+        "quoteGrounded": true,
+        "quoteOverlap": 1,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "5dd345d5-89fc-4db5-a60c-31599a7fdf5c",
+      "status": "auto_filled",
+      "value": "ph-6 (IMG_1102.jpg) - Exterior wall with existing cable penetration and coiled grey cable",
+      "values": [],
+      "matchedPhotoIds": [
+        "ph-6"
+      ],
+      "source": "photo",
+      "confidence": 76,
+      "evidenceQuote": "",
+      "visualNote": "Photo ph-6 shows the exterior yellow stucco wall on the left with a grey cable exiting a wall hole and coiled on the low concrete ledge, though no new core-drill crosshair mark is drawn on the outside.",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "",
+      "rawStage1Confidence": 80,
+      "preGuardrailConfidence": 76,
+      "guardrailCapped": false,
+      "contradictionProb": null,
+      "missingProb": null,
+      "probabilities": {
+        "ph-1": 0.023,
+        "ph-2": 0.016,
+        "ph-3": 0.024,
+        "ph-4": 0.118,
+        "ph-5": 0.231,
+        "ph-6": 0.763,
+        "ph-7": 0.024
+      },
+      "groundingChecks": {
+        "quoteGrounded": null,
+        "quoteOverlap": null,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "a2aa5384-bca5-49f5-8528-3055955fa440",
+      "status": "auto_filled",
+      "value": "< 5 m",
+      "values": [],
+      "matchedPhotoIds": [
+        "ph-6"
+      ],
+      "source": "both",
+      "confidence": 98,
+      "evidenceQuote": "[01:47] Consultant: The outdoor heat pump location is only about 3.2 meters from the neighbor boundary wall.",
+      "visualNote": "Photo ph-6 visually confirms a very narrow gravel passage (< 5 m) between the subject building and the neighbouring house.",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "",
+      "rawStage1Confidence": 96,
+      "preGuardrailConfidence": 98,
+      "guardrailCapped": false,
+      "contradictionProb": 0.138,
+      "missingProb": 0.006,
+      "probabilities": {
+        "Detached (> 50 m)": 0.001,
+        "20-50 m": 0,
+        "10-20 m": 0.001,
+        "5-10 m": 0.014,
+        "< 5 m": 0.977,
+        "Missing / Unclear": 0.006
+      },
+      "groundingChecks": {
+        "quoteGrounded": true,
+        "quoteOverlap": 1,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "ba7ef50f-a44a-41ce-8ed4-09bac0bfbce0",
+      "status": "auto_filled",
+      "value": "Outdoor location is approx. 3.2 m from the neighbour boundary wall in a narrow gravel side passage (ph-6) with a wheelie bin and coiled grey cable along the wall; noise-emission requirements and airflow clearance should be checked. Paved walkway, garden hedge, downspout, and outdoor tap are present on the adjacent exterior corner (ph-5).",
+      "values": [],
+      "matchedPhotoIds": [
+        "ph-5",
+        "ph-6"
+      ],
+      "source": "both",
+      "confidence": 79,
+      "evidenceQuote": "[01:47] Consultant: The outdoor heat pump location is only about 3.2 meters from the neighbor boundary wall.",
+      "visualNote": "Narrow side clearance and neighbouring windows visible in ph-6; paved perimeter and greenery visible in ph-5.",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "",
+      "rawStage1Confidence": 88,
+      "preGuardrailConfidence": 79,
+      "guardrailCapped": false,
+      "contradictionProb": null,
+      "missingProb": 0.008,
+      "probabilities": {
+        "0": 0.007920692969250534,
+        "1": 0.0783031461730634,
+        "2": 0.4407373536251463,
+        "3": 0.4730388072325398
+      },
+      "groundingChecks": {
+        "quoteGrounded": true,
+        "quoteOverlap": 1,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "6e3005da-1499-4a57-91de-79d6f15719b5",
+      "status": "auto_filled",
+      "value": "08.02.1967",
+      "values": [],
+      "matchedPhotoIds": [],
+      "source": "transcript",
+      "confidence": 90,
+      "evidenceQuote": "[02:10] Consultant: ... My date of birth is 08.02.1967.",
+      "visualNote": "",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "",
+      "rawStage1Confidence": 83,
+      "preGuardrailConfidence": 90,
+      "guardrailCapped": false,
+      "contradictionProb": null,
+      "missingProb": 0.027,
+      "probabilities": {
+        "0": 0.02655083375892942,
+        "1": 0.05979204334591561,
+        "2": 0.09156862793058015,
+        "3": 0.8220884949645749
+      },
+      "groundingChecks": {
+        "quoteGrounded": true,
+        "quoteOverlap": 1,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "493519fa-c6eb-463f-bc3b-1585317f8716",
+      "status": "auto_filled",
+      "value": "Module 1",
+      "values": [],
+      "matchedPhotoIds": [],
+      "source": "transcript",
+      "confidence": 99,
+      "evidenceQuote": "[02:10] Consultant: For grid operator registration we'll use § 14a EnWG Module 1 with EEBUS (digital).",
+      "visualNote": "Note: ph-7 shows an old analog Ferraris meter and porcelain fuses, so meter/cabinet modernization will be required to implement § 14a EnWG.",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "",
+      "rawStage1Confidence": 90,
+      "preGuardrailConfidence": 99,
+      "guardrailCapped": false,
+      "contradictionProb": 0.094,
+      "missingProb": 0.007,
+      "probabilities": {
+        "Module 1": 0.99,
+        "Module 2": 0.004,
+        "Missing / Unclear": 0.007
+      },
+      "groundingChecks": {
+        "quoteGrounded": true,
+        "quoteOverlap": 1,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "562091a5-de37-4c4a-93a9-500f85b53a52",
+      "status": "auto_filled",
+      "value": "EEBUS (digital) ",
+      "values": [],
+      "matchedPhotoIds": [],
+      "source": "transcript",
+      "confidence": 50,
+      "evidenceQuote": "[02:10] Consultant: For grid operator registration we'll use § 14a EnWG Module 1 with EEBUS (digital).",
+      "visualNote": "Note: ph-7 shows a legacy Ferraris meter installation that currently lacks smart meter gateway / EEBUS control box hardware.",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "",
+      "rawStage1Confidence": 90,
+      "preGuardrailConfidence": 90,
+      "guardrailCapped": true,
+      "contradictionProb": 0.19,
+      "missingProb": 0.013,
+      "probabilities": {
+        "EEBUS (digital)": 0.983,
+        "Relay contact": 0.004,
+        "Missing / Unclear": 0.013
+      },
+      "groundingChecks": {
+        "quoteGrounded": true,
+        "quoteOverlap": 1,
+        "photoIdsValid": true,
+        "optionValid": false,
+        "notes": [
+          "Value outside allowed options"
+        ]
+      }
+    },
+    {
+      "itemId": "8d990f28-3dc4-43fc-9476-e34b06c5bb4f",
+      "status": "contradiction",
+      "value": "",
+      "values": [],
+      "matchedPhotoIds": [
+        "ph-7"
+      ],
+      "source": "both",
+      "confidence": 0,
+      "evidenceQuote": "[02:10] Consultant: ... Meter number is 1HAG0210712561, located in the Basement utility hallway.",
+      "visualNote": "Photo ph-7 shows an old analog Ferraris meter (220/380V, 5(60)A, reading 27519.4 kWh) next to porcelain screw-in fuses, with no 1HAG0210712561 meter number visible.",
+      "spokenValue": "1HAG0210712561",
+      "spokenReason": "Consultant dictated meter number 1HAG0210712561, which corresponds to a modern electronic Hager meter format.",
+      "photoValue": "Legacy analog Ferraris meter (no meter number visible, reading 27519.4 kWh, porcelain fuses nearby).",
+      "photoReason": "Photo ph-7 depicts an old electromechanical Ferraris meter (220/380V) rather than a modern Hager digital meter, and no serial/meter number is visible on the faceplate.",
+      "recommendedValue": "Verify the actual meter number on-site and check whether the pictured Ferraris meter in ph-7 must be replaced (VDE-AR-N 4100 / § 14a EnWG).",
+      "missingHint": "",
+      "rawStage1Confidence": 65,
+      "preGuardrailConfidence": 0,
+      "guardrailCapped": false,
+      "contradictionProb": null,
+      "missingProb": 0.004,
+      "probabilities": {
+        "0": 0.003876235535020114,
+        "1": 0.01790586585369556,
+        "2": 0.05702207852782238,
+        "3": 0.9211958200834619
+      },
+      "groundingChecks": {
+        "quoteGrounded": true,
+        "quoteOverlap": 1,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "56a5c6e3-8b48-4181-9015-1ba7b54b6282",
+      "status": "auto_filled",
+      "value": "Basement utility hallway",
+      "values": [],
+      "matchedPhotoIds": [],
+      "source": "transcript",
+      "confidence": 95,
+      "evidenceQuote": "[02:10] Consultant: ... located in the Basement utility hallway.",
+      "visualNote": "",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "",
+      "rawStage1Confidence": 90,
+      "preGuardrailConfidence": 95,
+      "guardrailCapped": false,
+      "contradictionProb": null,
+      "missingProb": 0.006,
+      "probabilities": {
+        "0": 0.006316239518750233,
+        "1": 0.027382795993613818,
+        "2": 0.07299683672495673,
+        "3": 0.8933041277626792
+      },
+      "groundingChecks": {
+        "quoteGrounded": true,
+        "quoteOverlap": 1,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "3f99f655-a4fe-4fc8-87d0-411c9d5083c7",
+      "status": "missing",
+      "value": "",
+      "values": [],
+      "matchedPhotoIds": [
+        "ph-7"
+      ],
+      "source": "none",
+      "confidence": 0,
+      "evidenceQuote": "",
+      "visualNote": "Photo ph-7 shows an outdated Ferraris meter with porcelain fuses, which typically requires applying for a new modern meter for § 14a EnWG, but the transcript does not state whether a meter application is needed.",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "Confirm whether a new electricity meter needs to be applied for, given the legacy Ferraris meter shown in ph-7 and the § 14a EnWG Module 1 registration.",
+      "rawStage1Confidence": 0,
+      "preGuardrailConfidence": 0,
+      "guardrailCapped": false,
+      "contradictionProb": 0.191,
+      "missingProb": 0.151,
+      "probabilities": {
+        "Yes": 0.298,
+        "No": 0.552,
+        "Missing / Unclear": 0.151
+      },
+      "groundingChecks": {
+        "quoteGrounded": null,
+        "quoteOverlap": null,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "8725cdfd-dd2a-4a6f-8de6-a927291132ab",
+      "status": "contradiction",
+      "value": "ph-7 (IMG_1119.jpg) - Ferraris meter reading 27519.4 kWh (no readable meter number, not a 1.8.0 digital meter matching 1HAG0210712561).",
+      "values": [],
+      "matchedPhotoIds": [
+        "ph-7"
+      ],
+      "source": "both",
+      "confidence": 6,
+      "evidenceQuote": "[02:10] Consultant: ... Meter number is 1HAG0210712561, located in the Basement utility hallway.",
+      "visualNote": "Photo ph-7 shows a clear consumption reading of 27519.4 kWh on an analog Ferraris meter, but no meter number is legible and the meter type contradicts the spoken electronic meter ID 1HAG0210712561.",
+      "spokenValue": "Meter 1HAG0210712561 (modern electronic meter with 1.8.0 register).",
+      "spokenReason": "Consultant gave modern Hager meter number 1HAG0210712561 and EEBUS § 14a EnWG registration.",
+      "photoValue": "Analog Ferraris meter reading 27519.4 kWh with no visible meter number and porcelain fuses.",
+      "photoReason": "Photo ph-7 captures a legacy Ferraris meter (220/380V) without a readable meter serial number or 1.8.0 digital display.",
+      "recommendedValue": "Photograph the full meter cabinet including the readable meter nameplate/number, or verify if ph-7 belongs to another circuit/needs meter replacement.",
+      "missingHint": "",
+      "rawStage1Confidence": 68,
+      "preGuardrailConfidence": 6,
+      "guardrailCapped": false,
+      "contradictionProb": null,
+      "missingProb": null,
+      "probabilities": {
+        "ph-1": 0.025,
+        "ph-2": 0.02,
+        "ph-3": 0.037,
+        "ph-4": 0.019,
+        "ph-5": 0.015,
+        "ph-6": 0.027,
+        "ph-7": 0.065
+      },
+      "groundingChecks": {
+        "quoteGrounded": true,
+        "quoteOverlap": 1,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "ddae4772-80e2-452f-b0a7-d32d8fc084e9",
+      "status": "missing",
+      "value": "",
+      "values": [],
+      "matchedPhotoIds": [],
+      "source": "none",
+      "confidence": 0,
+      "evidenceQuote": "",
+      "visualNote": "No photo or scan of a power of attorney document was provided.",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "Obtain and upload a photo or PDF of the signed power of attorney including IBAN, BIC, bank name, and account holder.",
+      "rawStage1Confidence": 0,
+      "preGuardrailConfidence": 0,
+      "guardrailCapped": false,
+      "contradictionProb": null,
+      "missingProb": null,
+      "probabilities": {
+        "ph-1": 0.012,
+        "ph-2": 0.018,
+        "ph-3": 0.025,
+        "ph-4": 0.03,
+        "ph-5": 0.026,
+        "ph-6": 0.017,
+        "ph-7": 0.01
+      },
+      "groundingChecks": {
+        "quoteGrounded": null,
+        "quoteOverlap": null,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "025b3032-678d-4113-828c-ac733e37f1cf",
+      "status": "auto_filled",
+      "value": "No distracting reflections, Correct brightness (adjust the brightness settings), No fingers, shadows or other objects in the picture",
+      "values": [
+        "No distracting reflections",
+        "Correct brightness (adjust the brightness settings",
+        "No fingers, shadows or other objects in the picture"
+      ],
+      "matchedPhotoIds": [
+        "ph-1",
+        "ph-2",
+        "ph-3",
+        "ph-4",
+        "ph-5",
+        "ph-6",
+        "ph-7"
+      ],
+      "source": "photo",
+      "confidence": 50,
+      "evidenceQuote": "",
+      "visualNote": "All 7 photos are well-lit, free of fingers/camera shadows and distracting reflections; however, key areas are only shown from a single angle and the boiler nameplate is missing/blurred.",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "",
+      "rawStage1Confidence": 85,
+      "preGuardrailConfidence": 68,
+      "guardrailCapped": true,
+      "contradictionProb": null,
+      "missingProb": null,
+      "probabilities": {
+        "No distracting reflections": 0.66,
+        "Correct brightness (adjust the brightness settings)": 0.194,
+        "No fingers, shadows or other objects in the picture": 0.459,
+        "Important areas photographed from different angles": 0.209
+      },
+      "groundingChecks": {
+        "quoteGrounded": null,
+        "quoteOverlap": null,
+        "photoIdsValid": true,
+        "optionValid": false,
+        "notes": [
+          "Value outside allowed options"
+        ]
+      }
+    }
+  ],
+  "photoQaPredictions": [
+    {
+      "photoId": "ph-1",
+      "assetKey": "hackathon:Gemini_Generated_Image_n1y805n1y805n1y8.jpeg",
+      "dataset": "hackathon",
+      "category": "normal",
+      "gtDefect": "none",
+      "gtIsDefect": false,
+      "defectProb": 0.05,
+      "predIsDefect": false
+    },
+    {
+      "photoId": "ph-2",
+      "assetKey": "hackathon:Gemini_Generated_Image_y6e1xey6e1xey6e1.jpeg",
+      "dataset": "hackathon",
+      "category": "obstacle",
+      "gtDefect": "none",
+      "gtIsDefect": true,
+      "defectProb": 0.215,
+      "predIsDefect": false
+    },
+    {
+      "photoId": "ph-3",
+      "assetKey": "hackathon:Gemini_Generated_Image_dp3avydp3avydp3a.jpeg",
+      "dataset": "hackathon",
+      "category": "normal",
+      "gtDefect": "none",
+      "gtIsDefect": false,
+      "defectProb": 0.417,
+      "predIsDefect": false
+    },
+    {
+      "photoId": "ph-4",
+      "assetKey": "hackathon:Gemini_Generated_Image_ts3bdcts3bdcts3b.jpeg",
+      "dataset": "hackathon",
+      "category": "normal",
+      "gtDefect": "none",
+      "gtIsDefect": false,
+      "defectProb": 0.069,
+      "predIsDefect": false
+    },
+    {
+      "photoId": "ph-5",
+      "assetKey": "hackathon:Gemini_Generated_Image_boe3nlboe3nlboe3.jpeg",
+      "dataset": "hackathon",
+      "category": "normal",
+      "gtDefect": "none",
+      "gtIsDefect": false,
+      "defectProb": 0.06,
+      "predIsDefect": false
+    },
+    {
+      "photoId": "ph-6",
+      "assetKey": "hackathon:Gemini_Generated_Image_o3qo1so3qo1so3qo.jpeg",
+      "dataset": "hackathon",
+      "category": "normal",
+      "gtDefect": "none",
+      "gtIsDefect": false,
+      "defectProb": 0.128,
+      "predIsDefect": false
+    },
+    {
+      "photoId": "ph-7",
+      "assetKey": "hackathon:Gemini_Generated_Image_a7y88la7y88la7y8.jpeg",
+      "dataset": "hackathon",
+      "category": "normal",
+      "gtDefect": "none",
+      "gtIsDefect": false,
+      "defectProb": 0.055,
+      "predIsDefect": false
+    }
+  ]
+}

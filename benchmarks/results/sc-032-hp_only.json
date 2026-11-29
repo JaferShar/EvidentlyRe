@@ -1,0 +1,711 @@
+{
+  "scenarioId": "sc-032-hp_only",
+  "index": 32,
+  "archetype": "hp_only",
+  "subtype": "solar_thermal_decoy",
+  "language": "en",
+  "heavyNoise": false,
+  "evaluatedAt": "2026-11-29T06:51:31.830Z",
+  "timingsMs": {
+    "stage0Ms": 871,
+    "stage1Ms": 42558,
+    "stage2Ms": 662,
+    "totalMs": 44093
+  },
+  "questionCountStage2": 58,
+  "usage": {
+    "stage0": {
+      "total_tokens": 7250,
+      "total_input_tokens": 7250,
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 802
+        },
+        {
+          "modality": "image",
+          "tokens": 6448
+        }
+      ],
+      "total_output_tokens": 0
+    },
+    "stage1": {
+      "total_tokens": 18336,
+      "total_input_tokens": 9132,
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 2684
+        },
+        {
+          "modality": "image",
+          "tokens": 6448
+        }
+      ],
+      "total_cached_tokens": 0,
+      "total_output_tokens": 2941,
+      "output_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 2941
+        }
+      ],
+      "total_tool_use_tokens": 0,
+      "total_thought_tokens": 6263,
+      "initial_input_tokens": 9132
+    },
+    "stage2": {
+      "total_tokens": 12092,
+      "total_input_tokens": 12092,
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 5644
+        },
+        {
+          "modality": "image",
+          "tokens": 6448
+        }
+      ],
+      "total_output_tokens": 0
+    }
+  },
+  "domains": {
+    "pvRelevant": false,
+    "hpRelevant": true,
+    "gridRelevant": false,
+    "pvProb": 0.05,
+    "hpProb": 0.955,
+    "gridProb": 0.091,
+    "heuristicPv": false,
+    "heuristicHp": true,
+    "heuristicGrid": false,
+    "method": "gemini-decision-1"
+  },
+  "relevantBlockIds": [
+    "blk-hp"
+  ],
+  "removedBlocks": [
+    {
+      "blockId": "blk-pv",
+      "blockName": "PV"
+    },
+    {
+      "blockId": "blk-grid-pv",
+      "blockName": "Step 1 - Grid operator registration (PV system)"
+    },
+    {
+      "blockId": "blk-grid-hp",
+      "blockName": "Step 1 - Grid operator registration (Heat pump)"
+    }
+  ],
+  "summary": "Deduced 13 of 14 heat pump checklist items from the site-visit transcript and 6 site photos. Existing solar thermal collectors (ph-1), boiler room/current heating system (ph-2), indoor and outdoor wall penetration markings (ph-4, ph-6), and outdoor area (ph-5) are documented. Only the close-up nameplate photo of the current heating system is missing.",
+  "results": [
+    {
+      "itemId": "b4da743f-5a00-4b3f-b8d5-2a2760ad8a3a",
+      "status": "auto_filled",
+      "value": "Hot water storage tank",
+      "values": [
+        "Hot water storage tank"
+      ],
+      "matchedPhotoIds": [],
+      "source": "transcript",
+      "confidence": 94,
+      "evidenceQuote": "[00:41] Homeowner: Hot water comes from our central 200 L hot water storage tank.",
+      "visualNote": "",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "",
+      "rawStage1Confidence": 90,
+      "preGuardrailConfidence": 94,
+      "guardrailCapped": false,
+      "contradictionProb": null,
+      "missingProb": null,
+      "probabilities": {
+        "Hot water storage tank": 0.936,
+        "Instantaneous water heater": 0.05
+      },
+      "groundingChecks": {
+        "quoteGrounded": true,
+        "quoteOverlap": 1,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "1de0a7b5-efbc-484b-8b99-b7894753754a",
+      "status": "auto_filled",
+      "value": "Yes",
+      "values": [
+        "Yes"
+      ],
+      "matchedPhotoIds": [
+        "ph-1"
+      ],
+      "source": "both",
+      "confidence": 100,
+      "evidenceQuote": "[01:07] Homeowner: Yes, we have existing flat-plate solar thermal collectors on the roof for hot water.",
+      "visualNote": "Two flat-plate solar thermal collectors mounted on the pitched roof with copper piping.",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "",
+      "rawStage1Confidence": 98,
+      "preGuardrailConfidence": 100,
+      "guardrailCapped": false,
+      "contradictionProb": 0.092,
+      "missingProb": 0.002,
+      "probabilities": {
+        "Yes": 0.995,
+        "No": 0.003,
+        "Missing / Unclear": 0.002
+      },
+      "groundingChecks": {
+        "quoteGrounded": true,
+        "quoteOverlap": 1,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "4a8e978c-35ba-49ef-b311-dc0b423a03d7",
+      "status": "auto_filled",
+      "value": "ph-1",
+      "values": [
+        "ph-1"
+      ],
+      "matchedPhotoIds": [
+        "ph-1"
+      ],
+      "source": "photo",
+      "confidence": 94,
+      "evidenceQuote": "",
+      "visualNote": "Exterior view of the pitched roof showing two flat-plate solar thermal collectors.",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "",
+      "rawStage1Confidence": 97,
+      "preGuardrailConfidence": 94,
+      "guardrailCapped": false,
+      "contradictionProb": null,
+      "missingProb": null,
+      "probabilities": {
+        "ph-1": 0.937,
+        "ph-2": 0.036,
+        "ph-3": 0.046,
+        "ph-4": 0.032,
+        "ph-5": 0.072,
+        "ph-6": 0.039
+      },
+      "groundingChecks": {
+        "quoteGrounded": null,
+        "quoteOverlap": null,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "aeea755f-d220-41f8-9175-f22d35fbc349",
+      "status": "auto_filled",
+      "value": "Central 200 L hot water storage tank, supplemented by existing flat-plate solar thermal collectors on the roof.",
+      "values": [],
+      "matchedPhotoIds": [
+        "ph-1"
+      ],
+      "source": "both",
+      "confidence": 85,
+      "evidenceQuote": "[00:41] Homeowner: Hot water comes from our central 200 L hot water storage tank. / [01:07] Homeowner: Yes, we have existing flat-plate solar thermal collectors on the roof for hot water.",
+      "visualNote": "Two flat-plate solar thermal collectors visible on the roof in ph-1.",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "",
+      "rawStage1Confidence": 94,
+      "preGuardrailConfidence": 85,
+      "guardrailCapped": false,
+      "contradictionProb": null,
+      "missingProb": 0.007,
+      "probabilities": {
+        "0": 0.006535930454987562,
+        "1": 0.05740130840456843,
+        "2": 0.3198791962140949,
+        "3": 0.6161835649263492
+      },
+      "groundingChecks": {
+        "quoteGrounded": true,
+        "quoteOverlap": 1,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "a154952f-5a94-4b6b-b528-904b8e5683f7",
+      "status": "auto_filled",
+      "value": "ph-2",
+      "values": [
+        "ph-2"
+      ],
+      "matchedPhotoIds": [
+        "ph-2"
+      ],
+      "source": "photo",
+      "confidence": 93,
+      "evidenceQuote": "",
+      "visualNote": "Wall-mounted white boiler with flue, expansion vessel, insulated piping, and underfloor heating manifold.",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "",
+      "rawStage1Confidence": 95,
+      "preGuardrailConfidence": 93,
+      "guardrailCapped": false,
+      "contradictionProb": null,
+      "missingProb": null,
+      "probabilities": {
+        "ph-1": 0.06,
+        "ph-2": 0.925,
+        "ph-3": 0.044,
+        "ph-4": 0.059,
+        "ph-5": 0.054,
+        "ph-6": 0.083
+      },
+      "groundingChecks": {
+        "quoteGrounded": null,
+        "quoteOverlap": null,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "02baa8c8-cfca-40e3-a872-f7e2c1b1221e",
+      "status": "missing",
+      "value": "",
+      "values": [],
+      "matchedPhotoIds": [],
+      "source": "none",
+      "confidence": 0,
+      "evidenceQuote": "",
+      "visualNote": "No close-up photo of the boiler nameplate is present in the site photos.",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "Take a close-up photo of the current heating system's nameplate/rating label.",
+      "rawStage1Confidence": 0,
+      "preGuardrailConfidence": 0,
+      "guardrailCapped": false,
+      "contradictionProb": null,
+      "missingProb": null,
+      "probabilities": {
+        "ph-1": 0.037,
+        "ph-2": 0.127,
+        "ph-3": 0.032,
+        "ph-4": 0.047,
+        "ph-5": 0.025,
+        "ph-6": 0.019
+      },
+      "groundingChecks": {
+        "quoteGrounded": null,
+        "quoteOverlap": null,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "4de79312-09c1-4786-af04-56ff91d32a12",
+      "status": "auto_filled",
+      "value": "88 cm wide, 200 cm ceiling clearance",
+      "values": [],
+      "matchedPhotoIds": [],
+      "source": "transcript",
+      "confidence": 97,
+      "evidenceQuote": "[01:33] Consultant: Measuring the narrowest passage into the boiler room: 88 cm wide and 200 cm ceiling clearance.",
+      "visualNote": "",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "",
+      "rawStage1Confidence": 92,
+      "preGuardrailConfidence": 97,
+      "guardrailCapped": false,
+      "contradictionProb": null,
+      "missingProb": 0.002,
+      "probabilities": {
+        "0": 0.0017682014661385315,
+        "1": 0.011316408209212472,
+        "2": 0.05009611498754685,
+        "3": 0.9368192753371021
+      },
+      "groundingChecks": {
+        "quoteGrounded": true,
+        "quoteOverlap": 1,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "7715652d-e2de-475b-9653-781ce74620f3",
+      "status": "auto_filled",
+      "value": "ph-2",
+      "values": [
+        "ph-2"
+      ],
+      "matchedPhotoIds": [
+        "ph-2"
+      ],
+      "source": "photo",
+      "confidence": 60,
+      "evidenceQuote": "[01:33] Consultant: Measuring the narrowest passage into the boiler room: 88 cm wide and 200 cm ceiling clearance.",
+      "visualNote": "Boiler room showing the current boiler on the left and clear floor/wall space on the right for the new indoor unit.",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "",
+      "rawStage1Confidence": 85,
+      "preGuardrailConfidence": 60,
+      "guardrailCapped": false,
+      "contradictionProb": null,
+      "missingProb": null,
+      "probabilities": {
+        "ph-1": 0.047,
+        "ph-2": 0.595,
+        "ph-3": 0.745,
+        "ph-4": 0.739,
+        "ph-5": 0.056,
+        "ph-6": 0.176
+      },
+      "groundingChecks": {
+        "quoteGrounded": true,
+        "quoteOverlap": 1,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "409f7ad8-414c-4014-9461-a28450eae8d7",
+      "status": "auto_filled",
+      "value": "ph-4",
+      "values": [
+        "ph-4"
+      ],
+      "matchedPhotoIds": [
+        "ph-4"
+      ],
+      "source": "photo",
+      "confidence": 90,
+      "evidenceQuote": "",
+      "visualNote": "Interior white brick wall with a drawn crosshair (+) marking the planned wall penetration point next to a vertical copper pipe.",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "",
+      "rawStage1Confidence": 96,
+      "preGuardrailConfidence": 90,
+      "guardrailCapped": false,
+      "contradictionProb": null,
+      "missingProb": null,
+      "probabilities": {
+        "ph-1": 0.04,
+        "ph-2": 0.169,
+        "ph-3": 0.603,
+        "ph-4": 0.905,
+        "ph-5": 0.05,
+        "ph-6": 0.088
+      },
+      "groundingChecks": {
+        "quoteGrounded": null,
+        "quoteOverlap": null,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "f2efc498-c270-4a19-8943-9f390c5c98c6",
+      "status": "auto_filled",
+      "value": "Tiled boiler room with an underfloor heating manifold, floor drain, wall-mounted expansion vessel, water meter/filter assembly, and available space on the right side.",
+      "values": [],
+      "matchedPhotoIds": [
+        "ph-2"
+      ],
+      "source": "photo",
+      "confidence": 80,
+      "evidenceQuote": "",
+      "visualNote": "Boiler room in ph-2 shows UFH manifold, floor drain, expansion vessel, and water filter/meter.",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "",
+      "rawStage1Confidence": 85,
+      "preGuardrailConfidence": 80,
+      "guardrailCapped": false,
+      "contradictionProb": null,
+      "missingProb": 0.019,
+      "probabilities": {
+        "0": 0.018740396419631516,
+        "1": 0.06693514122255632,
+        "2": 0.4047607049235231,
+        "3": 0.509563757434289
+      },
+      "groundingChecks": {
+        "quoteGrounded": null,
+        "quoteOverlap": null,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "aaa8f15f-fa0b-41ec-bb58-486e92a2e8d9",
+      "status": "auto_filled",
+      "value": "ph-5",
+      "values": [
+        "ph-5"
+      ],
+      "matchedPhotoIds": [
+        "ph-5"
+      ],
+      "source": "photo",
+      "confidence": 29,
+      "evidenceQuote": "",
+      "visualNote": "Exterior corner and side wall of the house with paved walkway and adjacent lawn area.",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "",
+      "rawStage1Confidence": 90,
+      "preGuardrailConfidence": 29,
+      "guardrailCapped": false,
+      "contradictionProb": null,
+      "missingProb": null,
+      "probabilities": {
+        "ph-1": 0.135,
+        "ph-2": 0.025,
+        "ph-3": 0.035,
+        "ph-4": 0.149,
+        "ph-5": 0.287,
+        "ph-6": 0.589
+      },
+      "groundingChecks": {
+        "quoteGrounded": null,
+        "quoteOverlap": null,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "5dd345d5-89fc-4db5-a60c-31599a7fdf5c",
+      "status": "auto_filled",
+      "value": "ph-6",
+      "values": [
+        "ph-6"
+      ],
+      "matchedPhotoIds": [
+        "ph-6"
+      ],
+      "source": "photo",
+      "confidence": 94,
+      "evidenceQuote": "",
+      "visualNote": "Exterior foundation wall with a white chalk crosshair (+) marked below the basement window and above a metal grate.",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "",
+      "rawStage1Confidence": 96,
+      "preGuardrailConfidence": 94,
+      "guardrailCapped": false,
+      "contradictionProb": null,
+      "missingProb": null,
+      "probabilities": {
+        "ph-1": 0.012,
+        "ph-2": 0.019,
+        "ph-3": 0.039,
+        "ph-4": 0.157,
+        "ph-5": 0.104,
+        "ph-6": 0.94
+      },
+      "groundingChecks": {
+        "quoteGrounded": null,
+        "quoteOverlap": null,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "a2aa5384-bca5-49f5-8528-3055955fa440",
+      "status": "auto_filled",
+      "value": "10-20 m",
+      "values": [
+        "10-20 m"
+      ],
+      "matchedPhotoIds": [
+        "ph-5"
+      ],
+      "source": "both",
+      "confidence": 99,
+      "evidenceQuote": "[01:59] Consultant: The outdoor heat pump location is about 14 meters from the neighbor house.",
+      "visualNote": "Neighboring house visible across the yard in ph-5, consistent with 10-20 m distance.",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "",
+      "rawStage1Confidence": 93,
+      "preGuardrailConfidence": 99,
+      "guardrailCapped": false,
+      "contradictionProb": 0.111,
+      "missingProb": 0.004,
+      "probabilities": {
+        "Detached (> 50 m)": 0.001,
+        "20-50 m": 0.004,
+        "10-20 m": 0.986,
+        "5-10 m": 0.004,
+        "< 5 m": 0.001,
+        "Missing / Unclear": 0.004
+      },
+      "groundingChecks": {
+        "quoteGrounded": true,
+        "quoteOverlap": 1,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    },
+    {
+      "itemId": "ba7ef50f-a44a-41ce-8ed4-09bac0bfbce0",
+      "status": "auto_filled",
+      "value": "Outdoor location is about 14 m from the neighboring house. Side of house has a paved walkway bordered by a hedge and lawn, outdoor water tap, and wall junction box (ph-5); outside penetration is marked below a basement window above a metal light-well grate (ph-6).",
+      "values": [],
+      "matchedPhotoIds": [
+        "ph-5",
+        "ph-6"
+      ],
+      "source": "both",
+      "confidence": 89,
+      "evidenceQuote": "[01:59] Consultant: The outdoor heat pump location is about 14 meters from the neighbor house.",
+      "visualNote": "Paved walkway, lawn, outdoor tap in ph-5; basement window light-well grate and existing wall pipes nearby in ph-6.",
+      "spokenValue": "",
+      "spokenReason": "",
+      "photoValue": "",
+      "photoReason": "",
+      "recommendedValue": "",
+      "missingHint": "",
+      "rawStage1Confidence": 88,
+      "preGuardrailConfidence": 89,
+      "guardrailCapped": false,
+      "contradictionProb": null,
+      "missingProb": 0.004,
+      "probabilities": {
+        "0": 0.0043007098530827145,
+        "1": 0.03569796866743293,
+        "2": 0.25025431672828946,
+        "3": 0.7097470047511949
+      },
+      "groundingChecks": {
+        "quoteGrounded": true,
+        "quoteOverlap": 1,
+        "photoIdsValid": true,
+        "optionValid": true,
+        "notes": []
+      }
+    }
+  ],
+  "photoQaPredictions": [
+    {
+      "photoId": "ph-1",
+      "assetKey": "hackathon:Gemini_Generated_Image_7y7qae7y7qae7y7q.jpeg",
+      "dataset": "hackathon",
+      "category": "normal",
+      "gtDefect": "none",
+      "gtIsDefect": false,
+      "defectProb": 0.041,
+      "predIsDefect": false
+    },
+    {
+      "photoId": "ph-2",
+      "assetKey": "cellar:normal/normal_04_gas_therme_utility_room.jpg",
+      "dataset": "cellars",
+      "category": "normal",
+      "gtDefect": "none",
+      "gtIsDefect": false,
+      "defectProb": 0.057,
+      "predIsDefect": false
+    },
+    {
+      "photoId": "ph-3",
+      "assetKey": "cellar:normal/normal_23_empty_workshop_keller_painted_brick.jpg",
+      "dataset": "cellars",
+      "category": "normal",
+      "gtDefect": "none",
+      "gtIsDefect": false,
+      "defectProb": 0.069,
+      "predIsDefect": false
+    },
+    {
+      "photoId": "ph-4",
+      "assetKey": "hackathon:Gemini_Generated_Image_ts3bdcts3bdcts3b.jpeg",
+      "dataset": "hackathon",
+      "category": "normal",
+      "gtDefect": "none",
+      "gtIsDefect": false,
+      "defectProb": 0.081,
+      "predIsDefect": false
+    },
+    {
+      "photoId": "ph-5",
+      "assetKey": "hackathon:Gemini_Generated_Image_boe3nlboe3nlboe3.jpeg",
+      "dataset": "hackathon",
+      "category": "normal",
+      "gtDefect": "none",
+      "gtIsDefect": false,
+      "defectProb": 0.055,
+      "predIsDefect": false
+    },
+    {
+      "photoId": "ph-6",
+      "assetKey": "hackathon:Gemini_Generated_Image_djus69djus69djus.jpeg",
+      "dataset": "hackathon",
+      "category": "normal",
+      "gtDefect": "none",
+      "gtIsDefect": false,
+      "defectProb": 0.059,
+      "predIsDefect": false
+    }
+  ]
+}

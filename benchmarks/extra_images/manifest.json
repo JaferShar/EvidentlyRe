@@ -1,0 +1,42 @@
+[
+  {
+    "filename": "flat_clay_tile_closeup.jpg",
+    "title": "Smooth Anthracite Flat Interlocking Roof Tiles (Flachziegel)",
+    "slotId": "8386b490-4831-4fd2-b8b1-2b2029872d15",
+    "tileType": "Flat tile",
+    "prompt": "Authentic realistic smartphone field-inspection close-up photograph taken from a ladder looking at smooth dark anthracite flat interlocking German clay roof tiles (Flachziegel / Glattziegel) near a zinc gutter on a modern German house. Overcast even daylight, crisp texture, completely flat rectangular tile courses with clean straight lines, no text, no watermarks.",
+    "path": "C:\\Users\\Admin\\Desktop\\HackBerlin26\\benchmarks\\extra_images\\flat_clay_tile_closeup.jpg",
+    "status": "generated",
+    "elapsed_s": 16.4
+  },
+  {
+    "filename": "red_pantile_closeup.jpg",
+    "title": "Traditional Curved Red Clay Pantiles (Hohlpfanne)",
+    "slotId": "8386b490-4831-4fd2-b8b1-2b2029872d15",
+    "tileType": "Pantile",
+    "prompt": "Authentic realistic smartphone field-inspection close-up photograph from a ladder looking at traditional S-curved terracotta red clay pantiles (Hohlpfanne) along the eave of a classic Northern German house. Natural overcast daylight, sharp focus on the sweeping S-wave clay tile profiles and slight natural weathering, no text, no watermarks.",
+    "path": "C:\\Users\\Admin\\Desktop\\HackBerlin26\\benchmarks\\extra_images\\red_pantile_closeup.jpg",
+    "status": "generated",
+    "elapsed_s": 16.1
+  },
+  {
+    "filename": "digital_meter_280_feedin.jpg",
+    "title": "Digital Bidirectional Electricity Meter Showing OBIS 2.8.0 Feed-In Reading",
+    "slotId": "05b94107-b12a-45c5-9682-a538d7f8a6e4",
+    "ocr": "2.8.0 · 12,408.3 kWh · 1EMH0012345678",
+    "prompt": "Sharp straight-on smartphone macro photograph of a modern white German bidirectional digital eHZ electricity meter mounted inside a clean white cellar meter cabinet. Zero flash glare, crisp readable grey LCD display clearly showing \"2.8.0\" on the left and \"12408.3 kWh\" in large black digital digits, plus a printed black-and-white serial barcode label below reading \"1EMH0012345678\". Even cellar LED illumination, realistic field photo.",
+    "path": "C:\\Users\\Admin\\Desktop\\HackBerlin26\\benchmarks\\extra_images\\digital_meter_280_feedin.jpg",
+    "status": "generated",
+    "elapsed_s": 17.5
+  },
+  {
+    "filename": "power_of_attorney_vollmacht_sample.jpg",
+    "title": "Signed German Grid Registration Power of Attorney (Vollmacht with IBAN/BIC)",
+    "slotId": "c53e0089-f574-4d16-87e6-12e4046ac946",
+    "ocr": "Vollmacht · IBAN DE89 3704 0044 0532 0130 00 · BIC COBADEFFXXX",
+    "prompt": "Realistic overhead smartphone scan photograph of a clean white A4 German printed form resting on a light oak wooden kitchen table. Header reads \"Vollmacht zur Netzanmeldung (PV / Wärmepumpe)\". Printed form fields cleanly filled in dark ink: \"Kontoinhaber: Max Mustermann\", \"Bank: Sparkasse Musterstadt\", \"IBAN: DE89 3704 0044 0532 0130 00\", \"BIC: COBADEFFXXX\", \"Datum: 28.11.2026\", with a realistic handwritten blue ballpoint pen signature on the signature line at the bottom. Natural indoor daylight, crisp and legible.",
+    "path": "C:\\Users\\Admin\\Desktop\\HackBerlin26\\benchmarks\\extra_images\\power_of_attorney_vollmacht_sample.jpg",
+    "status": "generated",
+    "elapsed_s": 18.4
+  }
+]
