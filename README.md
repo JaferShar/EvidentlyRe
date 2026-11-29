@@ -14,18 +14,42 @@ Residential solar PV and heat pump installers spend 30–60 minutes on every sit
 
 ## APIs, Models, Frameworks & Tools Used
 
+### Partner Integrations (4 Partners)
+
+#### 1. Google (Gemini & Antigravity)
+> **1-Page Visual Deep Dive:** See **[Evidently_Google_Gemini_Antigravity_Showcase.pdf](Evidently_Google_Gemini_Antigravity_Showcase.pdf)** for a single-page breakdown (with real project screenshots, ROC curves, Nano Banana 2.1 renders, and CAD plans) of where and how we use Google Gemini & Antigravity to stand out.
+
+| Capability | Model / Tool | Role in Evidently |
+| :--- | :--- | :--- |
+| **Multimodal Extraction & Critics** | **`gemini-4-hydrogen`** (Interactions API `v1`, Pydantic / JSON Schema) | Pre-brief parsing, acoustic speaker diarization from raw WAV + voice anchor, transcript + photo checklist deduction, speech-vs-photo contradiction detection, 2D metric site-survey extraction, **Pass-2 Visual Critic**, and **Closed-Loop CAD OCR Verifier** |
+| **Zero-Token Calibrated Scoring** | **`gemini-decision-1`** (Decisions API `v1beta`, `0` output tokens) | Evaluates up to 1,000 independent `choice`, `noul` (yes/no), and `score` questions over shared audio/photo/transcript inputs in a single pass (`0.99 s/visit`, `0` output tokens) for true `[0, 1]` probabilities, Stage-0 block pruning, Photo QA, and conflict gating |
+| **Photorealistic Editing & Synthetic Data** | **`gemini-nano-banana-2.1`** (Interactions API `v1`, Image Edit/Gen) | Two-image spatially guided heat pump & PV roof placement obeying R290 no-go zones and skylight/chimney cutouts, Prompt-B CAD re-styling, plus synthetic German cellar/rooftop benchmark photo generation |
+| **Low-Latency Fallback** | **`gemini-3.5-flash-lite`** (Interactions API `v1`) | Sub-second live speaker turn tagging fallback and text-only brief parsing |
+| **Demo Media Audio** | **`gemini-3.8-flash-tts`** & **`lyria-3.5`** (Interactions API `v1`) | Automated studio voiceover narration and custom instrumental score for the demo video pipeline (`demo_video/`) |
+| **Agentic IDE & CAD Rasterization** | **Google Antigravity** + **`gemini-api-docs` MCP** + **Headless Chrome** | End-to-end engineering on 100% current Interactions/Decisions APIs (zero deprecated patterns) plus pixel-exact `1600×1000` vector CAD rasterization |
+
+#### 2. Gradium
+| Capability | Technology | Role in Evidently |
+| :--- | :--- | :--- |
+| **Real-Time Speech-to-Text** | **Gradium Real-Time ASR** (`wss://eu.api.gradium.ai/api/speech/asr`) | Live streaming 24 kHz PCM EN/DE transcription from the mobile field app (`/phone`) with dual-horizon (`1.0 s` / `2.0 s`) Semantic VAD (`inactivity_prob`) via a zero-dependency Node.js RFC 6455 WebSocket proxy |
+
+#### 3. ClickHouse
+| Capability | Technology | Role in Evidently |
+| :--- | :--- | :--- |
+| **Evaluation Warehouse & Agent Querying** | **ClickHouse Cloud** (Query API + Hosted **ClickHouse MCP Server**) | Hosts 3 MergeTree benchmark tables (`eval_scenarios`, `eval_items`, `eval_photo_qa` — 3,963 rows across 100 scenarios) for live SQL/MCP error analysis, calibration curves, and quote-verification audits (`clickhouse/`) |
+
+#### 4. Aikido Security
+| Capability | Technology | Role in Evidently |
+| :--- | :--- | :--- |
+| **Application & Repo Security** | **Aikido Security** | Automated SAST, secret detection, and open-source dependency / vulnerability scanning across the codebase |
+
+### Core Runtime & Open Datasets
+
 | Category | Technology | Role in Evidently |
 | :--- | :--- | :--- |
-| **Multimodal Extraction** | **Google Gemini `gemini-4-hydrogen`** (Interactions API `v1`, JSON Schema) | Pre-brief parsing, acoustic speaker diarization from raw WAV audio, transcript + site-photo checklist deduction, speech-vs-photo contradiction detection, and 2D metric site-survey extraction |
-| **Calibrated Scoring** | **Google Gemini `gemini-decision-1`** (Decisions API `v1beta`, `0` output tokens) | Evaluates up to 1,000 independent `choice`, `noul` (yes/no), and `score` questions over shared audio/photo/transcript inputs in a single pass for true `[0, 1]` calibrated probabilities and Stage-0 block relevance pruning |
-| **Low-Latency Fallback** | **Google Gemini `gemini-3.5-flash-lite`** (Interactions API `v1`) | Sub-second live speaker turn tagging and text-only brief parsing |
-| **Photorealistic Editing** | **Google Gemini `gemini-nano-banana-2.1`** (Interactions API `v1`, Image Editing) | Places selected heat pumps and solar panels directly into feasible site photos preserving scale, shadows, perspective, and surroundings |
-| **Real-Time Speech-to-Text** | **Gradium Real-Time ASR** (`wss://eu.api.gradium.ai/api/speech/asr`) | Streaming 24 kHz PCM transcription with dual-horizon (`1.0 s` / `2.0 s`) Semantic VAD (`inactivity_prob`) via a zero-dependency Node.js RFC 6455 WebSocket proxy |
-| **Analytics & Agent Querying** | **ClickHouse Cloud** (Query API + Hosted **ClickHouse MCP Server**) | Hosts 3 MergeTree evaluation tables (`eval_scenarios`, `eval_items`, `eval_photo_qa` — 3,963 rows) for instant SQL/MCP error analysis, calibration curves, and quote-verification audits |
-| **Security Scanning** | **Aikido Security** | Automated SAST, secret detection, and open-source dependency / vulnerability scanning across the codebase |
 | **Backend Server** | **Node.js 24** (ESM, zero npm runtime dependencies) | Built-in `node:http`, `node:https`, `node:crypto`, `node:test`, custom RFC 6455 WS proxy, local LAN HTTPS cert helper, and deterministic verification modules (`app/verify/`) |
 | **Frontend UI** | **Vanilla HTML / CSS / ES Modules**, Browser **AudioWorklet**, `force-graph` | Three integrated apps: `/phone` (mobile capture), `/desktop` (planner appraisal workbench + interactive evidence graph + placement showcase), and `/checklist` (standalone deduction view) |
-| **Placement & Catalogs** | **Python 3.11+**, `pandas`, `Pillow`, `pytest`, **KEYMARK (`hplib`)** & **NREL SAM CEC** | 9,953 European KEYMARK heat pumps + 21,677 NREL CEC PV modules + 2,343 inverters; deterministic R290/acoustic/clearance checks and exact-scale SVG blueprint generation |
+| **Placement & Catalogs** | **Python 3.11+**, `pandas`, `Pillow`, `pytest`, **KEYMARK (`hplib`)** & **NREL SAM CEC** | 9,953 European KEYMARK heat pumps + 21,677 NREL CEC PV modules + 2,343 inverters; pure-NumPy 2D homography, deterministic R290/acoustic/clearance checks, and exact-scale SVG blueprint generation |
 
 ---
 
@@ -66,8 +90,8 @@ Even when an LLM returns a confident-looking quote alongside a checklist answer,
 ### 1. Clone & Configure Environment
 
 ```bash
-git clone https://github.com/JaferShar/ReonicIntern.git
-cd ReonicIntern
+git clone https://github.com/JaferShar/EvidentlyRe.git
+cd EvidentlyRe
 cp .env.example .env
 ```
 
@@ -179,6 +203,7 @@ Full report in [benchmarks/EVALUATION_REPORT.md](benchmarks/EVALUATION_REPORT.md
 │   ├── seed/                      # Exported JSONEachRow datasets
 │   ├── load_evaluations.mjs       # One-command ClickHouse Cloud exporter & uploader
 │   └── query.mjs                  # Lightweight ClickHouse Cloud Query API CLI
+├── Evidently_Google_Gemini_Antigravity_Showcase.pdf  # 1-page visual deep-dive on our Google Gemini & Antigravity stack
 ├── TECHNICAL_DEPTH.md             # Deep architectural & algorithmic reference for jury review
 └── .env.example                   # Environment variable template
 ```
