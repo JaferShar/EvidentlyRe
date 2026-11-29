@@ -355,7 +355,7 @@ def process_scene(
 
         # Prefer pre-rendered AI Nano Banana per-model technical drawing if present, else rasterized SVG PNG
         found_ai_draw = None
-        if not force_render:
+        if not (live_technical_drawings and force_render):
             for ext in (".jpg", ".png", ".jpeg"):
                 m_draw = DRAWINGS_DIR / f"{scene.site_id}__{mid}_technical{ext}"
                 if m_draw.exists():
@@ -461,7 +461,7 @@ def process_scene(
     if primary is not None:
         pid = primary["model_id"]
         nano_prompt = build_nano_banana_prompt(scene, primary)
-        if pid in model_renders and not force_render:
+        if pid in model_renders and not (live_nano_banana and force_render):
             render_rel = model_renders[pid]
         elif live_nano_banana and (existing_render is None or force_render):
             out_img = RENDERS_DIR / f"{scene.site_id}__{pid}_placed.jpg"
@@ -604,7 +604,7 @@ def main() -> None:
         if key not in transcript_memo:
             print(f"[TRANSCRIPT] Loading/extracting requirements from {tp.name}...")
             transcript_memo[key] = extract_transcript_requirements(
-                tp, cache_dir=TRANSCRIPT_CACHE_DIR, force=args.force
+                tp, cache_dir=TRANSCRIPT_CACHE_DIR, force=(args.force and use_live)
             )
         return transcript_memo[key]
 
