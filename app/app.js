@@ -4,6 +4,7 @@
 // 2. Site Photos & Video Recording
 import { GradiumSTTClient, checkGradiumAvailability, resolveGradiumProxyOrigin } from "/gradium-stt.js";
 import { encodeInt16ChunksToWavBase64, audioBlobToWavBase64, computeChunksRms } from "/audio-utils.js";
+import { analyzeImageSourceQa } from "/photo-qa.js";
 
 const APPRAISER_ANCHOR_STORAGE_KEY = "reonic_appraiser_anchor_v1";
 
@@ -1070,28 +1071,96 @@ btnShutter.addEventListener("click", () => {
   }
 });
 
-mediaUploadInput.addEventListener("change", (e) => {
+mediaUploadInput.addEventListener("change", async (e) => {
   const files = Array.from(e.target.files || []);
-  files.forEach((file) => {
-    const url = URL.createObjectURL(file);
-    const isVideo = file.type.startsWith("video/");
-    addMediaItem({ type: isVideo ? "video" : "photo", url, tag: "" });
-  });
   mediaUploadInput.value = "";
+  for (const file of files) {
+    const isVideo = file.type.startsWith("video/");
+    if (isVideo) {
+      const url = URL.createObjectURL(file);
+      addMediaItem({ type: "video", url, tag: "" });
+    } else {
+      const dataUrl = await new Promise((resolve) => {
+        const r = new FileReader();
+        r.onload = () => resolve(String(r.result));
+        r.onerror = () => resolve(URL.createObjectURL(file));
+        r.readAsDataURL(file);
+      });
+      addMediaItem({ type: "photo", url: dataUrl, dataBase64: dataUrl, title: file.name, tag: "" });
+    }
+  }
 });
 
-function addMediaItem({ type, url, durationSec = null, tag = "" }) {
+async function addMediaItem({ type, url, dataBase64 = "", title = "", durationSec = null, tag = "" }) {
   const item = {
     id: `med-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
     type,
     url,
+    dataBase64,
+    title,
     timeSeconds: state.elapsedSec,
     durationSec,
     tag,
+    qa: "pass",
+    qaNote: "Captured on-device",
+    redFlags: [],
   };
   state.media.unshift(item);
   countMedia.textContent = String(state.media.length);
   renderMediaStrip();
+  renderFieldCoach();
+
+  if (type === "photo" && url) {
+    try {
+      const qaRes = await analyzeImageSourceQa(url);
+      item.qa = qaRes.qa;
+      item.qaNote = qaRes.qaNote;
+      item.redFlags = qaRes.redFlags || [];
+      renderMediaStrip();
+      renderFieldCoach();
+      if (qaRes.qa === "fail") {
+        showToast(`⚠ Retake advised: ${qaRes.qaNote}`);
+      }
+    } catch {
+      // Keep default QA pass if cross-origin or decode skipped
+    }
+  }
+}
+
+function evaluateFieldReadiness() {
+  const fullText = state.segments.map((s) => s.text.toLowerCase()).join(" ");
+  const hasPhotoTag = (re) => state.media.some((m) => m.type === "photo" && m.qa !== "fail" && re.test(`${m.tag || ""} ${m.title || ""}`));
+  const failedPhotos = state.media.filter((m) => m.type === "photo" && m.qa === "fail");
+
+  const checks = [
+    { label: "Cabinet Photo", ok: hasPhotoTag(/cabinet/i) },
+    { label: "Meter 1.8.0", ok: hasPhotoTag(/meter/i) || /\b1\.8\.0\b|meter number/i.test(fullText) },
+    { label: "Roof & Tiles", ok: hasPhotoTag(/roof/i) },
+    { label: "Boiler / Heating", ok: hasPhotoTag(/boiler/i) },
+    { label: "Door Width & R290 Spot", ok: hasPhotoTag(/heat pump|site/i) || /\bcm\b|wide|neighbour|neighbor/i.test(fullText) },
+  ];
+  return { checks, failedCount: failedPhotos.length };
+}
+
+function renderFieldCoach() {
+  const { checks, failedCount } = evaluateFieldReadiness();
+  const doneCount = checks.filter((c) => c.ok).length;
+  const html = `
+    <div class="coach-head">
+      <span>🧭 Before Leaving Site (${doneCount}/${checks.length})</span>
+      ${failedCount > 0 ? `<span style="color:var(--red)">${failedCount} QA retake needed</span>` : `<span>Live Coach</span>`}
+    </div>
+    <div class="coach-pills">
+      ${checks
+        .map((c) => `<span class="coach-pill ${c.ok ? "done" : "todo"}">${c.ok ? "✓" : "○"} ${c.label}</span>`)
+        .join("")}
+      ${failedCount > 0 ? `<span class="coach-pill fail">⚠ Retake blurry/glare shot</span>` : ""}
+    </div>
+  `;
+  const liveEl = $("field-coach-live");
+  const sumEl = $("field-coach-summary");
+  if (liveEl) liveEl.innerHTML = html;
+  if (sumEl) sumEl.innerHTML = html;
 }
 
 function renderMediaStrip() {
@@ -1120,9 +1189,10 @@ function renderMediaStrip() {
         <span class="media-badge">▶ ${item.durationSec ? fmtTime(item.durationSec) : "VID"}</span>
       `;
     } else {
+      const qaPrefix = item.qa === "fail" ? "⚠ " : "";
       btn.innerHTML = `
         <img src="${item.url}" alt="Site photo" />
-        <span class="media-badge">${item.tag || fmtTime(item.timeSeconds)}</span>
+        <span class="media-badge">${qaPrefix}${item.tag || fmtTime(item.timeSeconds)}</span>
       `;
     }
     btn.addEventListener("click", () => openMediaSheet(item.id));
@@ -1155,6 +1225,7 @@ function openMediaSheet(id) {
       item.tag = item.tag === tag ? "" : tag;
       openMediaSheet(id);
       renderMediaStrip();
+      renderFieldCoach();
     });
     sheetTags.appendChild(btn);
   });
@@ -1184,6 +1255,77 @@ $("btn-review").addEventListener("click", () => {
   // If there are flagged low-confidence turns, open directly in Transcript tab for 1-tap review
   switchTab("transcript");
   showScreen("active");
+});
+
+$("btn-sync-workbench")?.addEventListener("click", async () => {
+  const btn = $("btn-sync-workbench");
+  if (!btn) return;
+  btn.disabled = true;
+  btn.textContent = "Syncing visit to 76-Item Workbench…";
+
+  try {
+    // If user didn't record anything yet, load quick demo lines + photos so 1-click test works anytime
+    const segsToSync =
+      state.segments.length > 0
+        ? state.segments.map((s) => ({
+            id: s.id,
+            timeSeconds: s.timeSeconds,
+            speaker: (state.speakers[s.speakerIdx] || state.speakers[0]).name,
+            text: s.text,
+          }))
+        : FALLBACK_DEMO_SCRIPT.map((d, i) => ({
+            id: `demo-${i}`,
+            timeSeconds: i * 14,
+            speaker: d.speakerIdx === 0 ? "Appraiser" : "Homeowner",
+            text: d.text,
+          }));
+
+    const mediaToSync =
+      state.media.length > 0
+        ? state.media
+        : DEMO_PHOTOS.slice(0, 5).map((p, i) => ({
+            id: `demo-ph-${i}`,
+            type: "photo",
+            url: p.url,
+            tag: p.tag,
+            timeSeconds: i * 18,
+            qa: "pass",
+            qaNote: "Demo field photo",
+          }));
+
+    const origin = await resolveGradiumProxyOrigin();
+    const res = await fetch(`${origin}/api/appraisals`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        siteName: siteNameInput.value.trim() || "Müllerstraße 10",
+        customer: state.brief?.ownerName || siteNameInput.value.trim() || "Field Homeowner",
+        task: state.brief?.task || "Live Field Visit (PV + Heat Pump)",
+        durationSec: state.elapsedSec || 95,
+        brief: state.brief || {},
+        segments: segsToSync,
+        media: mediaToSync.map((m) => ({
+          id: m.id,
+          type: m.type,
+          url: m.url,
+          dataBase64: m.dataBase64 || (String(m.url || "").startsWith("data:") ? m.url : ""),
+          title: m.title || (m.tag ? `${m.tag} capture` : "Field photo"),
+          tag: m.tag || "",
+          timeSeconds: m.timeSeconds || 0,
+          qa: m.qa || "pass",
+          qaNote: m.qaNote || "Captured in /phone",
+        })),
+      }),
+    });
+
+    const data = await res.json();
+    if (!res.ok || !data.ok) throw new Error(data.error || `HTTP ${res.status}`);
+    window.location.href = `/desktop/appraisals/${encodeURIComponent(data.appraisal.id)}`;
+  } catch (err) {
+    showToast(`Sync error: ${err.message}`);
+    btn.disabled = false;
+    btn.textContent = "Send Visit to 76-Item Workbench →";
+  }
 });
 
 $("btn-summary-verify").addEventListener("click", () => {
@@ -1979,6 +2121,7 @@ preloadDemoTranscript();
 updateHomeownerSpeakerLabel();
 renderBriefCard();
 renderMediaStrip();
+renderFieldCoach();
 updateVerificationUI();
 
 checkGradiumAvailability().then((status) => {

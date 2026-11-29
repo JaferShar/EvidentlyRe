@@ -2193,3 +2193,56 @@ button, input {
   line-height: 1.4;
   color: var(--ink-secondary);
 }
+
+/* Pre-Departure Field Coach & Pixel QA Badges */
+.field-coach-strip {
+  margin-top: 8px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #F8FAFC;
+  border: 1px solid var(--border);
+  text-align: left;
+  font-size: 11.5px;
+}
+
+.summary-coach {
+  margin: 10px 0 6px;
+  width: 100%;
+}
+
+.coach-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 700;
+  color: var(--reonic-deep);
+  margin-bottom: 6px;
+}
+
+.coach-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.coach-pill {
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 600;
+}
+
+.coach-pill.done {
+  background: var(--green-soft);
+  color: #166534;
+}
+
+.coach-pill.todo {
+  background: var(--amber-soft);
+  color: #92400E;
+}
+
+.coach-pill.fail {
+  background: var(--red-soft);
+  color: var(--red);
+}
