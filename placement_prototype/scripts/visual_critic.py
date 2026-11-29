@@ -23,6 +23,7 @@ Two verification gates powered by `gemini-4-hydrogen` (Interactions API + JSON S
 from __future__ import annotations
 
 import base64
+import inspect
 import mimetypes
 import tempfile
 from pathlib import Path
@@ -30,10 +31,13 @@ from typing import Any, Callable, Literal, Optional
 
 from pydantic import BaseModel, Field
 
+from blueprint_svg import render_blueprint_from_scene_spec
 from feasibility_engine import evaluate_site
-from homography import sync_scene_with_homography, validate_quad
+from homography import canonicalize_quad, normalize_live_scene, validate_quad
 from photo_overlay import generate_photo_overlay
+from scene_spec import build_scene_spec_from_analysis
 from schemas import PhotoBox, Point2D, SceneAnalysis
+from svg_rasterizer import rasterize_svg_to_png
 
 CRITIC_MODEL = "gemini-4-hydrogen"
 
@@ -228,9 +232,11 @@ def apply_overlay_correction(
         updated.missing_context = list(correction.missing_context)
         changed = True
 
-    if len(correction.plane_quad) == 4 and validate_quad(correction.plane_quad, check_normalized_bounds=True):
-        updated.plane_quad = list(correction.plane_quad)
-        changed = True
+    if len(correction.plane_quad) == 4:
+        cand = canonicalize_quad(correction.plane_quad)
+        if validate_quad(cand, check_normalized_bounds=True):
+            updated.plane_quad = [Point2D(x=round(x, 4), y=round(y, 4)) for x, y in cand]
+            changed = True
 
     if correction.obstacle_polygons:
         obs_map = {o.label.strip().lower(): o for o in updated.obstacles}
@@ -245,9 +251,39 @@ def apply_overlay_correction(
         changed = True
 
     if changed:
-        updated = sync_scene_with_homography(updated)
+        updated = normalize_live_scene(updated)
 
     return updated, changed
+
+
+def _render_cad_preview_png(
+    scene: SceneAnalysis,
+    feasibility: dict[str, Any],
+    out_png: Path,
+    *,
+    locale: str = "en",
+) -> Path | None:
+    """Best-effort render of the top-down CAD blueprint PNG for Pass-2 spatial ordering verification."""
+    try:
+        spec = build_scene_spec_from_analysis(scene, feasibility, locale=locale)
+        svg_markup, _ = render_blueprint_from_scene_spec(spec)
+        rasterize_svg_to_png(svg_markup, out_png, width=1600, height=1000)
+        return out_png if out_png.exists() else None
+    except Exception:
+        return None
+
+
+def _invoke_critic_fn(
+    critic_fn: Callable[..., OverlayCriticReport],
+    image_path: Path,
+    overlay_path: Path,
+    scene: SceneAnalysis,
+    blueprint_image: Path | None,
+) -> OverlayCriticReport:
+    sig = inspect.signature(critic_fn)
+    if "blueprint_image" in sig.parameters:
+        return critic_fn(image_path, overlay_path, scene, blueprint_image=blueprint_image)
+    return critic_fn(image_path, overlay_path, scene)
 
 
 def run_detect_and_verify_loop(
@@ -256,22 +292,25 @@ def run_detect_and_verify_loop(
     catalog: dict[str, Any],
     *,
     analyze_fn: Callable[[Path, str], SceneAnalysis],
-    critic_fn: Callable[[Path, Path, SceneAnalysis], OverlayCriticReport] = verify_overlay_with_critic,
+    critic_fn: Callable[..., OverlayCriticReport] = verify_overlay_with_critic,
     render_overlay_fn: Callable[[Path, SceneAnalysis, dict[str, Any], Path], Path] = generate_photo_overlay,
+    render_cad_fn: Callable[[SceneAnalysis, dict[str, Any], Path], Path | None] | None = _render_cad_preview_png,
     max_retries: int = 2,
     work_dir: Path | None = None,
 ) -> tuple[SceneAnalysis, OverlayCriticReport]:
     """
-    Two-pass Detect + Self-Verify loop:
+    Two-pass Detect + Self-Verify loop for new field photos:
       - Pass 1: Detect plane corners, obstacles, scale anchors, and photo adequacy (`analyze_fn`),
-        then sync CAD obstacle geometry with `plane_quad` homography.
-      - Render annotated overlay onto the photo (`render_overlay_fn`).
-      - Pass 2: Audit overlay vs original photo (`critic_fn`). On failure with actionable
-        corrections, apply them and re-verify (up to `max_retries`).
+        then harden with `normalize_live_scene` (quad canonicalization, close-up blocker guard,
+        and 2D homography obstacle syncing).
+      - Render annotated perspective overlay (`render_overlay_fn`) AND rasterized top-down CAD
+        blueprint (`render_cad_fn`) so the critic can verify photo<->CAD spatial ordering directly.
+      - Pass 2: Audit original + overlay + CAD plan (`critic_fn`). On failure with actionable
+        corrections, apply them, re-normalize, and re-verify (up to `max_retries`).
       - If checks still fail after retries, mark `needs_user_adjustment` and downgrade
         `scene.measurement_confidence` to `'low'` so downstream CAD checks flag `VERIFY`.
     """
-    scene = sync_scene_with_homography(analyze_fn(image_path, site_id))
+    scene = normalize_live_scene(analyze_fn(image_path, site_id))
 
     tmp_ctx = tempfile.TemporaryDirectory(prefix="visual_critic_") if work_dir is None else None
     scratch_dir = Path(tmp_ctx.name) if tmp_ctx is not None else work_dir
@@ -288,7 +327,12 @@ def run_detect_and_verify_loop(
             ov_path = scratch_dir / f"{site_id}_pass_{attempt}_overlay.jpg"
             render_overlay_fn(image_path, scene, feas, ov_path)
 
-            report = critic_fn(image_path, ov_path, scene)
+            bp_path: Path | None = None
+            if render_cad_fn is not None:
+                bp_cand = scratch_dir / f"{site_id}_pass_{attempt}_cad.png"
+                bp_path = render_cad_fn(scene, feas, bp_cand)
+
+            report = _invoke_critic_fn(critic_fn, image_path, ov_path, scene, bp_path)
             report.retries_used = retries_used
             last_report = report
 
@@ -393,3 +437,41 @@ def verify_placement_render_with_critic(
             engine="none",
             error=str(exc),
         )
+
+
+def render_and_verify_placement(
+    *,
+    original_image: Path,
+    overlay_image: Path | None,
+    scene: SceneAnalysis,
+    primary: dict[str, Any],
+    out_path: Path,
+    render_fn: Callable[..., Path],
+    critic_fn: Callable[..., RenderCriticReport] = verify_placement_render_with_critic,
+    enable_critic: bool = True,
+    max_retries: int = 1,
+) -> tuple[Path, RenderCriticReport | None]:
+    """
+    Shared Nano Banana render + Pass-2 Render Visual Critic wrapper used identically by
+    CLI (`run_pipeline.py`) and live dashboard endpoints (`serve_dashboard.py`).
+    """
+    render_fn(original_image, overlay_image, scene, primary, out_path)
+    if not enable_critic:
+        return out_path, None
+
+    report = critic_fn(original_image, overlay_image, out_path, scene, primary)
+    retries = 0
+    while not report.passed and report.retry_guidance and retries < max_retries:
+        retries += 1
+        render_fn(
+            original_image,
+            overlay_image,
+            scene,
+            primary,
+            out_path,
+            extra_guidance=report.retry_guidance,
+        )
+        report = critic_fn(original_image, overlay_image, out_path, scene, primary)
+        report.retries_used = retries
+
+    return out_path, report
