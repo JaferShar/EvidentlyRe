@@ -3,7 +3,30 @@
 !.env.example
 __pycache__/
 *.pyc
+.pytest_cache/
 .venv/
 node_modules/
 app/certs/
 app/synced_appraisals/
+
+# Local caches & regenerable build artifacts
+benchmarks/.img_cache/
+benchmarks/presentation_visuals/
+clickhouse/seed/
+placement_prototype/output/renders/client_*
+
+# Heavy rendered video production intermediates & browser profiles
+demo_video/*.mp4
+demo_video/audio/
+demo_video/audio_2min/
+demo_video/captures/
+demo_video/captures_2min/
+demo_video/clips/
+demo_video/clips_2min/
+demo_video/frames/
+demo_video/frames_2min/
+demo_video/raw_assets/
+demo_video/raw_sheets/
+demo_video/slides/
+demo_video/slides_2min/
+demo_video/voice_clone/
