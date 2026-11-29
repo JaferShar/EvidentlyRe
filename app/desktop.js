@@ -480,7 +480,7 @@ function renderSidebar(appraisal, ev) {
       </button>
       <button type="button" class="side-nav-btn ${state.centerMode === "photos" ? "active" : ""}" data-center-mode="photos">
         <span class="side-nav-left"><span>🖼 Photos &amp; Pixel QA</span></span>
-        <span class="side-badge">${routedPhotoCount}</span>
+        <span class="side-badge">${Math.max(routedPhotoCount, (appraisal.sitePhotos || []).length)}</span>
       </button>
       <button type="button" class="side-nav-btn ${state.centerMode === "transcript" ? "active" : ""}" data-center-mode="transcript">
         <span class="side-nav-left"><span>🎙 Full Transcript</span></span>
@@ -1702,12 +1702,14 @@ function renderCrossBlockSyncView(appraisal) {
 
 function renderPhotosView(appraisal) {
   const cards = [];
+  const slottedIds = new Set();
   for (const block of appraisal.blocks) {
     for (const seg of block.segments) {
       for (const item of seg.items) {
         if (item.type !== "Image" || !isItemVisible(appraisal, block, seg, item)) continue;
         for (const part of item.parts || []) {
           for (const ph of part.photos || []) {
+            slottedIds.add(ph.id);
             cards.push({ block, seg, item, part, ph });
           }
         }
@@ -1715,14 +1717,61 @@ function renderPhotosView(appraisal) {
     }
   }
 
+  const unslotted = (appraisal.sitePhotos || []).filter((ph) => !slottedIds.has(ph.id));
+  const unslottedHtml =
+    unslotted.length > 0
+      ? `
+        <div class="canvas-header-card" style="margin-top:${cards.length > 0 ? "18px" : "0"}">
+          <div>
+            <span class="block-tag-pill" style="background:#FEF3C7;color:#B45309">Synced from /phone · Ready for AI Routing</span>
+            <h2 class="canvas-title">Raw Field Captures (${unslotted.length})</h2>
+            <p class="canvas-sub">Captured on-site with live Pixel QA. Open any segment and click <strong>✦ Deduce Segment (AI)</strong> to route photos into exact <code>ImagePart</code> UUID slots.</p>
+          </div>
+        </div>
+        <div class="photo-slot-grid" style="grid-template-columns:repeat(auto-fill, minmax(245px, 1fr))">
+          ${unslotted
+            .map(
+              (ph) => `
+              <div class="photo-tile ${ph.qa === "fail" ? "qa-fail" : ""}">
+                <div
+                  class="photo-thumb-wrap"
+                  style="height:155px"
+                  data-zoom-photo="${esc(ph.url)}"
+                  data-zoom-title="${esc(ph.title)}"
+                  data-zoom-note="${esc(ph.qaNote || "")}"
+                  data-zoom-ocr="${esc(ph.ocr || "")}"
+                  data-zoom-tags="${esc((ph.tags || []).join("|"))}"
+                >
+                  <img src="${esc(ph.url)}" alt="${esc(ph.title)}" loading="lazy" />
+                  <span class="qa-pill ${esc(ph.qa)}">${ph.qa === "pass" ? "QA Pass" : ph.qa === "caution" ? "QA Caution" : "QA Fail · Retake"}</span>
+                </div>
+                <div class="photo-tile-body">
+                  <div style="font-size:10.5px;font-weight:700;color:var(--reonic-blue)">Unrouted Field Photo</div>
+                  <div class="photo-tile-title">${esc(ph.title)}</div>
+                  <div class="photo-tile-note">${esc(ph.qaNote || "")}</div>
+                </div>
+              </div>
+            `
+            )
+            .join("")}
+        </div>
+      `
+      : "";
+
   $("wb-canvas").innerHTML = `
-    <div class="canvas-header-card">
-      <div>
-        <span class="block-tag-pill" style="background:var(--reonic-blue-soft);color:var(--reonic-blue)">Vision Routing &amp; Pixel QA</span>
-        <h2 class="canvas-title">Slotted Site Photos (${cards.length})</h2>
-        <p class="canvas-sub">Routed to exact <code>ImagePart</code> UUIDs with OCR, red-flag hazard detection, and Laplacian/Glare QA.</p>
-      </div>
-    </div>
+    ${
+      cards.length > 0
+        ? `
+          <div class="canvas-header-card">
+            <div>
+              <span class="block-tag-pill" style="background:var(--reonic-blue-soft);color:var(--reonic-blue)">Vision Routing &amp; Pixel QA</span>
+              <h2 class="canvas-title">Slotted Site Photos (${cards.length})</h2>
+              <p class="canvas-sub">Routed to exact <code>ImagePart</code> UUIDs with OCR, red-flag hazard detection, and Laplacian/Glare QA.</p>
+            </div>
+          </div>
+        `
+        : ""
+    }
     <div class="photo-slot-grid" style="grid-template-columns:repeat(auto-fill, minmax(245px, 1fr))">
       ${cards
         .map(
@@ -1751,6 +1800,7 @@ function renderPhotosView(appraisal) {
         )
         .join("")}
     </div>
+    ${unslottedHtml}
   `;
 
   bindJumpButtons($("wb-canvas"));
