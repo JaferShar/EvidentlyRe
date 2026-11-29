@@ -145,6 +145,7 @@ def _build_expected_checks(scene_spec: DraughtsmanSceneSpec) -> list[dict[str, A
         "FITS": "verdict_fits",
         "FITS_WITH_PREP": "verdict_fits_with_prep",
         "DOES_NOT_FIT": "verdict_does_not_fit",
+        "NEEDS_WIDER_PHOTO": "verdict_needs_wider_photo",
     }[scene_spec.verdict]
     v_str = t(v_key, loc)
     _add("verdict", v_str, [v_str.lower()], critical=False)

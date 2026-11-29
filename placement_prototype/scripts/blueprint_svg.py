@@ -180,10 +180,20 @@ def _solids_overlap(a: SceneElement, b: SceneElement) -> bool:
 
 
 class _LabelPlacer:
-    """Collision-free 2D label placer tracking labels, solid elements, and dimension boxes."""
+    """Collision-free 2D label placer tracking labels, solid elements, room interior, and dimension boxes."""
 
-    def __init__(self, bounds: tuple[float, float, float, float]) -> None:
+    def __init__(
+        self,
+        bounds: tuple[float, float, float, float],
+        *,
+        room_box: tuple[float, float, float, float] | None = None,
+        prefer_outer_gutter: bool = False,
+        label_pad: float = 3.0,
+    ) -> None:
         self.bounds = bounds
+        self.room_box = room_box
+        self.prefer_outer_gutter = prefer_outer_gutter
+        self.label_pad = label_pad
         self.label_boxes: list[tuple[str, tuple[float, float, float, float]]] = []
         self.obstacle_boxes: list[tuple[float, float, float, float]] = []
 
@@ -194,26 +204,70 @@ class _LabelPlacer:
         bx0, by0, bx1, by1 = self.bounds
         cost = 0.0
         if box[0] < bx0:
-            cost += (bx0 - box[0]) * 200.0
+            cost += (bx0 - box[0]) * 300.0
         if box[1] < by0:
-            cost += (by0 - box[1]) * 200.0
+            cost += (by0 - box[1]) * 300.0
         if box[2] > bx1:
-            cost += (box[2] - bx1) * 200.0
+            cost += (box[2] - bx1) * 300.0
         if box[3] > by1:
-            cost += (box[3] - by1) * 200.0
+            cost += (box[3] - by1) * 300.0
         for _, lbox in self.label_boxes:
-            ov = _rect_overlap_area(box, lbox)
+            padded_lbox = (
+                lbox[0] - self.label_pad,
+                lbox[1] - self.label_pad,
+                lbox[2] + self.label_pad,
+                lbox[3] + self.label_pad,
+            )
+            ov = _rect_overlap_area(box, padded_lbox)
             if ov > 0:
-                cost += 5000.0 + ov * 40.0
+                cost += 50000.0 + ov * 200.0
         for obox in self.obstacle_boxes:
             if allow_own is not None and obox == allow_own:
                 continue
             ov = _rect_overlap_area(box, obox)
             if ov > 0:
-                cost += 120.0 + ov * 4.0
+                cost += 180.0 + ov * 6.0
+        if self.prefer_outer_gutter and self.room_box is not None:
+            ov_room = _rect_overlap_area(box, self.room_box)
+            if ov_room > 0:
+                cost += 320.0 + ov_room * 2.5
         cx, cy = (box[0] + box[2]) / 2.0, (box[1] + box[3]) / 2.0
-        cost += math.hypot(cx - anchor[0], cy - anchor[1]) * 0.25
+        cost += math.hypot(cx - anchor[0], cy - anchor[1]) * 0.22
         return cost
+
+    def _outer_gutter_candidates(self, w: float, h: float, anchor: tuple[float, float]) -> list[tuple[float, float]]:
+        if self.room_box is None:
+            return []
+        rx0, ry0, rx1, ry1 = self.room_box
+        bx0, by0, bx1, by1 = self.bounds
+        acx, acy = anchor
+        cands: list[tuple[float, float]] = []
+
+        # Right gutter (outside right wall)
+        right_x = min(bx1 - w / 2.0 - 4.0, rx1 + w / 2.0 + 18.0)
+        if right_x - w / 2.0 >= rx1 + 8.0:
+            for dy in (0.0, -26.0, 26.0, -54.0, 54.0, -84.0, 84.0, -118.0, 118.0):
+                cands.append((right_x, min(max(acy + dy, by0 + h / 2.0 + 4.0), by1 - h / 2.0 - 4.0)))
+
+        # Top gutter (safely above ~width dimension line at ry0 - 36)
+        top_y = max(by0 + h / 2.0 + 4.0, ry0 - 66.0)
+        if top_y + h / 2.0 <= ry0 - 52.0:
+            for dx in (0.0, -70.0, 70.0, -145.0, 145.0, -220.0, 220.0):
+                cands.append((min(max(acx + dx, bx0 + w / 2.0 + 4.0), bx1 - w / 2.0 - 4.0), top_y))
+
+        # Bottom gutter (safely below x-axis ticks at ry1 + 19)
+        bot_y = min(by1 - h / 2.0 - 4.0, ry1 + 42.0)
+        if bot_y - h / 2.0 >= ry1 + 28.0:
+            for dx in (0.0, -70.0, 70.0, -145.0, 145.0, -220.0, 220.0):
+                cands.append((min(max(acx + dx, bx0 + w / 2.0 + 4.0), bx1 - w / 2.0 - 4.0), bot_y))
+
+        # Left gutter (safely left of ~depth dimension line at rx0 - 66)
+        left_x = max(bx0 + w / 2.0 + 4.0, rx0 - w / 2.0 - 96.0)
+        if left_x + w / 2.0 <= rx0 - 82.0:
+            for dy in (0.0, -26.0, 26.0, -54.0, 54.0, -84.0, 84.0):
+                cands.append((left_x, min(max(acy + dy, by0 + h / 2.0 + 4.0), by1 - h / 2.0 - 4.0)))
+
+        return cands
 
     def place(
         self,
@@ -225,10 +279,11 @@ class _LabelPlacer:
         *,
         allow_inside_box: tuple[float, float, float, float] | None = None,
     ) -> tuple[float, float, tuple[float, float, float, float]]:
-        # Expand search ring automatically if initial candidates collide
-        expanded = list(candidates)
-        for radius in (46.0, 78.0, 115.0, 155.0):
-            for deg in (0, 45, 90, 135, 180, 225, 270, 315):
+        # Combine caller hints, outer perimeter gutter slots, and expanding search rings
+        gutter_cands = self._outer_gutter_candidates(w, h, anchor)
+        expanded = (gutter_cands + list(candidates)) if self.prefer_outer_gutter else (list(candidates) + gutter_cands)
+        for radius in (46.0, 78.0, 115.0, 155.0, 205.0, 260.0, 320.0):
+            for deg in range(0, 360, 22):
                 rad = math.radians(deg)
                 expanded.append((anchor[0] + math.cos(rad) * radius, anchor[1] + math.sin(rad) * radius))
         best_cx, best_cy = expanded[0]
@@ -236,11 +291,11 @@ class _LabelPlacer:
         best_score = float("inf")
         for idx, (cx, cy) in enumerate(expanded):
             box = (cx - w / 2.0, cy - h / 2.0, cx + w / 2.0, cy + h / 2.0)
-            score = self._cost(box, anchor, allow_inside_box) + idx * 0.05
+            score = self._cost(box, anchor, allow_inside_box) + idx * 0.02
             if score < best_score:
                 best_score = score
                 best_cx, best_cy, best_box = cx, cy, box
-        self.label_boxes.append((el_id, (best_box[0] - 2.0, best_box[1] - 2.0, best_box[2] + 2.0, best_box[3] + 2.0)))
+        self.label_boxes.append((el_id, best_box))
         return best_cx, best_cy, best_box
 
 
@@ -405,6 +460,19 @@ def validate_scene_before_render(scene_spec: DraughtsmanSceneSpec) -> list[str]:
     return issues
 
 
+def _find_label_overlaps(
+    label_boxes: list[tuple[str, tuple[float, float, float, float]]]
+) -> list[tuple[str, str]]:
+    overlaps: list[tuple[str, str]] = []
+    for i in range(len(label_boxes)):
+        id_a, ba = label_boxes[i]
+        for j in range(i + 1, len(label_boxes)):
+            id_b, bb = label_boxes[j]
+            if _rect_overlap_area(ba, bb) > 1.0:
+                overlaps.append((id_a, id_b))
+    return overlaps
+
+
 def validate_rendered_svg(
     svg_text: str,
     scene_spec: DraughtsmanSceneSpec,
@@ -451,10 +519,11 @@ def validate_rendered_svg(
             f"Rule 15 legend mismatch: legend={sorted(legend_styles)} != drawn={sorted(used_styles)}"
         )
 
-    # 4. Plan and elevation share the exact same px_per_m (Step 5c)
-    if abs(elevation_px_per_m - ppm) > 1e-6:
+    # 4. Elevation scale matches scene_spec's explicit elevation_px_per_m (or plan px_per_m if unified)
+    expected_elev_ppm = scene_spec.elevation_px_per_m or ppm
+    if abs(elevation_px_per_m - expected_elev_ppm) > 1e-6:
         raise BlueprintValidationError(
-            f"Step 5c elevation scale mismatch: plan={ppm} px/m != elevation={elevation_px_per_m} px/m"
+            f"Step 5c elevation scale mismatch: expected={expected_elev_ppm} px/m != rendered={elevation_px_per_m} px/m"
         )
 
     # 5. Zero truncation with "…" or "..." anywhere in text nodes (Rule 11)
@@ -477,24 +546,22 @@ def validate_rendered_svg(
             raise BlueprintValidationError(f"Rule 9 unbound label: data-for='{df}' not in scene.json ids")
 
     # 8. Check label-to-label overlaps (Rule 10)
-    for i in range(len(label_boxes)):
-        id_a, ba = label_boxes[i]
-        for j in range(i + 1, len(label_boxes)):
-            id_b, bb = label_boxes[j]
-            if _rect_overlap_area(ba, bb) > 1.0:
-                issues.append(f"Minor label proximity between '{id_a}' and '{id_b}'")
+    for id_a, id_b in _find_label_overlaps(label_boxes):
+        issues.append(f"Label overlap between '{id_a}' and '{id_b}'")
 
     return issues
 
 
-def render_blueprint_from_scene_spec(
+def _render_blueprint_attempt(
     scene_spec: DraughtsmanSceneSpec,
-) -> tuple[str, list[str]]:
-    """
-    Validate `scene_spec` (Step 1), render deterministic 1600×1000 light-print SVG (Steps 2–6),
-    and execute loud Step 7 self-check assertions. Returns `(svg_markup, issues)`.
-    """
-    issues = validate_scene_before_render(scene_spec)
+    pre_issues: list[str],
+    *,
+    prefer_outer_gutter: bool = False,
+    label_font_size: float = 11.0,
+    label_pad: float = 3.0,
+) -> tuple[str, list[str], int]:
+    """Single layout pass for deterministic 1600×1000 SVG rendering + Step 7 validation."""
+    issues = list(pre_issues)
     loc = normalize_locale(scene_spec.locale)
     ppm = scene_spec.px_per_m
     ox = scene_spec.origin_px["x"]
@@ -600,12 +667,54 @@ def render_blueprint_from_scene_spec(
             )
         ym += 1.0
 
-    # Initialize collision-free label placer inside plan area
-    placer = _LabelPlacer((PLAN_X0 + 8.0, PLAN_Y0 + 52.0, PLAN_X1 - 8.0, PLAN_Y1 - 28.0))
+    # Initialize collision-free label placer inside plan area with optional outer callout gutter
+    placer = _LabelPlacer(
+        (PLAN_X0 + 8.0, PLAN_Y0 + 52.0, PLAN_X1 - 8.0, PLAN_Y1 - 28.0),
+        room_box=(bx0, by0, bx1, by1),
+        prefer_outer_gutter=prefer_outer_gutter,
+        label_pad=label_pad,
+    )
 
-    # Reserve axis tick bands
+    # Reserve axis tick bands & overall CAD room dimensions BEFORE placing any bound labels
     placer.reserve_obstacle(bx0 - 46.0, by0 - 8.0, bx0 + 4.0, by1 + 8.0, pad=2.0)
     placer.reserve_obstacle(bx0 - 8.0, by1 - 2.0, bx1 + 8.0, by1 + 26.0, pad=2.0)
+
+    dim_room_w, box_rw = _render_cad_dim(
+        "dim-room-width", bx0, by0, bx1, by0, format_m(area_w, loc, approx=True), offset=-36.0, color="#111827"
+    )
+    dim_room_d, box_rd = _render_cad_dim(
+        "dim-room-depth", bx0, by0, bx0, by1, format_m(area_d, loc, approx=True), offset=66.0, color="#111827"
+    )
+    placer.reserve_obstacle(*box_rw, pad=8.0)
+    placer.reserve_obstacle(*box_rd, pad=8.0)
+
+    # For roof_pv scenes, place Roof Ridge / Roof Eave tags safely outside the plot margin (clear of ~width dim)
+    roof_margin_tags: list[str] = []
+    if room.unit_role == "roof_pv":
+        ridge_txt = t("lbl_roof_ridge", loc)
+        eave_txt = t("lbl_roof_eave", loc)
+        rw_t = _text_width_px(ridge_txt, 10.5)
+        ew_t = _text_width_px(eave_txt, 10.5)
+        rx_tag = min(PLAN_X1 - rw_t / 2.0 - 12.0, bx1 - rw_t / 2.0)
+        ry_tag = max(PLAN_Y0 + 62.0, by0 - 36.0)
+        if _rect_overlap_area((rx_tag - rw_t / 2.0, ry_tag - 10.0, rx_tag + rw_t / 2.0, ry_tag + 10.0), box_rw) > 0:
+            rx_tag = min(PLAN_X1 - rw_t / 2.0 - 12.0, box_rw[2] + rw_t / 2.0 + 18.0)
+        ex_tag = min(PLAN_X1 - ew_t / 2.0 - 12.0, bx1 - ew_t / 2.0)
+        ey_tag = min(PLAN_Y1 - 38.0, by1 + 40.0)
+        roof_margin_tags.append(
+            f'<g data-id="roof-ridge-margin">'
+            f'<rect x="{rx_tag - rw_t / 2.0:.1f}" y="{ry_tag - 9.0:.1f}" width="{rw_t:.1f}" height="18" rx="3" fill="#f8fafc" stroke="#334155" stroke-width="0.9"/>'
+            f'<text x="{rx_tag:.1f}" y="{ry_tag + 3.5:.1f}" text-anchor="middle" fill="#1e293b" font-size="10.5" font-weight="700">{_esc(ridge_txt)}</text>'
+            f"</g>"
+        )
+        roof_margin_tags.append(
+            f'<g data-id="roof-eave-margin">'
+            f'<rect x="{ex_tag - ew_t / 2.0:.1f}" y="{ey_tag - 9.0:.1f}" width="{ew_t:.1f}" height="18" rx="3" fill="#f8fafc" stroke="#334155" stroke-width="0.9"/>'
+            f'<text x="{ex_tag:.1f}" y="{ey_tag + 3.5:.1f}" text-anchor="middle" fill="#1e293b" font-size="10.5" font-weight="700">{_esc(eave_txt)}</text>'
+            f"</g>"
+        )
+        placer.reserve_obstacle(rx_tag - rw_t / 2.0, ry_tag - 9.0, rx_tag + rw_t / 2.0, ry_tag + 9.0, pad=5.0)
+        placer.reserve_obstacle(ex_tag - ew_t / 2.0, ey_tag - 9.0, ex_tag + ew_t / 2.0, ey_tag + 9.0, pad=5.0)
 
     # Partition elements by draw order
     pads = [e for e in scene_spec.elements if e.type == "pad"]
@@ -978,15 +1087,19 @@ def render_blueprint_from_scene_spec(
                 f"</g>"
             )
     else:
-        # Blocked site banner cleanly centered at top of plot
-        banner = t("lbl_no_valid_zone", loc)
+        # Blocked or insufficient-framing site banner cleanly centered at top of plot
+        is_wider = scene_spec.verdict == "NEEDS_WIDER_PHOTO"
+        banner = t("lbl_needs_wider_photo" if is_wider else "lbl_no_valid_zone", loc)
+        b_fill = "#fff7ed" if is_wider else "#fef2f2"
+        b_stroke = "#ea580c" if is_wider else "#dc2626"
+        b_text = "#c2410c" if is_wider else "#b91c1c"
         bw_b = _text_width_px(banner, 13.0) + 32.0
         bcx, bcy = bx0 + bw / 2.0, by0 + 36.0
         parts.append(
             f'<g data-id="blocked-banner">'
             f'<rect x="{bcx - bw_b / 2.0:.1f}" y="{bcy - 16:.1f}" width="{bw_b:.1f}" height="32" rx="4" '
-            f'fill="#fef2f2" stroke="#dc2626" stroke-width="1.8"/>'
-            f'<text x="{bcx:.1f}" y="{bcy + 5:.1f}" text-anchor="middle" fill="#b91c1c" font-size="13" font-weight="800">{_esc(banner)}</text>'
+            f'fill="{b_fill}" stroke="{b_stroke}" stroke-width="1.8"/>'
+            f'<text x="{bcx:.1f}" y="{bcy + 5:.1f}" text-anchor="middle" fill="{b_text}" font-size="13" font-weight="800">{_esc(banner)}</text>'
             f"</g>"
         )
         placer.reserve_obstacle(bcx - bw_b / 2.0, bcy - 16.0, bcx + bw_b / 2.0, bcy + 16.0, pad=6.0)
@@ -1013,15 +1126,8 @@ def render_blueprint_from_scene_spec(
     # =========================================================================
     # LAYER 9: OVERALL ROOM / SITE DIMENSION LINES (Rule 7 — '~' for estimated!)
     # =========================================================================
-    dim_room_w, box_rw = _render_cad_dim(
-        "dim-room-width", bx0, by0, bx1, by0, format_m(area_w, loc, approx=True), offset=-36.0, color="#111827"
-    )
-    dim_room_d, box_rd = _render_cad_dim(
-        "dim-room-depth", bx0, by0, bx0, by1, format_m(area_d, loc, approx=True), offset=66.0, color="#111827"
-    )
     parts.extend([dim_room_w, dim_room_d])
-    placer.reserve_obstacle(*box_rw, pad=4.0)
-    placer.reserve_obstacle(*box_rd, pad=4.0)
+    parts.extend(roof_margin_tags)
 
     # =========================================================================
     # LAYER 10: BOUND COLLISION-FREE LABELS WITH LEADER LINES (Rules 9–13)
@@ -1051,29 +1157,31 @@ def render_blueprint_from_scene_spec(
         eb = el_px_boxes[el.id]
         acx, acy = (eb[0] + eb[2]) / 2.0, (eb[1] + eb[3]) / 2.0
         ew, eh = eb[2] - eb[0], eb[3] - eb[1]
-        lw = _text_width_px(text_lbl, 11.0)
-        lh = 20.0
+        lw = _text_width_px(text_lbl, label_font_size)
+        lh = label_font_size + 9.0
 
         cands: list[tuple[float, float]] = []
         if el.type == "pad":
-            cands = [(acx, eb[3] + 16.0), (eb[0] + lw / 2.0 + 4.0, eb[3] + 16.0), (acx, eb[1] - 16.0)]
+            cands = [(acx, by1 + 42.0), (acx, eb[3] + 18.0), (bx1 + lw / 2.0 + 18.0, acy), (acx, by0 - 66.0)]
         elif el.type == "viewpoint":
-            cands = [(acx + lw / 2.0 + 18.0, acy + 8.0), (acx - lw / 2.0 - 18.0, acy + 8.0), (acx, acy + 28.0)]
+            cands = [(acx + lw / 2.0 + 18.0, acy + 8.0), (acx - lw / 2.0 - 18.0, acy + 8.0), (acx, by1 + 42.0)]
         elif el.type in ("opening", "outlet"):
             if el.wall == "top":
-                cands = [(acx, by0 - 18.0), (acx + 28.0, by0 - 18.0), (acx - 28.0, by0 - 18.0)]
+                cands = [(acx, by0 - 66.0), (acx + 60.0, by0 - 66.0), (acx - 60.0, by0 - 66.0), (acx, by0 - 18.0)]
             elif el.wall == "left":
-                cands = [(bx0 - lw / 2.0 - 44.0, acy), (bx0 - lw / 2.0 - 44.0, acy - 24.0), (bx0 - lw / 2.0 - 44.0, acy + 24.0)]
+                cands = [(bx0 - lw / 2.0 - 94.0, acy), (bx0 - lw / 2.0 - 44.0, acy - 24.0), (bx0 - lw / 2.0 - 44.0, acy + 24.0)]
             else:
-                cands = [(acx, acy - 24.0), (acx, acy + 24.0)]
+                cands = [(bx1 + lw / 2.0 + 18.0, acy), (acx, acy - 24.0), (acx, acy + 24.0)]
         elif el.type == "device":
             cands = [
+                (acx, by0 - 66.0),
+                (bx1 + lw / 2.0 + 18.0, acy),
                 (acx, eb[1] - 28.0),
                 (eb[0] - lw / 2.0 - 18.0, acy),
                 (eb[2] + lw / 2.0 + 18.0, acy),
                 (acx, eb[3] + 38.0),
             ]
-        elif el.type == "obstacle" and el.shape == "rect" and ew >= lw + 10 and eh >= lh + 10:
+        elif el.type == "obstacle" and el.shape == "rect" and not prefer_outer_gutter and ew >= lw + 10 and eh >= lh + 10:
             cands = [(acx, acy), (eb[2] + lw / 2.0 + 14.0, acy), (acx, eb[3] + 18.0)]
         else:
             cands = [
@@ -1102,8 +1210,8 @@ def render_blueprint_from_scene_spec(
             f'<g data-id="{_esc(el.id)}-label" data-for="{_esc(el.id)}">'
             f'<rect x="{lbox[0]:.1f}" y="{lbox[1]:.1f}" width="{lw:.1f}" height="{lh:.1f}" rx="3" '
             f'fill="#ffffff" fill-opacity="0.96" stroke="{stroke_col}" stroke-width="0.95"/>'
-            f'<text x="{lcx:.1f}" y="{lcy + 4.0:.1f}" text-anchor="middle" fill="{stroke_col}" '
-            f'font-size="11" font-weight="700">{_esc(text_lbl)}</text>'
+            f'<text x="{lcx:.1f}" y="{lcy + label_font_size * 0.36:.1f}" text-anchor="middle" fill="{stroke_col}" '
+            f'font-size="{label_font_size:.1f}" font-weight="700">{_esc(text_lbl)}</text>'
             f"</g>"
         )
 
@@ -1136,6 +1244,7 @@ def render_blueprint_from_scene_spec(
         "FITS": ("#dcfce7", "#15803d", t("verdict_fits", loc)),
         "FITS_WITH_PREP": ("#fef3c7", "#b45309", t("verdict_fits_with_prep", loc)),
         "DOES_NOT_FIT": ("#fee2e2", "#b91c1c", t("verdict_does_not_fit", loc)),
+        "NEEDS_WIDER_PHOTO": ("#ffedd5", "#c2410c", t("verdict_needs_wider_photo", loc)),
     }
     v_bg, v_fg, v_txt = v_map[scene_spec.verdict]
     parts.append(
@@ -1242,10 +1351,18 @@ def render_blueprint_from_scene_spec(
     parts.append(f'<line x1="{px:.1f}" y1="{yc:.1f}" x2="{px + pw_in:.1f}" y2="{yc:.1f}" stroke="#cbd5e1" stroke-width="1"/>')
     yc += 16.0
 
-    # --- 5c) ELEVATION AT EXACT SAME SCALE AS PLAN (px_per_m) ---
-    elevation_px_per_m = ppm
+    # --- 5c) ELEVATION (SAME SCALE WHEN UNIFIED, OR EXPLICIT SCALE FOR COMPACT ROOMS) ---
+    elevation_px_per_m = scene_spec.elevation_px_per_m or ppm
+    if abs(elevation_px_per_m - ppm) <= 1e-6:
+        elev_hdr_txt = t("elevation_heading", loc)
+    else:
+        elev_scale_lbl = scene_spec.elevation_print_scale_label or scene_spec.print_scale_label
+        elev_hdr_txt = (
+            f"{t('elevation_heading_scaled', loc)} "
+            f"({elev_scale_lbl} · 1 m = {format_number(elevation_px_per_m, 0, loc)} px)"
+        )
     parts.append(
-        f'<text data-id="panel-elevation-heading" x="{px:.1f}" y="{yc:.1f}" fill="#475569" font-size="11" font-weight="700" letter-spacing="0.4">{_esc(t("elevation_heading", loc))}</text>'
+        f'<text data-id="panel-elevation-heading" x="{px:.1f}" y="{yc:.1f}" fill="#475569" font-size="11" font-weight="700" letter-spacing="0.4">{_esc(elev_hdr_txt)}</text>'
     )
     yc += 8.0
 
@@ -1341,8 +1458,10 @@ def render_blueprint_from_scene_spec(
             f'fill="#14532d" font-size="11" font-weight="700">H = {_esc(format_mm(th_mm, loc))}</text>'
         )
     else:
+        empty_key = "elevation_needs_wider_photo" if scene_spec.verdict == "NEEDS_WIDER_PHOTO" else "elevation_no_device"
+        empty_col = "#c2410c" if scene_spec.verdict == "NEEDS_WIDER_PHOTO" else "#b91c1c"
         parts.append(
-            f'<text x="{px + pw_in / 2.0:.1f}" y="{yc + elev_box_h / 2.0:.1f}" text-anchor="middle" fill="#b91c1c" font-size="11.5" font-weight="700">{_esc(t("elevation_no_device", loc))}</text>'
+            f'<text x="{px + pw_in / 2.0:.1f}" y="{yc + elev_box_h / 2.0:.1f}" text-anchor="middle" fill="{empty_col}" font-size="11.5" font-weight="700">{_esc(t(empty_key, loc))}</text>'
         )
 
     yc += elev_box_h + 10.0
@@ -1420,8 +1539,41 @@ def render_blueprint_from_scene_spec(
         placer.label_boxes,
         elevation_px_per_m,
     )
+    overlaps_count = len(_find_label_overlaps(placer.label_boxes))
     issues.extend(post_issues)
-    return svg_text, issues
+    return svg_text, issues, overlaps_count
+
+
+def render_blueprint_from_scene_spec(
+    scene_spec: DraughtsmanSceneSpec,
+) -> tuple[str, list[str]]:
+    """
+    Validate `scene_spec` (Step 1), render deterministic 1600×1000 light-print SVG (Steps 2–6),
+    and execute loud Step 7 self-check assertions. Treats any label-to-label overlap as a
+    deterministic layout retry trigger (escalating to outer perimeter callout gutters & tighter pills).
+    Returns `(svg_markup, issues)`.
+    """
+    pre_issues = validate_scene_before_render(scene_spec)
+    is_compact_room = (scene_spec.room.width_m <= 4.8 and scene_spec.room.depth_m <= 4.0)
+
+    attempts = [
+        {"prefer_outer_gutter": is_compact_room, "label_font_size": 11.0, "label_pad": 3.0},
+        {"prefer_outer_gutter": True, "label_font_size": 10.0, "label_pad": 4.0},
+        {"prefer_outer_gutter": True, "label_font_size": 9.5, "label_pad": 5.0},
+    ]
+
+    best_svg = ""
+    best_issues: list[str] = []
+    best_overlaps = 10**9
+
+    for cfg in attempts:
+        svg_text, issues, overlaps = _render_blueprint_attempt(scene_spec, pre_issues, **cfg)
+        if overlaps < best_overlaps:
+            best_svg, best_issues, best_overlaps = svg_text, issues, overlaps
+        if overlaps == 0:
+            break
+
+    return best_svg, best_issues
 
 
 def generate_blueprint_svg(

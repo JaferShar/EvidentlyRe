@@ -144,10 +144,12 @@ class DraughtsmanSceneSpec(BaseModel):
         }
     )
     px_per_m: float = Field(gt=0)
+    elevation_px_per_m: Optional[float] = Field(default=None, gt=0)
     origin_px: dict[str, float]
     print_scale_label: str = "1:25"
+    elevation_print_scale_label: Optional[str] = None
     room: RoomSpec
-    verdict: Literal["FITS", "FITS_WITH_PREP", "DOES_NOT_FIT"]
+    verdict: Literal["FITS", "FITS_WITH_PREP", "DOES_NOT_FIT", "NEEDS_WIDER_PHOTO"]
     verdict_checks: list[VerdictCheckSpec] = Field(default_factory=list)
     prep_steps: list[str] = Field(default_factory=list)
     tape_measurements: list[str] = Field(default_factory=list)
@@ -279,46 +281,64 @@ def _extract_clearances_m(primary: dict[str, Any]) -> dict[str, float]:
     }
 
 
+def _din_print_scale(ratio: float) -> str:
+    for std in (10, 20, 25, 50, 75, 100):
+        if ratio <= std:
+            return f"1:{std}"
+    return "1:100"
+
+
 def _compute_px_per_m(
     area_w: float,
     area_d: float,
     ceiling_m: float | None,
     device_w_m: float,
     device_h_m: float,
-) -> tuple[float, float, float, str]:
+) -> tuple[float, float, float, float, str, str]:
     """
-    Compute ONE fixed scale `px_per_m` used identically by BOTH the top-down plan
-    and the same-scale side-panel elevation (Rules 1, 2, 5c).
+    Compute plan `px_per_m` and side-panel `elevation_px_per_m`.
+
+    Uses ONE shared scale when the top-down plan fills enough of the 1140×920 plan canvas
+    (>= 460 px wide and >= 320 px tall). For compact indoor rooms where the side-panel elevation
+    box (max 185 px tall) would crush the plan into a cramped rectangle, decouples the plan scale
+    so the room fills ~65–72% of the canvas with generous outer label gutters while keeping an
+    explicit DIN scale on the side-panel elevation.
     """
-    # Reserve margins inside plan area (x: 40..1180, y: 40..960) for axis ticks, CAD dims, and gutter labels
-    avail_plan_w = (PLAN_X1 - PLAN_X0) - 220.0  # 920 px
-    avail_plan_h = (PLAN_Y1 - PLAN_Y0) - 210.0  # 710 px
+    # Reserve margins inside plan area (x: 40..1180, y: 40..960) for axis ticks, CAD dims, and outer callout gutter
+    avail_plan_w = (PLAN_X1 - PLAN_X0) - 240.0  # 900 px
+    avail_plan_h = (PLAN_Y1 - PLAN_Y0) - 230.0  # 690 px
 
     # Elevation box inside side panel (x: 1210..1580, width=370 px -> inner draw width 240 px, max height 185 px)
     elev_span_h = max(ceiling_m or 0.0, device_h_m + 0.35, 1.8)
     elev_span_w = max(device_w_m + 0.4, 1.4)
     max_elev_scale = min(240.0 / elev_span_w, 185.0 / elev_span_h)
 
-    raw_scale = min(avail_plan_w / max(area_w, 1.5), avail_plan_h / max(area_d, 1.5), max_elev_scale)
-    # Snap cleanly to integer px_per_m (>= 25) for exact pixel reproducibility
-    px_per_m = float(max(25, int(math.floor(raw_scale))))
+    plan_fit_scale = min(avail_plan_w / max(area_w, 1.5), avail_plan_h / max(area_d, 1.5))
+    shared_scale = min(plan_fit_scale, max_elev_scale)
+
+    elev_px_per_m = float(max(25, int(math.floor(shared_scale))))
+    if shared_scale * area_w >= 460.0 and shared_scale * area_d >= 320.0:
+        px_per_m = elev_px_per_m
+    else:
+        # Let small rooms fill ~72% of available plan span while preserving a wide outer label gutter
+        decoupled_raw = min((avail_plan_w * 0.78) / max(area_w, 1.5), (avail_plan_h * 0.78) / max(area_d, 1.5))
+        px_per_m = float(max(elev_px_per_m, int(math.floor(decoupled_raw))))
 
     plan_cx = (PLAN_X0 + PLAN_X1) / 2.0 + 18.0
     plan_cy = (PLAN_Y0 + PLAN_Y1) / 2.0 + 12.0
     origin_x = round(plan_cx - (area_w * px_per_m) / 2.0, 1)
     origin_y = round(plan_cy - (area_d * px_per_m) / 2.0, 1)
 
-    # Approximate DIN architectural print scale at A4 landscape (210×297 mm, ~180 mm printable plan width)
-    meters_per_mm_a4 = max(area_w, area_d) / 180.0
-    ratio = meters_per_mm_a4 * 1000.0
-    for std in (20, 25, 50, 75, 100):
-        if ratio <= std:
-            print_scale = f"1:{std}"
-            break
+    # Approximate DIN architectural print scale at A4 landscape (~180 mm printable plan width)
+    plan_ratio = (max(area_w, area_d) / 180.0) * 1000.0
+    print_scale = _din_print_scale(plan_ratio)
+    if abs(elev_px_per_m - px_per_m) <= 1e-6:
+        elev_print_scale = print_scale
     else:
-        print_scale = "1:100"
+        elev_ratio = plan_ratio * (px_per_m / max(elev_px_per_m, 1.0))
+        elev_print_scale = _din_print_scale(elev_ratio)
 
-    return px_per_m, origin_x, origin_y, print_scale
+    return px_per_m, elev_px_per_m, origin_x, origin_y, print_scale, elev_print_scale
 
 
 def _wall_from_facing(facing_deg: int) -> Literal["top", "left", "right", "bottom"]:
@@ -423,7 +443,7 @@ def build_scene_spec_from_analysis(
     is_pv_role = scene.target_unit_role in ("roof_pv", "pv_inverter", "pv_battery")
     dev_w_m = (dims_mm["width"] / 1000.0) if not is_roof_pv else min(dims_mm["width"] / 1000.0, 1.8)
     dev_h_m = (dims_mm["height"] / 1000.0) if not is_roof_pv else 0.45
-    px_per_m, origin_x, origin_y, print_scale = _compute_px_per_m(
+    px_per_m, elev_px_per_m, origin_x, origin_y, print_scale, elev_print_scale = _compute_px_per_m(
         area_w, area_d, scene.ceiling_height_m, dev_w_m, dev_h_m
     )
 
@@ -1298,6 +1318,19 @@ def build_scene_spec_from_analysis(
                     detail=f"{format_m(nb_d, loc, approx=True)} vs {format_m(req_nb, loc)}",
                 )
             )
+    elif feasibility.get("verdict") == "needs_wider_photo" or scene.photo_adequacy == "insufficient_framing":
+        verdict_checks.append(
+            VerdictCheckSpec(
+                id="chk-photo-adequacy",
+                rule_key="check_photo_adequacy",
+                status="FAIL",
+                detail=(
+                    scene.missing_context[0]
+                    if scene.missing_context
+                    else t("lbl_needs_wider_photo", loc)
+                ),
+            )
+        )
     else:
         verdict_checks.append(
             VerdictCheckSpec(
@@ -1313,7 +1346,10 @@ def build_scene_spec_from_analysis(
         )
 
     # Top 3 most critical tape measurements (Step 5a)
-    if not has_unit:
+    raw_verdict = feasibility.get("verdict", "not_possible")
+    if raw_verdict == "needs_wider_photo" or scene.photo_adequacy == "insufficient_framing":
+        tape_measurements = [t("tape_retake_wide_photo", loc)]
+    elif not has_unit:
         tape_measurements = [t("tape_verify_roof_struct" if is_roof_pv else "tape_verify_slope", loc)]
     elif is_roof_pv:
         tape_measurements = [
@@ -1340,10 +1376,11 @@ def build_scene_spec_from_analysis(
             t("tape_verify_pad", loc),
         ]
 
-    # Map feasibility verdict to strict Step 5a triad
-    raw_verdict = feasibility.get("verdict", "not_possible")
-    if not has_unit or raw_verdict == "not_possible" or any(c.status == "FAIL" for c in verdict_checks):
-        verdict_code: Literal["FITS", "FITS_WITH_PREP", "DOES_NOT_FIT"] = "DOES_NOT_FIT"
+    # Map feasibility verdict to strict Step 5a verdict code
+    if raw_verdict == "needs_wider_photo" or scene.photo_adequacy == "insufficient_framing":
+        verdict_code: Literal["FITS", "FITS_WITH_PREP", "DOES_NOT_FIT", "NEEDS_WIDER_PHOTO"] = "NEEDS_WIDER_PHOTO"
+    elif not has_unit or raw_verdict == "not_possible" or any(c.status == "FAIL" for c in verdict_checks):
+        verdict_code = "DOES_NOT_FIT"
     elif raw_verdict == "possible_with_prep" or (primary and primary.get("prep_steps")):
         verdict_code = "FITS_WITH_PREP"
     else:
@@ -1367,8 +1404,10 @@ def build_scene_spec_from_analysis(
         date_iso=date.today().isoformat(),
         revision="Rev 1.0",
         px_per_m=px_per_m,
+        elevation_px_per_m=elev_px_per_m,
         origin_px={"x": origin_x, "y": origin_y},
         print_scale_label=print_scale,
+        elevation_print_scale_label=elev_print_scale,
         room=RoomSpec(
             site_id=scene.site_id,
             title=scene.title,
