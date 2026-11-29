@@ -1318,8 +1318,9 @@ async function handleSaveAppraisal(req, res) {
     for (let i = 0; i < (body.media || []).length; i++) {
       const m = body.media[i];
       let url = m.url || '';
-      if (m.dataBase64 && String(m.dataBase64).includes('base64,')) {
-        const match = String(m.dataBase64).match(/^data:([^;]+);base64,(.+)$/);
+      const rawDataUri = m.dataBase64 || m.dataUrl || '';
+      if (rawDataUri && String(rawDataUri).includes('base64,')) {
+        const match = String(rawDataUri).match(/^data:([^;]+);base64,(.+)$/);
         if (match) {
           const mime = match[1];
           const ext = mime.includes('png') ? '.png' : mime.includes('webp') ? '.webp' : '.jpg';
@@ -1375,13 +1376,23 @@ async function handleSaveAppraisal(req, res) {
   }
 }
 
+function parsePythonJson(rawText) {
+  const sanitized = String(rawText).replace(/:\s*(?:NaN|-?Infinity)\b/g, ': null');
+  return JSON.parse(sanitized);
+}
+
 function handleGetPlacementCollection(_req, res) {
   try {
     const colPath = path.join(PLACEMENT_OUT_DIR, 'collection.json');
-    const collection = fs.existsSync(colPath) ? JSON.parse(fs.readFileSync(colPath, 'utf8')) : [];
-    const catalog = fs.existsSync(PLACEMENT_CATALOG_PATH)
-      ? JSON.parse(fs.readFileSync(PLACEMENT_CATALOG_PATH, 'utf8'))
-      : {};
+    const collection = fs.existsSync(colPath) ? parsePythonJson(fs.readFileSync(colPath, 'utf8')) : [];
+    let catalog = {};
+    if (fs.existsSync(PLACEMENT_CATALOG_PATH)) {
+      try {
+        catalog = parsePythonJson(fs.readFileSync(PLACEMENT_CATALOG_PATH, 'utf8'));
+      } catch (catErr) {
+        console.warn('[placement] Catalog JSON fallback:', catErr.message);
+      }
+    }
     return sendJson(res, 200, { ok: true, collection, catalog });
   } catch (err) {
     return sendJson(res, 500, { ok: false, error: err.message });
