@@ -25,13 +25,16 @@ from demo_scenes import get_demo_scenes  # noqa: E402
 from feasibility_engine import evaluate_site  # noqa: E402
 from homography import (  # noqa: E402
     cad_rect_to_photo_polygon,
+    canonicalize_quad,
     compute_homography,
     get_plane_homographies,
+    normalize_live_scene,
     project_points,
     sync_scene_with_homography,
     validate_quad,
 )
 from photo_overlay import generate_photo_overlay  # noqa: E402
+import run_pipeline as rp  # noqa: E402
 from scene_spec import build_scene_spec_from_analysis  # noqa: E402
 from schemas import (  # noqa: E402
     CameraPose2D,
@@ -42,6 +45,7 @@ from schemas import (  # noqa: E402
     SceneAnalysis,
     WallSegment,
 )
+from serve_dashboard import _decode_uploaded_image  # noqa: E402
 from visual_critic import (  # noqa: E402
     CriticCheckItem,
     ObstaclePhotoCorrection,
@@ -49,6 +53,7 @@ from visual_critic import (  # noqa: E402
     OverlayCriticReport,
     RenderCriticReport,
     apply_overlay_correction,
+    render_and_verify_placement,
     run_detect_and_verify_loop,
     verify_overlay_with_critic,
     verify_placement_render_with_critic,
@@ -392,3 +397,198 @@ def test_verify_overlay_and_render_with_mock_gemini_client(
     )
     assert not res_rend.passed
     assert "400 mm" in res_rend.retry_guidance
+
+
+# ---------------------------------------------------------------------------
+# 5. Live Field-Photo Hardening (New Field Photos Treated Identically)
+# ---------------------------------------------------------------------------
+
+
+def test_canonicalize_quad_handles_all_rotations_and_reversals() -> None:
+    expected = [(0.319, 0.098), (0.701, 0.223), (0.873, 0.468), (0.422, 0.402)]
+    for k in range(4):
+        rot = expected[k:] + expected[:k]
+        rev = list(reversed(rot))
+        assert canonicalize_quad(rot) == expected
+        assert canonicalize_quad(rev) == expected
+
+
+def test_normalize_live_scene_guards_closeup_and_promotes_target_polygon() -> None:
+    # A. Close-up cabinet occupying >45% of photo overlapping target_placement -> insufficient_framing
+    bad_closeup = SceneAnalysis(
+        site_id="new_field_closeup",
+        image_filename="field_cabinet.jpg",
+        title="New Field Meter Cabinet",
+        photo_adequacy="sufficient",
+        scene_category="indoor_technical_room",
+        target_unit_role="pv_inverter",
+        summary="Tight cabinet close-up",
+        area_width_m=3.2,
+        area_depth_m=2.5,
+        camera_pose_2d=CameraPose2D(x_m=1.6, y_m=2.3, look_at_x_m=1.6, look_at_y_m=0.1),
+        candidate_zones=[
+            CandidateZone(
+                label="Wall",
+                x_m=1.0,
+                y_m=0.0,
+                width_m=1.2,
+                depth_m=1.0,
+                surface_type="masonry_wall",
+                photo_placement_description="Wall beside cabinet",
+            )
+        ],
+        photo_boxes=[
+            PhotoBox(label="Meter Cabinet", kind="blocker", x=0.10, y=0.12, w=0.72, h=0.75),
+            PhotoBox(label="Target Inverter", kind="target_placement", x=0.42, y=0.24, w=0.34, h=0.38),
+        ],
+    )
+    norm_bad = normalize_live_scene(bad_closeup)
+    assert norm_bad.photo_adequacy == "insufficient_framing"
+    assert norm_bad.candidate_zones == []
+    assert all(b.kind != "target_placement" for b in norm_bad.photo_boxes)
+
+    # B. New roof photo with counter-clockwise target_placement polygon and empty plane_quad -> promoted + canonicalized
+    reversed_roof_poly = [
+        Point2D(x=0.422, y=0.402),
+        Point2D(x=0.873, y=0.468),
+        Point2D(x=0.701, y=0.223),
+        Point2D(x=0.319, y=0.098),
+    ]
+    raw_roof = SceneAnalysis(
+        site_id="new_field_roof",
+        image_filename="field_roof.jpg",
+        title="New Field Pitched Roof",
+        photo_adequacy="sufficient",
+        scene_category="roof",
+        target_unit_role="roof_pv",
+        summary="Pitched roof",
+        area_width_m=10.8,
+        area_depth_m=6.2,
+        camera_pose_2d=CameraPose2D(x_m=5.0, y_m=6.0, look_at_x_m=5.4, look_at_y_m=2.0),
+        obstacles=[
+            Obstacle(
+                label="Skylight 1",
+                obstacle_type="skylight",
+                x_m=2.0,
+                y_m=2.0,
+                width_m=1.0,
+                depth_m=1.0,
+                photo_polygon=[
+                    Point2D(x=0.600, y=0.313),
+                    Point2D(x=0.640, y=0.324),
+                    Point2D(x=0.659, y=0.371),
+                    Point2D(x=0.620, y=0.362),
+                ],
+            )
+        ],
+        photo_boxes=[
+            PhotoBox(label="Roof Plane", kind="target_placement", polygon=reversed_roof_poly),
+        ],
+    )
+    norm_roof = normalize_live_scene(raw_roof)
+    assert len(norm_roof.plane_quad) == 4
+    assert (norm_roof.plane_quad[0].x, norm_roof.plane_quad[0].y) == (0.319, 0.098)
+    assert norm_roof.obstacles[0].x_m > 4.2
+
+
+def test_pass2_critic_receives_rasterized_cad_blueprint_and_render_retries(
+    catalog: dict, demo_scenes_map: dict[str, SceneAnalysis], tmp_path: Path
+) -> None:
+    roof = demo_scenes_map["pitched_roof_solar"]
+    src_img = ROOT / "output" / "originals" / "pitched_roof_solar.jpeg"
+    received: dict[str, Path | None] = {"bp": None}
+
+    def critic_with_bp(_orig: Path, _ov: Path, _sc: SceneAnalysis, *, blueprint_image: Path | None = None) -> OverlayCriticReport:
+        received["bp"] = blueprint_image
+        return OverlayCriticReport(status="pass", passed=True, confidence="high")
+
+    _, rep = run_detect_and_verify_loop(
+        src_img,
+        "field_roof_bp_check",
+        catalog,
+        analyze_fn=lambda _p, _s: roof,
+        critic_fn=critic_with_bp,
+        work_dir=tmp_path,
+    )
+    assert rep.passed
+    assert received["bp"] is not None and received["bp"].exists() and received["bp"].stat().st_size > 10_000
+
+    # Shared render_and_verify_placement retries once with retry_guidance
+    feas = evaluate_site(sync_scene_with_homography(roof), catalog)
+    primary = feas["primary_recommendation"]
+    render_calls: list[str] = []
+
+    def fake_render(img: Path, ov: Path | None, sc: SceneAnalysis, pr: dict, out: Path, extra_guidance: str = "") -> Path:
+        render_calls.append(extra_guidance)
+        out.write_bytes(img.read_bytes())
+        return out
+
+    critic_calls = {"n": 0}
+
+    def fake_render_critic(_orig: Path, _ov: Path | None, _rend: Path, _sc: SceneAnalysis, _pr: dict) -> RenderCriticReport:
+        critic_calls["n"] += 1
+        if critic_calls["n"] == 1:
+            return RenderCriticReport(
+                status="fail",
+                passed=False,
+                issues=["Panel clipped skylight"],
+                retry_guidance="Keep 400 mm clear tiles around right skylight.",
+            )
+        return RenderCriticReport(status="pass", passed=True)
+
+    out_rend, r_rep = render_and_verify_placement(
+        original_image=src_img,
+        overlay_image=None,
+        scene=roof,
+        primary=primary,
+        out_path=tmp_path / "placed.jpg",
+        render_fn=fake_render,
+        critic_fn=fake_render_critic,
+        enable_critic=True,
+        max_retries=1,
+    )
+    assert out_rend.exists()
+    assert r_rep is not None and r_rep.passed and r_rep.retries_used == 1
+    assert render_calls == ["", "Keep 400 mm clear tiles around right skylight."]
+
+
+def test_analyze_new_field_photo_end_to_end_and_upload_decoder(
+    catalog: dict, demo_scenes_map: dict[str, SceneAnalysis], tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    import base64
+
+    # Redirect pipeline output dirs to tmp_path so test never mutates repo output/
+    monkeypatch.setattr(rp, "OUT_DIR", tmp_path)
+    monkeypatch.setattr(rp, "ANALYSES_DIR", tmp_path / "analyses")
+    monkeypatch.setattr(rp, "SCENES_DIR", tmp_path / "scenes")
+    monkeypatch.setattr(rp, "OCR_DIR", tmp_path / "ocr")
+    monkeypatch.setattr(rp, "CRITIC_DIR", tmp_path / "critic")
+    monkeypatch.setattr(rp, "BLUEPRINTS_DIR", tmp_path / "blueprints")
+    monkeypatch.setattr(rp, "DRAWINGS_DIR", tmp_path / "drawings")
+    monkeypatch.setattr(rp, "RENDERS_DIR", tmp_path / "renders")
+    monkeypatch.setattr(rp, "ORIGINALS_DIR", tmp_path / "originals")
+
+    src_img = ROOT / "output" / "originals" / "pitched_roof_solar.jpeg"
+    roof = demo_scenes_map["pitched_roof_solar"].model_copy(update={"site_id": "new_field_roof_01"})
+
+    rec = rp.analyze_new_field_photo(
+        src_img,
+        catalog,
+        site_id="new_field_roof_01",
+        live_nano_banana=False,
+        live_technical_drawings=False,
+        enable_visual_critic=True,
+        analyze_fn=lambda _p, _s: roof,
+        critic_fn=lambda _o, _v, _s, **_kw: OverlayCriticReport(status="pass", passed=True, confidence="high"),
+    )
+    assert rec["scene_source"] == "live_gemini"
+    assert rec["visual_critic"]["overlay"]["status"] == "pass"
+    assert (tmp_path / rec["assets"]["overlay_image"]).exists()
+    assert (tmp_path / rec["assets"]["blueprint_svg"]).exists()
+    assert (tmp_path / "critic" / "new_field_roof_01_critic.json").exists()
+
+    # Upload data-URL decoder check
+    raw_b64 = base64.b64encode(b"fake-png-bytes").decode("ascii")
+    decoded, ext = _decode_uploaded_image(f"data:image/png;base64,{raw_b64}", "photo.unknown")
+    assert decoded == b"fake-png-bytes" and ext == ".png"
+
