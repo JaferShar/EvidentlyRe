@@ -113,6 +113,37 @@ def _build_cross_check_flags(
     """Cross-check photo evidence against transcript requirements to flag missing, conflicting, and overlooked items."""
     flags: list[CopilotFlag] = []
 
+    if scene.photo_adequacy == "insufficient_framing":
+        ctx_detail = (
+            "; ".join(scene.missing_context)
+            if scene.missing_context
+            else "Target mounting surface and at least one wall/floor boundary are not clearly visible — step back 2 m and re-shoot wide."
+        )
+        flags.append(
+            CopilotFlag(
+                flag_type="missing",
+                severity="high",
+                title="Insufficient photo framing — wider shot required",
+                detail=ctx_detail,
+                evidence=[f"Photo adequacy gate: {scene.photo_adequacy} ({scene.image_filename})"],
+            )
+        )
+    elif scene.photo_adequacy == "partial_verify":
+        ctx_detail = (
+            "; ".join(scene.missing_context)
+            if scene.missing_context
+            else "Some boundary edges or adjacent clearances are cropped — verify dimensions on site with a tape measure."
+        )
+        flags.append(
+            CopilotFlag(
+                flag_type="missing",
+                severity="medium",
+                title="Partial photo framing — verify boundary clearances on site",
+                detail=ctx_detail,
+                evidence=[f"Photo adequacy gate: {scene.photo_adequacy} ({scene.image_filename})"],
+            )
+        )
+
     if transcript_reqs is None:
         flags.append(
             CopilotFlag(
@@ -412,6 +443,68 @@ def _layout_solar_array_in_zone(
     return best_layout
 
 
+def _build_insufficient_framing_result(
+    scene: SceneAnalysis,
+    copilot_flags: list[dict[str, Any]],
+) -> dict[str, Any]:
+    """Short-circuit feasibility to NEEDS_WIDER_PHOTO when the photo lacks mounting surface or boundary context."""
+    missing_items = list(scene.missing_context) or [
+        "Adjacent mounting surface and floor/boundary reference not visible — step back 2 m and re-shoot wide."
+    ]
+    checks = [
+        {
+            "rule": "Photo Adequacy & Framing",
+            "status": "fail",
+            "detail": item,
+        }
+        for item in missing_items
+    ]
+    return {
+        "site_id": scene.site_id,
+        "verdict": "needs_wider_photo",
+        "verdict_label": "Needs Wider Photo",
+        "selection_mode": "needs_wider_photo",
+        "selection_reason": (
+            "Photo framing is too tight to verify mounting surface and clearances — "
+            "short-circuited before equipment placement."
+        ),
+        "verdict_headline": missing_items[0],
+        "checks": checks,
+        "copilot_flags": copilot_flags,
+        "recommended_models": [],
+        "primary_recommendation": None,
+    }
+
+
+def _check_mount_surface_compatibility(
+    hp: dict[str, Any],
+    zone: CandidateZone,
+) -> tuple[str, str]:
+    """Enforce deterministic compatibility between equipment mount_type (floor vs wall) and zone surface_type."""
+    mount_type = str(hp.get("mount_type") or "floor").lower()
+    weight_kg = float(hp.get("weight_kg") or 0.0)
+    surface = zone.surface_type
+
+    if mount_type == "floor" and surface == "masonry_wall" and zone.supports_floor_mount is not True:
+        return (
+            "fail",
+            (
+                f"Floor-standing unit ({weight_kg:.0f} kg, mount_type='floor') cannot be mounted on "
+                f"wall-only zone '{zone.label}' ('masonry_wall') unless clear load-bearing floor space "
+                f"underneath is explicitly verified."
+            ),
+        )
+    if mount_type == "wall" and surface in ("grass", "gravel", "uneven_slope", "pitched_roof_tiles", "flat_roof_gravel"):
+        return (
+            "fail",
+            f"Wall-mounted unit (mount_type='wall') cannot be installed on '{surface}' zone '{zone.label}' without a load-bearing wall.",
+        )
+    return (
+        "pass",
+        f"Mount type ('{mount_type}') is compatible with '{surface}' zone '{zone.label}'.",
+    )
+
+
 def _evaluate_roof_pv_site(
     scene: SceneAnalysis,
     catalog: dict[str, Any],
@@ -591,7 +684,20 @@ def _evaluate_roof_pv_site(
                         score += 22.0
                         transcript_match_notes.append(f"Matches requested PV brand ({transcript_reqs.requested_pv_brand})")
 
-            # 6. Site Prep
+            # 6. Site Prep & Photo Adequacy
+            if scene.photo_adequacy == "partial_verify":
+                needs_prep = True
+                score -= 6.0
+                checks.append({
+                    "rule": "Photo Adequacy & Framing",
+                    "status": "warn",
+                    "detail": (
+                        "; ".join(scene.missing_context)
+                        if scene.missing_context
+                        else "Roof boundary partially cropped in photo — verify full ridge/eave span on site."
+                    ),
+                })
+
             prep_steps = list(zone.prep_required)
             if prep_steps:
                 needs_prep = True
@@ -736,6 +842,10 @@ def evaluate_site(
     role = scene.target_unit_role
     copilot_flags = _build_cross_check_flags(scene, transcript_reqs)
 
+    # Stage 0: Photo Adequacy & Framing Gate — never hallucinate dimensions or place equipment on close-ups
+    if scene.photo_adequacy == "insufficient_framing":
+        return _build_insufficient_framing_result(scene, copilot_flags)
+
     if role == "roof_pv":
         return _evaluate_roof_pv_site(scene, catalog, transcript_reqs, copilot_flags)
 
@@ -831,6 +941,31 @@ def evaluate_site(
                     "rule": "Physical Footprint",
                     "status": "fail",
                     "detail": f"Unit footprint ({udx:.2f} × {udy:.2f} m) exceeds zone '{zone.label}' ({zone.width_m:.1f} × {zone.depth_m:.1f} m).",
+                })
+
+            # 1b. Mounting Surface Compatibility (floor-standing vs wall-only masonry_wall)
+            mount_status, mount_detail = _check_mount_surface_compatibility(hp, zone)
+            if mount_status == "fail":
+                hard_fail = True
+                score -= 55
+            checks.append({
+                "rule": "Mounting Surface Compatibility",
+                "status": mount_status,
+                "detail": mount_detail,
+            })
+
+            # 1c. Partial photo framing warning
+            if scene.photo_adequacy == "partial_verify":
+                needs_prep = True
+                score -= 6
+                checks.append({
+                    "rule": "Photo Adequacy & Framing",
+                    "status": "warn",
+                    "detail": (
+                        "; ".join(scene.missing_context)
+                        if scene.missing_context
+                        else "Partial photo framing — verify adjacent wall/floor clearances with a tape measure."
+                    ),
                 })
 
             # 2. Airflow / Service clearance check
