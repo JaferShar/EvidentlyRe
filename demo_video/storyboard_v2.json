@@ -1,0 +1,70 @@
+{
+  "title": "Evidently — 2-Minute Live Workflow Demo",
+  "voiceStyle": "clear, confident, engaging founder demo pace, crisp and natural articulation, energetic without rushing",
+  "beats": [
+    {
+      "id": "b01_problem",
+      "phase": "problem",
+      "activeStep": 0,
+      "tag": "THE PROBLEM",
+      "toolPopup": "Evidently · Automated Site Appraisal Copilot",
+      "narration": "On-site home appraisals take far too much time, and manually filling out endless checklists is a massive hassle for appraisers."
+    },
+    {
+      "id": "b02_what",
+      "phase": "what",
+      "activeStep": 0,
+      "tag": "WHAT EVIDENTLY DOES",
+      "toolPopup": "Inputs: Audio · Transcript · Photos · Video → Verified Checklist",
+      "narration": "Evidently fills out checklists automatically from audio, text, photo, and video data—and gives exact proof showing why each field was filled and with what evidence."
+    },
+    {
+      "id": "b03_capture",
+      "phase": "workflow",
+      "activeStep": 1,
+      "tag": "STEP 1 · LIVE CAPTURE & SPEAKERS",
+      "toolPopup": "Tools: Gradium Real-Time STT · Voice Anchor · Gemini Diarization",
+      "narration": "On site, the appraiser records a quick brief, hits record, and keeps the phone in their pocket. As they speak, Gradium transcribes in real time while speakers are annotated and verified automatically."
+    },
+    {
+      "id": "b04_media",
+      "phase": "workflow",
+      "activeStep": 2,
+      "tag": "STEP 2 · PHOTOS & EVIDENCE ROUTING",
+      "toolPopup": "Tools: Gemini 4 Vision · Decision-1 Block Pruning & Photo Routing",
+      "narration": "Walking the house, they snap photos of critical spots—roof, heating room, and meter cabinet. Everything syncs to desktop and attaches automatically to the right checklist entries."
+    },
+    {
+      "id": "b05_desktop",
+      "phase": "workflow",
+      "activeStep": 3,
+      "tag": "STEP 3 · PROOF, CONFLICTS & SIGN-OFF",
+      "toolPopup": "Tools: Evidence Graph · Decision-1 Calibration · Quote Guardrails",
+      "narration": "On desktop, every answer links straight to its verbatim quote or photo. Evidently catches missing data, flags unreadable photos for retake, and highlights contradictions between speech and images. Before signing off, you resolve conflicts in one click and sync values across blocks—leaving zero surprises for the planner."
+    },
+    {
+      "id": "b06_stats_a",
+      "phase": "stats_trials",
+      "activeStep": 4,
+      "tag": "TESTING · 100 SCENARIOS & 252 PHOTOS",
+      "toolPopup": "Benchmark: 100 Live Scenarios · 252 Photos (incl. Nano Banana QA Traps)",
+      "narration": "We tested this across one hundred realistic scenarios and two hundred fifty-two site photos—including glare and obstruction traps generated with Nano Banana—completing every run with zero failures."
+    },
+    {
+      "id": "b07_stats_b",
+      "phase": "stats_lift",
+      "activeStep": 4,
+      "tag": "MEASURED IMPROVEMENTS",
+      "toolPopup": "Tools: Gemini 4 Hydrogen · Gemini Decision-1 (0 Output Tokens)",
+      "narration": "Adding calibrated verification lifted contradiction precision from twenty to eighty-one percent, cut high-confidence errors by thirty-eight percent, and automated seventy-three percent of review at ninety-seven-point-six percent accuracy."
+    },
+    {
+      "id": "b08_outro",
+      "phase": "outro",
+      "activeStep": 4,
+      "tag": "LIVE ON STAGE",
+      "toolPopup": "Built with: Gradium · Gemini 4 · Decision-1 · Nano Banana 2.1",
+      "narration": "There's only so much we can mention here, so if we convinced you, let me show you that it really works on stage!"
+    }
+  ]
+}
