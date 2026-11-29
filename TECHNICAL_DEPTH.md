@@ -71,11 +71,12 @@ When auto-filling the inspection checklist from transcript + site photos (`/api/
 - **Stage 2 (Batch Calibration via `gemini-decision-1`)**: In a single zero-output-token call over the shared multimodal context, runs typed decision queries tailored to each field type:
   - `Radio`: calibrated `choice` over exact schema options + `missing_or_unclear`, paired with an independent binary `noul` contradiction detector.
   - `Checkbox`: independent per-option `noul` probability $P(\text{applies})$.
-  - `Image`: per-photo-slot `noul` relevance scoring across up to 12 site photos.
+  - `Image`: per-photo-slot `noul` relevance scoring with Stage-1 photo prioritisation and consecutive `12`-photo batching (`app/verify/photoPriority.mjs`) so matched photos at index `>= 12` are never dropped.
   - `Freetext`: 4-level ordinal grounding rubric (`score` $\in [0, 3]$) normalized into a calibrated percentage.
 - **Stage 3 (Deterministic Grounding Guardrails)**:
-  - **Verbatim / Token-Overlap Quote Verification** (`verifyQuoteInTranscript`): normalizes Unicode/German umlauts (`äöüß`), checks exact substring match or $\ge 65\%$ token overlap against the raw transcript; caps confidence at `65%` if ungrounded.
+  - **Local Sliding-Window Quote Verification** (`app/verify/quoteCheck.mjs`): normalizes NFKC/lowercase, unifies decimal `,`/`.` and splits units (`kW`, `kWp`, `kWh`, `cm`, `m`, `mm`, `°`, `%`, `A`, `V`, `L`, `€`), searches the hinted segment and its `±1` neighbours first, scores sliding windows (quote length `±20%`, spanning up to two adjacent segments) requiring token F1 `>= 0.80`, verifies exact multiset number equality (including EN/DE number words `0–20`) and EN/DE negation parity, and checks that any numeric item value appears in the verified window. Mismatches cap confidence at `0.4` (`40%`), set `status: "needs_human"`, and restore the verbatim original transcript window as evidence (`not_found` caps at `0.3` / `30%`).
   - **Schema & Asset Whitelisting**: enforces allowed enum options (capping at `50%` on violations) and filters hallucinated photo IDs against the loaded manifest.
+  - **NaN-Safe Catalog Loading** (`app/verify/catalogLoader.mjs` + `allow_nan=False` in `download_catalog.py`): guarantees strict JSON validity across the 9,953 KEYMARK heat pumps and 21,677 CEC PV modules.
 
 ---
 
