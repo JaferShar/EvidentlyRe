@@ -8,6 +8,7 @@ setbacks, and R290 protection-zone rules needed for site placement feasibility a
 from __future__ import annotations
 
 import json
+import math
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -1161,6 +1162,25 @@ def download_first_working(urls: list[str], dest: Path) -> str | None:
     return None
 
 
+def _df_to_clean_records(df: pd.DataFrame) -> list[dict[str, Any]]:
+    """Convert DataFrame rows to JSON-safe dicts with NaN/±inf replaced by None."""
+    clean = df.astype(object)
+    clean = clean.replace([float("inf"), float("-inf")], None)
+    clean = clean.where(pd.notna(clean), None)
+    return clean.to_dict(orient="records")
+
+
+def _strip_non_finite(obj: Any) -> Any:
+    """Recursively replace any float NaN / ±inf with None before strict JSON serialization."""
+    if isinstance(obj, float):
+        return None if (math.isnan(obj) or math.isinf(obj)) else obj
+    if isinstance(obj, dict):
+        return {k: _strip_non_finite(v) for k, v in obj.items()}
+    if isinstance(obj, list):
+        return [_strip_non_finite(v) for v in obj]
+    return obj
+
+
 def summarize_hplib(csv_path: Path) -> dict[str, Any]:
     if not csv_path.exists():
         return {"downloaded": False, "record_count": 0, "top_manufacturers": {}, "sample_records": []}
@@ -1196,13 +1216,7 @@ def summarize_hplib(csv_path: Path) -> dict[str, Any]:
         ]
         if c in subset.columns
     ]
-    sample_records = (
-        subset[keep_cols]
-        .dropna(how="all")
-        .head(40)
-        .where(pd.notnull(subset[keep_cols].head(40)), None)
-        .to_dict(orient="records")
-    )
+    sample_records = _df_to_clean_records(subset[keep_cols].dropna(how="all").head(40))
 
     return {
         "downloaded": True,
@@ -1237,7 +1251,7 @@ def summarize_cec(csv_path: Path) -> dict[str, Any]:
         if c in subset.columns
     ]
     top_rows = subset[keep_cols].head(30)
-    sample_records = top_rows.where(pd.notnull(top_rows), None).to_dict(orient="records")
+    sample_records = _df_to_clean_records(top_rows)
 
     return {
         "downloaded": True,
@@ -1269,7 +1283,7 @@ def summarize_cec_inverters(csv_path: Path) -> dict[str, Any]:
         if c in subset.columns
     ]
     top_rows = subset[keep_cols].head(30)
-    sample_records = top_rows.where(pd.notnull(top_rows), None).to_dict(orient="records")
+    sample_records = _df_to_clean_records(top_rows)
 
     return {
         "downloaded": True,
@@ -1310,7 +1324,9 @@ def main() -> None:
     }
 
     CATALOG_PATH.parent.mkdir(parents=True, exist_ok=True)
-    CATALOG_PATH.write_text(json.dumps(catalog, indent=2, ensure_ascii=False), encoding="utf-8")
+    clean_catalog = _strip_non_finite(catalog)
+    with CATALOG_PATH.open("w", encoding="utf-8") as fh:
+        json.dump(clean_catalog, fh, indent=2, ensure_ascii=False, allow_nan=False)
     print(f"[OK] Wrote {CATALOG_PATH}")
     print(f"     Curated heat pumps:   {len(CURATED_HEAT_PUMPS)} (outdoor + indoor)")
     print(f"     Curated solar panels: {len(CURATED_SOLAR_PANELS)}")
