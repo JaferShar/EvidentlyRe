@@ -1,11 +1,11 @@
-// Reonic Site Appraisal — /phone route
+// Evidently Site Appraisal — /phone route
 // Focused cleanly on the 2 core field capture tasks:
 // 1. Live Voice Recording + Gradium STT + Gemini Provisional & Acoustic Speaker Verification
 // 2. Site Photos & Video Recording
 import { GradiumSTTClient, checkGradiumAvailability, resolveGradiumProxyOrigin } from "/gradium-stt.js";
 import { encodeInt16ChunksToWavBase64, audioBlobToWavBase64, computeChunksRms } from "/audio-utils.js";
 
-const APPRAISER_ANCHOR_STORAGE_KEY = "reonic_appraiser_anchor_v1";
+const APPRAISER_ANCHOR_STORAGE_KEY = "evidently_appraiser_anchor_v1";
 
 if (window.location.pathname === "/") {
   window.history.replaceState({}, "", "/phone");
@@ -48,6 +48,22 @@ const state = {
   sessionStartedAt: null,
   syncStatus: "idle", // "idle" | "syncing" | "synced" | "error"
   syncNote: "",
+
+  // Homeowner follow-up email state
+  homeownerEmail: "",
+  emailDrafting: false,
+  emailSending: false,
+  emailDraft: null, // { subject, body, language, model }
+  emailSentTo: "",
+  emailDirectSend: false,
+
+  // Client visual suggestions (<=3 models with CAD + Before/After)
+  suggestionsData: null,
+  suggestionsLoading: false,
+  suggestionsGroupIdx: 0,
+  suggestionsModelIdx: 0,
+  suggestionsRenderingId: null,
+  syncedPhotos: [], // real persisted /synced-media/... photo objects from server
 
   speakers: [
     { id: "spk-0", name: "Appraiser", role: "Appraiser", cls: "spk-0" },
@@ -414,36 +430,16 @@ function renderTranscript() {
     spkBtn.addEventListener("click", () => openSpeakerPopover(seg.id));
     metaLeft.appendChild(spkBtn);
 
-    const probTooltip = seg.speakerProbabilities
-      ? `${seg.calibrationSource || "gemini-decision-1"} calibrated · ` +
-        Object.entries(seg.speakerProbabilities)
-          .map(([k, v]) => `${k} ${Math.round(v * 100)}%`)
-          .join(" · ")
-      : seg.reason || "";
-
     if (isFlagged) {
       const badge = document.createElement("span");
       badge.className = "utt-conf flagged";
-      const pct = typeof seg.confidence === "number" ? `${Math.round(seg.confidence * 100)}% ` : "";
-      badge.textContent = `⚠ ${pct}Check`;
-      if (probTooltip) badge.title = probTooltip;
+      badge.textContent = "⚠ Check";
+      if (seg.reason) badge.title = seg.reason;
       metaLeft.appendChild(badge);
-    } else if (seg.status === "verified") {
+    } else if (seg.status === "verified" && seg.reviewed) {
       const badge = document.createElement("span");
       badge.className = "utt-conf verified";
-      const pct = seg.reviewed
-        ? "Confirmed"
-        : typeof seg.confidence === "number"
-          ? `${seg.calibrationSource === "gemini-decision-1" ? "◆" : "✓"} ${Math.round(seg.confidence * 100)}%`
-          : "✓ Verified";
-      badge.textContent = pct;
-      if (probTooltip) badge.title = probTooltip;
-      metaLeft.appendChild(badge);
-    } else if (typeof seg.confidence === "number") {
-      const badge = document.createElement("span");
-      badge.className = "utt-conf provisional";
-      badge.textContent = `${seg.calibrationSource === "gemini-decision-1" ? "◆" : "~"} ${Math.round(seg.confidence * 100)}%`;
-      if (probTooltip) badge.title = probTooltip;
+      badge.textContent = "Confirmed";
       metaLeft.appendChild(badge);
     }
 
@@ -823,6 +819,17 @@ async function startAppraisal() {
   state.sessionStartedAt = new Date().toISOString();
   state.syncStatus = "idle";
   state.syncNote = "";
+  state.homeownerEmail = "";
+  state.emailDrafting = false;
+  state.emailSending = false;
+  state.emailDraft = null;
+  state.emailSentTo = "";
+  state.suggestionsData = null;
+  state.suggestionsLoading = false;
+  state.suggestionsGroupIdx = 0;
+  state.suggestionsModelIdx = 0;
+  state.suggestionsRenderingId = null;
+  state.syncedPhotos = [];
   state.segments = [];
   state.media = [];
   state.audioChunks = [];
@@ -899,8 +906,18 @@ btnEnd.addEventListener("click", async () => {
   $("stat-duration").textContent = fmtTime(state.elapsedSec);
   $("stat-lines").textContent = String(state.segments.length);
   $("stat-media").textContent = String(state.media.length);
+  resetSummaryEmailCard();
   showScreen("summary");
   updateSummaryVerifyUI();
+  loadPhoneDeviceSuggestions();
+
+  // Gently prompt the appraiser for the homeowner's email address
+  const sumEmailInput = $("summary-homeowner-email");
+  if (sumEmailInput && !state.homeownerEmail) {
+    setTimeout(() => {
+      try { sumEmailInput.focus({ preventScroll: true }); } catch { /* ignore */ }
+    }, 180);
+  }
 
   // Immediately push the completed appraisal to the local server so /desktop receives it live
   const hasAudio = state.pcmChunks.length > 0 || state.audioChunks.length > 0;
@@ -1303,6 +1320,7 @@ async function syncAppraisalToDesktop(stage = "stopped") {
       id: state.sessionId,
       siteName,
       ownerName: state.brief?.ownerName || "",
+      homeownerEmail: state.homeownerEmail || "",
       address: state.brief?.address || siteName,
       task: state.brief?.task || "",
       durationSeconds: state.elapsedSec,
@@ -1343,6 +1361,13 @@ async function syncAppraisalToDesktop(stage = "stopped") {
     const data = await res.json().catch(() => ({}));
     if (!res.ok || !data.ok) {
       throw new Error(data.error || `Sync failed (HTTP ${res.status})`);
+    }
+
+    if (Array.isArray(data.appraisal?.media)) {
+      state.syncedPhotos = data.appraisal.media
+        .filter((m) => m?.url && m.type !== "video")
+        .map((m, idx) => ({ url: m.url, tag: m.tag || "", title: m.tag || `Site Photo ${idx + 1}` }));
+      loadPhoneDeviceSuggestions();
     }
 
     const desktopCount = Number(data.clientsNotified || 0);
@@ -1409,6 +1434,692 @@ $("btn-export").addEventListener("click", () => {
 
 $("btn-new").addEventListener("click", () => {
   showScreen("idle");
+});
+
+// =========================
+// MOBILE CLIENT DEVICE SUGGESTIONS (<= 3 MODELS: BEFORE/AFTER + CAD)
+// =========================
+const summarySuggestionsCard = $("summary-suggestions-card");
+const summarySugTitle = $("summary-sug-title");
+const summarySugBadge = $("summary-sug-badge");
+const summarySugSub = $("summary-sug-sub");
+const btnOpenSuggestionsSheet = $("btn-open-suggestions-sheet");
+const suggestionsSheet = $("suggestions-sheet");
+const btnCloseSuggestions = $("btn-close-suggestions");
+const sugSheetBadge = $("sug-sheet-badge");
+const sugSheetTitle = $("sug-sheet-title");
+const mobSugRoles = $("mob-sug-roles");
+const mobSugQuote = $("mob-sug-quote");
+const mobSugPills = $("mob-sug-pills");
+const mobSugStage = $("mob-sug-stage");
+
+function getPhoneRealPhotos() {
+  if (Array.isArray(state.syncedPhotos) && state.syncedPhotos.length > 0) {
+    return state.syncedPhotos;
+  }
+  return state.media
+    .filter((m) => m.type === "photo" && m.url && !m.url.startsWith("blob:") && !m.url.startsWith("data:"))
+    .map((m, idx) => ({ url: m.url, tag: m.tag || "", title: m.tag || `Site Photo ${idx + 1}` }));
+}
+
+function updateSummarySuggestionsCard() {
+  if (!summarySuggestionsCard) return;
+  const realPhotos = getPhoneRealPhotos();
+  const groups = state.suggestionsData?.groups || [];
+  const unspec = groups.find((g) => !g.modelSpecified) || groups[0];
+  if (realPhotos.length === 0 || !state.suggestionsData?.hasSitePhotos || !unspec || !unspec.suggestions?.length) {
+    summarySuggestionsCard.classList.add("hidden");
+    return;
+  }
+  const count = Math.min(3, unspec.suggestions.length);
+  summarySuggestionsCard.classList.remove("hidden");
+  summarySugTitle.textContent = `${unspec.icon} ${unspec.shortLabel} — Visual Preview`;
+  summarySugBadge.textContent = unspec.modelSpecified ? `${count} Options` : `Top ${count} · Unspecified`;
+  summarySugSub.textContent = unspec.modelSpecified
+    ? `Show the homeowner Before/After visuals, Pros/Cons, and CAD drawings.`
+    : `Homeowner named ${unspec.shortLabel} without a model — show ${count} options (Pros/Cons, CAD & Before/After on your photo).`;
+}
+
+async function loadPhoneDeviceSuggestions(forceDeviceType = "") {
+  const realPhotos = getPhoneRealPhotos();
+  // STRICT REAL-PHOTO GATE: If no real site photo was captured, do NOT create the client device preview!
+  if (realPhotos.length === 0) {
+    state.suggestionsData = { ok: true, hasSitePhotos: false, groups: [] };
+    updateSummarySuggestionsCard();
+    return;
+  }
+  if (state.suggestionsLoading) return;
+  state.suggestionsLoading = true;
+  try {
+    const origin = await resolveGradiumProxyOrigin();
+    const res = await fetch(`${origin}/api/placement/suggest`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        task: state.brief?.task || "",
+        brief: state.brief
+          ? { task: state.brief.task || "", transcript: state.brief.transcript || "" }
+          : null,
+        transcript: state.segments.map((s) => ({
+          speaker: (state.speakers[s.speakerIdx] || state.speakers[0]).name,
+          role: getSpeakerRoleName(s.speakerIdx),
+          timeSeconds: s.timeSeconds,
+          text: s.text,
+        })),
+        photos: realPhotos,
+        forceDeviceType,
+      }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (res.ok && data.ok) {
+      state.suggestionsData = data;
+      state.suggestionsGroupIdx = 0;
+      state.suggestionsModelIdx = 0;
+      updateSummarySuggestionsCard();
+      if (!suggestionsSheet.classList.contains("hidden")) {
+        renderPhoneSuggestionsSheet();
+      }
+    }
+  } catch {
+    // non-fatal
+  } finally {
+    state.suggestionsLoading = false;
+  }
+}
+
+async function renderPhoneSuggestionNanoBanana(group, sug) {
+  if (state.suggestionsRenderingId === sug.modelId) return;
+  if (!sug.beforeImageUrl) {
+    showToast("Capture a real site photo first");
+    return;
+  }
+  state.suggestionsRenderingId = sug.modelId;
+  renderPhoneSuggestionsSheet();
+  showToast(`Rendering ${sug.manufacturer} ${sug.model} on your photo…`);
+  try {
+    const origin = await resolveGradiumProxyOrigin();
+    const res = await fetch(`${origin}/api/placement/render`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        siteId: group.siteId,
+        modelId: sug.modelId,
+        sourcePhotoUrl: sug.beforeImageUrl,
+      }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !data.ok) throw new Error(data.error || "Render failed");
+    sug.placedRenderUrl = data.renderUrl;
+    sug.afterImageUrl = data.renderUrl;
+    sug.hasPlacedRender = true;
+    showToast("Photorealistic preview ready!");
+  } catch (err) {
+    showToast(err?.message || "Could not render image");
+  } finally {
+    state.suggestionsRenderingId = null;
+    renderPhoneSuggestionsSheet();
+  }
+}
+
+function renderPhoneSuggestionsSheet() {
+  const groups = state.suggestionsData?.groups || [];
+  if (groups.length === 0) {
+    mobSugStage.innerHTML = `<div style="font-size:13px;color:var(--ink-muted);padding:12px">Capture a site photo first to preview model options.</div>`;
+    return;
+  }
+  const gIdx = Math.min(state.suggestionsGroupIdx, groups.length - 1);
+  const group = groups[gIdx];
+  const sugs = (group.suggestions || []).slice(0, 3);
+  const mIdx = Math.min(state.suggestionsModelIdx, Math.max(0, sugs.length - 1));
+  const sug = sugs[mIdx];
+
+  sugSheetBadge.textContent = group.modelSpecified ? `Top ${sugs.length} Options` : `Model Unspecified · Top ${sugs.length}`;
+  sugSheetTitle.textContent = `${group.icon} ${group.shortLabel}`;
+
+  mobSugRoles.innerHTML = "";
+  groups.forEach((g, idx) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = `mob-sug-chip${idx === gIdx ? " active" : ""}`;
+    btn.textContent = `${g.icon} ${g.shortLabel}`;
+    btn.addEventListener("click", () => {
+      state.suggestionsGroupIdx = idx;
+      state.suggestionsModelIdx = 0;
+      renderPhoneSuggestionsSheet();
+    });
+    mobSugRoles.appendChild(btn);
+  });
+
+  if (group.evidenceQuote) {
+    mobSugQuote.textContent = `“${group.evidenceQuote}”`;
+    mobSugQuote.classList.remove("hidden");
+  } else {
+    mobSugQuote.classList.add("hidden");
+  }
+
+  mobSugPills.innerHTML = "";
+  sugs.forEach((s, idx) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = `mob-sug-chip${idx === mIdx ? " active" : ""}`;
+    btn.textContent = `#${s.rank} ${s.manufacturer} ${s.model.split(" ")[0]}`;
+    btn.addEventListener("click", () => {
+      state.suggestionsModelIdx = idx;
+      renderPhoneSuggestionsSheet();
+    });
+    mobSugPills.appendChild(btn);
+  });
+
+  if (!sug) return;
+  const isRendering = state.suggestionsRenderingId === sug.modelId;
+  const hasRealAfter = Boolean(sug.hasPlacedRender && sug.afterImageUrl);
+  const prosLis = (sug.pros || []).map((p) => `<li>${p}</li>`).join("");
+  const consLis = (sug.cons || []).map((c) => `<li>${c}</li>`).join("");
+
+  const baBlock = hasRealAfter
+    ? `
+      <div class="mob-ba-compare" id="mob-ba-compare">
+        <img src="${sug.beforeImageUrl}" alt="Before" />
+        <img src="${sug.afterImageUrl}" alt="After" class="mob-ba-after" id="mob-ba-after" />
+        <div class="mob-ba-divider" id="mob-ba-divider"></div>
+        <div class="mob-ba-handle" id="mob-ba-handle">⇆</div>
+        <span class="mob-ba-pill left">Before (Client Photo)</span>
+        <span class="mob-ba-pill right">After · ${sug.manufacturer}</span>
+        <input type="range" min="0" max="100" value="50" class="mob-ba-range" id="mob-ba-range" />
+      </div>
+    `
+    : `
+      <div class="mob-ba-compare">
+        <img src="${sug.beforeImageUrl}" alt="Client Photo" />
+        <span class="mob-ba-pill left">Client&rsquo;s Real Photo</span>
+        <span class="mob-ba-pill right">Tap ✨ Render After</span>
+      </div>
+    `;
+
+  mobSugStage.innerHTML = `
+    <div class="mob-sug-card">
+      <div class="mob-sug-card-head">
+        <div>
+          <div class="mob-sug-card-title">#${sug.rank} ${sug.manufacturer} ${sug.model}</div>
+          <div class="mob-sug-card-sub">${sug.primaryMetric} · ${sug.fitLabel} · ${sug.specs.dimsText}</div>
+        </div>
+        <button type="button" class="btn-verify-sm" id="btn-mob-nano-render" ${isRendering ? "disabled" : ""}>
+          ${isRendering ? "Rendering…" : hasRealAfter ? "Re-render" : "✨ Render After"}
+        </button>
+      </div>
+      <div class="mob-sug-metrics">
+        ${sug.estimatedPriceText ? `<span class="mob-metric-pill">💶 ${sug.estimatedPriceText}</span>` : ""}
+        ${sug.estimatedKwhText ? `<span class="mob-metric-pill kwh">⚡ ${sug.estimatedKwhText}</span>` : ""}
+      </div>
+      ${baBlock}
+      ${
+        prosLis || consLis
+          ? `
+            <div class="mob-pc-grid">
+              <div class="mob-pc-box pros"><strong>✓ Pros</strong><ul>${prosLis}</ul></div>
+              <div class="mob-pc-box cons"><strong>− Cons</strong><ul>${consLis}</ul></div>
+            </div>
+          `
+          : ""
+      }
+    </div>
+
+    <div class="mob-sug-card">
+      <div class="mob-sug-card-head">
+        <div>
+          <div class="mob-sug-card-title">Top-Down CAD Plan (SVG)</div>
+          <div class="mob-sug-card-sub">${group.areaText}</div>
+        </div>
+      </div>
+      <img src="${sug.cadSvgUrl}" alt="CAD Plan" class="mob-cad-img" />
+    </div>
+  `;
+
+  const range = $("mob-ba-range");
+  const after = $("mob-ba-after");
+  const div = $("mob-ba-divider");
+  const hdl = $("mob-ba-handle");
+  const syncBa = (v) => {
+    const p = Math.max(0, Math.min(100, Number(v)));
+    after.style.clipPath = `inset(0 0 0 ${p}%)`;
+    div.style.left = `${p}%`;
+    hdl.style.left = `${p}%`;
+  };
+  if (range) {
+    syncBa(range.value);
+    range.addEventListener("input", () => syncBa(range.value));
+  }
+  $("btn-mob-nano-render")?.addEventListener("click", () => renderPhoneSuggestionNanoBanana(group, sug));
+}
+
+btnOpenSuggestionsSheet?.addEventListener("click", () => {
+  suggestionsSheet.classList.remove("hidden");
+  renderPhoneSuggestionsSheet();
+});
+
+btnCloseSuggestions?.addEventListener("click", () => {
+  suggestionsSheet.classList.add("hidden");
+});
+
+// =========================
+// HOMEOWNER FOLLOW-UP EMAIL PROMPT & AI SUGGESTION
+// =========================
+const summaryEmailCard = $("summary-email-card");
+const summaryEmailBadge = $("summary-email-badge");
+const summaryEmailSub = $("summary-email-sub");
+const summaryEmailInput = $("summary-homeowner-email");
+const btnOpenEmailSheet = $("btn-open-email-sheet");
+
+const emailSheet = $("email-sheet");
+const btnCloseEmail = $("btn-close-email");
+const emailToInput = $("email-to-input");
+const emailLangSelect = $("email-lang-select");
+const emailToneSelect = $("email-tone-select");
+const emailStatusBar = $("email-status-bar");
+const emailDraftSpinner = $("email-draft-spinner");
+const emailStatusText = $("email-status-text");
+const btnRegenerateEmail = $("btn-regenerate-email");
+const emailSubjectInput = $("email-subject-input");
+const emailBodyInput = $("email-body-input");
+const btnEmailTabPreview = $("btn-email-tab-preview");
+const btnEmailTabEdit = $("btn-email-tab-edit");
+const emailPreviewWrap = $("email-preview-wrap");
+const emailPreviewBody = $("email-preview-body");
+const emailEditWrap = $("email-edit-wrap");
+const btnEmailCopy = $("btn-email-copy");
+const btnEmailSend = $("btn-email-send");
+
+function escapeEmailPreviewHtml(str) {
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function renderPhoneEmailPreview() {
+  if (!emailPreviewBody) return;
+  const bodyTxt = (emailBodyInput?.value || "").trim();
+  const sugs = state.emailDraft?.suggestions || [];
+
+  const proseHtml = bodyTxt
+    ? bodyTxt
+        .split(/\n{2,}/)
+        .map((p) => p.trim())
+        .filter(Boolean)
+        .map((p) => `<p>${escapeEmailPreviewHtml(p).replace(/\n/g, "<br/>")}</p>`)
+        .join("")
+    : `<p style="color:#6b7280">Drafting follow-up email…</p>`;
+
+  const optsHtml = sugs.length
+    ? sugs
+        .map(
+          (s, i) => `
+          <div class="mob-mail-opt">
+            <div class="mob-mail-opt-head">
+              <span>${i + 1}. ${escapeEmailPreviewHtml(s.manufacturer)} ${escapeEmailPreviewHtml(s.model)}</span>
+              <span>${escapeEmailPreviewHtml(s.estimatedPriceText || "")}</span>
+            </div>
+            <div class="mob-mail-opt-meta">${escapeEmailPreviewHtml(s.estimatedKwhText || s.primaryMetric || "")}</div>
+            <div class="mob-mail-opt-pc">
+              ${(s.pros || []).slice(0, 2).map((p) => `<div class="mob-mail-opt-pro">+ ${escapeEmailPreviewHtml(p)}</div>`).join("")}
+              ${(s.cons || []).slice(0, 1).map((c) => `<div class="mob-mail-opt-con">&minus; ${escapeEmailPreviewHtml(c)}</div>`).join("")}
+            </div>
+          </div>`
+        )
+        .join("")
+    : "";
+
+  emailPreviewBody.innerHTML = proseHtml + optsHtml;
+}
+
+function setPhoneEmailTab(tab) {
+  const isPreview = tab !== "edit";
+  emailPreviewWrap?.classList.toggle("hidden", !isPreview);
+  emailEditWrap?.classList.toggle("hidden", isPreview);
+  btnEmailTabPreview?.classList.toggle("active", isPreview);
+  btnEmailTabEdit?.classList.toggle("active", !isPreview);
+  if (isPreview) renderPhoneEmailPreview();
+}
+
+function isValidEmail(val) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(val || "").trim());
+}
+
+function resetSummaryEmailCard() {
+  if (!summaryEmailCard) return;
+  summaryEmailInput.value = state.homeownerEmail || "";
+  if (state.emailSentTo) {
+    summaryEmailCard.classList.add("sent");
+    summaryEmailBadge.textContent = "✓ Sent";
+    summaryEmailSub.textContent = `Follow-up email prepared/sent for ${state.emailSentTo}. Tap below to view or send again.`;
+    btnOpenEmailSheet.textContent = "Review / Send Again";
+  } else {
+    summaryEmailCard.classList.remove("sent");
+    summaryEmailBadge.textContent = "AI Draft";
+    summaryEmailSub.textContent = "Enter the homeowner's email address to generate a tailored follow-up summary.";
+    btnOpenEmailSheet.textContent = "Generate Email Suggestion";
+  }
+}
+
+function setEmailDraftStatus(mode, text) {
+  if (!emailStatusBar) return;
+  emailStatusBar.classList.remove("ready", "error");
+  if (mode === "ready") emailStatusBar.classList.add("ready");
+  if (mode === "error") emailStatusBar.classList.add("error");
+  emailDraftSpinner.classList.toggle("hidden", mode !== "loading");
+  emailStatusText.textContent = text;
+  btnRegenerateEmail.disabled = mode === "loading";
+}
+
+function buildClientFallbackDraft(langHint) {
+  const isDe = langHint === "de" || (langHint === "auto" && state.lang === "de-DE");
+  const owner = state.brief?.ownerName?.trim() || "";
+  const site = siteNameInput.value.trim() || state.brief?.address || (isDe ? "Ihrer Immobilie" : "your property");
+  const task = state.brief?.task || (isDe ? "Vor-Ort-Termin" : "on-site appraisal");
+  if (isDe) {
+    return {
+      subject: `Zusammenfassung Ihres Vor-Ort-Termins – ${site}`,
+      body: [
+        owner ? `Guten Tag ${owner},` : "Guten Tag,",
+        "",
+        `vielen Dank für das freundliche Gespräch und den gemeinsamen Vor-Ort-Termin (${task}) in ${site}.`,
+        "Ich werte nun alle aufgenommenen Angaben und Fotos aus und melde mich in Kürze mit den passenden Systemoptionen und Ihrem Angebot bei Ihnen.",
+        "",
+        "Bei Rückfragen antworten Sie gerne direkt auf diese E-Mail.",
+        "",
+        "Mit freundlichen Grüßen",
+        "Lukas Meyer",
+      ].join("\n"),
+    };
+  }
+  return {
+    subject: `Summary of your on-site appraisal – ${site}`,
+    body: [
+      owner ? `Dear ${owner},` : "Hello,",
+      "",
+      `Thank you for welcoming me today for the ${task} at ${site}.`,
+      "I am reviewing all notes and photos from our visit and will follow up shortly with the recommended system options and your proposal.",
+      "",
+      "Please reply directly if you have any questions in the meantime.",
+      "",
+      "Best regards,",
+      "Lukas Meyer",
+    ].join("\n"),
+  };
+}
+
+function collectPhoneEmailContext() {
+  const groups = state.suggestionsData?.groups || [];
+  const activeGroup = groups[state.suggestionsGroupIdx || 0] || groups[0] || null;
+  const suggestions = activeGroup ? (activeGroup.suggestions || []).slice(0, 3) : [];
+  const realPhotos = getPhoneRealPhotos();
+  const attachments = [];
+  const seen = new Set();
+  const addAtt = (label, url, kind) => {
+    if (!url || seen.has(url)) return;
+    seen.add(url);
+    attachments.push({ cid: `img${attachments.length + 1}@evidently.local`, label, url, kind });
+  };
+  if (activeGroup && suggestions.length > 0) {
+    if (suggestions[0]?.beforeImageUrl) addAtt("Current site", suggestions[0].beforeImageUrl, "before");
+    for (const s of suggestions) {
+      if (s.placedRenderUrl) addAtt(`${s.manufacturer} ${s.model} — Placement preview`, s.placedRenderUrl, "after");
+      if (s.cadSvgUrl) addAtt(`${s.manufacturer} ${s.model} — Technical layout`, s.cadSvgUrl, "cad");
+    }
+  } else {
+    for (const p of realPhotos.slice(0, 3)) addAtt(p.title || "Site photo", p.url, "photo");
+  }
+  return { suggestions, attachments: attachments.slice(0, 8) };
+}
+
+function renderPhoneEmailAttachments(attachments) {
+  const wrap = $("mob-email-att-wrap");
+  const title = $("mob-email-att-title");
+  const strip = $("mob-email-att-strip");
+  if (!wrap || !strip) return;
+  if (!attachments || attachments.length === 0) {
+    wrap.classList.add("hidden");
+    return;
+  }
+  wrap.classList.remove("hidden");
+  title.textContent = `Included Visuals (${attachments.length} — Before/After & CAD)`;
+  strip.innerHTML = attachments
+    .map(
+      (a) => `
+      <div class="mob-email-att-chip" title="${a.label}">
+        <img src="${a.url}" alt="${a.label}" />
+        <span>${a.label}</span>
+      </div>
+    `
+    )
+    .join("");
+}
+
+async function generateHomeownerEmailDraft() {
+  if (state.emailDrafting) return;
+  state.emailDrafting = true;
+  const langChoice = emailLangSelect.value === "auto"
+    ? (state.lang === "de-DE" ? "de" : "auto")
+    : emailLangSelect.value;
+  const toneChoice = emailToneSelect.value || "friendly_professional";
+  const { suggestions, attachments } = collectPhoneEmailContext();
+  renderPhoneEmailAttachments(attachments);
+
+  setEmailDraftStatus("loading", "Generating email with Pros/Cons (kWh, price) & visuals…");
+
+  try {
+    const origin = await resolveGradiumProxyOrigin();
+    const siteName = siteNameInput.value.trim() || state.brief?.address || "Site Appraisal";
+    const res = await fetch(`${origin}/api/gemini/draft-email`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        homeownerEmail: emailToInput.value.trim(),
+        ownerName: state.brief?.ownerName || "",
+        siteName,
+        address: state.brief?.address || siteName,
+        task: state.brief?.task || "",
+        consultant: "Lukas Meyer",
+        language: langChoice,
+        tone: toneChoice,
+        durationSeconds: state.elapsedSec,
+        segments: state.segments.map((s) => ({
+          speaker: (state.speakers[s.speakerIdx] || state.speakers[0]).name,
+          role: getSpeakerRoleName(s.speakerIdx),
+          text: s.text,
+        })),
+        media: state.media.map((m) => ({ type: m.type, tag: m.tag || "" })),
+        suggestions,
+        attachments,
+      }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !data.ok) {
+      throw new Error(data.error || `Draft failed (HTTP ${res.status})`);
+    }
+
+    emailSubjectInput.value = data.subject || "";
+    emailBodyInput.value = data.body || "";
+    state.emailDraft = {
+      subject: data.subject || "",
+      body: data.body || "",
+      language: data.language || "en",
+      model: data.model || "",
+      suggestions,
+      attachments,
+    };
+    const bits = [];
+    if (suggestions.length) bits.push(`${suggestions.length} options`);
+    if (attachments.length) bits.push(`${attachments.length} img${attachments.length === 1 ? "" : "s"}`);
+    const suffix = bits.length ? ` (${bits.join(" + ")})` : "";
+    setEmailDraftStatus("ready", `✓ Ready${suffix} · editable`);
+    renderPhoneEmailPreview();
+  } catch (err) {
+    const fb = buildClientFallbackDraft(langChoice);
+    if (!emailSubjectInput.value) emailSubjectInput.value = fb.subject;
+    if (!emailBodyInput.value) emailBodyInput.value = fb.body;
+    setEmailDraftStatus("error", `${err?.message || "Offline"} — loaded editable template`);
+    renderPhoneEmailPreview();
+  } finally {
+    state.emailDrafting = false;
+  }
+}
+
+async function openEmailSheet({ forceRegenerate = false } = {}) {
+  const entered = summaryEmailInput.value.trim();
+  if (entered) {
+    state.homeownerEmail = entered;
+  }
+  emailToInput.value = state.homeownerEmail || "";
+  emailSheet.classList.remove("hidden");
+  setPhoneEmailTab("preview");
+
+  if (!emailToInput.value.trim()) {
+    setTimeout(() => emailToInput.focus(), 100);
+  }
+
+  if (forceRegenerate || !emailBodyInput.value.trim()) {
+    await generateHomeownerEmailDraft();
+  }
+}
+
+function closeEmailSheet() {
+  state.homeownerEmail = emailToInput.value.trim();
+  summaryEmailInput.value = state.homeownerEmail;
+  emailSheet.classList.add("hidden");
+  resetSummaryEmailCard();
+}
+
+btnOpenEmailSheet?.addEventListener("click", () => {
+  const email = summaryEmailInput.value.trim();
+  if (!email) {
+    showToast("Enter the homeowner's email address first");
+    summaryEmailInput.focus();
+    openEmailSheet({ forceRegenerate: !state.emailDraft });
+    return;
+  }
+  if (!isValidEmail(email)) {
+    showToast("Please enter a valid email address");
+    summaryEmailInput.focus();
+    return;
+  }
+  state.homeownerEmail = email;
+  openEmailSheet({ forceRegenerate: !state.emailDraft });
+});
+
+summaryEmailInput?.addEventListener("keydown", (e) => {
+  if (e.key === "Enter") {
+    e.preventDefault();
+    btnOpenEmailSheet?.click();
+  }
+});
+
+btnCloseEmail?.addEventListener("click", closeEmailSheet);
+btnEmailTabPreview?.addEventListener("click", () => setPhoneEmailTab("preview"));
+btnEmailTabEdit?.addEventListener("click", () => setPhoneEmailTab("edit"));
+btnRegenerateEmail?.addEventListener("click", () => generateHomeownerEmailDraft());
+emailLangSelect?.addEventListener("change", () => generateHomeownerEmailDraft());
+emailToneSelect?.addEventListener("change", () => generateHomeownerEmailDraft());
+
+btnEmailCopy?.addEventListener("click", async () => {
+  const text = `To: ${emailToInput.value.trim()}\nSubject: ${emailSubjectInput.value.trim()}\n\n${emailBodyInput.value.trim()}`;
+  try {
+    await navigator.clipboard.writeText(text);
+    showToast("Email copied to clipboard!");
+  } catch {
+    showToast("Copy failed — select text manually");
+  }
+});
+
+btnEmailSend?.addEventListener("click", async () => {
+  if (state.emailSending) return;
+  const to = emailToInput.value.trim();
+  const subject = emailSubjectInput.value.trim();
+  const body = emailBodyInput.value.trim();
+
+  if (!isValidEmail(to)) {
+    showToast("Please enter a valid homeowner email address");
+    emailToInput.focus();
+    return;
+  }
+  if (!subject || !body) {
+    showToast("Please enter a subject and message");
+    return;
+  }
+
+  state.homeownerEmail = to;
+  summaryEmailInput.value = to;
+  state.emailSending = true;
+  btnEmailSend.disabled = true;
+  btnEmailSend.textContent = "Sending…";
+
+  try {
+    const origin = await resolveGradiumProxyOrigin();
+    const { suggestions, attachments } = collectPhoneEmailContext();
+    const res = await fetch(`${origin}/api/email/send`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        to,
+        subject,
+        body,
+        suggestions,
+        attachments,
+        language: state.emailDraft?.language || "en",
+        appraisalId: state.sessionId || "",
+      }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !data.ok) {
+      throw new Error(data.error || `Send failed (HTTP ${res.status})`);
+    }
+
+    state.emailSentTo = to;
+    resetSummaryEmailCard();
+
+    const imgCount = Number.isFinite(data.embeddedImageCount) ? data.embeddedImageCount : attachments.length;
+    const imgSuffix = imgCount > 0 ? ` with ${imgCount} embedded image${imgCount === 1 ? "" : "s"}` : "";
+
+    if (data.mode === "resend") {
+      setEmailDraftStatus("ready", `✓ Sent${imgSuffix} to ${to}`);
+      showToast(`Email sent to ${to}`);
+      setTimeout(() => closeEmailSheet(), 650);
+    } else if (data.mode === "eml_opened") {
+      setEmailDraftStatus("ready", `✓ Opened in mail app${imgSuffix}`);
+      showToast(`Opened in mail app${imgSuffix}`);
+    } else {
+      const emlRes = await fetch(`${origin}/api/email/eml`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          to,
+          subject,
+          body,
+          suggestions,
+          attachments,
+          language: state.emailDraft?.language || "en",
+        }),
+      });
+      if (!emlRes.ok) throw new Error(`Could not prepare .eml (HTTP ${emlRes.status})`);
+      const blob = await emlRes.blob();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "evidently-appraisal-email.eml";
+      a.click();
+      URL.revokeObjectURL(url);
+      setEmailDraftStatus("ready", `✓ Downloaded .eml draft${imgSuffix}`);
+      showToast(`Downloaded .eml draft${imgSuffix}`);
+    }
+  } catch (err) {
+    setEmailDraftStatus("error", err?.message || "Could not prepare email draft");
+    showToast(err?.message || "Could not prepare email draft");
+  } finally {
+    state.emailSending = false;
+    btnEmailSend.disabled = false;
+    btnEmailSend.textContent = state.emailDirectSend ? "Send Email" : "Open in Mail App";
+  }
 });
 
 // =========================
@@ -1598,9 +2309,9 @@ async function closeGradiumModal() {
   gradiumModal.classList.add("hidden");
 }
 
-btnOpenGradiumTest.addEventListener("click", openGradiumModal);
-btnDesktopGradiumTest.addEventListener("click", openGradiumModal);
-btnCloseGradium.addEventListener("click", closeGradiumModal);
+btnOpenGradiumTest?.addEventListener("click", openGradiumModal);
+btnDesktopGradiumTest?.addEventListener("click", openGradiumModal);
+btnCloseGradium?.addEventListener("click", closeGradiumModal);
 
 btnGradiumMic.addEventListener("click", () => {
   if (gradiumTest.listening) {
@@ -2113,11 +2824,7 @@ async function verifySpeakersWithGemini() {
     }
 
     state.verifiedByGemini = true;
-    const calSuffix =
-      data.calibrationModel === "gemini-decision-1"
-        ? " (Calibrated via Gemini Decision 1)"
-        : "";
-    state.verificationNote = (data.summaryNote || "") + calSuffix;
+    state.verificationNote = data.summaryNote || "";
     state.verifyingSpeakers = false;
     renderTranscript();
     updateSummaryVerifyUI();
@@ -2164,6 +2871,10 @@ updateVerificationUI();
 checkGradiumAvailability().then((status) => {
   state.gradiumAvailable = Boolean(status.ok);
   state.geminiAvailable = Boolean(status.geminiConfigured);
+  state.emailDirectSend = Boolean(status.emailDirectSend);
+  if (btnEmailSend) {
+    btnEmailSend.textContent = state.emailDirectSend ? "Send Email" : "Open & Send Email";
+  }
   if (gradiumStatusDot) {
     gradiumStatusDot.classList.toggle("ready", state.gradiumAvailable);
   }

@@ -96,9 +96,10 @@ button, input, textarea {
   align-items: center;
 }
 
-.reonic-logo {
-  height: 20px;
+.brand-logo {
+  height: 24px;
   width: auto;
+  display: block;
 }
 
 .topbar-divider {
@@ -174,8 +175,49 @@ button, input, textarea {
   background: var(--bg);
   border: 1px solid var(--line);
   border-radius: var(--radius-pill);
-  padding: 3px;
-  gap: 2px;
+  padding: 3px 6px;
+  gap: 4px;
+}
+
+.scenario-select {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--navy);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 22px 4px 8px;
+  max-width: 270px;
+  cursor: pointer;
+  outline: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23071B71' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 6px center;
+  text-overflow: ellipsis;
+}
+
+.scenario-nav-btn {
+  border: none;
+  background: var(--surface);
+  color: var(--ink-2);
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(7, 27, 113, 0.08);
+  transition: all 0.15s ease;
+}
+
+.scenario-nav-btn:hover {
+  color: var(--blue);
+  background: var(--blue-soft);
 }
 
 .scenario-btn {
@@ -1805,6 +1847,48 @@ button, input, textarea {
   color: var(--ink);
   display: block;
   margin-bottom: 2px;
+}
+
+/* Irrelevant Segments Removed Banner */
+.pruned-banner {
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--surface-muted);
+  border: 1px dashed var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+  color: var(--ink-2);
+}
+.pruned-banner.hidden {
+  display: none;
+}
+.pruned-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.pruned-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+.pruned-chip:hover {
+  border-color: var(--blue);
+  color: var(--blue);
 }
 
 /* =========================================================

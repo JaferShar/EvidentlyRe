@@ -1,107 +1,38 @@
-// Reonic Smart Checklist — Easy 6-Item Mock & Live Gemini Multimodal Deduction
-// Designed to be understandable at first glance:
+// Evidently Smart Checklist — h360Offer Checklist + Live Gemini Multimodal Deduction
+// Uses Reonic's official checklist.example.en.json directly (zero custom checklists).
+// Automatically removes segments that are not relevant to the visit (e.g. HP not mentioned at all).
 //   Red   = Contradiction (Speech vs Photo) -> 1-click resolution
 //   Amber = Missing required info           -> Inline fill or N/A
 //   Green = Auto-deduced & verified         -> Calm 1-line rows (click to inspect proof / edit)
 
-const EASY_CHECKLIST_TEMPLATE = [
-  {
-    id: "pv-size",
-    blockId: "blk-pv",
-    blockName: "PV",
-    blockColor: "#24A148",
-    segmentId: "seg-pv-basic",
-    segmentName: "Basic customer information",
-    section: "Solar (PV)",
-    type: "Radio",
-    title: "Desired PV system size",
-    description: "Target kWp size the homeowner wants on the roof.",
-    required: true,
-    options: ["< 5 kWp", "5-7 kWp", "7-10 kWp", "10-15 kWp", "As much as possible"],
-  },
-  {
-    id: "roof-tile",
-    blockId: "blk-pv",
-    blockName: "PV",
-    blockColor: "#24A148",
-    segmentId: "seg-pv-roof",
-    segmentName: "Roof planning",
-    section: "Solar (PV)",
-    type: "Radio",
-    title: "Roof tile type",
-    description: "Identified from roof close-up photo or inspection.",
-    required: true,
-    options: ["Beaver tail", "Flat tile", "Pantile", "Frankfurt pan tile", "Other"],
-  },
-  {
-    id: "meter-replace",
-    blockId: "blk-pv",
-    blockName: "PV",
-    blockColor: "#24A148",
-    segmentId: "seg-pv-meter",
-    segmentName: "Meter cabinet",
-    section: "Electrical",
-    type: "Radio",
-    title: "Meter cabinet needs replacement?",
-    description: "Must meet VDE-AR-N 4100 (modern breaker cabinet, no wooden backboard or porcelain fuses).",
-    required: true,
-    options: ["Yes", "No", "Not sure"],
-  },
-  {
-    id: "meter-photo",
-    blockId: "blk-pv",
-    blockName: "PV",
-    blockColor: "#24A148",
-    segmentId: "seg-pv-meter",
-    segmentName: "Meter cabinet",
-    section: "Electrical",
-    type: "Image",
-    title: "Open meter cabinet photo",
-    description: "Clear photo showing the open meter cabinet internals.",
-    required: true,
-  },
-  {
-    id: "hot-water",
-    blockId: "blk-hp",
-    blockName: "Heat pump",
-    blockColor: "#1C71EF",
-    segmentId: "seg-hp-basic",
-    segmentName: "Basic planning information",
-    section: "Heat Pump",
-    type: "Checkbox",
-    title: "Current hot water supply",
-    description: "Select all hot water systems currently installed.",
-    required: false,
-    options: ["Hot water storage tank", "Instantaneous water heater"],
-  },
-  {
-    id: "boiler-passage",
-    blockId: "blk-hp",
-    blockName: "Heat pump",
-    blockColor: "#1C71EF",
-    segmentId: "seg-hp-indoor",
-    segmentName: "Indoor technical feasibility",
-    section: "Heat Pump",
-    type: "Freetext",
-    title: "Narrowest passage to boiler room",
-    description: "Width × height of the narrowest door or staircase on the delivery path.",
-    required: true,
-    placeholder: "e.g. 84 cm wide × 196 cm high",
-  },
-];
+import {
+  loadOfficialChecklistBrowser,
+  filterRelevantBlocks,
+  flattenFillableItems,
+} from "/reonic-checklist.js";
+import { SHOWCASE_CHECKLIST_SCENARIOS } from "/benchmark-scenarios-10.js";
 
-const SCENARIOS = [
+// 10 curated showcase scenarios (selected from the 100-scenario benchmark suite)
+// keyed strictly by official Reonic h360Offer item/part UUIDs
+const SCENARIOS = SHOWCASE_CHECKLIST_SCENARIOS;
+
+// Legacy inline presets retained only as fallback reference
+const _LEGACY_SCENARIOS = [
   {
-    id: "mixed",
-    label: "1. Mixed (Test All States)",
+    id: "pv-and-hp",
+    label: "1. PV + HP (Full)",
     project: "Becker House · Lindenallee 14",
     transcript: [
       "[00:14] Consultant: Let's go through the basics for your solar and heat pump offer.",
-      "[00:22] Homeowner: We're hoping for around 10 to 12 kWp of solar on the roof.",
+      "[00:22] Homeowner: We're hoping for around 10 to 12 kWp of solar on the roof, with smart energy management.",
+      "[00:34] Homeowner: Timeline is 4 to 6 months. No competing offer yet. It's our own house, primary residence, not heritage-listed.",
       "[00:48] Consultant: How is your hot water currently supplied?",
-      "[00:55] Homeowner: Mostly from the hot water storage tank next to the boiler, plus a small instantaneous water heater under the guest bathroom sink.",
+      "[00:55] Homeowner: Mostly from the hot water storage tank next to the boiler, plus a small instantaneous water heater under the guest bathroom sink. No solar thermal on the roof.",
+      "[01:15] Consultant: Scaffolding can easily go up on the flat concrete side walkway. Roof pitch is 28 degrees.",
       "[01:30] Consultant: What about the meter cabinet downstairs — do you think it needs replacing?",
       "[01:36] Homeowner: No, it was updated some years ago, it's totally fine — no replacement needed.",
+      "[02:02] Homeowner: Outdoor heat pump unit can stand on the side lawn, about 7 meters from the neighbour's building.",
+      "[02:18] Consultant: Meter number is 1EMH0008492715, located in the cellar under the stairs, single-family house, § 14a EnWG Module 1 with EEBUS.",
     ].join("\n"),
     photos: [
       {
@@ -119,17 +50,101 @@ const SCENARIOS = [
         title: "Basement gas boiler",
         url: "/assets/photos/Gemini_Generated_Image_xue694xue694xue6.jpeg",
       },
+      {
+        id: "photo-scaffolding",
+        title: "Side facade & concrete walkway",
+        url: "/assets/photos/Gemini_Generated_Image_pg4729pg4729pg47.jpeg",
+      },
+      {
+        id: "photo-roof",
+        title: "East-west gable roof surface",
+        url: "/assets/photos/Gemini_Generated_Image_lvx4omlvx4omlvx4.jpeg",
+      },
+      {
+        id: "photo-outdoor",
+        title: "Side lawn for outdoor heat pump",
+        url: "/assets/photos/Gemini_Generated_Image_5cq8xi5cq8xi5cq8.jpeg",
+      },
     ],
-    // Instant pre-deduced state so the user sees the UX immediately on load
     initialDeductions: {
-      "pv-size": {
+      // PV: Basic customer information
+      "6c27d96c-a094-4a04-a792-66b929c22029": {
         status: "auto_filled",
         value: "10-15 kWp",
         source: "transcript",
         confidence: 96,
         evidenceQuote: '[00:22] Homeowner: "around 10 to 12 kWp of solar on the roof."',
       },
-      "roof-tile": {
+      "b5e75f13-f2fc-4213-8877-e749616d3f8e": {
+        status: "auto_filled",
+        value: "Yes",
+        source: "transcript",
+        confidence: 97,
+        evidenceQuote: '[00:22] Homeowner: "with smart energy management."',
+      },
+      "9e6950c6-70b7-4121-acb7-f4a348826585": {
+        status: "auto_filled",
+        value: "In 4-6 months",
+        source: "transcript",
+        confidence: 96,
+        evidenceQuote: '[00:34] Homeowner: "Timeline is 4 to 6 months."',
+      },
+      "b9ff8b42-c19f-4c29-977e-0a5eaaf41984": {
+        status: "auto_filled",
+        value: "No",
+        source: "transcript",
+        confidence: 95,
+        evidenceQuote: '[00:34] Homeowner: "No competing offer yet."',
+      },
+      // PV: Building and scaffolding
+      "e38f2040-5ad2-462f-8bc6-6a44b1dc9762": {
+        status: "auto_filled",
+        value: "No",
+        source: "transcript",
+        confidence: 97,
+        evidenceQuote: '[00:34] Homeowner: "not heritage-listed."',
+      },
+      "f2e029d6-2700-460b-b79b-1c1789c52e39": {
+        status: "auto_filled",
+        value: "Owner and primary residence",
+        source: "transcript",
+        confidence: 98,
+        evidenceQuote: '[00:34] Homeowner: "It\'s our own house, primary residence."',
+      },
+      "bd6aa2b7-d067-4bd8-8f8b-f002d9411e13": {
+        status: "auto_filled",
+        value: "Yes",
+        source: "both",
+        confidence: 95,
+        matchedPhotoIds: ["photo-scaffolding"],
+        evidenceQuote: '[01:15] Consultant: "Scaffolding can easily go up on the flat concrete side walkway."',
+        visualNote: "Flat paved walkway and unobstructed eave visible in side facade photo.",
+      },
+      "b3d365c5-3e1b-44f1-a790-d3f8cb089a81": {
+        status: "auto_filled",
+        value: "1 photo routed",
+        source: "photo",
+        confidence: 95,
+        matchedPhotoIds: ["photo-scaffolding"],
+        visualNote: "Matched flat concrete side walkway photo to scaffolding area slot.",
+      },
+      // PV: Roof planning
+      "842e9534-7f80-452a-b4af-4f8159b44e9a": {
+        status: "auto_filled",
+        value: "1 photo routed",
+        source: "photo",
+        confidence: 94,
+        matchedPhotoIds: ["photo-roof"],
+        visualNote: "East-west gable roof surface photo routed.",
+      },
+      "faf31360-166e-49e0-b2e1-0448c2138fc5": {
+        status: "auto_filled",
+        value: "28°",
+        source: "transcript",
+        confidence: 96,
+        evidenceQuote: '[01:15] Consultant: "Roof pitch is 28 degrees."',
+      },
+      "d9a11fbf-48f0-41ce-a06a-4ff3ad12a64b": {
         status: "auto_filled",
         value: "Frankfurt pan tile",
         source: "photo",
@@ -137,11 +152,28 @@ const SCENARIOS = [
         matchedPhotoIds: ["photo-tile"],
         visualNote: "Grey interlocking concrete wave tiles (Frankfurter Pfanne) clearly visible in close-up photo.",
       },
-      "meter-replace": {
+      "8386b490-4831-4fd2-b8b1-2b2029872d15": {
+        status: "auto_filled",
+        value: "1 photo routed",
+        source: "photo",
+        confidence: 98,
+        matchedPhotoIds: ["photo-tile"],
+        visualNote: "Close-up photo of roof tile automatically attached.",
+      },
+      // PV: Meter cabinet
+      "9b1143a1-f60c-4c6a-8344-c20a9f6817ee": {
+        status: "auto_filled",
+        value: "1 photo routed",
+        source: "photo",
+        confidence: 96,
+        matchedPhotoIds: ["photo-cabinet"],
+        visualNote: "Open meter cabinet photo automatically matched.",
+      },
+      "9e18fc3f-02f8-4064-bc94-9179ee9393de": {
         status: "contradiction",
         value: "Yes",
         source: "both",
-        confidence: 82,
+        confidence: 84,
         matchedPhotoIds: ["photo-cabinet"],
         spokenValue: "No",
         spokenReason: '[01:36] Homeowner: "Updated some years ago, totally fine — no replacement needed."',
@@ -149,110 +181,89 @@ const SCENARIOS = [
         photoReason: "Photo shows a vintage wooden backboard, 8 porcelain Diazed fuses & an old Ferraris disc meter — requires VDE-AR-N 4100 replacement.",
         recommendedValue: "Yes",
       },
-      "meter-photo": {
+      "adf45a2f-3f33-4c4f-a737-c1ea25e40034": {
         status: "auto_filled",
-        value: "1 photo routed",
-        source: "photo",
-        confidence: 95,
-        matchedPhotoIds: ["photo-cabinet"],
-        visualNote: "Automatically matched open meter cabinet photo to this required upload slot.",
+        value: "1EMH0008492715",
+        source: "transcript",
+        confidence: 96,
+        evidenceQuote: '[02:18] Consultant: "Meter number is 1EMH0008492715."',
       },
-      "boiler-passage": {
-        status: "missing",
-        value: "",
-        source: "none",
-        confidence: 0,
-        missingHint: "Not mentioned in the transcript or visible in any photo. Enter width × height or mark N/A.",
-      },
-      "hot-water": {
+      // HP: Basic planning information
+      "b4da743f-5a00-4b3f-b8d5-2a2760ad8a3a": {
         status: "auto_filled",
         values: ["Hot water storage tank", "Instantaneous water heater"],
         source: "transcript",
         confidence: 95,
         evidenceQuote: '[00:55] Homeowner: "hot water storage tank next to the boiler, plus a small instantaneous water heater."',
       },
-    },
-  },
-  {
-    id: "clean",
-    label: "2. All Clear",
-    project: "Weber House · Sonnenweg 8",
-    transcript: [
-      "[00:10] Homeowner: Put as much solar on the roof as possible, please.",
-      "[00:35] Consultant: I checked the meter cabinet — vintage wooden board and porcelain fuses, so yes, replacement is definitely required.",
-      "[00:44] Homeowner: Makes sense, let's replace it.",
-      "[01:05] Consultant: Measuring the narrowest cellar doorway to the boiler room: 86 cm wide by 198 cm high.",
-      "[01:22] Homeowner: Hot water comes purely from the hot water storage tank.",
-    ].join("\n"),
-    photos: [
-      {
-        id: "photo-tile",
-        title: "Roof tile close-up",
-        url: "/assets/photos/Gemini_Generated_Image_ud0zlwud0zlwud0z.jpeg",
-      },
-      {
-        id: "photo-cabinet",
-        title: "Open meter cabinet",
-        url: "/assets/photos/Gemini_Generated_Image_jjtt1yjjtt1yjjtt.jpeg",
-      },
-    ],
-    initialDeductions: {
-      "pv-size": {
+      "1de0a7b5-efbc-484b-8b99-b7894753754a": {
         status: "auto_filled",
-        value: "As much as possible",
+        value: "No",
         source: "transcript",
-        confidence: 98,
-        evidenceQuote: '[00:10] Homeowner: "Put as much solar on the roof as possible."',
-      },
-      "roof-tile": {
-        status: "auto_filled",
-        value: "Frankfurt pan tile",
-        source: "photo",
         confidence: 97,
-        matchedPhotoIds: ["photo-tile"],
-        visualNote: "Concrete wave profile (Frankfurter Pfanne) detected in roof close-up.",
+        evidenceQuote: '[00:55] Homeowner: "No solar thermal on the roof."',
       },
-      "meter-replace": {
+      "aeea755f-d220-41f8-9175-f22d35fbc349": {
         status: "auto_filled",
-        value: "Yes",
-        source: "both",
-        confidence: 99,
-        matchedPhotoIds: ["photo-cabinet"],
-        evidenceQuote: '[00:35] Consultant: "vintage wooden board and porcelain fuses, replacement is required."',
-        visualNote: "Confirmed by photo: wooden backboard & porcelain fuses.",
+        value: "Storage tank beside boiler + under-sink instantaneous heater in guest WC",
+        source: "transcript",
+        confidence: 93,
+        evidenceQuote: '[00:55] Homeowner: "hot water storage tank next to the boiler, plus a small instantaneous water heater under the guest bathroom sink."',
       },
-      "meter-photo": {
+      // HP: Indoor technical feasibility
+      "a154952f-5a94-4b6b-b528-904b8e5683f7": {
         status: "auto_filled",
         value: "1 photo routed",
         source: "photo",
         confidence: 96,
-        matchedPhotoIds: ["photo-cabinet"],
-        visualNote: "Open meter cabinet photo automatically attached.",
+        matchedPhotoIds: ["photo-boiler"],
+        visualNote: "Basement gas boiler photo attached.",
       },
-      "boiler-passage": {
+      "4de79312-09c1-4786-af04-56ff91d32a12": {
+        status: "missing",
+        value: "",
+        source: "none",
+        confidence: 0,
+        missingHint: "Passage width & ceiling clearance to boiler room were not mentioned. Enter measurements or click '+ Add missing passage'.",
+      },
+      // HP: Outdoor technical feasibility
+      "aaa8f15f-fa0b-41ec-bb58-486e92a2e8d9": {
         status: "auto_filled",
-        value: "86 cm wide × 198 cm high (cellar doorway)",
-        source: "transcript",
-        confidence: 97,
-        evidenceQuote: '[01:05] Consultant: "narrowest cellar doorway to the boiler room: 86 cm wide by 198 cm high."',
+        value: "1 photo routed",
+        source: "photo",
+        confidence: 95,
+        matchedPhotoIds: ["photo-outdoor"],
+        visualNote: "Flat side lawn along blank stucco wall matched to outdoor HP location.",
       },
-      "hot-water": {
+      "a2aa5384-bca5-49f5-8528-3055955fa440": {
         status: "auto_filled",
-        values: ["Hot water storage tank"],
+        value: "5-10 m",
         source: "transcript",
-        confidence: 96,
-        evidenceQuote: '[01:22] Homeowner: "Hot water comes purely from the hot water storage tank."',
+        confidence: 95,
+        evidenceQuote: '[02:02] Homeowner: "about 7 meters from the neighbour\'s building."',
       },
+      // Grid registration (PV & HP shared fields)
+      "5b22bc4f-0c46-4db2-acca-80a4c1ad48a5": { status: "auto_filled", value: "Module 1", source: "transcript", confidence: 95, evidenceQuote: '[02:18] Consultant: "§ 14a EnWG Module 1 with EEBUS."' },
+      "f44ea8c2-194d-4f0a-acb8-e9c93513b6d4": { status: "auto_filled", value: "EEBUS (digital)", source: "transcript", confidence: 96, evidenceQuote: '[02:18] Consultant: "§ 14a EnWG Module 1 with EEBUS."' },
+      "02312763-1094-45f4-89a8-7df62a843f2e": { status: "auto_filled", value: "1EMH0008492715", source: "transcript", confidence: 96, evidenceQuote: '[02:18] Consultant: "Meter number is 1EMH0008492715."' },
+      "28e68255-1c6f-4cec-93a1-f13444060f26": { status: "auto_filled", value: "Cellar under stairs", source: "transcript", confidence: 95, evidenceQuote: '[02:18] Consultant: "located in the cellar under the stairs."' },
+      "95a7efc3-2acd-4307-a42a-d973f618f6bc": { status: "auto_filled", value: "Single-family house", source: "transcript", confidence: 96, evidenceQuote: '[02:18] Consultant: "single-family house."' },
+      "493519fa-c6eb-463f-bc3b-1585317f8716": { status: "auto_filled", value: "Module 1", source: "transcript", confidence: 95, evidenceQuote: '[02:18] Consultant: "§ 14a EnWG Module 1 with EEBUS."' },
+      "562091a5-de37-4c4a-93a9-500f85b53a52": { status: "auto_filled", value: "EEBUS (digital)", source: "transcript", confidence: 96, evidenceQuote: '[02:18] Consultant: "§ 14a EnWG Module 1 with EEBUS."' },
+      "8d990f28-3dc4-43fc-9476-e34b06c5bb4f": { status: "auto_filled", value: "1EMH0008492715", source: "transcript", confidence: 96, evidenceQuote: '[02:18] Consultant: "Meter number is 1EMH0008492715."' },
+      "56a5c6e3-8b48-4181-9015-1ba7b54b6282": { status: "auto_filled", value: "Cellar under stairs", source: "transcript", confidence: 95, evidenceQuote: '[02:18] Consultant: "located in the cellar under the stairs."' },
     },
   },
   {
-    id: "sparse",
-    label: "3. Missing + Conflict",
-    project: "Keller House · Gartenstr. 3",
+    id: "pv-only",
+    label: "2. PV Only (HP Removed)",
+    project: "Weber House · Sonnenweg 8",
     transcript: [
-      "[00:15] Homeowner: We want maybe 7 to 10 kWp on the roof.",
-      "[00:40] Homeowner: The roof has classic beaver tail clay tiles.",
-      "[01:10] Consultant: Okay, let's check the basement next.",
+      "[00:10] Homeowner: We want solar panels on our roof — put as much PV on the roof as possible, please, with smart energy management.",
+      "[00:25] Homeowner: We own the house and live here as our primary residence, no heritage listing, no competing offers, and we want to start in 2 to 3 months.",
+      "[00:40] Consultant: Scaffolding can easily be put up along the paved side wall. Roof pitch is 30 degrees.",
+      "[00:55] Homeowner: The roof has classic beaver tail clay tiles.",
+      "[01:12] Consultant: Meter cabinet in the basement is a modern white 2-bay cabinet with spare space — no replacement needed. Meter number is 1EBZ0109284410, single-family house.",
     ].join("\n"),
     photos: [
       {
@@ -260,55 +271,101 @@ const SCENARIOS = [
         title: "Roof tile close-up",
         url: "/assets/photos/Gemini_Generated_Image_ud0zlwud0zlwud0z.jpeg",
       },
+      {
+        id: "photo-roof",
+        title: "Roof surface to cover",
+        url: "/assets/photos/Gemini_Generated_Image_lvx4omlvx4omlvx4.jpeg",
+      },
+      {
+        id: "photo-scaffolding",
+        title: "Side facade scaffolding area",
+        url: "/assets/photos/Gemini_Generated_Image_pg4729pg4729pg47.jpeg",
+      },
+      {
+        id: "photo-cabinet-modern",
+        title: "Modern open meter cabinet",
+        url: "/assets/photos/Gemini_Generated_Image_sevd9xsevd9xsevd.jpeg",
+      },
     ],
     initialDeductions: {
-      "pv-size": {
-        status: "auto_filled",
-        value: "7-10 kWp",
-        source: "transcript",
-        confidence: 93,
-        evidenceQuote: '[00:15] Homeowner: "We want maybe 7 to 10 kWp on the roof."',
-      },
-      "roof-tile": {
+      "6c27d96c-a094-4a04-a792-66b929c22029": { status: "auto_filled", value: "As much as possible", source: "transcript", confidence: 98, evidenceQuote: '[00:10] Homeowner: "put as much PV on the roof as possible."' },
+      "b5e75f13-f2fc-4213-8877-e749616d3f8e": { status: "auto_filled", value: "Yes", source: "transcript", confidence: 97, evidenceQuote: '[00:10] Homeowner: "with smart energy management."' },
+      "9e6950c6-70b7-4121-acb7-f4a348826585": { status: "auto_filled", value: "In 2-3 months", source: "transcript", confidence: 96, evidenceQuote: '[00:25] Homeowner: "start in 2 to 3 months."' },
+      "b9ff8b42-c19f-4c29-977e-0a5eaaf41984": { status: "auto_filled", value: "No", source: "transcript", confidence: 96, evidenceQuote: '[00:25] Homeowner: "no competing offers."' },
+      "e38f2040-5ad2-462f-8bc6-6a44b1dc9762": { status: "auto_filled", value: "No", source: "transcript", confidence: 97, evidenceQuote: '[00:25] Homeowner: "no heritage listing."' },
+      "f2e029d6-2700-460b-b79b-1c1789c52e39": { status: "auto_filled", value: "Owner and primary residence", source: "transcript", confidence: 98, evidenceQuote: '[00:25] Homeowner: "We own the house and live here as our primary residence."' },
+      "bd6aa2b7-d067-4bd8-8f8b-f002d9411e13": { status: "auto_filled", value: "Yes", source: "both", confidence: 97, matchedPhotoIds: ["photo-scaffolding"], evidenceQuote: '[00:40] Consultant: "Scaffolding can easily be put up along the paved side wall."' },
+      "b3d365c5-3e1b-44f1-a790-d3f8cb089a81": { status: "auto_filled", value: "1 photo routed", source: "photo", confidence: 96, matchedPhotoIds: ["photo-scaffolding"], visualNote: "Flat paved side wall matched to scaffolding area." },
+      "842e9534-7f80-452a-b4af-4f8159b44e9a": { status: "auto_filled", value: "1 photo routed", source: "photo", confidence: 96, matchedPhotoIds: ["photo-roof"], visualNote: "Roof surface to cover attached." },
+      "faf31360-166e-49e0-b2e1-0448c2138fc5": { status: "auto_filled", value: "30°", source: "transcript", confidence: 96, evidenceQuote: '[00:40] Consultant: "Roof pitch is 30 degrees."' },
+      "d9a11fbf-48f0-41ce-a06a-4ff3ad12a64b": {
         status: "contradiction",
         value: "Frankfurt pan tile",
         source: "both",
         confidence: 88,
         matchedPhotoIds: ["photo-tile"],
         spokenValue: "Beaver tail",
-        spokenReason: '[00:40] Homeowner: "The roof has classic beaver tail clay tiles."',
+        spokenReason: '[00:55] Homeowner: "The roof has classic beaver tail clay tiles."',
         photoValue: "Frankfurt pan tile",
         photoReason: "Roof close-up clearly shows interlocking grey concrete wave tiles (Frankfurter Pfanne), not flat rounded beaver-tail tiles.",
         recommendedValue: "Frankfurt pan tile",
       },
-      "meter-replace": {
-        status: "missing",
-        value: "",
-        source: "none",
-        confidence: 0,
-        missingHint: "Meter cabinet was not discussed or photographed yet.",
+      "8386b490-4831-4fd2-b8b1-2b2029872d15": { status: "auto_filled", value: "1 photo routed", source: "photo", confidence: 97, matchedPhotoIds: ["photo-tile"], visualNote: "Roof tile close-up attached." },
+      "9b1143a1-f60c-4c6a-8344-c20a9f6817ee": { status: "auto_filled", value: "1 photo routed", source: "photo", confidence: 98, matchedPhotoIds: ["photo-cabinet-modern"], visualNote: "Modern white 2-bay meter cabinet attached." },
+      "9e18fc3f-02f8-4064-bc94-9179ee9393de": { status: "auto_filled", value: "No", source: "both", confidence: 98, matchedPhotoIds: ["photo-cabinet-modern"], evidenceQuote: '[01:12] Consultant: "modern white 2-bay cabinet with spare space — no replacement needed."', visualNote: "Confirmed modern compliant 2-bay cabinet." },
+      "adf45a2f-3f33-4c4f-a737-c1ea25e40034": { status: "auto_filled", value: "1EBZ0109284410", source: "transcript", confidence: 96, evidenceQuote: '[01:12] Consultant: "Meter number is 1EBZ0109284410."' },
+      "02312763-1094-45f4-89a8-7df62a843f2e": { status: "auto_filled", value: "1EBZ0109284410", source: "transcript", confidence: 96, evidenceQuote: '[01:12] Consultant: "Meter number is 1EBZ0109284410."' },
+      "28e68255-1c6f-4cec-93a1-f13444060f26": { status: "auto_filled", value: "Basement", source: "transcript", confidence: 94, evidenceQuote: '[01:12] Consultant: "Meter cabinet in the basement."' },
+      "95a7efc3-2acd-4307-a42a-d973f618f6bc": { status: "auto_filled", value: "Single-family house", source: "transcript", confidence: 96, evidenceQuote: '[01:12] Consultant: "single-family house."' },
+    },
+  },
+  {
+    id: "hp-only",
+    label: "3. HP Only (PV Removed)",
+    project: "Hoffmann House · Kastanienstr. 22",
+    transcript: [
+      "[00:12] Homeowner: We only want a heat pump to replace our old oil boiler — no PV panels.",
+      "[00:35] Homeowner: Hot water comes from our hot water storage tank, and we have 3 solar thermal collectors on the roof.",
+      "[01:05] Consultant: Measuring the narrowest doorway to the boiler room: 92 cm wide by 200 cm high.",
+      "[01:30] Consultant: Indoor unit goes on the prepared tiled pad in the boiler room; outdoor unit stands on the paved side path about 6 meters from the neighbour's house.",
+      "[01:55] Consultant: Grid registration under § 14a EnWG Module 1 with EEBUS. Meter number FER-804921-DE in the cellar hallway.",
+    ].join("\n"),
+    photos: [
+      {
+        id: "photo-solar-thermal",
+        title: "Solar thermal collectors on roof",
+        url: "/assets/photos/Gemini_Generated_Image_7y7qae7y7qae7y7q.jpeg",
       },
-      "meter-photo": {
-        status: "missing",
-        value: "",
-        source: "none",
-        confidence: 0,
-        missingHint: "No open meter cabinet photo found in site photos. Upload or take one.",
+      {
+        id: "photo-boiler",
+        title: "Existing oil boiler",
+        url: "/assets/photos/Gemini_Generated_Image_2lwd9u2lwd9u2lwd.jpeg",
       },
-      "boiler-passage": {
-        status: "missing",
-        value: "",
-        source: "none",
-        confidence: 0,
-        missingHint: "Passage dimensions to boiler room were not recorded.",
+      {
+        id: "photo-indoor-pad",
+        title: "Basement tiled pad for HP indoor unit",
+        url: "/assets/photos/Gemini_Generated_Image_b30evsb30evsb30e.jpeg",
       },
-      "hot-water": {
-        status: "missing",
-        values: [],
-        source: "none",
-        confidence: 0,
-        missingHint: "Optional — hot water supply not mentioned yet.",
+      {
+        id: "photo-outdoor-path",
+        title: "Paved side path for outdoor HP",
+        url: "/assets/photos/Gemini_Generated_Image_boe3nlboe3nlboe3.jpeg",
       },
+    ],
+    initialDeductions: {
+      "b4da743f-5a00-4b3f-b8d5-2a2760ad8a3a": { status: "auto_filled", values: ["Hot water storage tank"], source: "transcript", confidence: 97, evidenceQuote: '[00:35] Homeowner: "Hot water comes from our hot water storage tank."' },
+      "1de0a7b5-efbc-484b-8b99-b7894753754a": { status: "auto_filled", value: "Yes", source: "both", confidence: 99, matchedPhotoIds: ["photo-solar-thermal"], evidenceQuote: '[00:35] Homeowner: "we have 3 solar thermal collectors on the roof."', visualNote: "Flat-plate solar thermal collectors visible on roof." },
+      "4a8e978c-35ba-49ef-b311-dc0b423a03d7": { status: "auto_filled", value: "1 photo routed", source: "photo", confidence: 98, matchedPhotoIds: ["photo-solar-thermal"], visualNote: "Exterior solar thermal collector photo attached." },
+      "aeea755f-d220-41f8-9175-f22d35fbc349": { status: "auto_filled", value: "Hot water storage tank coupled with 3 solar thermal collectors", source: "transcript", confidence: 95, evidenceQuote: '[00:35] Homeowner: "Hot water comes from our hot water storage tank, and we have 3 solar thermal collectors."' },
+      "a154952f-5a94-4b6b-b528-904b8e5683f7": { status: "auto_filled", value: "1 photo routed", source: "photo", confidence: 97, matchedPhotoIds: ["photo-boiler"], visualNote: "Existing floor-standing oil boiler & tanks photo attached." },
+      "4de79312-09c1-4786-af04-56ff91d32a12": { status: "auto_filled", value: "92 cm wide × 200 cm high", source: "transcript", confidence: 98, evidenceQuote: '[01:05] Consultant: "narrowest doorway to the boiler room: 92 cm wide by 200 cm high."' },
+      "7715652d-e2de-475b-9653-781ce74620f3": { status: "auto_filled", value: "1 photo routed", source: "photo", confidence: 97, matchedPhotoIds: ["photo-indoor-pad"], visualNote: "Prepared tiled basement installation pad matched." },
+      "aaa8f15f-fa0b-41ec-bb58-486e92a2e8d9": { status: "auto_filled", value: "1 photo routed", source: "photo", confidence: 96, matchedPhotoIds: ["photo-outdoor-path"], visualNote: "Paved side gable path matched to outdoor HP location." },
+      "a2aa5384-bca5-49f5-8528-3055955fa440": { status: "auto_filled", value: "5-10 m", source: "transcript", confidence: 96, evidenceQuote: '[01:30] Consultant: "about 6 meters from the neighbour\'s house."' },
+      "493519fa-c6eb-463f-bc3b-1585317f8716": { status: "auto_filled", value: "Module 1", source: "transcript", confidence: 97, evidenceQuote: '[01:55] Consultant: "§ 14a EnWG Module 1 with EEBUS."' },
+      "562091a5-de37-4c4a-93a9-500f85b53a52": { status: "auto_filled", value: "EEBUS (digital)", source: "transcript", confidence: 97, evidenceQuote: '[01:55] Consultant: "§ 14a EnWG Module 1 with EEBUS."' },
+      "8d990f28-3dc4-43fc-9476-e34b06c5bb4f": { status: "auto_filled", value: "FER-804921-DE", source: "transcript", confidence: 96, evidenceQuote: '[01:55] Consultant: "Meter number FER-804921-DE."' },
+      "56a5c6e3-8b48-4181-9015-1ba7b54b6282": { status: "auto_filled", value: "Cellar hallway", source: "transcript", confidence: 95, evidenceQuote: '[01:55] Consultant: "in the cellar hallway."' },
     },
   },
 ];
@@ -317,11 +374,15 @@ const SCENARIOS = [
 // APP STATE
 // =========================================================
 const state = {
+  officialTemplate: null, // Loaded directly from /assets/data/checklist.example.en.json
   variant: "triage", // "triage" | "hierarchy"
   scenarioId: SCENARIOS[0].id,
   projectName: SCENARIOS[0].project,
   transcript: SCENARIOS[0].transcript,
   photos: structuredClone(SCENARIOS[0].photos),
+  relevantSegmentIds: [],
+  removedSegments: [],
+  restoredSegmentIds: new Set(),
   items: [],
   sortMode: "attention", // "attention" | "order"
   filterStatus: "all", // "all" | "contradiction" | "missing" | "auto_filled"
@@ -332,7 +393,7 @@ const state = {
   hierItemId: null,
   inputsHidden: false,
   isDeducing: false,
-  lastDeduceNote: "Pre-loaded instant preview · Click to run live Gemini 4",
+  lastDeduceNote: "Evidently h360Offer template · Click to run live Gemini 4",
   signed: false,
   signedBy: "",
   signedAt: "",
@@ -359,24 +420,68 @@ function showToast(msg) {
 }
 
 // =========================================================
-// LOAD SCENARIO & NORMALIZE ITEMS
+// BUILD ITEMS FROM OFFICIAL REONIC TEMPLATE + WHOLE-BLOCK FILTERING
 // =========================================================
-function buildItemsFromDeductions(deductionsMap) {
-  return EASY_CHECKLIST_TEMPLATE.map((tpl) => {
+function buildItemsFromOfficialTemplate(deductionsMap, { relevantBlockIds = null, relevantSegmentIds = null, removedBlocks = null } = {}) {
+  if (!state.officialTemplate) return [];
+
+  let activeBlockIds = relevantBlockIds;
+  let activeSegIds = relevantSegmentIds;
+  let prunedBlocks = removedBlocks;
+
+  if (!activeSegIds && Array.isArray(activeBlockIds) && activeBlockIds.length > 0) {
+    const blkSet = new Set(activeBlockIds);
+    activeSegIds = (state.officialTemplate.blocks || [])
+      .filter((b) => blkSet.has(b.id))
+      .flatMap((b) => (b.segments || []).map((s) => s.id));
+  } else if (!activeSegIds) {
+    const filtered = filterRelevantBlocks(
+      state.officialTemplate,
+      { transcript: state.transcript, photos: state.photos }
+    );
+    activeBlockIds = filtered.relevantBlockIds;
+    activeSegIds = filtered.relevantSegmentIds;
+    prunedBlocks = filtered.removedBlocks;
+  } else if (!activeBlockIds) {
+    const segSet = new Set(activeSegIds);
+    activeBlockIds = (state.officialTemplate.blocks || [])
+      .filter((b) => (b.segments || []).some((s) => segSet.has(s.id)))
+      .map((b) => b.id);
+  }
+
+  state.relevantBlockIds = activeBlockIds || [];
+  state.relevantSegmentIds = activeSegIds || [];
+  state.removedBlocks = prunedBlocks || [];
+  state.removedSegments = [];
+
+  const fillable = flattenFillableItems(state.officialTemplate, {
+    allowedSegmentIds: activeSegIds,
+  });
+
+  return fillable.map((tpl) => {
     const d = deductionsMap[tpl.id] || {};
+    const hasVal =
+      tpl.type === "Checkbox"
+        ? Array.isArray(d.values) && d.values.length > 0
+        : tpl.type === "Image"
+          ? Array.isArray(d.matchedPhotoIds) && d.matchedPhotoIds.length > 0
+          : Boolean(d.value && String(d.value).trim());
+
     return {
       ...structuredClone(tpl),
-      status: d.status || "missing", // "auto_filled" | "contradiction" | "missing"
+      section: tpl.segmentName,
+      status: d.status || (hasVal ? "auto_filled" : "missing"),
       value: d.value ?? "",
       values: Array.isArray(d.values) ? [...d.values] : [],
       matchedPhotoIds: Array.isArray(d.matchedPhotoIds) ? [...d.matchedPhotoIds] : [],
-      source: d.source || "none", // "transcript" | "photo" | "both" | "manual" | "none"
+      source: d.source || "none",
       confidence: d.confidence ?? 0,
       calibrated: Boolean(d.calibrated),
       calibrationMethod: d.calibrationMethod || "",
       contradictionProb: typeof d.contradictionProb === "number" ? d.contradictionProb : null,
       probabilities: d.probabilities || null,
       groundingChecks: d.groundingChecks || null,
+      evidence: d.evidence || null,
       evidenceQuote: d.evidenceQuote || "",
       visualNote: d.visualNote || "",
       spokenValue: d.spokenValue || "",
@@ -384,19 +489,41 @@ function buildItemsFromDeductions(deductionsMap) {
       photoValue: d.photoValue || "",
       photoReason: d.photoReason || "",
       recommendedValue: d.recommendedValue || "",
-      missingHint: d.missingHint || "Not found in transcript or photos.",
+      missingHint:
+        d.missingHint ||
+        (tpl.required
+          ? "Not found in transcript or photos yet. Fill inline or mark N/A."
+          : "Optional field — not mentioned in transcript or photos."),
       na: false,
     };
   });
 }
 
+function isItemConditionallyVisible(item) {
+  if (!item.conditionalAction) return true;
+  const { action, itemId, equals } = item.conditionalAction;
+  const target = state.items.find((it) => it.id === itemId);
+  if (!target) return true;
+  const matches = target.type === "Checkbox" ? target.values.includes(equals) : target.value === equals;
+  return action === "show" ? matches : !matches;
+}
+
+function getVisibleItems() {
+  return state.items.filter(isItemConditionallyVisible);
+}
+
 function loadScenario(scenarioId) {
+  if (!state.officialTemplate) return;
   const sc = SCENARIOS.find((s) => s.id === scenarioId) || SCENARIOS[0];
   state.scenarioId = sc.id;
   state.projectName = sc.project;
   state.transcript = sc.transcript;
   state.photos = structuredClone(sc.photos);
-  state.items = buildItemsFromDeductions(sc.initialDeductions);
+  state.restoredSegmentIds.clear();
+  state.items = buildItemsFromOfficialTemplate(sc.initialDeductions, {
+    relevantBlockIds: Array.isArray(sc.relevantBlockIds) ? sc.relevantBlockIds : null,
+    removedBlocks: Array.isArray(sc.removedBlocks) ? sc.removedBlocks : null,
+  });
   state.filterStatus = "all";
   state.expandedIds.clear();
   state.hierBlockId = null;
@@ -405,17 +532,17 @@ function loadScenario(scenarioId) {
   state.signed = false;
   state.signedBy = "";
   state.signedAt = "";
-  state.lastDeduceNote = "Pre-loaded instant preview · Click to run live Gemini 4";
+  state.lastDeduceNote = "Evidently h360Offer template · Click to run live Gemini 4";
 
   $("transcript-input").value = state.transcript;
   renderAll();
 }
 
 // =========================================================
-// LIVE MULTIMODAL GEMINI DEDUCTION
+// LIVE MULTIMODAL GEMINI DEDUCTION (OFFICIAL REONIC CHECKLIST)
 // =========================================================
 async function runLiveGeminiDeduction() {
-  if (state.isDeducing) return;
+  if (state.isDeducing || !state.officialTemplate) return;
   state.isDeducing = true;
   state.transcript = $("transcript-input").value;
   state.signed = false;
@@ -424,8 +551,8 @@ async function runLiveGeminiDeduction() {
   const startedAt = performance.now();
   try {
     const payload = {
-      items: EASY_CHECKLIST_TEMPLATE,
       transcript: state.transcript,
+      forceIncludeSegmentIds: [...state.restoredSegmentIds],
       photos: state.photos.map((p) => ({
         id: p.id,
         title: p.title,
@@ -451,17 +578,21 @@ async function runLiveGeminiDeduction() {
       byId[r.itemId] = r;
     }
 
-    state.items = buildItemsFromDeductions(byId);
+    state.items = buildItemsFromOfficialTemplate(byId, {
+      relevantBlockIds: data.relevantBlockIds,
+      relevantSegmentIds: data.relevantSegmentIds,
+      removedBlocks: data.removedBlocks,
+    });
     state.filterStatus = "all";
     state.expandedIds.clear();
+    state.hierBlockId = null;
+    state.hierItemId = null;
 
     const elapsedSec = ((performance.now() - startedAt) / 1000).toFixed(1);
-    const calTag =
-      data.calibrationModel === "gemini-decision-1"
-        ? ` + calibrated by gemini-decision-1`
-        : "";
-    state.lastDeduceNote = `Deduced live with ${data.model || "Gemini 4"}${calTag} in ${elapsedSec}s`;
-    showToast(`Checklist deduced & calibrated in ${elapsedSec}s`);
+    const activeBlockCount = state.relevantBlockIds.length;
+    const blockTag = ` · ${activeBlockCount} active block${activeBlockCount === 1 ? "" : "s"}`;
+    state.lastDeduceNote = `Deduced live in ${elapsedSec}s${blockTag}`;
+    showToast(`Official checklist deduced in ${elapsedSec}s${blockTag}`);
   } catch (err) {
     console.error("[checklist] Gemini deduction failed:", err);
     state.lastDeduceNote = `Live call failed: ${err.message}`;
@@ -514,12 +645,13 @@ function getSourceLabel(item) {
 }
 
 function evaluateChecklist() {
+  const visible = getVisibleItems();
   let contradictions = 0;
   let missing = 0;
   let verified = 0;
   let requiredBlockers = 0;
 
-  for (const item of state.items) {
+  for (const item of visible) {
     const st = getEffectiveStatus(item);
     if (st === "contradiction") {
       contradictions += 1;
@@ -533,7 +665,7 @@ function evaluateChecklist() {
   }
 
   return {
-    total: state.items.length,
+    total: visible.length,
     contradictions,
     missing,
     verified,
@@ -548,37 +680,47 @@ function evaluateChecklist() {
 function renderAll() {
   const isHierarchy = state.variant === "hierarchy";
 
-  // Variant buttons
   document.querySelectorAll("[data-variant]").forEach((btn) => {
     btn.classList.toggle("active", btn.dataset.variant === state.variant);
   });
 
-  // Rule 1: Disable show inputs in Hierarchy variant
   $("btn-toggle-inputs").classList.toggle("hidden", isHierarchy);
   $("main-layout").classList.toggle("inputs-collapsed", isHierarchy || state.inputsHidden);
-
-  // Rule 3: No view-switching toggle in Hierarchy variant (strict checklist order)
   document.querySelector(".view-toggle")?.classList.toggle("hidden", isHierarchy);
 
   renderScenarioSwitcher();
   renderRailPhotos();
   renderDeduceButton();
   renderHealthHeader();
+  renderPrunedBanner();
   renderChecklistBody();
   renderSignoffCard();
 }
 
 function renderScenarioSwitcher() {
-  $("scenario-switcher").innerHTML = SCENARIOS.map(
-    (sc) => `
-      <button type="button" class="scenario-btn ${state.scenarioId === sc.id ? "active" : ""}" data-scenario="${esc(sc.id)}">
-        ${esc(sc.label)}
-      </button>
-    `
-  ).join("");
+  const idx = Math.max(0, SCENARIOS.findIndex((s) => s.id === state.scenarioId));
+  $("scenario-switcher").innerHTML = `
+    <button type="button" class="scenario-nav-btn" id="btn-sc-prev" title="Previous scenario" aria-label="Previous scenario">&#8249;</button>
+    <select class="scenario-select" id="scenario-select" aria-label="Select showcase scenario">
+      ${SCENARIOS.map(
+        (sc) => `
+          <option value="${esc(sc.id)}" ${state.scenarioId === sc.id ? "selected" : ""}>
+            ${esc(sc.label)}
+          </option>
+        `
+      ).join("")}
+    </select>
+    <button type="button" class="scenario-nav-btn" id="btn-sc-next" title="Next scenario" aria-label="Next scenario">&#8250;</button>
+  `;
 
-  $("scenario-switcher").querySelectorAll("[data-scenario]").forEach((btn) => {
-    btn.addEventListener("click", () => loadScenario(btn.dataset.scenario));
+  $("scenario-select")?.addEventListener("change", (e) => loadScenario(e.target.value));
+  $("btn-sc-prev")?.addEventListener("click", () => {
+    const prev = SCENARIOS[(idx - 1 + SCENARIOS.length) % SCENARIOS.length];
+    if (prev) loadScenario(prev.id);
+  });
+  $("btn-sc-next")?.addEventListener("click", () => {
+    const next = SCENARIOS[(idx + 1) % SCENARIOS.length];
+    if (next) loadScenario(next.id);
   });
 }
 
@@ -627,9 +769,17 @@ function renderDeduceButton() {
   btn.disabled = state.isDeducing;
   btn.classList.toggle("loading", state.isDeducing);
   $("btn-deduce-label").textContent = state.isDeducing
-    ? "Reading transcript & photos…"
+    ? "Filtering segments & deducing…"
     : "Deduce Checklist with Gemini";
   $("deduce-meta").textContent = state.lastDeduceNote;
+}
+
+function renderPrunedBanner() {
+  const banner = $("pruned-banner");
+  if (!banner) return;
+  // Unmentioned blocks are completely hidden to avoid confusing the consultant
+  banner.classList.add("hidden");
+  banner.innerHTML = "";
 }
 
 function renderHealthHeader() {
@@ -641,51 +791,32 @@ function renderHealthHeader() {
   ring.classList.toggle("all-done", ev.canSign);
   $("ring-text").textContent = `${ev.verified}/${ev.total}`;
 
-  $("health-eyebrow").textContent = `${state.projectName} · Simple Mock Checklist (${ev.total} items)`;
+  const activeBlocksCount = (state.relevantBlockIds || []).length;
+  $("health-eyebrow").textContent = `${state.projectName} · Evidently Checklist (${activeBlocksCount} block${activeBlocksCount === 1 ? "" : "s"} active · ${ev.total} tasks)`;
 
   const attentionCount = ev.contradictions + ev.missing;
   if (state.signed) {
     $("health-headline").textContent = "Signed & ready to export";
-    $("health-sub").textContent = `Confirmed by ${state.signedBy} (${state.signedAt}). All ${ev.total} checklist items locked.`;
+    $("health-sub").textContent = `Confirmed by ${state.signedBy} (${state.signedAt}). All ${ev.total} active checklist tasks locked.`;
   } else if (attentionCount === 0) {
     $("health-headline").textContent = "Everything looks great — ready to sign";
-    $("health-sub").textContent = `All ${ev.total} items automatically deduced or confirmed with zero contradictions.`;
+    $("health-sub").textContent = `All ${ev.total} active tasks automatically deduced or confirmed with zero contradictions.`;
   } else {
     const parts = [];
     if (ev.contradictions > 0) parts.push(`${ev.contradictions} contradiction${ev.contradictions > 1 ? "s" : ""}`);
     if (ev.missing > 0) parts.push(`${ev.missing} missing item${ev.missing > 1 ? "s" : ""}`);
     $("health-headline").textContent = `${attentionCount} item${attentionCount > 1 ? "s" : ""} need${attentionCount === 1 ? "s" : ""} a quick look`;
-    $("health-sub").textContent = `${ev.verified} auto-filled automatically from transcript & photos · resolve ${parts.join(" and ")} below.`;
+    $("health-sub").textContent = `${ev.verified} auto-filled from transcript & photos · resolve ${parts.join(" and ")} below.`;
   }
 
-  // Sort buttons
   document.querySelectorAll(".vt-btn").forEach((btn) => {
     btn.classList.toggle("active", btn.dataset.sort === state.sortMode);
   });
 
-  // 3 Traffic-light counters
   const pills = [
-    {
-      key: "contradiction",
-      cls: "red",
-      label: "Contradictions",
-      count: ev.contradictions,
-      hasItems: ev.contradictions > 0,
-    },
-    {
-      key: "missing",
-      cls: "amber",
-      label: "Missing",
-      count: ev.missing,
-      hasItems: ev.missing > 0,
-    },
-    {
-      key: "auto_filled",
-      cls: "green",
-      label: "Auto-Filled",
-      count: ev.verified,
-      hasItems: ev.verified > 0,
-    },
+    { key: "contradiction", cls: "red", label: "Contradictions", count: ev.contradictions, hasItems: ev.contradictions > 0 },
+    { key: "missing", cls: "amber", label: "Missing", count: ev.missing, hasItems: ev.missing > 0 },
+    { key: "auto_filled", cls: "green", label: "Auto-Filled", count: ev.verified, hasItems: ev.verified > 0 },
   ];
 
   $("traffic-bar").innerHTML = pills
@@ -711,8 +842,7 @@ function renderHealthHeader() {
     btn.addEventListener("click", () => {
       const k = btn.dataset.filter;
       if (state.variant === "hierarchy") {
-        // In Hierarchy view, clicking a status pill jumps straight to the first matching item!
-        const match = state.items.find((it) => getEffectiveStatus(it) === k);
+        const match = getVisibleItems().find((it) => getEffectiveStatus(it) === k);
         if (!match) return;
         state.hierBlockId = match.blockId;
         state.hierExpandedSegIds.add(match.segmentId);
@@ -733,7 +863,8 @@ function renderChecklistBody() {
     renderHierarchyView(container);
     return;
   }
-  const filtered = state.items.filter((it) => {
+  const visible = getVisibleItems();
+  const filtered = visible.filter((it) => {
     if (state.filterStatus === "all") return true;
     return getEffectiveStatus(it) === state.filterStatus;
   });
@@ -754,7 +885,9 @@ function renderChecklistBody() {
 
   if (state.sortMode === "attention") {
     const conflicts = filtered.filter((it) => getEffectiveStatus(it) === "contradiction");
-    const missing = filtered.filter((it) => getEffectiveStatus(it) === "missing");
+    const missingReq = filtered.filter((it) => getEffectiveStatus(it) === "missing" && it.required);
+    const missingOpt = filtered.filter((it) => getEffectiveStatus(it) === "missing" && !it.required);
+    const missing = [...missingReq, ...missingOpt];
     const verified = filtered.filter((it) => getEffectiveStatus(it) === "auto_filled");
 
     let html = "";
@@ -764,7 +897,7 @@ function renderChecklistBody() {
         <section class="section-group">
           <div class="section-heading">
             <span class="section-heading-left urgent">Needs Your Decision (${conflicts.length + missing.length})</span>
-            <span class="section-note">1-click fixes — everything else is already done</span>
+            <span class="section-note">Required items shown first · 1-click fixes</span>
           </div>
           ${conflicts.map(renderConflictCard).join("")}
           ${missing.map(renderMissingCard).join("")}
@@ -788,15 +921,14 @@ function renderChecklistBody() {
 
     container.innerHTML = html;
   } else {
-    // Original Checklist Order grouped cleanly by section
-    const sections = [...new Set(filtered.map((it) => it.section))];
+    const sections = [...new Set(filtered.map((it) => `${it.blockName} · ${it.segmentName}`))];
     container.innerHTML = sections
-      .map((secName) => {
-        const secItems = filtered.filter((it) => it.section === secName);
+      .map((secLabel) => {
+        const secItems = filtered.filter((it) => `${it.blockName} · ${it.segmentName}` === secLabel);
         return `
           <section class="section-group">
             <div class="section-heading">
-              <span class="section-heading-left">${esc(secName)}</span>
+              <span class="section-heading-left">${esc(secLabel)}</span>
             </div>
             ${secItems
               .map((it) => {
@@ -815,60 +947,28 @@ function renderChecklistBody() {
   bindChecklistEvents(container);
 }
 
-function renderConfidencePill(item) {
-  if (item.na) return "";
-  if (item.source === "manual") {
-    return `<span class="conf-pill high" title="Confirmed manually by consultant">100%</span>`;
-  }
-  const conf = typeof item.confidence === "number" ? Math.round(item.confidence) : 0;
-  if (conf <= 0 && getEffectiveStatus(item) === "missing") return "";
-  const tier = conf >= 88 ? "high" : conf >= 68 ? "mid" : "low";
-  const prefix = item.calibrated ? "◆ " : "";
-  const titleParts = [
-    item.calibrated
-      ? `Calibrated probability via ${item.calibrationMethod || "gemini-decision-1"}`
-      : "Pre-loaded estimate (click Deduce for live gemini-decision-1 calibration)",
-  ];
-  if (item.probabilities) {
-    const top = Object.entries(item.probabilities)
-      .sort((a, b) => Number(b[1]) - Number(a[1]))
-      .slice(0, 3)
-      .map(([k, v]) => `${k}: ${Math.round(Number(v) * 100)}%`)
-      .join(" · ");
-    if (top) titleParts.push(top);
-  }
-  return `<span class="conf-pill ${tier}${item.calibrated ? " is-cal" : ""}" title="${esc(titleParts.join(" — "))}">${prefix}${conf}%</span>`;
+function renderConfidencePill() {
+  return "";
 }
 
 function renderCalibrationDetails(item) {
-  if (!item.calibrated && !item.groundingChecks) return "";
+  if (!item.groundingChecks && !item.evidence?.verification) return "";
   const chips = [];
-  if (item.calibrated) {
-    chips.push(`<span class="cal-tag">◆ Calibrated: ${esc(item.calibrationMethod || "gemini-decision-1")}</span>`);
-  }
-  if (typeof item.contradictionProb === "number") {
-    chips.push(`<span class="cal-tag">Contradiction P=${Math.round(item.contradictionProb * 100)}%</span>`);
-  }
-  if (item.groundingChecks?.quoteGrounded === true) {
-    chips.push(`<span class="cal-tag ok">✓ Quote grounded</span>`);
-  } else if (item.groundingChecks?.quoteGrounded === false) {
-    chips.push(`<span class="cal-tag warn">⚠ Quote not verbatim (capped)</span>`);
+  const quoteVerif = item.evidence?.verification || null;
+  if (quoteVerif?.verified === true || (!quoteVerif && item.groundingChecks?.quoteGrounded === true)) {
+    chips.push(`<span class="cal-tag ok">✓ Verified quote</span>`);
+  } else if (quoteVerif?.verified === false || (!quoteVerif && item.groundingChecks?.quoteGrounded === false)) {
+    const detailText = quoteVerif?.details || item.groundingChecks?.quoteDetails || "Unverified quote";
+    chips.push(`<span class="cal-tag warn" title="${esc(detailText)}">⚠ Unverified (${esc(quoteVerif?.reason || "check")})</span>`);
   }
   if (Array.isArray(item.groundingChecks?.notes)) {
     for (const n of item.groundingChecks.notes) {
+      if (/\b(decision-?1|calibrat\w*|confiden\w*)\b/i.test(String(n || ""))) continue;
       chips.push(`<span class="cal-tag warn">${esc(n)}</span>`);
     }
   }
-  let probLine = "";
-  if (item.probabilities && Object.keys(item.probabilities).length > 0) {
-    const entries = Object.entries(item.probabilities)
-      .sort((a, b) => Number(b[1]) - Number(a[1]))
-      .slice(0, 4)
-      .map(([k, v]) => `<span>${esc(k)} <strong>${Math.round(Number(v) * 100)}%</strong></span>`)
-      .join(" · ");
-    probLine = `<div class="cal-probs">${entries}</div>`;
-  }
-  return `<div class="cal-strip"><div class="cal-tags">${chips.join("")}</div>${probLine}</div>`;
+  if (chips.length === 0) return "";
+  return `<div class="cal-strip"><div class="cal-tags">${chips.join("")}</div></div>`;
 }
 
 // --- RED: Contradiction Card ---
@@ -885,7 +985,7 @@ function renderConflictCard(item) {
             <span class="card-title">${esc(item.title)}</span>
             <span class="badge red">⚡ Contradiction</span>
             ${renderConfidencePill(item)}
-            <span class="badge neutral">${esc(item.section)}</span>
+            <span class="badge neutral">${esc(item.segmentName)}</span>
           </div>
         </div>
       </div>
@@ -937,7 +1037,7 @@ function renderMissingCard(item) {
           type="text"
           class="clean-input"
           data-missing-input="${esc(item.id)}"
-          placeholder="${esc(item.placeholder || "Type answer here…")}"
+          placeholder="${esc(item.description || "Type answer here…")}"
           value="${esc(item.value)}"
           ${state.signed ? "disabled" : ""}
         />
@@ -967,9 +1067,6 @@ function renderMissingCard(item) {
           + Upload Photo
           <input type="file" accept="image/*" hidden data-slot-upload="${esc(item.id)}" ${state.signed ? "disabled" : ""} />
         </label>
-        <button type="button" class="btn-secondary-clean" data-attach-sample="${esc(item.id)}" ${state.signed ? "disabled" : ""}>
-          Attach Sample Cabinet Photo
-        </button>
         <button type="button" class="btn-subtle-clean" data-na-item="${esc(item.id)}" ${state.signed ? "disabled" : ""}>
           Mark N/A
         </button>
@@ -996,8 +1093,8 @@ function renderMissingCard(item) {
       <div class="card-head">
         <div class="card-title-row">
           <span class="card-title">${esc(item.title)}</span>
-          <span class="badge amber">○ Missing${item.required ? " · Required" : ""}</span>
-          <span class="badge neutral">${esc(item.section)}</span>
+          <span class="badge amber">○ Missing${item.required ? " · Required" : " · Optional"}</span>
+          <span class="badge neutral">${esc(item.segmentName)}</span>
         </div>
       </div>
       <p class="missing-hint">${esc(item.missingHint)}</p>
@@ -1006,7 +1103,7 @@ function renderMissingCard(item) {
   `;
 }
 
-// --- GREEN: Calm 1-Line Auto-Filled Row (Expandable for Proof + Edit) ---
+// --- GREEN: Calm 1-Line Auto-Filled Row ---
 function renderVerifiedRow(item) {
   const isExpanded = state.expandedIds.has(item.id);
   const firstPhoto = item.matchedPhotoIds.length ? getPhotoById(item.matchedPhotoIds[0]) : null;
@@ -1120,16 +1217,16 @@ function renderVerifiedRow(item) {
 }
 
 // =========================================================
-// HIERARCHY VARIANT: Blocks -> Segments -> Expandable Items -> Item Detail
+// HIERARCHY VARIANT: Official Blocks -> Segments -> Items -> Detail
 // =========================================================
 function buildHierarchyTree() {
   const blocksMap = new Map();
-  for (const item of state.items) {
+  for (const item of getVisibleItems()) {
     const bId = item.blockId || "blk-general";
     if (!blocksMap.has(bId)) {
       blocksMap.set(bId, {
         id: bId,
-        name: item.blockName || item.section || "Checklist",
+        name: item.blockName || "Checklist",
         color: item.blockColor || "#1C71EF",
         segmentsMap: new Map(),
       });
@@ -1139,7 +1236,7 @@ function buildHierarchyTree() {
     if (!blk.segmentsMap.has(sId)) {
       blk.segmentsMap.set(sId, {
         id: sId,
-        name: item.segmentName || item.section || "Items",
+        name: item.segmentName || "Items",
         items: [],
       });
     }
@@ -1190,24 +1287,25 @@ function renderStatusPills(stats) {
 }
 
 function renderHierarchyView(container) {
+  const visible = getVisibleItems();
   const blocks = buildHierarchyTree();
 
-  // LEVEL 4: ITEM DETAIL (Question + Options + Evidence)
+  // LEVEL 4: ITEM DETAIL
   if (state.hierItemId) {
-    const item = state.items.find((it) => it.id === state.hierItemId);
+    const item = visible.find((it) => it.id === state.hierItemId);
     if (item) {
       const blk = blocks.find((b) => b.id === item.blockId);
       const seg = blk?.segments.find((s) => s.id === item.segmentId);
-      const idx = state.items.findIndex((it) => it.id === item.id);
-      const prevItem = idx > 0 ? state.items[idx - 1] : null;
-      const nextItem = idx < state.items.length - 1 ? state.items[idx + 1] : null;
+      const idx = visible.findIndex((it) => it.id === item.id);
+      const prevItem = idx > 0 ? visible[idx - 1] : null;
+      const nextItem = idx < visible.length - 1 ? visible[idx + 1] : null;
       const st = getEffectiveStatus(item);
       const stateCls = st === "contradiction" ? "is-conflict" : st === "missing" ? "is-missing" : "is-ok";
       const stateBadge =
         st === "contradiction"
           ? `<span class="badge red">⚡ Contradiction</span>`
           : st === "missing"
-            ? `<span class="badge amber">○ Missing${item.required ? " · Required" : ""}</span>`
+            ? `<span class="badge amber">○ Missing${item.required ? " · Required" : " · Optional"}</span>`
             : `<span class="badge green">✓ ${item.na ? "Marked N/A" : getSourceLabel(item)}</span>`;
 
       const navBar = `
@@ -1231,7 +1329,6 @@ function renderHierarchyView(container) {
         </div>
       `;
 
-      // Options / Input section
       let optionsHtml = "";
       if (item.type === "Radio") {
         optionsHtml = `
@@ -1283,7 +1380,7 @@ function renderHierarchyView(container) {
               type="text"
               class="clean-input"
               data-missing-input="${esc(item.id)}"
-              placeholder="${esc(item.placeholder || "Enter answer…")}"
+              placeholder="${esc(item.description || "Enter answer…")}"
               value="${esc(item.value)}"
               ${state.signed ? "disabled" : ""}
             />
@@ -1299,11 +1396,6 @@ function renderHierarchyView(container) {
               + ${attached.length ? "Add / Replace Photo" : "Upload Photo"}
               <input type="file" accept="image/*" hidden data-slot-upload="${esc(item.id)}" ${state.signed ? "disabled" : ""} />
             </label>
-            ${
-              attached.length === 0
-                ? `<button type="button" class="btn-secondary-clean" data-attach-sample="${esc(item.id)}" ${state.signed ? "disabled" : ""}>Attach Sample Photo</button>`
-                : ""
-            }
             <button type="button" class="btn-subtle-clean" data-na-item="${esc(item.id)}" ${state.signed ? "disabled" : ""}>
               ${item.na ? "N/A ✓" : "Mark N/A"}
             </button>
@@ -1311,7 +1403,6 @@ function renderHierarchyView(container) {
         `;
       }
 
-      // Contradiction resolution banner (if conflict)
       const proofPhoto = item.matchedPhotoIds.length ? getPhotoById(item.matchedPhotoIds[0]) : null;
       let evidenceHtml = "";
       if (st === "contradiction") {
@@ -1415,7 +1506,7 @@ function renderHierarchyView(container) {
     state.hierItemId = null;
   }
 
-  // LEVEL 2 & 3: SEGMENTS OF A BLOCK (Segments expand to show minimal clickable items)
+  // LEVEL 2 & 3: SEGMENTS OF A BLOCK
   if (state.hierBlockId) {
     const blk = blocks.find((b) => b.id === state.hierBlockId);
     if (blk) {
@@ -1528,7 +1619,7 @@ function renderHierarchyView(container) {
   container.innerHTML = `
     <div class="hier-nav-bar">
       <div class="hier-nav-left">
-        <span class="bc-here">All Blocks</span>
+        <span class="bc-here">All Active Checklist Blocks</span>
       </div>
       <span class="section-note">Select a block to inspect its segments</span>
     </div>
@@ -1593,12 +1684,12 @@ function renderSignoffCard() {
     el.innerHTML = `
       <div>
         <div class="signoff-kicker">Strict Signature Boundary · Locked</div>
-        <div class="signoff-title">Checklist Signed &amp; Finalized</div>
+        <div class="signoff-title">h360Offer Checklist Signed &amp; Finalized</div>
         <div class="signoff-sub">Signed on-device by ${esc(state.signedBy)} · ${esc(state.signedAt)}</div>
       </div>
       <div class="action-row">
         <span class="signed-badge">✓ Locked</span>
-        <button type="button" class="btn-secondary-clean" id="btn-export-json">Export JSON</button>
+        <button type="button" class="btn-secondary-clean" id="btn-export-json">Export h360Offer JSON</button>
       </div>
     `;
     $("btn-export-json")?.addEventListener("click", exportChecklistJson);
@@ -1624,19 +1715,22 @@ function renderSignoffCard() {
         }
       </div>
     </div>
-    <button type="button" class="btn-primary-clean" id="btn-open-sig" ${ev.canSign ? "" : "disabled"}>
-      Sign On-Device &amp; Lock
-    </button>
+    <div class="action-row">
+      <button type="button" class="btn-secondary-clean" id="btn-export-json">Export h360Offer JSON</button>
+      <button type="button" class="btn-primary-clean" id="btn-open-sig" ${ev.canSign ? "" : "disabled"}>
+        Sign On-Device &amp; Lock
+      </button>
+    </div>
   `;
 
   $("btn-open-sig")?.addEventListener("click", openSigModal);
+  $("btn-export-json")?.addEventListener("click", exportChecklistJson);
 }
 
 // =========================================================
 // EVENT BINDING
 // =========================================================
 function bindChecklistEvents(container) {
-  // Expand / collapse verified rows
   container.querySelectorAll("[data-toggle-expand]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const id = btn.dataset.toggleExpand;
@@ -1646,7 +1740,6 @@ function bindChecklistEvents(container) {
     });
   });
 
-  // 1-click conflict resolution
   container.querySelectorAll("[data-resolve-item]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const item = state.items.find((it) => it.id === btn.dataset.resolveItem);
@@ -1663,7 +1756,6 @@ function bindChecklistEvents(container) {
     });
   });
 
-  // Radio selection
   container.querySelectorAll("[data-pick-radio]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const item = state.items.find((it) => it.id === btn.dataset.pickRadio);
@@ -1680,7 +1772,6 @@ function bindChecklistEvents(container) {
     });
   });
 
-  // Checkbox toggle
   container.querySelectorAll("[data-toggle-check]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const item = state.items.find((it) => it.id === btn.dataset.toggleCheck);
@@ -1698,7 +1789,6 @@ function bindChecklistEvents(container) {
     });
   });
 
-  // Freetext save (button + Enter key)
   const commitFreetext = (itemId) => {
     const input = container.querySelector(`[data-missing-input="${CSS.escape(itemId)}"]`);
     const item = state.items.find((it) => it.id === itemId);
@@ -1732,7 +1822,6 @@ function bindChecklistEvents(container) {
     });
   });
 
-  // Mark N/A
   container.querySelectorAll("[data-na-item]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const item = state.items.find((it) => it.id === btn.dataset.naItem);
@@ -1741,26 +1830,6 @@ function bindChecklistEvents(container) {
       item.status = "auto_filled";
       item.source = "manual";
       showToast(`Marked "${item.title}" as N/A`);
-      renderAll();
-    });
-  });
-
-  // Missing Image Slot: Attach sample or upload real photo
-  container.querySelectorAll("[data-attach-sample]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const item = state.items.find((it) => it.id === btn.dataset.attachSample);
-      if (!item) return;
-      const sampleId = `sample-${Date.now()}`;
-      state.photos.push({
-        id: sampleId,
-        title: "Open meter cabinet (attached)",
-        url: "/assets/photos/Gemini_Generated_Image_jjtt1yjjtt1yjjtt.jpeg",
-      });
-      item.matchedPhotoIds = [sampleId];
-      item.status = "auto_filled";
-      item.source = "photo";
-      item.visualNote = "Attached open meter cabinet photo.";
-      showToast("Photo attached to checklist slot");
       renderAll();
     });
   });
@@ -1789,7 +1858,6 @@ function bindChecklistEvents(container) {
     });
   });
 
-  // Zoom photos
   container.querySelectorAll("[data-zoom-id]").forEach((img) => {
     img.addEventListener("click", (e) => {
       e.stopPropagation();
@@ -1810,13 +1878,20 @@ function fileToDataUrl(file) {
 
 function exportChecklistJson() {
   const payload = {
-    template: "easy-mock-v1",
+    type: state.officialTemplate?.type || "h360Offer",
     project: state.projectName,
     signed: state.signed,
     signedBy: state.signedBy,
     signedAt: state.signedAt,
-    items: state.items.map((it) => ({
+    relevantBlockIds: state.relevantBlockIds || [],
+    removedBlocks: state.removedBlocks || [],
+    relevantSegmentIds: state.relevantSegmentIds,
+    items: getVisibleItems().map((it) => ({
       id: it.id,
+      parentItemId: it.parentItemId || it.id,
+      partId: it.partId || null,
+      blockName: it.officialBlockName || it.blockName,
+      segmentName: it.segmentName,
       type: it.type,
       title: it.title,
       status: getEffectiveStatus(it),
@@ -1834,10 +1909,10 @@ function exportChecklistJson() {
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
-  a.download = `reonic-checklist-${state.scenarioId}.json`;
+  a.download = `evidently-checklist-${state.scenarioId}.json`;
   a.click();
   URL.revokeObjectURL(url);
-  showToast("Exported checklist JSON");
+  showToast("Exported official h360Offer JSON");
 }
 
 // =========================================================
@@ -1965,7 +2040,6 @@ document.querySelectorAll("[data-variant]").forEach((btn) => {
   btn.addEventListener("click", () => {
     state.variant = btn.dataset.variant;
     if (state.variant === "hierarchy") {
-      // Start cleanly at the top-level Blocks view
       state.hierBlockId = null;
       state.hierItemId = null;
       state.hierExpandedSegIds.clear();
@@ -1974,7 +2048,6 @@ document.querySelectorAll("[data-variant]").forEach((btn) => {
   });
 });
 
-// Keyboard Escape makes going back effortless in Hierarchy View
 window.addEventListener("keydown", (e) => {
   if (e.key !== "Escape") return;
   if (!$("photo-modal").classList.contains("hidden")) {
@@ -2023,4 +2096,14 @@ fetch("/api/gradium/status")
     pill.classList.add("offline");
   });
 
-loadScenario(SCENARIOS[0].id);
+// Boot: load Reonic's official checklist.example.en.json, then load default scenario
+loadOfficialChecklistBrowser()
+  .then((tpl) => {
+    state.officialTemplate = tpl;
+    loadScenario(SCENARIOS[0].id);
+  })
+  .catch((err) => {
+    console.error("[checklist] Failed to load checklist template:", err);
+    $("health-headline").textContent = "Could not load checklist";
+    $("health-sub").textContent = err.message;
+  });
