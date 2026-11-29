@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 162 36" fill="none" role="img" aria-label="Evidently">
+  <defs>
+    <linearGradient id="evidentlyMarkGrad" x1="0" y1="2" x2="32" y2="34" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#071B71"/>
+      <stop offset="100%" stop-color="#1C71EF"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="2" width="32" height="32" rx="8.5" fill="url(#evidentlyMarkGrad)"/>
+  <rect x="7.5" y="9.5" width="17" height="3.2" rx="1.6" fill="#FFFFFF"/>
+  <rect x="7.5" y="16.4" width="11" height="3.2" rx="1.6" fill="#FFFFFF"/>
+  <rect x="7.5" y="23.3" width="7.2" height="3.2" rx="1.6" fill="#FFFFFF"/>
+  <path d="M17.2 22.8L20.1 25.7L25.4 18.8" stroke="#7DD3FC" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="41" y="25.5" fill="#071B71" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="22" font-weight="700" letter-spacing="-0.6">Evidently</text>
+</svg>
