@@ -1,5 +1,5 @@
 /**
- * Local server for the Reonic Field Appraisal app (/phone)
+ * Local server for the Evidently Field Appraisal app (/phone)
  * with a built-in WebSocket proxy for Gradium real-time Speech-to-Text (ASR).
  *
  * Zero external dependencies — uses Node.js 24 built-in http, crypto, and WebSocket.
@@ -10,7 +10,25 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import {
+  normalizeOfficialChecklist,
+  flattenFillableItems,
+  filterRelevantBlocks,
+} from './reonic-checklist.js';
+import {
+  QUOTE_MISMATCH_CONFIDENCE_CAP,
+  QUOTE_NOT_FOUND_CONFIDENCE_CAP,
+  parseTranscriptSegments,
+  verifyQuote,
+  checkValueNumbersInWindow,
+} from './verify/quoteCheck.mjs';
+import {
+  DECISION_PHOTO_BUDGET,
+  prioritizePhotosForDecision,
+} from './verify/photoPriority.mjs';
+import { loadCatalogFile } from './verify/catalogLoader.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -18,11 +36,33 @@ const __dirname = path.dirname(__filename);
 const APP_DIR = __dirname;
 const ROOT_DIR = path.resolve(APP_DIR, '..');
 const IMAGES_DIR = path.join(ROOT_DIR, 'Hackathon Images');
+const CELLARS_DIR = path.join(ROOT_DIR, 'german_cellars');
+const ROOFTOPS_DIR = path.join(ROOT_DIR, 'german_rooftops_drone');
+const BENCHMARK_IMAGES_DIR = path.join(ROOT_DIR, 'benchmarks', 'extra_images');
 const DATA_DIR = path.join(ROOT_DIR, 'data_reonic_big_hack');
+const OFFICIAL_CHECKLIST_PATH = path.join(DATA_DIR, 'checklist.example.en.json');
 const CERTS_DIR = path.join(APP_DIR, 'certs');
+
+let cachedOfficialChecklistRaw = null;
+let cachedOfficialChecklistNorm = null;
+
+function getOfficialChecklistServer() {
+  if (!cachedOfficialChecklistRaw) {
+    cachedOfficialChecklistRaw = JSON.parse(fs.readFileSync(OFFICIAL_CHECKLIST_PATH, 'utf8'));
+    cachedOfficialChecklistNorm = normalizeOfficialChecklist(cachedOfficialChecklistRaw);
+  }
+  return {
+    raw: cachedOfficialChecklistRaw,
+    normalized: cachedOfficialChecklistNorm,
+  };
+}
 const SYNC_DIR = path.join(APP_DIR, 'synced_appraisals');
 const SYNC_INDEX_PATH = path.join(SYNC_DIR, 'index.json');
 const SYNC_MEDIA_DIR = path.join(SYNC_DIR, 'media');
+const PLACEMENT_DIR = path.join(ROOT_DIR, 'placement_prototype');
+const PLACEMENT_OUT_DIR = path.join(PLACEMENT_DIR, 'output');
+const PLACEMENT_CATALOG_PATH = path.join(PLACEMENT_DIR, 'data', 'catalog.json');
+const PLACEMENT_COLLECTION_PATH = path.join(PLACEMENT_OUT_DIR, 'collection.json');
 const ENV_PATH = path.join(ROOT_DIR, '.env');
 
 const PORT = Number(process.env.PORT || 8081);
@@ -88,11 +128,19 @@ function getGeminiApiKey() {
   return (process.env.GEMINI_API_KEY || fileEnv.GEMINI_API_KEY || '').trim();
 }
 
+function getResendConfig() {
+  const fileEnv = loadEnvFile(ENV_PATH);
+  const apiKey = (process.env.RESEND_API_KEY || fileEnv.RESEND_API_KEY || '').trim();
+  const from = (process.env.RESEND_FROM || fileEnv.RESEND_FROM || 'Evidently Site Appraisal <onboarding@resend.dev>').trim();
+  return { apiKey, from };
+}
+
 const GEMINI_INTERACTIONS_URL = 'https://generativelanguage.googleapis.com/v1/interactions';
 const GEMINI_DECISIONS_URL = 'https://generativelanguage.googleapis.com/v1beta/decisions';
 const GEMINI_FAST_MODEL = 'gemini-3.5-flash-lite';
 const GEMINI_AUDIO_MODEL = 'gemini-4-hydrogen';
 const GEMINI_DECISION_MODEL = 'gemini-decision-1';
+const GEMINI_NANO_BANANA_MODEL = 'gemini-nano-banana-2.1';
 
 function sendJson(res, status, obj) {
   res.writeHead(status, {
@@ -253,37 +301,7 @@ function normalizeConfidencePct(n, fallback = 0) {
   return Math.max(0, Math.min(100, Math.round(pct)));
 }
 
-function normalizeForMatch(str) {
-  return String(str || '')
-    .toLowerCase()
-    .replace(/\[[^\]]*\]/g, ' ')
-    .replace(/\b(homeowner|appraiser|consultant|partner)\s*:/gi, ' ')
-    .replace(/[^a-z0-9äöüß]+/gi, ' ')
-    .trim();
-}
-
-/**
- * Deterministic check verifying that an extracted evidenceQuote actually
- * appears (exact or >=65% token overlap) in the raw transcript.
- */
-function verifyQuoteInTranscript(quote, transcript) {
-  const normQuote = normalizeForMatch(quote);
-  if (!normQuote || normQuote.length < 4) return { checked: false, grounded: false, overlap: 0 };
-  const normTranscript = normalizeForMatch(transcript);
-  if (!normTranscript) return { checked: true, grounded: false, overlap: 0 };
-  if (normTranscript.includes(normQuote)) {
-    return { checked: true, grounded: true, overlap: 1 };
-  }
-  const quoteTokens = normQuote.split(' ').filter((w) => w.length >= 2);
-  if (quoteTokens.length === 0) return { checked: false, grounded: false, overlap: 0 };
-  const transcriptSet = new Set(normTranscript.split(' '));
-  let hits = 0;
-  for (const tok of quoteTokens) {
-    if (transcriptSet.has(tok)) hits += 1;
-  }
-  const overlap = hits / quoteTokens.length;
-  return { checked: true, grounded: overlap >= 0.65, overlap: Number(overlap.toFixed(2)) };
-}
+// Local sliding-window quote verification is implemented in ./verify/quoteCheck.mjs.
 
 function getTopTwoMargin(probabilities) {
   if (!probabilities || typeof probabilities !== 'object') return 1;
@@ -766,14 +784,19 @@ async function handleVerifySpeakers(req, res) {
 async function handleDeduceChecklist(req, res) {
   try {
     const body = await readJsonBody(req, 35 * 1024 * 1024);
-    const { items = [], transcript = '', photos = [] } = body;
+    const {
+      transcript = '',
+      briefText = '',
+      task = '',
+      photos = [],
+      forceIncludeSegmentIds = [],
+    } = body;
 
-    const fillableItems = items.filter((it) => it.type !== 'Signature' && it.type !== 'Title' && it.type !== 'Description');
-    if (fillableItems.length === 0) {
-      return sendJson(res, 400, { ok: false, error: 'No fillable checklist items provided' });
-    }
+    // Always use Reonic's official h360Offer checklist — never a custom checklist.
+    // Only remove segments that are not relevant (e.g. Heat pump not mentioned at all).
+    const { normalized: officialChecklist } = getOfficialChecklistServer();
 
-    const content = [];
+    const photoContentBlocks = [];
     const photoManifest = [];
 
     for (let i = 0; i < photos.length; i++) {
@@ -793,16 +816,56 @@ async function handleDeduceChecklist(req, res) {
           else if (ext === '.webp') mimeType = 'image/webp';
           else mimeType = 'image/jpeg';
         }
+      } else if (ph.url && ph.url.startsWith('/assets/cellars/')) {
+        const rel = decodeURIComponent(ph.url.slice('/assets/cellars/'.length).replace(/^\/+/, ''));
+        const resolved = path.resolve(CELLARS_DIR, rel);
+        if (resolved.startsWith(path.resolve(CELLARS_DIR)) && fs.existsSync(resolved)) {
+          base64Data = fs.readFileSync(resolved).toString('base64');
+          const ext = path.extname(resolved).toLowerCase();
+          if (ext === '.png') mimeType = 'image/png';
+          else if (ext === '.webp') mimeType = 'image/webp';
+          else mimeType = 'image/jpeg';
+        }
+      } else if (ph.url && ph.url.startsWith('/assets/rooftops/')) {
+        const rel = decodeURIComponent(ph.url.slice('/assets/rooftops/'.length).replace(/^\/+/, ''));
+        const resolved = path.resolve(ROOFTOPS_DIR, rel);
+        if (resolved.startsWith(path.resolve(ROOFTOPS_DIR)) && fs.existsSync(resolved)) {
+          base64Data = fs.readFileSync(resolved).toString('base64');
+          const ext = path.extname(resolved).toLowerCase();
+          if (ext === '.png') mimeType = 'image/png';
+          else if (ext === '.webp') mimeType = 'image/webp';
+          else mimeType = 'image/jpeg';
+        }
+      } else if (ph.url && ph.url.startsWith('/assets/benchmark-photos/')) {
+        const rel = decodeURIComponent(ph.url.slice('/assets/benchmark-photos/'.length).replace(/^\/+/, ''));
+        const resolved = path.resolve(BENCHMARK_IMAGES_DIR, rel);
+        if (resolved.startsWith(path.resolve(BENCHMARK_IMAGES_DIR)) && fs.existsSync(resolved)) {
+          base64Data = fs.readFileSync(resolved).toString('base64');
+          const ext = path.extname(resolved).toLowerCase();
+          if (ext === '.png') mimeType = 'image/png';
+          else if (ext === '.webp') mimeType = 'image/webp';
+          else mimeType = 'image/jpeg';
+        }
+      } else if (ph.url && ph.url.startsWith('/synced-media/')) {
+        const rel = decodeURIComponent(ph.url.slice('/synced-media/'.length).replace(/^\/+/, ''));
+        const resolved = path.resolve(SYNC_MEDIA_DIR, rel);
+        if (resolved.startsWith(path.resolve(SYNC_MEDIA_DIR)) && fs.existsSync(resolved)) {
+          base64Data = fs.readFileSync(resolved).toString('base64');
+          const ext = path.extname(resolved).toLowerCase();
+          if (ext === '.png') mimeType = 'image/png';
+          else if (ext === '.webp') mimeType = 'image/webp';
+          else mimeType = 'image/jpeg';
+        }
       }
 
       if (base64Data) {
         const photoId = ph.id || `photo-${i + 1}`;
         photoManifest.push(`- Photo ID "${photoId}": label="${ph.title || photoId}"`);
-        content.push({
+        photoContentBlocks.push({
           type: 'text',
           text: `SITE PHOTO [${photoId}] (${ph.title || 'Unlabeled field photo'}):`,
         });
-        content.push({
+        photoContentBlocks.push({
           type: 'image',
           data: base64Data,
           mime_type: mimeType,
@@ -810,20 +873,156 @@ async function handleDeduceChecklist(req, res) {
       }
     }
 
+    // Stage 0: Determine relevant official BLOCKS (completely omit whole blocks not mentioned or hinted at)
+    const heuristicFilter = filterRelevantBlocks(
+      officialChecklist,
+      { transcript, briefText, task, photos }
+    );
+    let domains = { ...heuristicFilter.domains, method: 'heuristic' };
+    let relevantBlockIds = [...heuristicFilter.relevantBlockIds];
+    let removedBlocks = [...heuristicFilter.removedBlocks];
+    let relevantSegmentIds = [...heuristicFilter.relevantSegmentIds];
+
+    const hasAnyEvidence =
+      String(transcript || '').trim().length > 0 ||
+      String(briefText || '').trim().length > 0 ||
+      String(task || '').trim().length > 0 ||
+      photoContentBlocks.length > 0;
+
+    if (hasAnyEvidence && getGeminiApiKey()) {
+      try {
+        const relInput = [
+          ...photoContentBlocks,
+          {
+            type: 'text',
+            text: [
+              task ? `APPRAISAL TASK: ${task}` : '',
+              briefText ? `PRE-BRIEF: ${briefText}` : '',
+              `AVAILABLE SITE PHOTOS:\n${photoManifest.length ? photoManifest.join('\n') : '(No photos attached)'}`,
+              `SITE-VISIT TRANSCRIPT:\n${transcript.trim() || '(No transcript provided)'}`,
+            ]
+              .filter(Boolean)
+              .join('\n\n'),
+          },
+        ];
+
+        const relRes = await callGeminiDecisions({
+          input: relInput,
+          questions: {
+            rel_pv: {
+              type: 'noul',
+              instructions:
+                'Is a Photovoltaic (PV / solar electricity panels on the roof, kWp, inverter, PV meter cabinet) system discussed, planned, hinted at, or photographed as part of this customer\'s project? Answer NO if PV is not mentioned at all or explicitly excluded (note: existing solar thermal hot-water collectors alone are NOT a PV project).',
+            },
+            rel_hp: {
+              type: 'noul',
+              instructions:
+                'Is a Heat Pump (Wärmepumpe / replacing an existing gas or oil boiler / boiler room / cellar placement / hot water supply / indoor or outdoor heat pump unit) discussed, planned, hinted at, or photographed as part of this customer\'s project? Answer NO if a heat pump or heating system is not mentioned at all or explicitly excluded.',
+            },
+            rel_grid: {
+              type: 'noul',
+              instructions:
+                'Is Grid Operator Registration (Netzbetreiber registration, electricity meter number / 1.8.0 reading, meter cabinet details, § 14a EnWG / EEBUS control box, customer date of birth, or power of attorney / IBAN) mentioned, hinted at, or photographed during this visit? Answer NO if the visit only inspected physical equipment placement without discussing grid registration or utility meter details.',
+            },
+          },
+        });
+
+        const pvProb = clamp01(relRes?.answers?.rel_pv?.noul, domains.pvRelevant ? 0.8 : 0.2);
+        const hpProb = clamp01(relRes?.answers?.rel_hp?.noul, domains.hpRelevant ? 0.8 : 0.2);
+        const gridProb = clamp01(relRes?.answers?.rel_grid?.noul, domains.gridRelevant ? 0.8 : 0.2);
+
+        const pvRelevant = pvProb >= 0.35;
+        const hpRelevant = hpProb >= 0.35;
+        const gridRelevant = gridProb >= 0.35;
+
+        // Safety fallback: never remove every single block
+        const finalPv = !pvRelevant && !hpRelevant ? true : pvRelevant;
+        const finalHp = !pvRelevant && !hpRelevant ? true : hpRelevant;
+        const finalGrid = !pvRelevant && !hpRelevant ? true : gridRelevant;
+
+        domains = {
+          pvRelevant: finalPv,
+          hpRelevant: finalHp,
+          gridRelevant: finalGrid,
+          pvProb: Number(pvProb.toFixed(3)),
+          hpProb: Number(hpProb.toFixed(3)),
+          gridProb: Number(gridProb.toFixed(3)),
+          pvReason: finalPv
+            ? `PV relevant (${Math.round(pvProb * 100)}% calibrated)`
+            : `PV block not mentioned or excluded (${Math.round(pvProb * 100)}%)`,
+          hpReason: finalHp
+            ? `Heat pump relevant (${Math.round(hpProb * 100)}% calibrated)`
+            : `Heat pump block not mentioned or excluded (${Math.round(hpProb * 100)}%)`,
+          gridReason: finalGrid
+            ? `Grid registration relevant (${Math.round(gridProb * 100)}% calibrated)`
+            : `Grid registration block not mentioned (${Math.round(gridProb * 100)}%)`,
+          method: GEMINI_DECISION_MODEL,
+        };
+
+        relevantBlockIds = [];
+        removedBlocks = [];
+        relevantSegmentIds = [];
+        for (const block of officialChecklist.blocks) {
+          let keep = true;
+          let reason = '';
+          if (block.domain === 'pv' && !finalPv) {
+            keep = false;
+            reason = domains.pvReason;
+          } else if (block.domain === 'hp' && !finalHp) {
+            keep = false;
+            reason = domains.hpReason;
+          } else if (block.isGridRegistration && !finalGrid) {
+            keep = false;
+            reason = domains.gridReason;
+          }
+
+          if (keep) {
+            relevantBlockIds.push(block.id);
+            for (const seg of block.segments || []) {
+              relevantSegmentIds.push(seg.id);
+            }
+          } else {
+            removedBlocks.push({
+              blockId: block.id,
+              blockName: block.name,
+              domain: block.domain,
+              isGridRegistration: Boolean(block.isGridRegistration),
+              reason,
+            });
+          }
+        }
+        console.log(
+          `[gemini-checklist] Stage 0 block relevance (${GEMINI_DECISION_MODEL}): PV=${Math.round(pvProb * 100)}% HP=${Math.round(hpProb * 100)}% Grid=${Math.round(gridProb * 100)}% -> keeping ${relevantBlockIds.length} blocks, hiding ${removedBlocks.length}`
+        );
+      } catch (relErr) {
+        console.warn(`[gemini-checklist] Stage 0 Decisions relevance fallback to heuristic: ${relErr.message}`);
+      }
+    }
+
+    const fillableItems = flattenFillableItems(officialChecklist, {
+      allowedSegmentIds: relevantSegmentIds,
+    });
+    if (fillableItems.length === 0) {
+      return sendJson(res, 400, { ok: false, error: 'No fillable checklist items available' });
+    }
+
+    const content = [...photoContentBlocks];
+
     const itemSpecLines = fillableItems.map((it) => {
       const opts = Array.isArray(it.options) && it.options.length ? ` | Allowed options: [${it.options.join(', ')}]` : '';
-      return `- id="${it.id}" | type=${it.type} | required=${Boolean(it.required)} | title="${it.title}"${it.description ? ` | desc="${it.description}"` : ''}${opts}`;
+      return `- id="${it.id}" | segment="${it.segmentName}" | type=${it.type} | required=${Boolean(it.required)} | title="${it.title}"${it.description ? ` | desc="${it.description}"` : ''}${opts}`;
     });
 
     const prompt = [
-      'You are Reonic\'s multimodal field-inspection assistant. Your job is to automatically deduce EVERY checklist item from the site-visit transcript AND the attached site photos.',
+      'You are Evidently\'s multimodal field-inspection assistant. Your job is to automatically deduce EVERY relevant item of the h360Offer checklist from the site-visit transcript AND the attached site photos.',
       '',
-      'CHECKLIST ITEMS TO DEDUCE:',
+      'OFFICIAL CHECKLIST ITEMS TO DEDUCE (irrelevant segments have already been removed):',
       ...itemSpecLines,
       '',
       'AVAILABLE SITE PHOTOS:',
       photoManifest.length ? photoManifest.join('\n') : '(No photos attached)',
       '',
+      task ? `APPRAISAL TASK / BRIEF:\n${[task, briefText].filter(Boolean).join('\n')}\n` : '',
       'SITE-VISIT TRANSCRIPT:',
       transcript.trim() || '(No transcript provided)',
       '',
@@ -842,7 +1041,7 @@ async function handleDeduceChecklist(req, res) {
     content.push({ type: 'text', text: prompt });
 
     console.log(
-      `[gemini-checklist] Deducing ${fillableItems.length} items from transcript (${transcript.length} chars) + ${photoManifest.length} photos`
+      `[gemini-checklist] Deducing ${fillableItems.length} official h360Offer items (${relevantSegmentIds.length} relevant segments, ${removedBlocks.length} blocks removed) from transcript (${transcript.length} chars) + ${photoManifest.length} photos`
     );
 
     const result = await callGeminiInteraction({
@@ -897,9 +1096,13 @@ async function handleDeduceChecklist(req, res) {
       },
     });
 
-    // Stage 2: Calibrate every deduced checklist item in a single batch pass with
-    // Gemini Decisions API (`gemini-decision-1`, 0 output tokens) + Stage 3 deterministic grounding checks.
+    // Stage 2: Calibrate every deduced checklist item with Gemini Decisions API
+    // (`gemini-decision-1`, 0 output tokens) using Stage-1 photo prioritisation & batching,
+    // followed by Stage 3 deterministic local quote verification & grounding guardrails.
     const itemMetaById = new Map(fillableItems.map((it) => [it.id, it]));
+    const inputPhotoById = new Map(
+      (Array.isArray(photos) ? photos : []).map((ph, idx) => [ph?.id || `photo-${idx + 1}`, ph])
+    );
     const loadedPhotos = [];
     const validPhotoIdSet = new Set();
     for (let i = 0; i < content.length; i++) {
@@ -907,33 +1110,67 @@ async function handleDeduceChecklist(req, res) {
         const prevText = content[i - 1]?.text || '';
         const match = prevText.match(/SITE PHOTO \[([^\]]+)\]/);
         const pid = match ? match[1] : `photo-${loadedPhotos.length + 1}`;
+        const rawPhoto = inputPhotoById.get(pid) || {};
+        const filename = rawPhoto.filename
+          || (rawPhoto.url ? path.basename(decodeURIComponent(rawPhoto.url)) : '')
+          || rawPhoto.title
+          || pid;
         validPhotoIdSet.add(pid);
-        loadedPhotos.push({ id: pid, labelBlock: content[i - 1], imageBlock: content[i] });
+        loadedPhotos.push({
+          id: pid,
+          title: rawPhoto.title || pid,
+          filename,
+          labelBlock: content[i - 1],
+          imageBlock: content[i],
+        });
       }
     }
 
     const rawResults = Array.isArray(result.results) ? result.results : [];
     const resultsById = new Map(rawResults.map((r) => [r.itemId, r]));
 
+    // Prioritize Stage-1 matched photos first (highest match score first), then remaining
+    // photos in original order. Split >DECISION_PHOTO_BUDGET Stage-1 matches into consecutive
+    // batches of DECISION_PHOTO_BUDGET so no matched photo is ever dropped.
+    const photoPlan = prioritizePhotosForDecision(loadedPhotos, rawResults, {
+      budget: DECISION_PHOTO_BUDGET,
+      allowBatching: true,
+    });
+    const sentPhotoNames = photoPlan.sentPhotos.map((p) => `${p.id}(${p.filename})`);
+    const deferredPhotoNames = photoPlan.deferredPhotos.map((p) => `${p.id}(${p.filename})`);
+    if (loadedPhotos.length > 0) {
+      console.log(
+        `[gemini-checklist] Decision-1 photo plan: ${photoPlan.batches.length} batch(es) (budget=${photoPlan.budget}), stage1Matched=${photoPlan.stage1MatchedIds.length}, sent=${sentPhotoNames.length} [${sentPhotoNames.join(', ')}], deferred=${deferredPhotoNames.length}${deferredPhotoNames.length ? ` [${deferredPhotoNames.join(', ')}]` : ''}`
+      );
+    }
+
     let calibrationModel = GEMINI_AUDIO_MODEL;
     let calibrationUsage = null;
     let decisionAnswers = {};
     const radioKeyMaps = new Map(); // itemId -> Map(optionLabel -> optKey)
+    const imageItems = fillableItems.filter((it) => it.type === 'Image');
 
     try {
-      const decisionInput = [];
-      for (const lp of loadedPhotos) {
-        if (lp.labelBlock) decisionInput.push(lp.labelBlock);
-        decisionInput.push(lp.imageBlock);
-      }
-      decisionInput.push({
-        type: 'text',
-        text: `AVAILABLE SITE PHOTOS:\n${photoManifest.length ? photoManifest.join('\n') : '(No photos attached)'}\n\nSITE-VISIT TRANSCRIPT:\n${transcript.trim() || '(No transcript provided)'}\n`,
-      });
+      const hasTranscript = transcript.trim().length > 0;
+      const hasPhotos = photoPlan.sentPhotos.length > 0;
+      const batch0Photos = photoPlan.batches[0] || [];
+
+      const buildDecisionInput = (batchPhotos) => {
+        const inp = [];
+        const batchManifest = [];
+        for (const lp of batchPhotos) {
+          if (lp.labelBlock) inp.push(lp.labelBlock);
+          inp.push(lp.imageBlock);
+          batchManifest.push(`- Photo ID "${lp.id}": label="${lp.title || lp.id}"`);
+        }
+        inp.push({
+          type: 'text',
+          text: `AVAILABLE SITE PHOTOS:\n${batchManifest.length ? batchManifest.join('\n') : '(No photos attached)'}\n\nSITE-VISIT TRANSCRIPT:\n${transcript.trim() || '(No transcript provided)'}\n`,
+        });
+        return inp;
+      };
 
       const questions = {};
-      const hasTranscript = transcript.trim().length > 0;
-      const hasPhotos = loadedPhotos.length > 0;
 
       for (const item of fillableItems) {
         const deduced = resultsById.get(item.id);
@@ -967,14 +1204,13 @@ async function handleDeduceChecklist(req, res) {
               instructions: `Based on the transcript and site photos, does the option "${opt}" apply to checklist item "${item.title}"?`,
             };
           });
-        } else if (item.type === 'Image' && hasPhotos) {
-          const photosToCheck = loadedPhotos.slice(0, 12);
-          photosToCheck.forEach((lp, idx) => {
-            questions[`img__${item.id}__${idx}`] = {
+        } else if (item.type === 'Image' && batch0Photos.length > 0) {
+          for (const lp of batch0Photos) {
+            questions[`img__${item.id}__${lp.id}`] = {
               type: 'noul',
               instructions: `Does SITE PHOTO [${lp.id}] clearly depict what is requested for checklist image slot "${item.title}"${item.description ? ` (${item.description})` : ''}?`,
             };
-          });
+          }
         } else if (item.type === 'Freetext') {
           const candidateVal = deduced?.value ? String(deduced.value).trim() : '';
           questions[`txt__${item.id}`] = {
@@ -992,20 +1228,55 @@ async function handleDeduceChecklist(req, res) {
         }
       }
 
+      let totalQuestionsCalibrated = 0;
       if (Object.keys(questions).length > 0) {
-        const decRes = await callGeminiDecisions({ input: decisionInput, questions });
-        decisionAnswers = decRes?.answers || {};
+        const decRes = await callGeminiDecisions({
+          input: buildDecisionInput(batch0Photos),
+          questions,
+        });
+        decisionAnswers = { ...(decRes?.answers || {}) };
         calibrationModel = GEMINI_DECISION_MODEL;
         calibrationUsage = decRes?.usage || null;
+        totalQuestionsCalibrated += Object.keys(questions).length;
+      }
+
+      // Consecutive Decision-1 batches for overflow Stage-1 matched photos (>DECISION_PHOTO_BUDGET)
+      for (let b = 1; b < photoPlan.batches.length; b++) {
+        const batchPhotos = photoPlan.batches[b];
+        const batchQuestions = {};
+        for (const item of imageItems) {
+          for (const lp of batchPhotos) {
+            batchQuestions[`img__${item.id}__${lp.id}`] = {
+              type: 'noul',
+              instructions: `Does SITE PHOTO [${lp.id}] clearly depict what is requested for checklist image slot "${item.title}"${item.description ? ` (${item.description})` : ''}?`,
+            };
+          }
+        }
+        if (Object.keys(batchQuestions).length > 0) {
+          const batchRes = await callGeminiDecisions({
+            input: buildDecisionInput(batchPhotos),
+            questions: batchQuestions,
+          });
+          Object.assign(decisionAnswers, batchRes?.answers || {});
+          calibrationModel = GEMINI_DECISION_MODEL;
+          totalQuestionsCalibrated += Object.keys(batchQuestions).length;
+        }
+      }
+
+      if (totalQuestionsCalibrated > 0) {
         console.log(
-          `[gemini-checklist] Calibrated ${Object.keys(questions).length} questions via ${GEMINI_DECISION_MODEL} (output_tokens=${calibrationUsage?.total_output_tokens ?? 0})`
+          `[gemini-checklist] Calibrated ${totalQuestionsCalibrated} questions across ${Math.max(1, photoPlan.batches.length)} batch(es) via ${GEMINI_DECISION_MODEL} (output_tokens=${calibrationUsage?.total_output_tokens ?? 0})`
         );
       }
     } catch (decErr) {
       console.warn(`[gemini-checklist] Decisions API calibration skipped: ${decErr.message}`);
     }
 
-    // Stage 3: Combine calibrated probabilities with deterministic grounding checks
+    // Stage 3: Combine calibrated probabilities with deterministic local quote verification & grounding checks
+    const parsedTranscriptSegments = parseTranscriptSegments(body.transcriptSegments || transcript);
+    const mismatchConfidenceCapPct = Math.round(QUOTE_MISMATCH_CONFIDENCE_CAP * 100);
+    const notFoundConfidenceCapPct = Math.round(QUOTE_NOT_FOUND_CONFIDENCE_CAP * 100);
+
     const calibratedResults = rawResults.map((r) => {
       const item = itemMetaById.get(r.itemId);
       const fallbackPct = r.status === 'missing' ? 0 : normalizeConfidencePct(r.confidence, 75);
@@ -1015,9 +1286,32 @@ async function handleDeduceChecklist(req, res) {
       const validMatchedPhotoIds = rawMatchedIds.filter((pid) => validPhotoIdSet.has(pid));
       const photoIdsValid = rawMatchedIds.length === validMatchedPhotoIds.length;
 
-      // Deterministic check 2: verbatim/fuzzy quote grounding in transcript
-      const quoteToCheck = r.evidenceQuote || r.spokenReason || '';
-      const quoteCheck = verifyQuoteInTranscript(quoteToCheck, transcript);
+      // Deterministic check 2: local sliding-window quote verification (score >= 0.80, numbers, negations)
+      const rawQuote = String(r.evidenceQuote || r.spokenReason || '').trim();
+      const expectsTranscriptQuote = r.source === 'transcript' || r.source === 'both';
+      const shouldVerifyQuote =
+        r.status !== 'missing' && (expectsTranscriptQuote || rawQuote.length > 0);
+
+      let quoteVerification = null;
+      if (shouldVerifyQuote) {
+        quoteVerification = verifyQuote(rawQuote, parsedTranscriptSegments, {
+          segmentHint: r.segmentId || r.segmentHint || null,
+        });
+
+        // Additionally: if the item's VALUE contains a number, verify that number appears in the matched window
+        if (quoteVerification.verified && r.status !== 'contradiction') {
+          const itemValue = item?.type === 'Checkbox' ? r.values : r.value;
+          const valueCheck = checkValueNumbersInWindow(itemValue, quoteVerification.matchedText);
+          if (!valueCheck.ok) {
+            quoteVerification = {
+              ...quoteVerification,
+              verified: false,
+              reason: 'number_mismatch',
+              details: valueCheck.details,
+            };
+          }
+        }
+      }
 
       // Deterministic check 3: option schema validity
       let optionValid = true;
@@ -1091,12 +1385,11 @@ async function handleDeduceChecklist(req, res) {
               calibratedPct = Math.round(clamp01(avg, 0.5) * 100);
             }
           }
-        } else if (item.type === 'Image' && loadedPhotos.length > 0) {
+        } else if (item.type === 'Image' && photoPlan.sentPhotos.length > 0) {
           const photoProbs = {};
           const matchedScores = [];
-          const photosToCheck = loadedPhotos.slice(0, 12);
-          photosToCheck.forEach((lp, idx) => {
-            const ans = decisionAnswers[`img__${item.id}__${idx}`];
+          for (const lp of photoPlan.sentPhotos) {
+            const ans = decisionAnswers[`img__${item.id}__${lp.id}`];
             if (ans && ans.type === 'noul') {
               const pMatch = clamp01(ans.noul, 0);
               photoProbs[lp.id] = Number(pMatch.toFixed(3));
@@ -1104,7 +1397,7 @@ async function handleDeduceChecklist(req, res) {
                 matchedScores.push(pMatch);
               }
             }
-          });
+          }
           if (Object.keys(photoProbs).length > 0) {
             usedDecisionApi = true;
             probabilities = photoProbs;
@@ -1131,11 +1424,32 @@ async function handleDeduceChecklist(req, res) {
         }
       }
 
-      // Deterministic guardrails
+      // Deterministic guardrails (apply local quote verification outcome)
+      let finalStatus = r.status;
+      let finalEvidenceQuote = r.evidenceQuote || '';
+
       if (r.status !== 'missing') {
-        if ((r.source === 'transcript' || r.source === 'both') && quoteCheck.checked && !quoteCheck.grounded) {
-          calibratedPct = Math.min(calibratedPct, 65);
-          notes.push('Quote not verbatim in transcript');
+        if (quoteVerification && !quoteVerification.verified) {
+          if (
+            quoteVerification.reason === 'number_mismatch' ||
+            quoteVerification.reason === 'negation_mismatch'
+          ) {
+            calibratedPct = Math.min(calibratedPct, mismatchConfidenceCapPct);
+            if (finalStatus !== 'contradiction') {
+              finalStatus = 'needs_human';
+            }
+            notes.push(quoteVerification.details);
+            // Always keep the original transcript text as evidence, never the model's altered quote
+            if (quoteVerification.matchedText) {
+              finalEvidenceQuote = quoteVerification.matchedText;
+            }
+          } else if (quoteVerification.reason === 'not_found') {
+            calibratedPct = Math.min(calibratedPct, notFoundConfidenceCapPct);
+            if (finalStatus !== 'contradiction') {
+              finalStatus = 'needs_human';
+            }
+            notes.push('quote not found in transcript');
+          }
         }
         if (!optionValid) {
           calibratedPct = Math.min(calibratedPct, 50);
@@ -1149,15 +1463,25 @@ async function handleDeduceChecklist(req, res) {
 
       return {
         ...r,
+        status: finalStatus,
+        evidenceQuote: finalEvidenceQuote,
         matchedPhotoIds: validMatchedPhotoIds,
         confidence: calibratedPct,
         calibrated: usedDecisionApi,
         calibrationMethod: usedDecisionApi ? `${GEMINI_DECISION_MODEL} + grounding` : `${GEMINI_AUDIO_MODEL} + grounding`,
         contradictionProb,
         probabilities,
+        evidence: {
+          quote: finalEvidenceQuote,
+          matchedSegmentId: quoteVerification?.matchedSegmentId ?? null,
+          photoIds: validMatchedPhotoIds,
+          verification: quoteVerification,
+        },
         groundingChecks: {
-          quoteGrounded: quoteCheck.checked ? quoteCheck.grounded : null,
-          quoteOverlap: quoteCheck.checked ? quoteCheck.overlap : null,
+          quoteGrounded: quoteVerification ? quoteVerification.verified : null,
+          quoteOverlap: quoteVerification ? quoteVerification.score : null,
+          quoteReason: quoteVerification ? quoteVerification.reason : null,
+          quoteDetails: quoteVerification ? quoteVerification.details : null,
           photoIdsValid,
           optionValid,
           notes,
@@ -1168,10 +1492,22 @@ async function handleDeduceChecklist(req, res) {
     console.log(`[gemini-checklist] Deduced & calibrated ${calibratedResults.length} items successfully`);
     return sendJson(res, 200, {
       ok: true,
+      templateType: officialChecklist.type,
       model: GEMINI_AUDIO_MODEL,
       calibrationModel,
       calibrationUsage,
       summary: result.summary,
+      domains,
+      relevantBlockIds,
+      removedBlocks,
+      relevantSegmentIds,
+      warnings: photoPlan.warnings,
+      photoPriority: {
+        budget: photoPlan.budget,
+        batchCount: photoPlan.batches.length,
+        sentPhotoIds: photoPlan.sentPhotos.map((p) => p.id),
+        deferredPhotoIds: photoPlan.deferredPhotos.map((p) => p.id),
+      },
       results: calibratedResults,
     });
   } catch (err) {
@@ -1225,6 +1561,27 @@ function resolveStaticPath(urlPath) {
     return null;
   }
 
+  if (clean.startsWith('/assets/cellars/')) {
+    const rel = clean.slice('/assets/cellars/'.length).replace(/^\/+/, '');
+    const resolved = path.resolve(CELLARS_DIR, rel);
+    if (resolved.startsWith(path.resolve(CELLARS_DIR))) return resolved;
+    return null;
+  }
+
+  if (clean.startsWith('/assets/rooftops/')) {
+    const rel = clean.slice('/assets/rooftops/'.length).replace(/^\/+/, '');
+    const resolved = path.resolve(ROOFTOPS_DIR, rel);
+    if (resolved.startsWith(path.resolve(ROOFTOPS_DIR))) return resolved;
+    return null;
+  }
+
+  if (clean.startsWith('/assets/benchmark-photos/')) {
+    const rel = clean.slice('/assets/benchmark-photos/'.length).replace(/^\/+/, '');
+    const resolved = path.resolve(BENCHMARK_IMAGES_DIR, rel);
+    if (resolved.startsWith(path.resolve(BENCHMARK_IMAGES_DIR))) return resolved;
+    return null;
+  }
+
   if (clean.startsWith('/assets/data/')) {
     const rel = clean.slice('/assets/data/'.length).replace(/^\/+/, '');
     const resolved = path.resolve(DATA_DIR, rel);
@@ -1236,6 +1593,13 @@ function resolveStaticPath(urlPath) {
     const rel = clean.slice('/synced-media/'.length).replace(/^\/+/, '');
     const resolved = path.resolve(SYNC_MEDIA_DIR, rel);
     if (resolved.startsWith(path.resolve(SYNC_MEDIA_DIR))) return resolved;
+    return null;
+  }
+
+  if (clean.startsWith('/placement-assets/')) {
+    const rel = clean.slice('/placement-assets/'.length).replace(/^\/+/, '');
+    const resolved = path.resolve(PLACEMENT_OUT_DIR, rel);
+    if (resolved.startsWith(path.resolve(PLACEMENT_OUT_DIR))) return resolved;
     return null;
   }
 
@@ -1688,11 +2052,19 @@ function upsertSyncedAppraisal(body) {
   const address =
     String(body?.address || brief?.address || siteName || existing?.address || '').trim();
 
+  const homeownerEmail = String(body?.homeownerEmail || existing?.homeownerEmail || '').trim();
+  const sentEmails = Array.isArray(body?.sentEmails)
+    ? body.sentEmails
+    : Array.isArray(existing?.sentEmails)
+      ? existing.sentEmails
+      : [];
+
   const record = {
     id,
     source: 'phone',
     siteName,
     ownerName,
+    homeownerEmail,
     address,
     task: String(body?.task || brief?.task || existing?.task || '').trim(),
     consultant: String(body?.consultant || existing?.consultant || 'Lukas Meyer').trim(),
@@ -1705,6 +2077,7 @@ function upsertSyncedAppraisal(body) {
     brief,
     segments,
     media,
+    sentEmails,
   };
 
   syncedAppraisals.set(id, record);
@@ -1812,6 +2185,1804 @@ async function handleSyncAppraisalPost(req, res) {
 
 loadSyncedAppraisalsFromDisk();
 
+function isValidEmailAddress(email) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(email || '').trim());
+}
+
+function detectDraftLanguage({ language = 'auto', segments = [], task = '', address = '' }) {
+  const reqLang = String(language || 'auto').toLowerCase();
+  if (reqLang.startsWith('de')) return 'de';
+  if (reqLang.startsWith('en')) return 'en';
+
+  const combined = [
+    task,
+    address,
+    ...segments.slice(0, 20).map((s) => String(s?.text || '')),
+  ].join(' ');
+  const germanHits = (
+    combined.match(/\b(und|der|die|das|wir|haben|wärmepumpe|heizung|dach|zähler|angebot|photovoltaik|haus|keller|strom|bitte|danke|herr|frau)\b/gi) || []
+  ).length;
+  return germanHits >= 3 ? 'de' : 'en';
+}
+
+function buildFallbackEmailDraft({
+  ownerName = '',
+  siteName = '',
+  address = '',
+  task = '',
+  consultant = 'Lukas Meyer',
+  segments = [],
+  media = [],
+  checklistSummary = [],
+  suggestions = [],
+  attachments = [],
+  language = 'en',
+}) {
+  const lang = language === 'de' ? 'de' : 'en';
+  const loc = address || siteName || (lang === 'de' ? 'Ihrer Immobilie' : 'your property');
+  const topic = task || (lang === 'de' ? 'Vor-Ort-Begehung' : 'on-site appraisal');
+
+  const highlights = [];
+  if (Array.isArray(checklistSummary) && checklistSummary.length > 0) {
+    for (const row of checklistSummary.slice(0, 4)) {
+      if (row?.title && row?.value) {
+        highlights.push(`${row.title}: ${row.value}`);
+      }
+    }
+  }
+  if (highlights.length === 0 && Array.isArray(segments) && segments.length > 0) {
+    const ownerLines = segments
+      .filter((s) => String(s?.text || '').trim().length > 18)
+      .slice(0, 3)
+      .map((s) => String(s.text).trim());
+    for (const line of ownerLines) {
+      highlights.push(line.length > 140 ? `${line.slice(0, 137)}…` : line);
+    }
+  }
+
+  const hasOptions = Array.isArray(suggestions) && suggestions.length > 0;
+  const hasVisuals = Array.isArray(attachments) && attachments.length > 0;
+
+  if (lang === 'de') {
+    const greeting = ownerName ? `Guten Tag ${ownerName},` : 'Guten Tag,';
+    const subject = `Zusammenfassung Ihres Vor-Ort-Termins – ${loc}`;
+    const bulletBlock =
+      highlights.length > 0
+        ? `Die wichtigsten Eckpunkte aus unserem Gespräch:\n${highlights.map((h) => `- ${h}`).join('\n')}`
+        : '';
+    const belowNote =
+      hasOptions && hasVisuals
+        ? 'Unten finden Sie die passenden Systemoptionen im Vergleich sowie erste Visualisierungen und technische Grundrisse für Ihr Gebäude.'
+        : hasOptions
+          ? 'Unten finden Sie die passenden Systemoptionen im Überblick.'
+          : hasVisuals
+            ? 'Unten finden Sie die zugehörigen Fotos und Visualisierungen aus unserem Termin.'
+            : '';
+    const body = [
+      greeting,
+      '',
+      `vielen Dank für das freundliche Gespräch und den gemeinsamen Vor-Ort-Termin (${topic}) in ${loc}.`,
+      bulletBlock,
+      belowNote,
+      'Geben Sie mir gerne kurz Rückmeldung, welche Lösung Ihnen am meisten zusagt oder ob noch Fragen offen sind. Auf dieser Grundlage erstelle ich Ihnen anschließend Ihr verbindliches Angebot.',
+      '',
+      'Mit freundlichen Grüßen',
+      consultant || 'Ihr Beratungsteam',
+    ]
+      .filter((line, idx, arr) => Boolean(line) || (idx > 0 && arr[idx - 1] !== ''))
+      .join('\n')
+      .replace(/\n{3,}/g, '\n\n')
+      .trim();
+    return {
+      subject,
+      body,
+      keyTakeaways: highlights,
+      nextSteps: [
+        'Rückmeldung zur bevorzugten Option',
+        'Erstellung Ihres individuellen Angebots',
+      ],
+      language: 'de',
+    };
+  }
+
+  const greeting = ownerName ? `Dear ${ownerName},` : 'Hello,';
+  const subject = `Summary of your on-site appraisal – ${loc}`;
+  const bulletBlock =
+    highlights.length > 0
+      ? `Key points from our visit:\n${highlights.map((h) => `- ${h}`).join('\n')}`
+      : '';
+  const belowNote =
+    hasOptions && hasVisuals
+      ? 'Below you will find a comparison of the recommended system options along with visual previews and technical layouts for your home.'
+      : hasOptions
+        ? 'Below you will find a comparison of the recommended system options for your home.'
+        : hasVisuals
+          ? 'Below you will find the visual previews from our visit.'
+          : '';
+  const body = [
+    greeting,
+    '',
+    `Thank you for welcoming me today for the ${topic} at ${loc}.`,
+    bulletBlock,
+    belowNote,
+    'Please let me know which option appeals to you most or if you have any questions. Once we align on your preference, I will prepare your formal proposal.',
+    '',
+    'Best regards,',
+    consultant || 'Your Appraisal Team',
+  ]
+    .filter((line, idx, arr) => Boolean(line) || (idx > 0 && arr[idx - 1] !== ''))
+    .join('\n')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+
+  return {
+    subject,
+    body,
+    keyTakeaways: highlights,
+    nextSteps: [
+      'Share your preferred option',
+      'Prepare your formal proposal',
+    ],
+    language: 'en',
+  };
+}
+
+function escapeHtmlEmail(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function formatSuggestionsPlainText(suggestions = [], lang = 'en') {
+  if (!Array.isArray(suggestions) || suggestions.length === 0) return '';
+  const isDe = lang === 'de';
+  const header = isDe ? 'Empfohlene Optionen:' : 'Recommended options:';
+  const blocks = suggestions.slice(0, 3).map((s, idx) => {
+    const rank = s.rank || idx + 1;
+    const title = `${rank}. ${s.manufacturer || ''} ${s.model || ''}`.trim();
+    const meta = [
+      s.estimatedPriceText ? `${isDe ? 'Richtpreis' : 'Est. price'}: ${s.estimatedPriceText}` : '',
+      s.estimatedKwhText ? `${isDe ? 'Energie / Ertrag' : 'Energy'}: ${s.estimatedKwhText}` : '',
+      s.primaryMetric ? `${isDe ? 'Leistung' : 'Output'}: ${s.primaryMetric}` : '',
+      s.specs?.dimsText ? `${isDe ? 'Maße' : 'Dimensions'}: ${s.specs.dimsText}` : '',
+    ]
+      .filter(Boolean)
+      .join(' · ');
+    const prosLines = (s.pros || []).map((p) => `   + ${p}`).join('\n');
+    const consLines = (s.cons || []).map((c) => `   - ${c}`).join('\n');
+    return [title, meta ? `   ${meta}` : '', prosLines, consLines].filter(Boolean).join('\n');
+  });
+  return `${header}\n\n${blocks.join('\n\n')}`;
+}
+
+function buildPlainTextWithOptions(textBody = '', suggestions = [], lang = 'en') {
+  const base = String(textBody || '').trim();
+  if (!Array.isArray(suggestions) || suggestions.length === 0) return base;
+  const alreadyHasModel = suggestions.some(
+    (s) => s?.model && base.toLowerCase().includes(String(s.model).toLowerCase()) && (base.includes('Pros:') || base.includes('Vorteile:') || base.includes(' + '))
+  );
+  if (alreadyHasModel) return base;
+  const comp = formatSuggestionsPlainText(suggestions, lang);
+  return comp ? `${base}\n\n${comp}` : base;
+}
+
+function buildRichHtmlEmail({
+  subject = '',
+  introText = '',
+  suggestions = [],
+  attachments = [],
+  language = 'en',
+  useCid = false,
+}) {
+  const isDe = language === 'de';
+  const paragraphsHtml = String(introText || '')
+    .split(/\n{2,}/)
+    .map((p) => p.trim())
+    .filter(Boolean)
+    .map((p) => {
+      const lines = p.split('\n').map((l) => l.trim()).filter(Boolean);
+      const isBulletBlock = lines.length > 0 && lines.every((l) => /^[-•]\s+/.test(l));
+      if (isBulletBlock) {
+        return `<ul style="margin:0 0 14px;padding-left:20px;font-size:15px;line-height:1.6;color:#1f2937;">${lines
+          .map((l) => `<li style="margin:3px 0;">${escapeHtmlEmail(l.replace(/^[-•]\s+/, ''))}</li>`)
+          .join('')}</ul>`;
+      }
+      return `<p style="margin:0 0 14px;font-size:15px;line-height:1.6;color:#1f2937;">${escapeHtmlEmail(p).replace(/\n/g, '<br/>')}</p>`;
+    })
+    .join('');
+
+  const cardsHtml =
+    Array.isArray(suggestions) && suggestions.length > 0
+      ? `
+        <table width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;margin-top:24px;border-top:1px solid #e5e7eb;">
+          <tr>
+            <td style="padding:18px 0 10px;font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#6b7280;">
+              ${isDe ? 'Empfohlene Optionen' : 'Recommended options'}
+            </td>
+          </tr>
+        </table>
+        ${suggestions
+          .slice(0, 3)
+          .map((s, idx) => {
+            const prosHtml = (s.pros || [])
+              .map((p) => `<div style="margin:3px 0;font-size:13px;line-height:1.45;color:#166534;">+ ${escapeHtmlEmail(p)}</div>`)
+              .join('');
+            const consHtml = (s.cons || [])
+              .map((c) => `<div style="margin:3px 0;font-size:13px;line-height:1.45;color:#991b1b;">&minus; ${escapeHtmlEmail(c)}</div>`)
+              .join('');
+            const metaBits = [
+              s.estimatedKwhText || s.primaryMetric || '',
+              s.specs?.dimsText || '',
+              s.specs?.soundPowerDba ? `${s.specs.soundPowerDba} dB(A)` : '',
+            ].filter(Boolean);
+            return `
+              <table width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;border-spacing:0;margin-bottom:12px;border:1px solid #e5e7eb;border-radius:8px;background:#f9fafb;">
+                <tr>
+                  <td style="padding:14px 16px;">
+                    <table width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">
+                      <tr>
+                        <td style="font-size:15px;font-weight:600;color:#111827;padding-bottom:4px;">
+                          ${idx + 1}. ${escapeHtmlEmail(s.manufacturer)} ${escapeHtmlEmail(s.model)}
+                        </td>
+                        <td align="right" style="font-size:13px;font-weight:600;color:#111827;white-space:nowrap;padding-bottom:4px;">
+                          ${escapeHtmlEmail(s.estimatedPriceText || '')}
+                        </td>
+                      </tr>
+                    </table>
+                    ${
+                      metaBits.length
+                        ? `<div style="font-size:13px;color:#6b7280;margin-bottom:10px;">${escapeHtmlEmail(metaBits.join(' · '))}</div>`
+                        : ''
+                    }
+                    ${
+                      prosHtml || consHtml
+                        ? `
+                          <table width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;border-top:1px solid #e5e7eb;">
+                            <tr>
+                              <td width="50%" valign="top" style="padding:10px 12px 0 0;">
+                                <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.04em;color:#6b7280;margin-bottom:4px;">${isDe ? 'Vorteile' : 'Pros'}</div>
+                                ${prosHtml}
+                              </td>
+                              <td width="50%" valign="top" style="padding:10px 0 0 12px;border-left:1px solid #e5e7eb;">
+                                <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.04em;color:#6b7280;margin-bottom:4px;">${isDe ? 'Hinweise' : 'Considerations'}</div>
+                                ${consHtml}
+                              </td>
+                            </tr>
+                          </table>
+                        `
+                        : ''
+                    }
+                  </td>
+                </tr>
+              </table>
+            `;
+          })
+          .join('')}
+      `
+      : '';
+
+  const imagesHtml =
+    Array.isArray(attachments) && attachments.length > 0
+      ? `
+        <table width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;margin-top:24px;border-top:1px solid #e5e7eb;">
+          <tr>
+            <td style="padding:18px 0 10px;font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#6b7280;">
+              ${isDe ? 'Visualisierungen' : 'Visual previews'}
+            </td>
+          </tr>
+        </table>
+        ${attachments
+          .map((att, idx) => {
+            const src = useCid ? `cid:${att.cid || `img${idx + 1}@evidently.local`}` : att.url;
+            return `
+              <table width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;border-spacing:0;margin-bottom:16px;border:1px solid #e5e7eb;border-radius:8px;background:#ffffff;">
+                <tr>
+                  <td style="padding:10px 14px;border-bottom:1px solid #f0f1f3;font-size:13px;font-weight:600;color:#374151;">
+                    ${escapeHtmlEmail(att.label || `Image ${idx + 1}`)}
+                  </td>
+                </tr>
+                <tr>
+                  <td align="center" style="padding:10px;">
+                    <img src="${escapeHtmlEmail(src)}" alt="${escapeHtmlEmail(att.label || 'Preview')}" width="580" style="display:block;width:100%;max-width:580px;height:auto;border:0;border-radius:4px;" />
+                  </td>
+                </tr>
+              </table>
+            `;
+          })
+          .join('')}
+      `
+      : '';
+
+  return `<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8" /><title>${escapeHtmlEmail(subject)}</title></head>
+<body style="margin:0;padding:20px 16px;background:#ffffff;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#1f2937;">
+  <table width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">
+    <tr>
+      <td align="center">
+        <table width="620" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;max-width:620px;width:100%;text-align:left;">
+          <tr>
+            <td>
+              ${paragraphsHtml}
+              ${cardsHtml}
+              ${imagesHtml}
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>`;
+}
+
+function resolveAttachmentBuffer(urlStr) {
+  const raw = String(urlStr || '').trim();
+  if (!raw) return null;
+
+  // Support inline data URLs (jpeg/png/webp)
+  const dataMatch = raw.match(/^data:(image\/(?:jpeg|jpg|png|webp|gif));base64,(.+)$/i);
+  if (dataMatch) {
+    const mimeType = dataMatch[1].toLowerCase() === 'image/jpg' ? 'image/jpeg' : dataMatch[1].toLowerCase();
+    const ext = mimeType === 'image/png' ? '.png' : mimeType === 'image/webp' ? '.webp' : '.jpg';
+    return {
+      buffer: Buffer.from(dataMatch[2], 'base64'),
+      mimeType,
+      filename: `preview${ext}`,
+    };
+  }
+
+  const localPath = resolveLocalImagePathFromUrl(raw);
+  if (!localPath || !fs.existsSync(localPath)) return null;
+  let finalPath = localPath;
+  let ext = path.extname(finalPath).toLowerCase();
+
+  // Email clients (Outlook/Gmail) do not display inline SVG images — resolve to raster PNG/JPG!
+  if (ext === '.svg') {
+    const baseName = path.basename(finalPath, '.svg');
+    const candidates = [
+      path.join(PLACEMENT_OUT_DIR, 'drawings', `${baseName}_technical_raster.png`),
+      path.join(PLACEMENT_OUT_DIR, 'drawings', `${baseName}_technical.jpg`),
+      path.join(PLACEMENT_OUT_DIR, 'drawings', `${baseName}_technical_pil.png`),
+    ];
+    const match = candidates.find((c) => fs.existsSync(c));
+    if (!match) return null;
+    finalPath = match;
+    ext = path.extname(finalPath).toLowerCase();
+  }
+
+  const mimeType = MIME_TYPES[ext] || 'application/octet-stream';
+  if (!mimeType.startsWith('image/')) return null;
+  return {
+    buffer: fs.readFileSync(finalPath),
+    mimeType,
+    filename: path.basename(finalPath),
+  };
+}
+
+function resolveEmailAttachments(attachments = []) {
+  const out = [];
+  for (let i = 0; i < attachments.length; i++) {
+    const att = attachments[i];
+    const resolved = resolveAttachmentBuffer(att?.url);
+    if (!resolved) continue;
+    const cid = att.cid || `img${out.length + 1}@evidently.local`;
+    out.push({
+      cid,
+      label: String(att.label || `Image ${out.length + 1}`),
+      url: String(att.url || ''),
+      buffer: resolved.buffer,
+      mimeType: resolved.mimeType,
+      filename: resolved.filename,
+    });
+  }
+  return out;
+}
+
+function buildMimeEmlFile({ to, subject, textBody, htmlBody, resolvedAttachments = [] }) {
+  const relatedBoundary = `----=_EvidentlyRel_${crypto.randomBytes(8).toString('hex')}`;
+  const altBoundary = `----=_EvidentlyAlt_${crypto.randomBytes(8).toString('hex')}`;
+  const wrapB64 = (buf) => buf.toString('base64').replace(/.{1,76}/g, '$&\r\n').trim();
+  const encodeHeader = (val) => {
+    const str = String(val || '');
+    return /^[\x20-\x7E]*$/.test(str)
+      ? str
+      : `=?UTF-8?B?${Buffer.from(str, 'utf8').toString('base64')}?=`;
+  };
+
+  const hasInlineImages = Array.isArray(resolvedAttachments) && resolvedAttachments.length > 0;
+  const lines = [
+    `To: ${to}`,
+    `Subject: ${encodeHeader(subject)}`,
+    `Date: ${new Date().toUTCString()}`,
+    'MIME-Version: 1.0',
+    'X-Unsent: 1',
+  ];
+
+  if (hasInlineImages) {
+    lines.push(
+      `Content-Type: multipart/related; type="multipart/alternative"; boundary="${relatedBoundary}"`,
+      '',
+      `--${relatedBoundary}`,
+      `Content-Type: multipart/alternative; boundary="${altBoundary}"`,
+      ''
+    );
+  } else {
+    lines.push(
+      `Content-Type: multipart/alternative; boundary="${altBoundary}"`,
+      ''
+    );
+  }
+
+  lines.push(
+    `--${altBoundary}`,
+    'Content-Type: text/plain; charset="utf-8"',
+    'Content-Transfer-Encoding: base64',
+    '',
+    wrapB64(Buffer.from(String(textBody || ''), 'utf8')),
+    '',
+    `--${altBoundary}`,
+    'Content-Type: text/html; charset="utf-8"',
+    'Content-Transfer-Encoding: base64',
+    '',
+    wrapB64(Buffer.from(String(htmlBody || ''), 'utf8')),
+    '',
+    `--${altBoundary}--`
+  );
+
+  if (hasInlineImages) {
+    for (const att of resolvedAttachments) {
+      const safeName = String(att.filename || 'image.jpg').replace(/["\r\n]/g, '');
+      lines.push(
+        '',
+        `--${relatedBoundary}`,
+        `Content-Type: ${att.mimeType}; name="${safeName}"`,
+        'Content-Transfer-Encoding: base64',
+        `Content-ID: <${att.cid}>`,
+        `X-Attachment-Id: ${att.cid}`,
+        `Content-Disposition: inline; filename="${safeName}"`,
+        '',
+        wrapB64(att.buffer)
+      );
+    }
+    lines.push('', `--${relatedBoundary}--`);
+  }
+
+  lines.push('');
+  return lines.join('\r\n');
+}
+
+function isLocalhostRequest(req) {
+  const addr = String(req?.socket?.remoteAddress || '');
+  return addr === '127.0.0.1' || addr === '::1' || addr === '::ffff:127.0.0.1';
+}
+
+function openEmlInLocalMailClient(emlContent, filename) {
+  const draftDir = path.join(os.tmpdir(), 'evidently-email-drafts');
+  fs.mkdirSync(draftDir, { recursive: true });
+  const filePath = path.join(draftDir, filename);
+  fs.writeFileSync(filePath, emlContent, 'utf8');
+
+  if (process.platform === 'win32') {
+    const child = spawn('cmd.exe', ['/c', 'start', '', filePath], {
+      detached: true,
+      stdio: 'ignore',
+      windowsHide: true,
+    });
+    child.unref();
+    return filePath;
+  }
+  if (process.platform === 'darwin') {
+    const child = spawn('open', [filePath], { detached: true, stdio: 'ignore' });
+    child.unref();
+    return filePath;
+  }
+  const child = spawn('xdg-open', [filePath], { detached: true, stdio: 'ignore' });
+  child.unref();
+  return filePath;
+}
+
+async function handleDraftHomeownerEmail(req, res) {
+  try {
+    const body = await readJsonBody(req, 5 * 1024 * 1024);
+    const {
+      homeownerEmail = '',
+      ownerName = '',
+      siteName = '',
+      address = '',
+      task = '',
+      consultant = 'Lukas Meyer',
+      language = 'auto',
+      tone = 'friendly_professional',
+      durationSeconds = 0,
+      segments = [],
+      media = [],
+      checklistSummary = [],
+      openItems = [],
+      suggestions = [],
+      attachments = [],
+    } = body;
+
+    const targetLang = detectDraftLanguage({ language, segments, task, address: address || siteName });
+    const normSuggestions = Array.isArray(suggestions) ? suggestions.slice(0, 3) : [];
+    const normAttachments = Array.isArray(attachments)
+      ? attachments.slice(0, 8).map((a, i) => ({
+          cid: a.cid || `img${i + 1}@evidently.local`,
+          label: String(a.label || `Visual ${i + 1}`),
+          url: String(a.url || ''),
+          kind: String(a.kind || 'photo'),
+        })).filter((a) => a.url)
+      : [];
+
+    const fallback = buildFallbackEmailDraft({
+      ownerName,
+      siteName,
+      address,
+      task,
+      consultant,
+      segments,
+      media,
+      checklistSummary,
+      suggestions: normSuggestions,
+      attachments: normAttachments,
+      language: targetLang,
+    });
+
+    const finalizeResponse = (subject, textBody, keyTakeaways, nextSteps, lang, modelName) => {
+      const cleanBody = String(textBody || fallback.body)
+        .replace(/\*\*([^*]+)\*\*/g, '$1')
+        .replace(/(^|\n)\s*#{1,4}\s+/g, '$1')
+        .trim();
+      const htmlBody = buildRichHtmlEmail({
+        subject,
+        introText: cleanBody,
+        suggestions: normSuggestions,
+        attachments: normAttachments,
+        language: lang,
+        useCid: false,
+      });
+      return sendJson(res, 200, {
+        ok: true,
+        subject,
+        introBody: cleanBody,
+        body: cleanBody,
+        htmlBody,
+        suggestions: normSuggestions,
+        attachments: normAttachments,
+        keyTakeaways: Array.isArray(keyTakeaways) ? keyTakeaways : fallback.keyTakeaways,
+        nextSteps: Array.isArray(nextSteps) ? nextSteps : fallback.nextSteps,
+        language: lang,
+        homeownerEmail: String(homeownerEmail || '').trim(),
+        model: modelName,
+      });
+    };
+
+    if (!getGeminiApiKey()) {
+      return finalizeResponse(fallback.subject, fallback.body, fallback.keyTakeaways, fallback.nextSteps, targetLang, 'template-fallback');
+    }
+
+    const transcriptLines = Array.isArray(segments)
+      ? segments
+          .slice(0, 60)
+          .map((s) => `[${s.speaker || s.role || 'Speaker'}] ${String(s.text || '').trim()}`)
+          .filter((line) => line.length > 3)
+          .join('\n')
+      : '';
+
+    const photoTags = Array.isArray(media)
+      ? media
+          .slice(0, 20)
+          .map((m, i) => m?.tag || m?.title || `Photo ${i + 1}`)
+          .join(', ')
+      : '';
+
+    const checklistLines = Array.isArray(checklistSummary)
+      ? checklistSummary
+          .slice(0, 25)
+          .map((c) => `- ${c.title}: ${c.value}`)
+          .join('\n')
+      : '';
+
+    const openItemsLines = Array.isArray(openItems)
+      ? openItems
+          .slice(0, 10)
+          .map((item) => `- ${typeof item === 'string' ? item : item?.title || ''}`)
+          .filter((l) => l.length > 2)
+          .join('\n')
+      : '';
+
+    const suggestionsContext = formatSuggestionsPlainText(normSuggestions, targetLang);
+    const toneInstruction =
+      tone === 'concise'
+        ? 'Keep the email brief, natural, and to the point (around 120–160 words).'
+        : 'Write in a warm, natural, trustworthy consultant tone (around 160–220 words), like a real person writing to a homeowner.';
+
+    const promptText = [
+      'You are writing a follow-up email on behalf of a clean-energy site consultant after visiting a HOMEOWNER (a layperson, NOT an engineer or electrician).',
+      `Output language: ${targetLang === 'de' ? 'German (Sie-Form, natural and courteous)' : 'English'}.`,
+      toneInstruction,
+      'WRITING & LAYPERSON RULES:',
+      '- Use ONLY facts explicitly present in the context below. Never invent prices, measurements, or dates.',
+      '- Write for a LAYPERSON homeowner. AVOID technical/regulatory jargon such as "EEBUS", "§ 14a EnWG", "Module 1", "VDE-AR-N 4100", "OBIS 1.8.0", "SLS", "iMSys", "DIN rails", "SCOP", or "TA Lärm". Translate them into plain everyday language (e.g. "smart energy management so you qualify for reduced grid fees", "updating the meter cabinet to current safety standards", "high heating efficiency").',
+      '- SIZING CONSISTENCY: Verify every kW, kWp, and kWh number. NEVER write a heat pump kW rating in the email text that contradicts the recommended model options listed below.',
+      '- Write clean natural paragraphs ONLY — NO raw markdown syntax (`*`, `**`, `###`) and NO raw `- ` bullet walls, placeholder brackets, filenames, or internal codes (like "#1", "Before —", "After —", "CAD Plan —").',
+      normSuggestions.length > 0
+        ? '- A formatted comparison of the recommended model options (Est. price, kWh, output, pros & cons) is rendered as clean cards directly below your email text. Reference the options naturally in one short sentence without duplicating the full specs/pros/cons list in the prose.'
+        : '',
+      normAttachments.length > 0
+        ? '- Visual previews and layout drawings are embedded directly below your email text. Mention them briefly and naturally in one sentence (do NOT list raw image labels).'
+        : '',
+      openItemsLines
+        ? '- If there are open follow-up items the homeowner can help with, mention them politely and concisely in plain language.'
+        : '',
+      '- End with one clear next step and a polite sign-off with the consultant name.',
+      '',
+      'APPRAISAL CONTEXT:',
+      `Homeowner name: ${ownerName || '(not stated — use polite general greeting)'}`,
+      homeownerEmail ? `Homeowner email: ${homeownerEmail}` : '',
+      `Site / Address: ${address || siteName || '(not stated)'}`,
+      `Appraisal scope / task: ${task || 'Home energy site appraisal'}`,
+      `Consultant / Appraiser: ${consultant || 'Lukas Meyer'}`,
+      durationSeconds ? `Visit duration: ${Math.round(durationSeconds / 60)} min` : '',
+      photoTags ? `Photos documented (${media.length}): ${photoTags}` : `Photos documented: ${Array.isArray(media) ? media.length : 0}`,
+      checklistLines ? `Confirmed site findings (translate technical terms into plain homeowner language):\n${checklistLines}` : '',
+      openItemsLines ? `Open follow-up items:\n${openItemsLines}` : '',
+      suggestionsContext ? `\nRecommended options (shown as cards below — keep all kW/kWp/kWh numbers 100% consistent with these):\n${suggestionsContext}` : '',
+      transcriptLines ? `\nConversation transcript:\n${transcriptLines}` : '',
+    ]
+      .filter(Boolean)
+      .join('\n');
+
+    const schema = {
+      type: 'object',
+      properties: {
+        subject: { type: 'string', description: 'Natural, concise email subject line.' },
+        body: { type: 'string', description: 'Clean, natural plain-text email message (greeting, brief visit recap, reference to options/visuals below, clear next step, sign-off). No placeholder brackets or raw attachment labels.' },
+        keyTakeaways: { type: 'array', items: { type: 'string' } },
+        nextSteps: { type: 'array', items: { type: 'string' } },
+        language: { type: 'string', enum: ['en', 'de'] },
+      },
+      required: ['subject', 'body', 'keyTakeaways', 'nextSteps', 'language'],
+    };
+
+    let draft = null;
+    let usedModel = GEMINI_FAST_MODEL;
+    try {
+      draft = await callGeminiInteraction({
+        model: GEMINI_FAST_MODEL,
+        content: [{ type: 'text', text: promptText }],
+        schema,
+      });
+    } catch (fastErr) {
+      console.warn(`[gemini-email] ${GEMINI_FAST_MODEL} failed (${fastErr.message}); retrying ${GEMINI_AUDIO_MODEL}...`);
+      try {
+        usedModel = GEMINI_AUDIO_MODEL;
+        draft = await callGeminiInteraction({
+          model: GEMINI_AUDIO_MODEL,
+          content: [{ type: 'text', text: promptText }],
+          schema,
+        });
+      } catch (fallbackErr) {
+        console.warn(`[gemini-email] Gemini fallback failed (${fallbackErr.message}); using deterministic template.`);
+        return finalizeResponse(fallback.subject, fallback.body, fallback.keyTakeaways, fallback.nextSteps, targetLang, 'template-fallback');
+      }
+    }
+
+    const langOut = draft.language === 'de' ? 'de' : targetLang;
+    console.log(`[gemini-email] Drafted (${langOut}, ${usedModel}, options=${normSuggestions.length}, imgs=${normAttachments.length}): "${draft.subject}"`);
+    return finalizeResponse(
+      String(draft.subject || fallback.subject).trim(),
+      String(draft.body || fallback.body).trim(),
+      draft.keyTakeaways,
+      draft.nextSteps,
+      langOut,
+      usedModel
+    );
+  } catch (err) {
+    console.error('[gemini-email] Error:', err.message);
+    return sendJson(res, 500, { ok: false, error: err.message });
+  }
+}
+
+async function handleSendHomeownerEmail(req, res) {
+  try {
+    const body = await readJsonBody(req, 5 * 1024 * 1024);
+    const to = String(body?.to || body?.homeownerEmail || '').trim();
+    const subject = String(body?.subject || '').trim();
+    const textBody = String(body?.body || '').trim();
+    const suggestions = Array.isArray(body?.suggestions) ? body.suggestions.slice(0, 3) : [];
+    const attachments = Array.isArray(body?.attachments) ? body.attachments.slice(0, 8) : [];
+    const language = body?.language === 'de' ? 'de' : 'en';
+    const appraisalId = String(body?.appraisalId || '').trim();
+
+    if (!isValidEmailAddress(to)) {
+      return sendJson(res, 400, { ok: false, error: 'Please enter a valid homeowner email address.' });
+    }
+    if (!subject || !textBody) {
+      return sendJson(res, 400, { ok: false, error: 'Email subject and message body are required.' });
+    }
+
+    const nowIso = new Date().toISOString();
+    const resend = getResendConfig();
+    let mode = 'eml_download';
+    let providerId = null;
+
+    const resolvedAttachments = resolveEmailAttachments(attachments);
+    const fullPlainText = buildPlainTextWithOptions(textBody, suggestions, language);
+    const htmlBodyCid = buildRichHtmlEmail({
+      subject,
+      introText: textBody,
+      suggestions,
+      attachments: resolvedAttachments,
+      language,
+      useCid: true,
+    });
+
+    if (resend.apiKey) {
+      const resendAttachments = resolvedAttachments.map((att) => ({
+        filename: att.filename,
+        content: att.buffer.toString('base64'),
+        content_id: att.cid,
+      }));
+      const resendRes = await fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${resend.apiKey}`,
+        },
+        body: JSON.stringify({
+          from: resend.from,
+          to: [to],
+          subject,
+          text: fullPlainText,
+          html: htmlBodyCid,
+          ...(resendAttachments.length > 0 ? { attachments: resendAttachments } : {}),
+        }),
+      });
+      const resendData = await resendRes.json().catch(() => ({}));
+      if (!resendRes.ok) {
+        throw new Error(resendData?.message || resendData?.error?.message || `Email provider HTTP ${resendRes.status}`);
+      }
+      mode = 'resend';
+      providerId = resendData?.id || null;
+    } else if (isLocalhostRequest(req)) {
+      const eml = buildMimeEmlFile({
+        to,
+        subject,
+        textBody: fullPlainText,
+        htmlBody: htmlBodyCid,
+        resolvedAttachments,
+      });
+      const filename = `evidently-appraisal-email-${Date.now()}.eml`;
+      openEmlInLocalMailClient(eml, filename);
+      mode = 'eml_opened';
+    }
+
+    const emailRecord = {
+      id: `mail-${Date.now()}`,
+      to,
+      subject,
+      body: fullPlainText,
+      attachmentCount: resolvedAttachments.length,
+      optionCount: suggestions.length,
+      mode,
+      providerId,
+      sentAt: nowIso,
+    };
+
+    if (appraisalId) {
+      const safeId = sanitizeSlug(appraisalId, '');
+      const existing = syncedAppraisals.get(safeId);
+      if (existing) {
+        existing.homeownerEmail = to;
+        existing.sentEmails = [emailRecord, ...(Array.isArray(existing.sentEmails) ? existing.sentEmails : [])].slice(0, 10);
+        existing.updatedAt = nowIso;
+        syncedAppraisals.set(safeId, existing);
+        persistSyncedAppraisalsToDisk();
+        broadcastSseEvent('appraisal_upsert', { appraisal: existing });
+      }
+    }
+
+    console.log(`[email] ${mode} -> ${to} ("${subject}", embeddedImgs=${resolvedAttachments.length})`);
+    return sendJson(res, 200, {
+      ok: true,
+      mode,
+      providerId,
+      embeddedImageCount: resolvedAttachments.length,
+      hasAttachments: resolvedAttachments.length > 0,
+      email: emailRecord,
+    });
+  } catch (err) {
+    console.error('[email] Error:', err.message);
+    return sendJson(res, 500, { ok: false, error: err.message });
+  }
+}
+
+async function handleDownloadHomeownerEml(req, res) {
+  try {
+    const body = await readJsonBody(req, 5 * 1024 * 1024);
+    const to = String(body?.to || body?.homeownerEmail || '').trim();
+    const subject = String(body?.subject || 'Site Appraisal Summary').trim();
+    const textBody = String(body?.body || '').trim();
+    const suggestions = Array.isArray(body?.suggestions) ? body.suggestions.slice(0, 3) : [];
+    const attachments = Array.isArray(body?.attachments) ? body.attachments.slice(0, 8) : [];
+    const language = body?.language === 'de' ? 'de' : 'en';
+
+    const resolvedAttachments = resolveEmailAttachments(attachments);
+    const fullPlainText = buildPlainTextWithOptions(textBody, suggestions, language);
+    const htmlBody = buildRichHtmlEmail({
+      subject,
+      introText: textBody,
+      suggestions,
+      attachments: resolvedAttachments,
+      language,
+      useCid: true,
+    });
+
+    const eml = buildMimeEmlFile({
+      to: to || 'homeowner@example.com',
+      subject,
+      textBody: fullPlainText,
+      htmlBody,
+      resolvedAttachments,
+    });
+
+    const filename = `evidently-appraisal-email-${Date.now()}.eml`;
+    res.writeHead(200, {
+      'Content-Type': 'message/rfc822; charset=utf-8',
+      'Content-Disposition': `attachment; filename="${filename}"`,
+      'Cache-Control': 'no-store',
+      'Access-Control-Allow-Origin': '*',
+    });
+    res.end(eml);
+  } catch (err) {
+    console.error('[email-eml] Error:', err.message);
+    return sendJson(res, 500, { ok: false, error: err.message });
+  }
+}
+
+// ============================================================
+// Device-Type Detection, Top-3 Suggestions (CAD + Before/After) & Live Nano Banana Rendering
+// ============================================================
+const DEVICE_ROLE_META = {
+  outdoor: {
+    label: 'Air-to-Water Heat Pump (Outdoor)',
+    shortLabel: 'Heat Pump (Outdoor)',
+    icon: '🌡',
+  },
+  indoor: {
+    label: 'Indoor Heat Pump Tower / Boiler Unit',
+    shortLabel: 'Heat Pump (Indoor)',
+    icon: '🏠',
+  },
+  roof_pv: {
+    label: 'Solar PV Roof Array',
+    shortLabel: 'Solar PV Roof',
+    icon: '☀️',
+  },
+  pv_battery: {
+    label: 'Home Battery Storage',
+    shortLabel: 'Battery Storage',
+    icon: '🔋',
+  },
+  pv_inverter: {
+    label: 'Hybrid PV Inverter',
+    shortLabel: 'PV Inverter',
+    icon: '⚡',
+  },
+};
+
+function loadPlacementCollection() {
+  if (!fs.existsSync(PLACEMENT_COLLECTION_PATH)) return [];
+  try {
+    const raw = JSON.parse(fs.readFileSync(PLACEMENT_COLLECTION_PATH, 'utf8'));
+    return Array.isArray(raw) ? raw : [];
+  } catch (err) {
+    console.warn('[placement] Could not read collection.json:', err.message);
+    return [];
+  }
+}
+
+function loadPlacementCatalog() {
+  if (!fs.existsSync(PLACEMENT_CATALOG_PATH)) return {};
+  try {
+    return loadCatalogFile(PLACEMENT_CATALOG_PATH);
+  } catch (err) {
+    console.warn('[placement] Could not read catalog.json:', err.message);
+    return {};
+  }
+}
+
+function normalizeTranscriptArray(transcript) {
+  if (Array.isArray(transcript)) {
+    return transcript.map((t) =>
+      typeof t === 'string' ? { speaker: 'Homeowner', text: t } : t || {}
+    );
+  }
+  if (typeof transcript === 'string' && transcript.trim()) {
+    return transcript
+      .split(/\r?\n+/)
+      .map((line) => line.trim())
+      .filter(Boolean)
+      .map((text) => ({ speaker: 'Homeowner', text }));
+  }
+  return [];
+}
+
+function placementAssetUrl(relPath) {
+  if (!relPath) return null;
+  const clean = String(relPath).replace(/^\/+/, '').replace(/\\/g, '/');
+  return `/placement-assets/${clean}`;
+}
+
+function detectDeviceMentionsHeuristic({ transcript = [], brief = null, scope = [], task = '' }) {
+  const normTranscript = normalizeTranscriptArray(transcript);
+  const fullText = [
+    task,
+    brief?.task || '',
+    brief?.transcript || '',
+    ...(Array.isArray(scope) ? scope : []),
+    ...normTranscript.map((t) => `${t?.speaker || ''}: ${t?.text || ''}`),
+  ]
+    .filter(Boolean)
+    .join('\n');
+
+  const findQuote = (re) => {
+    for (const seg of normTranscript) {
+      const txt = String(seg?.text || '').trim();
+      if (txt && re.test(txt)) {
+        return {
+          quote: txt,
+          speaker: seg.speaker || seg.role || 'Homeowner',
+          time: seg.time || (seg.timeSeconds != null ? `${Math.floor(seg.timeSeconds / 60)}:${String(Math.floor(seg.timeSeconds % 60)).padStart(2, '0')}` : ''),
+        };
+      }
+    }
+    return { quote: '', speaker: '', time: '' };
+  };
+
+  const kwMatch = fullText.match(/(\d+(?:[.,]\d+)?)\s*kW(?!p|h)\b/i);
+  const kwpMatch = fullText.match(/(\d+(?:[.,]\d+)?)\s*kWp\b/i);
+  const kwhMatch = fullText.match(/(\d+(?:[.,]\d+)?)\s*kWh\b/i);
+  const targetPowerKw = kwMatch ? Number(kwMatch[1].replace(',', '.')) : null;
+  const targetPvKwp = kwpMatch ? Number(kwpMatch[1].replace(',', '.')) : null;
+  const targetBatteryKwh = kwhMatch ? Number(kwhMatch[1].replace(',', '.')) : null;
+  const isFlatRoof = /\b(flat roof|flachdach|kiesflachdach|gravel roof)\b/i.test(fullText);
+  const noiseSensitive = /\b(quiet|silent|leise|nachbar|neighbor|noise|schall)\b/i.test(fullText);
+
+  const brandMatch = fullText.match(
+    /\b(viessmann|vaillant|bosch|stiebel|daikin|aiko|trina|longi|jinko|qcells|meyer burger|solarwatt|byd|huawei|sungrow|sonnen|fronius|sma|kostal)\b/i
+  );
+  const preferredBrand = brandMatch ? brandMatch[1] : null;
+
+  const specificModelRe = {
+    outdoor: /\b(vitocal\s*250|arotherm\s*plus|vwl\s*\d+|compress\s*5800i|wpl-?a\s*\d+|altherma\s*3)\b/i,
+    indoor: /\b(unitower\s*plus|vitocal\s*252|compress\s*5800i\s*aw\s*awe|hydraulikstation\s*awe)\b/i,
+    roof_pv: /\b(neostar\s*2s|vertex\s*s|himo\s*x6|tiger\s*neo|q\.?tron|alpha\s*pure|panel\s*vision|deepblue\s*4)\b/i,
+    pv_battery: /\b(byd\s*hv[sm]|luna\s*2000|sbr\s*0?96|sonnenbatterie\s*10|vitocharge\s*vx3)\b/i,
+    pv_inverter: /\b(symo\s*gen24|sun2000|plenticore|sunny\s*tripower|sh10rt|vitocharge\s*vx3)\b/i,
+  };
+
+  const detected = [];
+  const hpRe = /\b(heat\s*pump|wärmepumpe|monoblock|luft-?wasser|außengerät|outdoor\s*unit|heating\s*replacement)\b/i;
+  const indoorHpRe = /\b(boiler\s*room|heizungskeller|innengerät|indoor\s*unit|hydronic\s*tower|warmwasserspeicher|dhw\s*tank|old\s*boiler|buderus|gas\s*boiler)\b/i;
+  const pvRe = /\b(solar|photovoltaik|pv\s*(array|panels?|modules?|system|on\s*the\s*roof|roof)?|solar\s*panels?|dachanlage|kwp)\b/i;
+  const batRe = /\b(battery|batterie|stromspeicher|heimspeicher|speicher|storage|kwh\s*battery)\b/i;
+
+  if (hpRe.test(fullText)) {
+    const specMatch = fullText.match(specificModelRe.outdoor);
+    const q = findQuote(hpRe);
+    detected.push({
+      deviceType: 'outdoor',
+      modelSpecified: Boolean(specMatch),
+      specifiedModelText: specMatch ? specMatch[0] : '',
+      targetPowerKw,
+      preferredBrand,
+      noiseSensitive,
+      roofType: null,
+      evidenceQuote: q.quote,
+      evidenceSpeaker: q.speaker,
+      evidenceTime: q.time,
+    });
+  }
+  if (indoorHpRe.test(fullText) && hpRe.test(fullText)) {
+    const specMatch = fullText.match(specificModelRe.indoor);
+    const q = findQuote(indoorHpRe);
+    detected.push({
+      deviceType: 'indoor',
+      modelSpecified: Boolean(specMatch),
+      specifiedModelText: specMatch ? specMatch[0] : '',
+      targetPowerKw,
+      preferredBrand,
+      noiseSensitive: false,
+      roofType: null,
+      evidenceQuote: q.quote,
+      evidenceSpeaker: q.speaker,
+      evidenceTime: q.time,
+    });
+  }
+  if (pvRe.test(fullText)) {
+    const specMatch = fullText.match(specificModelRe.roof_pv);
+    const q = findQuote(pvRe);
+    detected.push({
+      deviceType: 'roof_pv',
+      modelSpecified: Boolean(specMatch),
+      specifiedModelText: specMatch ? specMatch[0] : '',
+      targetPvKwp,
+      preferredBrand,
+      noiseSensitive: false,
+      roofType: isFlatRoof ? 'flat' : 'pitched',
+      evidenceQuote: q.quote,
+      evidenceSpeaker: q.speaker,
+      evidenceTime: q.time,
+    });
+  }
+  if (batRe.test(fullText)) {
+    const specMatch = fullText.match(specificModelRe.pv_battery);
+    const q = findQuote(batRe);
+    detected.push({
+      deviceType: 'pv_battery',
+      modelSpecified: Boolean(specMatch),
+      specifiedModelText: specMatch ? specMatch[0] : '',
+      targetBatteryKwh,
+      preferredBrand,
+      noiseSensitive: false,
+      roofType: null,
+      evidenceQuote: q.quote,
+      evidenceSpeaker: q.speaker,
+      evidenceTime: q.time,
+    });
+  }
+
+  return detected;
+}
+
+async function detectDeviceMentionsWithGemini({ transcript = [], brief = null, scope = [], task = '' }) {
+  const normTranscript = normalizeTranscriptArray(transcript);
+  const heuristic = detectDeviceMentionsHeuristic({ transcript: normTranscript, brief, scope, task });
+  if (!getGeminiApiKey() || (!normTranscript.length && !brief?.transcript && !task)) {
+    return { detections: heuristic, source: 'heuristic' };
+  }
+
+  const lines = normTranscript
+    .slice(0, 60)
+    .map((t) => `[${t.time || `${t.timeSeconds || 0}s`} | ${t.speaker || t.role || 'Speaker'}] ${t.text || ''}`)
+    .join('\n');
+
+  const prompt = [
+    'Analyze this home-energy site appraisal conversation and extract every clean-energy DEVICE TYPE requested or discussed by the homeowner/appraiser.',
+    'Possible deviceType values:',
+    '- "outdoor": outdoor air-to-water heat pump unit (Wärmepumpe / Außengerät / monoblock)',
+    '- "indoor": indoor heat pump hydronic tower / boiler-room unit (Innengerät / Hydraulikstation / Warmwasserspeicher)',
+    '- "roof_pv": rooftop solar PV panels / array (Photovoltaik / Solaranlage / PV)',
+    '- "pv_battery": home battery storage (Batteriespeicher / Stromspeicher / Heimspeicher)',
+    '- "pv_inverter": hybrid PV inverter (Wechselrichter)',
+    '',
+    'CRITICAL DISTINCTION for `modelSpecified`:',
+    '- Set `modelSpecified: false` if they named a device TYPE (e.g. "a heat pump", "solar panels", "a battery", "maybe a Viessmann heat pump") WITHOUT committing to a specific model name/number!',
+    '- Set `modelSpecified: true` ONLY if they explicitly named an exact manufacturer + model series/number (e.g. "Viessmann Vitocal 250-A", "Vaillant aroTHERM plus VWL 55/6", "AIKO Neostar 2S", "BYD HVS 10.2").',
+    '- Copy the exact verbatim `evidenceQuote` from the transcript where the homeowner or appraiser mentions that device type.',
+    '',
+    task ? `Appraisal task: ${task}` : '',
+    brief?.task ? `Brief task: ${brief.task}` : '',
+    brief?.transcript ? `Brief transcript: ${brief.transcript}` : '',
+    Array.isArray(scope) && scope.length ? `Scope tags: ${scope.join(', ')}` : '',
+    lines ? `Conversation transcript:\n${lines}` : '',
+  ]
+    .filter(Boolean)
+    .join('\n');
+
+  const schema = {
+    type: 'object',
+    properties: {
+      detections: {
+        type: 'array',
+        items: {
+          type: 'object',
+          properties: {
+            deviceType: { type: 'string', enum: ['outdoor', 'indoor', 'roof_pv', 'pv_battery', 'pv_inverter'] },
+            modelSpecified: { type: 'boolean' },
+            specifiedModelText: { type: 'string' },
+            preferredBrand: { type: 'string' },
+            targetPowerKw: { type: 'number' },
+            targetPvKwp: { type: 'number' },
+            targetBatteryKwh: { type: 'number' },
+            noiseSensitive: { type: 'boolean' },
+            roofType: { type: 'string', enum: ['pitched', 'flat', 'unknown'] },
+            evidenceQuote: { type: 'string' },
+            evidenceSpeaker: { type: 'string' },
+          },
+          required: ['deviceType', 'modelSpecified', 'evidenceQuote'],
+        },
+      },
+    },
+    required: ['detections'],
+  };
+
+  try {
+    const out = await callGeminiInteraction({
+      model: GEMINI_FAST_MODEL,
+      content: [{ type: 'text', text: prompt }],
+      schema,
+    });
+    const list = Array.isArray(out?.detections) ? out.detections : [];
+    if (list.length > 0) {
+      const heuristicByType = new Map(heuristic.map((h) => [h.deviceType, h]));
+      const seen = new Set();
+      const deduped = [];
+      for (const d of list) {
+        if (!d?.deviceType || seen.has(d.deviceType)) continue;
+        seen.add(d.deviceType);
+        const hFallback = heuristicByType.get(d.deviceType) || heuristic[0] || {};
+        deduped.push({
+          deviceType: d.deviceType,
+          modelSpecified: Boolean(d.modelSpecified),
+          specifiedModelText: String(d.specifiedModelText || '').trim(),
+          preferredBrand: String(d.preferredBrand || '').trim() || hFallback.preferredBrand || null,
+          targetPowerKw:
+            typeof d.targetPowerKw === 'number' && d.targetPowerKw > 0
+              ? d.targetPowerKw
+              : hFallback.targetPowerKw ?? null,
+          targetPvKwp:
+            typeof d.targetPvKwp === 'number' && d.targetPvKwp > 0
+              ? d.targetPvKwp
+              : hFallback.targetPvKwp ?? null,
+          targetBatteryKwh:
+            typeof d.targetBatteryKwh === 'number' && d.targetBatteryKwh > 0
+              ? d.targetBatteryKwh
+              : hFallback.targetBatteryKwh ?? null,
+          noiseSensitive: Boolean(d.noiseSensitive || hFallback.noiseSensitive),
+          roofType: d.roofType === 'flat' ? 'flat' : d.roofType === 'pitched' ? 'pitched' : (hFallback.roofType || null),
+          evidenceQuote: String(d.evidenceQuote || hFallback.evidenceQuote || '').trim(),
+          evidenceSpeaker: String(d.evidenceSpeaker || hFallback.evidenceSpeaker || 'Homeowner').trim(),
+          evidenceTime: '',
+        });
+      }
+      return { detections: deduped, source: GEMINI_FAST_MODEL };
+    }
+  } catch (err) {
+    console.warn('[placement-suggest] Gemini detection fallback:', err.message);
+  }
+  return { detections: heuristic, source: 'heuristic' };
+}
+
+function pickBestSceneForRole(collection, deviceType, roofType = null) {
+  const feasible = collection.filter(
+    (r) =>
+      r?.scene?.target_unit_role === deviceType &&
+      r?.feasibility?.verdict !== 'not_possible' &&
+      r?.feasibility?.verdict !== 'needs_wider_photo' &&
+      Array.isArray(r?.feasibility?.recommended_models) &&
+      r.feasibility.recommended_models.some((m) => m.fit_status !== 'not_possible')
+  );
+  if (feasible.length === 0) return null;
+
+  if (deviceType === 'roof_pv' && roofType === 'flat') {
+    const flat = feasible.find((r) => String(r.scene.site_id).includes('flat'));
+    if (flat) return flat;
+  }
+  if (deviceType === 'roof_pv' && roofType !== 'flat') {
+    const pitched = feasible.find((r) => String(r.scene.site_id).includes('pitched'));
+    if (pitched) return pitched;
+  }
+
+  // Prefer the scene with the most pre-rendered Nano Banana placed images so the client sees photorealistic Before/After immediately!
+  feasible.sort((a, b) => {
+    const ra = Object.keys(a?.assets?.model_renders || {}).length;
+    const rb = Object.keys(b?.assets?.model_renders || {}).length;
+    if (rb !== ra) return rb - ra;
+    return (b?.feasibility?.recommended_models?.length || 0) - (a?.feasibility?.recommended_models?.length || 0);
+  });
+  return feasible[0];
+}
+
+function pickBestClientPhotoForRole(realPhotos, deviceType) {
+  if (!Array.isArray(realPhotos) || realPhotos.length === 0) return null;
+  const rolePatterns = {
+    roof_pv: /\b(roof|dach|ziegel|skylight|pv|solar|gable|flat)\b/i,
+    outdoor: /\b(heat\s*pump|outdoor|yard|garden|wall|house|facade|exterior|lawn|walkway|site)\b/i,
+    indoor: /\b(boiler|keller|basement|heating|heizung|utility|indoor|tank|pipe|room)\b/i,
+    pv_battery: /\b(battery|utility|basement|keller|cabinet|meter|wall|corner|boiler|room)\b/i,
+    pv_inverter: /\b(meter|cabinet|zähler|inverter|wall|utility|basement|keller)\b/i,
+  };
+  const re = rolePatterns[deviceType];
+  if (re) {
+    const matched = realPhotos.find((p) => re.test(`${p.tag || ''} ${p.title || ''} ${p.url || ''}`));
+    if (matched) return matched;
+  }
+  return realPhotos[0];
+}
+
+function buildModelComparisonProfile(m, deviceType, catalog) {
+  const allCatalog = [
+    ...(catalog?.curated_heat_pumps || []),
+    ...(catalog?.curated_solar_panels || []),
+    ...(catalog?.curated_pv_batteries || []),
+    ...(catalog?.curated_pv_inverters || []),
+  ];
+  const cat = allCatalog.find((c) => c.id === m.model_id) || {};
+  const mfr = String(m.manufacturer || '').toLowerCase();
+  const pros = [];
+  const cons = [];
+  let estimatedPriceText = '';
+  let estimatedKwhText = '';
+
+  if (deviceType === 'roof_pv') {
+    const kwp = Number(m.array_kwp || m.rated_power_kw || 6.0);
+    const modCount = Number(m.module_count || 12);
+    const eff = Number(m.efficiency_pct || cat.efficiency_pct || 22.0);
+    const snow = Number(m.snow_load_pa || cat.snow_load_pa || 5400);
+    const prodWarr = Number(cat.warranty_product_years || 25);
+    const perfWarr = Number(cat.warranty_performance_years || 30);
+    const isPremium = /meyer burger|solarwatt|rec|aiko/i.test(mfr);
+    const isValue = /trina|jinko|ja solar|longi/i.test(mfr);
+
+    const eurPerKwpLow = isPremium ? 1550 : isValue ? 1250 : 1380;
+    const eurPerKwpHigh = isPremium ? 1850 : isValue ? 1500 : 1650;
+    const priceLow = Math.round((kwp * eurPerKwpLow) / 100) * 100;
+    const priceHigh = Math.round((kwp * eurPerKwpHigh) / 100) * 100;
+    const kwhLow = Math.round((kwp * 920) / 100) * 100;
+    const kwhHigh = Math.round((kwp * 1040) / 100) * 100;
+
+    estimatedPriceText = `~€${priceLow.toLocaleString('en-US')}–€${priceHigh.toLocaleString('en-US')} (~€${eurPerKwpLow}–€${eurPerKwpHigh}/kWp est.)`;
+    estimatedKwhText = `~${kwhLow.toLocaleString('en-US')}–${kwhHigh.toLocaleString('en-US')} kWh/yr yield (${modCount}× panels = ${kwp.toFixed(2)} kWp)`;
+
+    pros.push(`Est. yield ~${kwhLow.toLocaleString('en-US')}–${kwhHigh.toLocaleString('en-US')} kWh/yr from ${kwp.toFixed(2)} kWp (${eff}% module efficiency)`);
+    if (isValue) {
+      pros.push(`Strong price-per-kWp value (~€${eurPerKwpLow}–€${eurPerKwpHigh}/kWp installed est.) with fast payback`);
+    } else {
+      pros.push(`Premium ${cat.technology || 'N-Type'} build with ${prodWarr}-yr product / ${perfWarr}-yr performance warranty`);
+    }
+    if (snow >= 6000) {
+      pros.push(`Heavy-duty ${snow} Pa snow load rating for severe German winters`);
+    } else if (/abc|hpbc|back contact/i.test(String(cat.technology || ''))) {
+      pros.push('All-back-contact full-black optics with strong partial-shading tolerance');
+    } else if (/narrow|1041/i.test(`${cat.dimensions_mm?.width || ''} ${m.notes || ''}`)) {
+      pros.push('Slim module width fits tighter roof zones around skylights and dormers');
+    } else {
+      pros.push(`${prodWarr}-yr product warranty & low temperature coefficient (${cat.temp_coeff_pmax_pct_per_c || -0.29}%/°C)`);
+    }
+
+    if (isPremium) {
+      cons.push(`Higher upfront cost (~€${eurPerKwpLow}–€${eurPerKwpHigh}/kWp) compared to mainstream TOPCon modules`);
+    } else {
+      cons.push('Standard global tier manufacturing (shorter local brand premium vs. EU HJT modules)');
+    }
+    if (Number(m.roof_load_kg_per_m2 || 0) >= 15) {
+      cons.push(`Higher roof load (~${m.roof_load_kg_per_m2} kg/m²) — verify structural rafter reserve`);
+    } else if (Number(m.wind_load_pa || cat.wind_load_pa || 2400) <= 2400) {
+      cons.push('Standard 2400 Pa wind load rating — check clamping in coastal/exposed wind zones');
+    } else {
+      cons.push('Requires edge fall-protection scaffolding & DC string routing to basement inverter');
+    }
+  } else if (deviceType === 'pv_battery') {
+    const kwh = Number(m.usable_capacity_kwh || cat.usable_capacity_kwh || 10.0);
+    const kw = Number(m.rated_power_kw || cat.rated_power_kw || 5.0);
+    const weight = Number(m.weight_kg || cat.weight_kg || 120);
+    const isPremium = /sonnen|viessmann/i.test(mfr);
+    const eurPerKwhLow = isPremium ? 720 : 480;
+    const eurPerKwhHigh = isPremium ? 920 : 620;
+    const priceLow = Math.round((kwh * eurPerKwhLow) / 100) * 100;
+    const priceHigh = Math.round((kwh * eurPerKwhHigh) / 100) * 100;
+    const annualBoostLow = Math.round((kwh * 210) / 50) * 50;
+    const annualBoostHigh = Math.round((kwh * 260) / 50) * 50;
+
+    estimatedPriceText = `~€${priceLow.toLocaleString('en-US')}–€${priceHigh.toLocaleString('en-US')} (~€${eurPerKwhLow}–€${eurPerKwhHigh}/kWh est.)`;
+    estimatedKwhText = `${kwh} kWh usable · ~${annualBoostLow.toLocaleString('en-US')}–${annualBoostHigh.toLocaleString('en-US')} kWh/yr extra solar self-consumption`;
+
+    pros.push(`${kwh} kWh usable capacity boosts solar self-consumption by ~${annualBoostLow.toLocaleString('en-US')}–${annualBoostHigh.toLocaleString('en-US')} kWh/yr`);
+    pros.push(`Safe cobalt-free LFP chemistry (${m.ip_rating || cat.ip_rating || 'IP55'}) with ${kw} kW discharge power`);
+    pros.push(isPremium ? 'German service ecosystem & high backup-power integration' : `Competitive cost per kWh (~€${eurPerKwhLow}–€${eurPerKwhHigh}/kWh installed est.) & modular stacking`);
+
+    cons.push(isPremium ? `Higher upfront cost (~€${eurPerKwhLow}–€${eurPerKwhHigh}/kWh) extends amortization period` : 'Requires compatible hybrid inverter pairing for full backup/Notstrom operation');
+    cons.push(`Substantial floor weight (${weight} kg) — requires level, dry indoor utility floor`);
+  } else if (deviceType === 'indoor') {
+    const kw = Number(m.rated_power_kw || 12.0);
+    const dba = Number(m.sound_power_dba || 38);
+    const hMm = Number(m.dimensions_mm?.height || 1880);
+    const weight = Number(m.weight_kg || 145);
+    const isSplit = String(m.system_type || '').toLowerCase().includes('separate');
+    const priceLow = isSplit ? 4800 : 5200;
+    const priceHigh = isSplit ? 6400 : 6900;
+
+    estimatedPriceText = `~€${priceLow.toLocaleString('en-US')}–€${priceHigh.toLocaleString('en-US')} (indoor module est., excl. outdoor unit)`;
+    estimatedKwhText = `Up to ${kw} kW heating distribution · 190–200 L DHW hot-water storage`;
+
+    pros.push(`Quiet indoor operation (${dba} dB(A)) with zero indoor flammable refrigerant (water/glycol loop)`);
+    pros.push(isSplit ? `Low-height split layout (${hMm} mm) fits tight/low-ceiling basements (<2.05 m)` : `Compact all-in-one fridge footprint (${m.dimensions_mm?.width}×${m.dimensions_mm?.depth} mm) saves boiler-room space`);
+    pros.push(`Supports up to ${cat.max_flow_temp_c || 70} °C flow temp for existing radiators`);
+
+    cons.push(isSplit ? 'Requires slightly wider wall + floor space (1150 mm total width) and extra piping' : `Tall ${hMm} mm cabinet requires >=${((cat.min_ceiling_height_mm || 2080) / 1000).toFixed(2)} m ceiling & careful stair carry-in (${weight} kg)`);
+    cons.push('Price covers indoor hydronic module only — must be paired with matching outdoor unit');
+  } else {
+    // Outdoor Air-to-Water Heat Pump
+    const kw = Number(m.rated_power_kw || 10.0);
+    const scop = Number(m.scop_35c || cat.scop_35c || 4.7);
+    const dba = Number(m.sound_power_dba || 50);
+    const ref = String(m.refrigerant || 'R290');
+    const maxFlow = Number(cat.max_flow_temp_c || 70);
+    const isPremium = /viessmann|stiebel/i.test(mfr);
+    const baseLow = Math.round((13000 + kw * 650 + (isPremium ? 1500 : 0)) / 500) * 500;
+    const baseHigh = Math.round((baseLow + 4500) / 500) * 500;
+    const annualHeatKwh = Math.round((kw * 1750) / 500) * 500;
+    const annualElecKwh = Math.round((annualHeatKwh / scop) / 100) * 100;
+
+    estimatedPriceText = `~€${baseLow.toLocaleString('en-US')}–€${baseHigh.toLocaleString('en-US')} (turnkey est. before KfW subsidy)`;
+    estimatedKwhText = `~${annualElecKwh.toLocaleString('en-US')} kWh/yr electricity for ~${annualHeatKwh.toLocaleString('en-US')} kWh heat (SCOP ${scop.toFixed(2)})`;
+
+    pros.push(`High efficiency (SCOP ${scop.toFixed(2)}): ~${annualElecKwh.toLocaleString('en-US')} kWh/yr electricity for ~${annualHeatKwh.toLocaleString('en-US')} kWh heating demand`);
+    if (dba <= 48) {
+      pros.push(`Very quiet ${dba} dB(A) sound power — ideal near neighbor boundaries (TA Lärm)`);
+    } else {
+      pros.push(`Strong ${kw} kW output with up to ${maxFlow} °C flow temp for existing radiators`);
+    }
+    if (ref.toUpperCase() === 'R290') {
+      pros.push('Natural R290 (propane) refrigerant — eligible for extra +5% German KfW/BEG efficiency bonus');
+    } else {
+      pros.push(`${ref} refrigerant requires no 1.0 m propane basement-window exclusion zone`);
+    }
+
+    if (ref.toUpperCase() === 'R290') {
+      cons.push('R290 requires strict >=1.0 m clearance from basement windows, light wells & drains');
+    } else {
+      cons.push('Uses synthetic R32 refrigerant (not eligible for the German +5% natural-refrigerant bonus)');
+    }
+    if (isPremium) {
+      cons.push(`Higher turnkey price tier (~€${baseLow.toLocaleString('en-US')}–€${baseHigh.toLocaleString('en-US')} before subsidy) & ${m.weight_kg} kg unit weight`);
+    } else if (dba >= 54) {
+      cons.push(`Higher sound power (${dba} dB(A)) — verify >=${cat.min_neighbor_distance_m || 3.5} m acoustic distance to neighbors`);
+    } else {
+      cons.push(`Requires frost-free concrete pad & condensate drain (${m.dimensions_mm?.width}×${m.dimensions_mm?.depth} mm footprint)`);
+    }
+  }
+
+  return { estimatedPriceText, estimatedKwhText, pros, cons };
+}
+
+function buildSuggestionsForDetection(collection, catalog, det, realPhotos) {
+  const rec = pickBestSceneForRole(collection, det.deviceType, det.roofType);
+  if (!rec) return null;
+
+  const clientPhoto = pickBestClientPhotoForRole(realPhotos, det.deviceType);
+  if (!clientPhoto) return null;
+
+  const assets = rec.assets || {};
+  const scene = rec.scene || {};
+  const feas = rec.feasibility || {};
+  const roleMeta = DEVICE_ROLE_META[det.deviceType] || {
+    label: det.deviceType,
+    shortLabel: det.deviceType,
+    icon: '🔧',
+  };
+
+  const feasibleModels = (feas.recommended_models || []).filter((m) => m.fit_status !== 'not_possible');
+  const photoHash = crypto.createHash('sha1').update(clientPhoto.url).digest('hex').slice(0, 8);
+  const rendersDir = path.join(PLACEMENT_OUT_DIR, 'renders');
+
+  const scored = feasibleModels.map((m) => {
+    let rankScore = Number(m.score || 80);
+    const customFile = `client_${photoHash}__${sanitizeSlug(m.model_id)}_placed.jpg`;
+    const hasClientRender = fs.existsSync(path.join(rendersDir, customFile));
+    if (hasClientRender) rankScore += 14;
+
+    const reasons = [];
+    if (det.preferredBrand && String(m.manufacturer || '').toLowerCase().includes(det.preferredBrand.toLowerCase())) {
+      rankScore += 30;
+      reasons.push(`Matches preferred brand (${det.preferredBrand})`);
+    }
+    if (det.deviceType === 'outdoor' && det.targetPowerKw) {
+      const rated = Number(m.rated_power_kw || 0);
+      const diff = Math.abs(rated - det.targetPowerKw);
+      // Strongly align outdoor heat pump capacity to the house's target kW demand
+      rankScore += Math.max(-60, 65 - diff * 7);
+      if (diff <= 3.5) {
+        reasons.push(`Matches ~${det.targetPowerKw} kW heat demand`);
+      }
+    }
+    if (det.deviceType === 'outdoor' && det.noiseSensitive && Number(m.sound_power_dba || 99) <= 48) {
+      rankScore += 18;
+      reasons.push(`Ultra-quiet (${m.sound_power_dba} dB(A))`);
+    }
+    if (det.deviceType === 'roof_pv' && det.targetPvKwp && m.array_kwp) {
+      const diff = Math.abs(Number(m.array_kwp) - det.targetPvKwp);
+      if (diff <= 3.5) {
+        rankScore += 16 - diff * 2;
+        reasons.push(`${m.array_kwp} kWp array fit`);
+      }
+    }
+    if (det.deviceType === 'pv_battery' && det.targetBatteryKwh && m.usable_capacity_kwh) {
+      const diff = Math.abs(Number(m.usable_capacity_kwh) - det.targetBatteryKwh);
+      if (diff <= 3.0) {
+        rankScore += 18 - diff * 3;
+        reasons.push(`${m.usable_capacity_kwh} kWh capacity match`);
+      }
+    }
+    if (m.fit_status === 'possible') {
+      rankScore += 6;
+    }
+
+    if (reasons.length === 0) {
+      if (det.deviceType === 'roof_pv') {
+        reasons.push(`${m.module_count || 0}× panels (${m.array_kwp || m.rated_power_kw} kWp, ${m.efficiency_pct || 22}% eff.)`);
+      } else if (det.deviceType === 'pv_battery') {
+        reasons.push(`${m.usable_capacity_kwh || 10} kWh ${m.refrigerant || 'LFP'} · ${m.weight_kg} kg`);
+      } else if (Number(m.sound_power_dba || 0) > 0 && Number(m.sound_power_dba) <= 45) {
+        reasons.push(`Ultra-quiet ${m.sound_power_dba} dB(A) · ${m.rated_power_kw} kW`);
+      } else {
+        reasons.push(`${m.rated_power_kw} kW · ${m.refrigerant || m.system_type}`);
+      }
+    }
+
+    return { model: m, rankScore, customFile, hasClientRender, whyRecommended: reasons.join(' · ') };
+  });
+
+  scored.sort((a, b) => b.rankScore - a.rankScore);
+  const top3 = scored.slice(0, 3);
+
+  // STRICT ANTI-HALLUCINATION: Always use the client's actual captured photo — NEVER a stock demo house!
+  const beforeImageUrl = clientPhoto.url;
+
+  const suggestions = top3.map((entry, idx) => {
+    const m = entry.model;
+    const mid = m.model_id;
+    const placedRel = entry.hasClientRender ? `renders/${entry.customFile}` : null;
+    const cadSvgRel = assets.model_blueprints?.[mid] || assets.blueprint_svg || null;
+    const techDrawRel = assets.model_drawings?.[mid] || assets.technical_drawing || null;
+    const md = m.module_dimensions_mm || m.dimensions_mm || {};
+    const dimsText =
+      det.deviceType === 'roof_pv'
+        ? `${md.length || md.depth || 1762} × ${md.width || 1134} × ${md.depth || md.height || 30} mm (per module)`
+        : `${m.dimensions_mm?.width || 0} × ${m.dimensions_mm?.depth || 0} × ${m.dimensions_mm?.height || 0} mm`;
+
+    const primaryMetric =
+      det.deviceType === 'roof_pv'
+        ? `${m.module_count}× panels · ${m.array_kwp} kWp`
+        : det.deviceType === 'pv_battery'
+          ? `${m.usable_capacity_kwh} kWh · ${m.rated_power_kw} kW`
+          : `${m.rated_power_kw} kW · ${m.refrigerant || 'R290'}`;
+
+    const profile = buildModelComparisonProfile(m, det.deviceType, catalog);
+
+    return {
+      rank: idx + 1,
+      modelId: mid,
+      siteId: scene.site_id,
+      manufacturer: m.manufacturer,
+      model: m.model,
+      systemType: m.system_type || '',
+      unitRole: m.unit_role || det.deviceType,
+      fitStatus: m.fit_status,
+      fitLabel: m.fit_status === 'possible' ? 'Fits' : 'Fits with Prep',
+      score: m.score,
+      whyRecommended: entry.whyRecommended,
+      notes: m.notes || '',
+      primaryMetric,
+      estimatedPriceText: profile.estimatedPriceText,
+      estimatedKwhText: profile.estimatedKwhText,
+      pros: profile.pros,
+      cons: profile.cons,
+      specs: {
+        ratedPowerKw: m.rated_power_kw ?? null,
+        arrayKwp: m.array_kwp ?? null,
+        moduleCount: m.module_count ?? null,
+        orientation: m.orientation ?? null,
+        usableCapacityKwh: m.usable_capacity_kwh ?? null,
+        soundPowerDba: m.sound_power_dba ?? null,
+        refrigerant: m.refrigerant || '',
+        efficiencyPct: m.efficiency_pct ?? null,
+        weightKg: m.weight_kg ?? null,
+        dimsText,
+      },
+      beforeImageUrl,
+      beforePhotoLabel: clientPhoto.title || clientPhoto.tag || 'Client Site Photo',
+      afterImageUrl: placementAssetUrl(placedRel),
+      placedRenderUrl: placementAssetUrl(placedRel),
+      hasPlacedRender: Boolean(placedRel),
+      cadSvgUrl: placementAssetUrl(cadSvgRel),
+      technicalDrawingUrl: placementAssetUrl(techDrawRel),
+      checks: (m.checks || []).slice(0, 5),
+      prepSteps: m.prep_steps || [],
+      visualDescription: m.visual_description || '',
+    };
+  });
+
+  return {
+    deviceType: det.deviceType,
+    deviceTypeLabel: roleMeta.label,
+    shortLabel: roleMeta.shortLabel,
+    icon: roleMeta.icon,
+    modelSpecified: Boolean(det.modelSpecified),
+    specifiedModelText: det.specifiedModelText || '',
+    preferredBrand: det.preferredBrand || null,
+    evidenceQuote: det.evidenceQuote || '',
+    evidenceSpeaker: det.evidenceSpeaker || '',
+    siteId: scene.site_id,
+    siteTitle: clientPhoto.title || clientPhoto.tag || 'Client Site Photo',
+    clientPhotoUrl: clientPhoto.url,
+    sceneSummary: scene.summary || '',
+    areaText: `Scaled CAD Reference · ${scene.area_width_m} m × ${scene.area_depth_m} m`,
+    suggestions,
+  };
+}
+
+async function handlePlacementSuggest(req, res) {
+  try {
+    const body = await readJsonBody(req, 5 * 1024 * 1024);
+    const {
+      transcript = [],
+      brief = null,
+      scope = [],
+      task = '',
+      photos = [],
+      forceDeviceType = '',
+    } = body;
+
+    // STRICT REAL-PHOTO GATE: If no real site photo is provided, do NOT create a client device preview or hallucinate images!
+    const realPhotos = (Array.isArray(photos) ? photos : [])
+      .filter((p) => {
+        const u = String(p?.url || '').trim();
+        return Boolean(u && !u.startsWith('blob:') && !u.startsWith('/placement-assets/originals/'));
+      })
+      .map((p, idx) => ({
+        url: String(p.url).trim(),
+        title: String(p.title || p.tag || `Site Photo ${idx + 1}`).trim(),
+        tag: String(p.tag || '').trim(),
+      }));
+
+    if (realPhotos.length === 0) {
+      return sendJson(res, 200, {
+        ok: true,
+        hasSitePhotos: false,
+        reason: 'no_site_photo',
+        detectionSource: 'gated',
+        hasUnspecifiedDevice: false,
+        groups: [],
+        availableRoles: [],
+      });
+    }
+
+    const collection = loadPlacementCollection();
+    const catalog = loadPlacementCatalog();
+    if (collection.length === 0) {
+      return sendJson(res, 500, {
+        ok: false,
+        error: 'Placement collection is missing (placement_prototype/output/collection.json).',
+      });
+    }
+
+    const availableRoles = ['outdoor', 'indoor', 'roof_pv', 'pv_battery'].filter((r) =>
+      Boolean(pickBestSceneForRole(collection, r))
+    );
+
+    let detections = [];
+    let detectionSource = 'manual';
+
+    if (forceDeviceType && DEVICE_ROLE_META[forceDeviceType]) {
+      detections = [
+        {
+          deviceType: forceDeviceType,
+          modelSpecified: false,
+          specifiedModelText: '',
+          preferredBrand: null,
+          targetPowerKw: null,
+          targetPvKwp: null,
+          targetBatteryKwh: null,
+          noiseSensitive: false,
+          roofType: null,
+          evidenceQuote: '',
+          evidenceSpeaker: '',
+        },
+      ];
+    } else {
+      const detRes = await detectDeviceMentionsWithGemini({ transcript, brief, scope, task });
+      detections = detRes.detections;
+      detectionSource = detRes.source;
+    }
+
+    const groups = [];
+    for (const det of detections) {
+      const group = buildSuggestionsForDetection(collection, catalog, det, realPhotos);
+      if (group && group.suggestions.length > 0) {
+        groups.push(group);
+      }
+    }
+
+    groups.sort((a, b) => Number(a.modelSpecified) - Number(b.modelSpecified));
+
+    return sendJson(res, 200, {
+      ok: true,
+      hasSitePhotos: true,
+      sitePhotoCount: realPhotos.length,
+      detectionSource,
+      hasUnspecifiedDevice: groups.some((g) => !g.modelSpecified),
+      groups,
+      availableRoles: availableRoles.map((r) => ({
+        deviceType: r,
+        label: DEVICE_ROLE_META[r].label,
+        shortLabel: DEVICE_ROLE_META[r].shortLabel,
+        icon: DEVICE_ROLE_META[r].icon,
+      })),
+    });
+  } catch (err) {
+    console.error('[placement-suggest] Error:', err.message);
+    return sendJson(res, 500, { ok: false, error: err.message });
+  }
+}
+
+function resolveLocalImagePathFromUrl(urlStr) {
+  const clean = decodeURIComponent(String(urlStr || '').split('?')[0].split('#')[0]);
+  if (clean.startsWith('/placement-assets/')) {
+    const p = path.resolve(PLACEMENT_OUT_DIR, clean.slice('/placement-assets/'.length).replace(/^\/+/, ''));
+    if (p.startsWith(path.resolve(PLACEMENT_OUT_DIR)) && fs.existsSync(p)) return p;
+  }
+  if (clean.startsWith('/synced-media/')) {
+    const p = path.resolve(SYNC_MEDIA_DIR, clean.slice('/synced-media/'.length).replace(/^\/+/, ''));
+    if (p.startsWith(path.resolve(SYNC_MEDIA_DIR)) && fs.existsSync(p)) return p;
+  }
+  if (clean.startsWith('/assets/photos/')) {
+    const p = path.resolve(IMAGES_DIR, clean.slice('/assets/photos/'.length).replace(/^\/+/, ''));
+    if (p.startsWith(path.resolve(IMAGES_DIR)) && fs.existsSync(p)) return p;
+  }
+  if (clean.startsWith('/assets/cellars/')) {
+    const p = path.resolve(CELLARS_DIR, clean.slice('/assets/cellars/'.length).replace(/^\/+/, ''));
+    if (p.startsWith(path.resolve(CELLARS_DIR)) && fs.existsSync(p)) return p;
+  }
+  if (clean.startsWith('/assets/rooftops/')) {
+    const p = path.resolve(ROOFTOPS_DIR, clean.slice('/assets/rooftops/'.length).replace(/^\/+/, ''));
+    if (p.startsWith(path.resolve(ROOFTOPS_DIR)) && fs.existsSync(p)) return p;
+  }
+  if (clean.startsWith('/assets/benchmark-photos/')) {
+    const p = path.resolve(BENCHMARK_IMAGES_DIR, clean.slice('/assets/benchmark-photos/'.length).replace(/^\/+/, ''));
+    if (p.startsWith(path.resolve(BENCHMARK_IMAGES_DIR)) && fs.existsSync(p)) return p;
+  }
+  return null;
+}
+
+function extractInteractionImage(interaction) {
+  if (!interaction) return null;
+  if (interaction.output_image?.data) {
+    return { data: interaction.output_image.data, mimeType: interaction.output_image.mime_type || 'image/jpeg' };
+  }
+  const steps = Array.isArray(interaction.steps) ? interaction.steps : Array.isArray(interaction.outputs) ? interaction.outputs : [];
+  for (let i = steps.length - 1; i >= 0; i--) {
+    const step = steps[i];
+    if (step?.type === 'image' && step?.data) {
+      return { data: step.data, mimeType: step.mime_type || 'image/jpeg' };
+    }
+    if (step?.type === 'model_output' && Array.isArray(step.content)) {
+      const img = step.content.find((c) => c?.type === 'image' && c?.data);
+      if (img) return { data: img.data, mimeType: img.mime_type || 'image/jpeg' };
+    }
+  }
+  return null;
+}
+
+async function handlePlacementRender(req, res) {
+  try {
+    const body = await readJsonBody(req, 5 * 1024 * 1024);
+    const siteId = String(body?.siteId || '').trim();
+    const modelId = String(body?.modelId || '').trim();
+    const sourcePhotoUrl = String(body?.sourcePhotoUrl || '').trim();
+    const force = Boolean(body?.force);
+
+    if (!siteId || !modelId) {
+      return sendJson(res, 400, { ok: false, error: 'Missing siteId or modelId' });
+    }
+    if (!sourcePhotoUrl) {
+      return sendJson(res, 400, {
+        ok: false,
+        error: 'A real captured site photo is required to render a preview (no hallucinated stock scenes).',
+      });
+    }
+
+    const collection = loadPlacementCollection();
+    const rec = collection.find((r) => r?.scene?.site_id === siteId);
+    if (!rec) {
+      return sendJson(res, 404, { ok: false, error: `Unknown siteId: ${siteId}` });
+    }
+
+    const mObj = (rec.feasibility?.recommended_models || []).find((m) => m.model_id === modelId);
+    if (!mObj) {
+      return sendJson(res, 404, { ok: false, error: `Model ${modelId} not found in site ${siteId}` });
+    }
+
+    const rendersDir = path.join(PLACEMENT_OUT_DIR, 'renders');
+    fs.mkdirSync(rendersDir, { recursive: true });
+
+    const srcImagePath = resolveLocalImagePathFromUrl(sourcePhotoUrl);
+    if (!srcImagePath || !fs.existsSync(srcImagePath)) {
+      return sendJson(res, 404, { ok: false, error: `Could not locate real client photo: ${sourcePhotoUrl}` });
+    }
+    const photoHash = crypto.createHash('sha1').update(sourcePhotoUrl).digest('hex').slice(0, 8);
+    const outFileName = `client_${photoHash}__${sanitizeSlug(modelId)}_placed.jpg`;
+    const outPath = path.join(rendersDir, outFileName);
+    const relUrl = `renders/${outFileName}`;
+
+    if (fs.existsSync(outPath) && !force) {
+      return sendJson(res, 200, {
+        ok: true,
+        cached: true,
+        renderUrl: placementAssetUrl(relUrl),
+        beforeImageUrl: sourcePhotoUrl,
+      });
+    }
+
+    const apiKey = getGeminiApiKey();
+    if (!apiKey) {
+      return sendJson(res, 500, { ok: false, error: 'GEMINI_API_KEY is not configured in .env' });
+    }
+
+    const dims = mObj.dimensions_mm || { width: 1100, depth: 500, height: 800 };
+    let editPrompt = '';
+    if (mObj.unit_role === 'roof_pv') {
+      const modCount = mObj.module_count || 12;
+      const kwp = mObj.array_kwp || mObj.rated_power_kw || 5.4;
+      editPrompt =
+        `Strictly edit ONLY the visible roof surface in this real photograph to show a cleanly installed ` +
+        `${mObj.manufacturer} ${mObj.model} black monocrystalline solar PV array (~${modCount} panels / ${kwp} kWp max, fitted only onto the actually visible clear roof area). ` +
+        `Keep neat margins around any visible skylights, chimneys, ridge, and eaves. ` +
+        `CRITICAL: Do NOT hallucinate, alter, crop, or redesign the house, walls, windows, sky, trees, or camera angle — keep every pixel of the original photo intact except the added panels and natural shadows.`;
+    } else {
+      editPrompt =
+        `Strictly edit this real site photograph to insert ONE installed ${mObj.manufacturer} ${mObj.model} ` +
+        `(${dims.width} mm wide × ${dims.depth} mm deep × ${dims.height} mm tall). ` +
+        `Unit appearance: ${mObj.visual_description || `${mObj.manufacturer} ${mObj.model}`}. ` +
+        `Place it in the clearest realistic spot already visible in this photo at accurate physical scale with natural lighting and shadows. ` +
+        `CRITICAL: Do NOT hallucinate new rooms, walls, windows, or scenery and do NOT alter the existing house, floor, or background — preserve the real photograph verbatim except for the placed unit.`;
+    }
+
+    const srcExt = path.extname(srcImagePath).toLowerCase();
+    const srcMime = MIME_TYPES[srcExt] || 'image/jpeg';
+    const content = [
+      { type: 'text', text: editPrompt },
+      { type: 'image', data: fs.readFileSync(srcImagePath).toString('base64'), mime_type: srcMime },
+    ];
+
+    console.log(`[nano-banana] Rendering ${mObj.manufacturer} ${mObj.model} onto real client photo (${outFileName})...`);
+    const apiRes = await fetch(GEMINI_INTERACTIONS_URL, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-goog-api-key': apiKey,
+      },
+      body: JSON.stringify({
+        model: GEMINI_NANO_BANANA_MODEL,
+        input: [{ type: 'user_input', content }],
+        store: false,
+        response_format: {
+          type: 'image',
+          mime_type: 'image/jpeg',
+          image_size: '2K',
+        },
+      }),
+    });
+
+    const data = await apiRes.json().catch(() => ({}));
+    if (!apiRes.ok) {
+      throw new Error(data?.error?.message || `Nano Banana HTTP ${apiRes.status}`);
+    }
+
+    const outImg = extractInteractionImage(data);
+    if (!outImg?.data) {
+      throw new Error('Nano Banana did not return an image.');
+    }
+
+    fs.writeFileSync(outPath, Buffer.from(outImg.data, 'base64'));
+    console.log(`[nano-banana] Saved ${relUrl}`);
+    return sendJson(res, 200, {
+      ok: true,
+      cached: false,
+      renderUrl: placementAssetUrl(relUrl),
+      beforeImageUrl: sourcePhotoUrl,
+    });
+  } catch (err) {
+    console.error('[nano-banana] Error:', err.message);
+    return sendJson(res, 500, { ok: false, error: err.message });
+  }
+}
+
 // ============================================================
 // HTTP + Optional Local HTTPS Server
 // ============================================================
@@ -1841,7 +4012,7 @@ function handleHttpRequest(req, res) {
     }
     res.writeHead(200, {
       'Content-Type': 'application/x-x509-ca-cert',
-      'Content-Disposition': 'attachment; filename="reonic-local-ca.crt"',
+      'Content-Disposition': 'attachment; filename="evidently-local-ca.crt"',
       'Cache-Control': 'no-store',
     });
     fs.createReadStream(TLS_CA_PATH).pipe(res);
@@ -1870,10 +4041,12 @@ function handleHttpRequest(req, res) {
   if (urlPath === '/api/gradium/status') {
     const apiKey = getGradiumApiKey();
     const geminiKey = getGeminiApiKey();
+    const resend = getResendConfig();
     return sendJson(res, 200, {
       ok: Boolean(apiKey),
       configured: Boolean(apiKey),
       geminiConfigured: Boolean(geminiKey),
+      emailDirectSend: Boolean(resend.apiKey),
       geminiModels: {
         extraction: GEMINI_AUDIO_MODEL,
         calibration: GEMINI_DECISION_MODEL,
@@ -1885,7 +4058,7 @@ function handleHttpRequest(req, res) {
     });
   }
 
-  // Gemini endpoints (Appraiser Brief parser, live provisional turn tagger, final acoustic verifier)
+  // Gemini endpoints (Appraiser Brief parser, live provisional turn tagger, final acoustic verifier, email drafter)
   if (req.method === 'POST' && urlPath === '/api/gemini/parse-brief') {
     handleParseBrief(req, res);
     return;
@@ -1898,8 +4071,66 @@ function handleHttpRequest(req, res) {
     handleVerifySpeakers(req, res);
     return;
   }
+  if (req.method === 'POST' && urlPath === '/api/gemini/draft-email') {
+    handleDraftHomeownerEmail(req, res);
+    return;
+  }
+  if (req.method === 'POST' && urlPath === '/api/email/send') {
+    handleSendHomeownerEmail(req, res);
+    return;
+  }
+  if (req.method === 'POST' && urlPath === '/api/email/eml') {
+    handleDownloadHomeownerEml(req, res);
+    return;
+  }
+  if (req.method === 'GET' && urlPath === '/api/checklist/template') {
+    try {
+      const { raw } = getOfficialChecklistServer();
+      return sendJson(res, 200, raw);
+    } catch (err) {
+      return sendJson(res, 500, { ok: false, error: err.message });
+    }
+  }
+  if (req.method === 'GET' && urlPath === '/api/benchmark/stats') {
+    const statsPath = path.join(ROOT_DIR, 'benchmarks', 'stats_summary.json');
+    if (!fs.existsSync(statsPath)) {
+      return sendJson(res, 404, { ok: false, error: 'Benchmark stats not generated yet' });
+    }
+    try {
+      const stats = JSON.parse(fs.readFileSync(statsPath, 'utf8'));
+      return sendJson(res, 200, { ok: true, ...stats });
+    } catch (err) {
+      return sendJson(res, 500, { ok: false, error: err.message });
+    }
+  }
+  if (req.method === 'GET' && urlPath === '/api/benchmark/scenarios') {
+    const scPath = path.join(ROOT_DIR, 'benchmarks', 'scenarios_100.json');
+    if (!fs.existsSync(scPath)) {
+      return sendJson(res, 404, { ok: false, error: 'Benchmark scenarios not generated yet' });
+    }
+    try {
+      const full = JSON.parse(fs.readFileSync(scPath, 'utf8'));
+      const showcase = (full.scenarios || []).filter((s) => s.showcaseInServer);
+      return sendJson(res, 200, {
+        ok: true,
+        totalBenchmarkScenarios: full.summary?.totalScenarios || 100,
+        serverIncludedCount: showcase.length,
+        scenarios: showcase,
+      });
+    } catch (err) {
+      return sendJson(res, 500, { ok: false, error: err.message });
+    }
+  }
   if (req.method === 'POST' && urlPath === '/api/checklist/deduce') {
     handleDeduceChecklist(req, res);
+    return;
+  }
+  if (req.method === 'POST' && urlPath === '/api/placement/suggest') {
+    handlePlacementSuggest(req, res);
+    return;
+  }
+  if (req.method === 'POST' && urlPath === '/api/placement/render') {
+    handlePlacementRender(req, res);
     return;
   }
 
@@ -1953,7 +4184,7 @@ if (hasTlsCerts) {
 function printStartupBanner() {
   const configured = Boolean(getGradiumApiKey());
   const info = buildLocalNetworkInfo();
-  console.log(`Reonic Field Appraisal (/phone) + Smart Checklist (/checklist) + Desktop (/desktop) running:`);
+  console.log(`Evidently Field Appraisal (/phone) + Smart Checklist (/checklist) + Desktop (/desktop) running:`);
   console.log(`  Desktop (PC):     http://localhost:${PORT}/desktop`);
   console.log(`  Checklist (PC):   http://localhost:${PORT}/checklist`);
   console.log(`  Phone (PC test):  http://localhost:${PORT}/phone`);
