@@ -1,0 +1,62 @@
+{
+  "title": "Evidently — 2-Minute Product Demo",
+  "subtitle": "Voice Capture, Evidence-Backed Checklists & Calibrated Benchmark Proof",
+  "voice": "Kore",
+  "voiceStyle": "clear, confident, crisp product demo narrator, brisk engaging hackathon pitch pace, natural warmth, no long pauses",
+  "scenes": [
+    {
+      "id": "s01_intro",
+      "num": "01",
+      "tag": "EVIDENTLY · SITE APPRAISAL COPILOT",
+      "title": "From Messy Site Visits to Evidence-Backed Checklists",
+      "toolPopup": "Stack: Gradium STT · Gemini 4 · Decision-1 · Node.js",
+      "caption": "Evidently turns noisy on-site conversations and unlabeled photos into verified, evidence-backed checklists.",
+      "narration": "Site appraisals shouldn't end in hours of manual form-filling. Evidently turns noisy field conversations and unlabeled site photos into verified, evidence-backed checklists in minutes."
+    },
+    {
+      "id": "s02_voice_speakers",
+      "num": "02",
+      "tag": "LIVE CAPTURE · VOICE & SPEAKER ANNOTATION",
+      "title": "Voice-Anchored Recording & Real-Time Speaker Annotation",
+      "toolPopup": "Tools: Gradium Real-Time STT · AudioWorklet · Gemini 4 & Decision-1",
+      "caption": "5-second voice anchor + Gradium live streaming STT + provisional RMS tagging & batch acoustic verification.",
+      "narration": "On site, the appraiser records a five-second brief to lock in a voice anchor and mic-proximity baseline. Live audio streams through Gradium real-time speech-to-text. Each turn gets provisionally tagged by role and mic volume, then acoustically verified against the anchor in one batch pass, flagging only overlaps for one-tap review."
+    },
+    {
+      "id": "s03_evidence_graph",
+      "num": "03",
+      "tag": "DEEP DIVE 1 · EVIDENCE SELECTION",
+      "title": "Automatic Block Pruning & Interactive Evidence Graph",
+      "toolPopup": "Tools: Gemini Decision-1 Pruning · Gemini 4 · Force-Graph",
+      "caption": "Irrelevant blocks pruned automatically (100% solar-thermal decoy immunity) + full Evidence Graph linking quotes, photos & flags.",
+      "narration": "Once synced to desktop, irrelevant checklist blocks are pruned automatically, even ignoring solar-thermal decoys on heat-pump visits. Every transcript turn and site photo is matched to specific requirements, building an interactive Evidence Graph that connects quotes, photos, checklist items, and red flags in one view."
+    },
+    {
+      "id": "s04_checklist_fill",
+      "num": "04",
+      "tag": "DEEP DIVE 2 · CHECKLIST AUTO-FILL & GUARDRAILS",
+      "title": "Verbatim Provenance, Deterministic Guardrails & Calibration",
+      "toolPopup": "Tools: Gemini 4 Hydrogen · Decision-1 (0 out tokens) · Quote Guardrails",
+      "caption": "Exact verbatim quotes + deterministic number/negation checks + sub-second calibrated confidence.",
+      "narration": "Clicking any filled radio, checkbox, or freetext field reveals its exact verbatim quote or visual proof. Deterministic guardrails verify exact numbers and negations so measurements never hallucinate, while single-pass confidence calibration scores every item in under one second—auto-accepting high-confidence fields and surfacing only gaps for review."
+    },
+    {
+      "id": "s05_images_conflicts",
+      "num": "05",
+      "tag": "DEEP DIVE 3 · IMAGE ATTACHMENT, PHOTO QA & CONFLICTS",
+      "title": "Unlabeled Photo Routing, QA Retakes & Speech-vs-Photo Conflicts",
+      "toolPopup": "Tools: Gemini 4 Vision Routing · Decision-1 Photo QA & Conflict Check",
+      "caption": "Raw photos auto-attached to checklist slots, audited for glare/obstructions, and cross-checked against speech.",
+      "narration": "Unlabeled smartphone photos are automatically routed and attached to the right checklist slots. Photo QA flags flash glare, darkness, or obstructions for retake, and every image is cross-checked against speech. When a homeowner claims a modern cabinet, the photo exposes vintage porcelain fuses for one-click conflict resolution."
+    },
+    {
+      "id": "s06_statistics",
+      "num": "06",
+      "tag": "EMPIRICAL BENCHMARK · 100 LIVE SCENARIOS · 252 PHOTOS",
+      "title": "Proven Grounding, Error Detection & 73% Review Automation",
+      "toolPopup": "Built with: Gradium STT · Gemini 4 Hydrogen · Gemini Decision-1",
+      "caption": "100% quote grounding · 0.977 conflict AUROC · 0.965 Photo QA AUROC · 97.6% accuracy @ τ≥90% (72.8% automated).",
+      "narration": "Across one hundred live scenarios and two hundred fifty-two photos, we hit one hundred percent quote grounding and guardrail precision, zero-point-nine-seven-seven AUROC on contradictions, and zero-point-nine-six-five on Photo QA. At ninety percent confidence, auto-accepted fields reach ninety-seven-point-six percent accuracy—automating seventy-three percent of review in under one second. There is only so much we can mention here, so if we convinced you let me show you that it really works on stage!"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+1
+00:00:00,080 --> 00:00:11,570
+Evidently turns noisy on-site conversations and unlabeled photos into verified, evidence-backed checklists.
+
+2
+00:00:11,580 --> 00:00:31,000
+5-second voice anchor + Gradium live streaming STT + provisional RMS tagging & batch acoustic verification.
+
+3
+00:00:31,010 --> 00:00:48,240
+Irrelevant blocks pruned automatically (100% solar-thermal decoy immunity) + full Evidence Graph linking quotes, photos & flags.
+
+4
+00:00:48,250 --> 00:01:08,080
+Exact verbatim quotes + deterministic number/negation checks + sub-second calibrated confidence.
+
+5
+00:01:08,090 --> 00:01:28,230
+Raw photos auto-attached to checklist slots, audited for glare/obstructions, and cross-checked against speech.
+
+6
+00:01:28,240 --> 00:01:57,140
+100% quote grounding · 0.977 conflict AUROC · 0.965 Photo QA AUROC · 97.6% accuracy @ τ≥90% (72.8% automated).
