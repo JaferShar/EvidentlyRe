@@ -1,3 +1,127 @@
 {
-  "appraisals": []
+  "appraisals": [
+    {
+      "id": "field-mx196sux",
+      "code": "REO-LIVE-7284",
+      "customer": "Thomas Weber",
+      "address": "Lindenallee 24, Berlin",
+      "consultant": "Field Consultant",
+      "visitedAt": "Today · Live Sync",
+      "scopeSummary": "10 kWp rooftop solar PV, battery storage & heat pump appraisal",
+      "durationSec": 125,
+      "segments": [
+        {
+          "id": "ver-1795921254127-0",
+          "timeSeconds": 1,
+          "speaker": "Appraiser",
+          "text": "Hi Mr. Weber, let's check your roof and heating setup first. Do you know the roof orientation, pitch, and tile type?"
+        },
+        {
+          "id": "ver-1795921254127-1",
+          "timeSeconds": 13,
+          "speaker": "Homeowner · Thomas Weber",
+          "text": "Yes, the main roof faces straight south with red clay tiles. I thought the pitch was 42 degrees, wait, let me check the architect sheet. Sorry, it is actually 35 degrees, built in 1998, no asbestos."
+        },
+        {
+          "id": "ver-1795921254127-2",
+          "timeSeconds": 33,
+          "speaker": "Appraiser",
+          "text": "Got it, got it. 35 degrees south, clay tiles. What's your yearly electricity usage, and do you want a home battery?"
+        },
+        {
+          "id": "ver-1795921254127-3",
+          "timeSeconds": 52,
+          "speaker": "Homeowner · Thomas Weber",
+          "text": "Around 4,800 kilowatt hours per year. We definitely want about 10 kilowatt peak of solar and 10 kilowatt hour battery."
+        },
+        {
+          "id": "ver-1795921254127-4",
+          "timeSeconds": 65,
+          "speaker": "Appraiser",
+          "text": "Perfect. How about the meter cabinet and the current gas boiler downstairs?"
+        },
+        {
+          "id": "ver-1795921254127-5",
+          "timeSeconds": 72,
+          "speaker": "Homeowner · Thomas Weber",
+          "text": "Our heating is a Viessmann gas boiler from 2004 using 18,000 kilowatt hours of gas with wall radiators, and the electrical meter cabinet is brand new and completely modern. We definitely don't need to replace it."
+        },
+        {
+          "id": "ver-1795921254127-6",
+          "timeSeconds": 115,
+          "speaker": "Partner",
+          "text": "You can also just use the car..."
+        },
+        {
+          "id": "ver-1795921254127-7",
+          "timeSeconds": 120,
+          "speaker": "Homeowner · Thomas Weber",
+          "text": "Go in."
+        }
+      ],
+      "media": [
+        {
+          "id": "med-1795921217879-ce2e",
+          "type": "photo",
+          "url": "/assets/synced/field-mx196sux-ph-1.jpg",
+          "title": "05_exterior_wall_heatpump_spot_GOOD.jpg",
+          "tag": "",
+          "timeSeconds": 115,
+          "qa": "pass",
+          "qaNote": "Sharp focus (Laplacian 2842) · clean exposure (159/255)"
+        },
+        {
+          "id": "med-1795921217749-wb5h",
+          "type": "photo",
+          "url": "/assets/synced/field-mx196sux-ph-2.jpg",
+          "title": "04_gas_boiler_2004_GOOD.jpg",
+          "tag": "",
+          "timeSeconds": 115,
+          "qa": "pass",
+          "qaNote": "Sharp focus (Laplacian 2046) · clean exposure (129/255)"
+        },
+        {
+          "id": "med-1795921217657-ypqm",
+          "type": "photo",
+          "url": "/assets/synced/field-mx196sux-ph-3.jpg",
+          "title": "03b_digital_meter_CLEAN_RETAKE.jpg",
+          "tag": "",
+          "timeSeconds": 115,
+          "qa": "pass",
+          "qaNote": "Sharp focus (Laplacian 1405) · clean exposure (103/255)"
+        },
+        {
+          "id": "med-1795921217581-1myq",
+          "type": "photo",
+          "url": "/assets/synced/field-mx196sux-ph-4.jpg",
+          "title": "03_digital_meter_BLUR_GLARE_FAIL.jpg",
+          "tag": "",
+          "timeSeconds": 115,
+          "qa": "fail",
+          "qaNote": "RETAKE RECOMMENDED: Low focus sharpness (2 < 55) · Specular glare covers 22.3% of center frame"
+        },
+        {
+          "id": "med-1795921217501-bhod",
+          "type": "photo",
+          "url": "/assets/synced/field-mx196sux-ph-5.jpg",
+          "title": "02_old_meter_cabinet_CONFLICT.jpg",
+          "tag": "",
+          "timeSeconds": 115,
+          "qa": "pass",
+          "qaNote": "Sharp focus (Laplacian 4021) · clean exposure (114/255)"
+        },
+        {
+          "id": "med-1795921217417-yp8v",
+          "type": "photo",
+          "url": "/assets/synced/field-mx196sux-ph-6.jpg",
+          "title": "01_roof_south_clay_tiles_GOOD.jpg",
+          "tag": "",
+          "timeSeconds": 115,
+          "qa": "pass",
+          "qaNote": "Sharp focus (Laplacian 4394) · clean exposure (136/255)"
+        }
+      ],
+      "createdAt": "2026-11-29T03:02:07.284Z"
+    }
+  ]
 }
