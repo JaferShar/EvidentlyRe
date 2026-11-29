@@ -179,6 +179,7 @@ def generate_photo_overlay(
     homs = get_plane_homographies(scene)
     rendered_target_via_homography = False
     drawn_obstacle_labels: set[str] = set()
+    deferred_pills: list[tuple[str, float, float, tuple[int, int, int, int], tuple[int, int, int, int], float | None]] = []
 
     if homs is not None and verdict != "needs_wider_photo":
         _, H_c2p = homs
@@ -224,10 +225,7 @@ def generate_photo_overlay(
                     top_y = min(p[1] for p in plane_px)
                     bot_y = max(p[1] for p in plane_px)
                     _, border, pill_bg = styles["target_placement"]
-                    _draw_pill_label(
-                        draw, arr_label, top_x, top_y, font_sm, pill_bg, border, placed_pills, W, H,
-                        fallback_below_y=bot_y,
-                    )
+                    deferred_pills.append((arr_label, top_x, bot_y + 38.0, pill_bg, border, top_y))
             elif primary.get("placed_rect_m"):
                 pr = primary["placed_rect_m"]
                 if pr.get("w", 0) > 0 and pr.get("h", 0) > 0:
@@ -245,10 +243,7 @@ def generate_photo_overlay(
                         cx = sum(p[0] for p in u_px) / 4.0
                         top_y = min(p[1] for p in u_px)
                         bot_y = max(p[1] for p in u_px)
-                        _draw_pill_label(
-                            draw, lbl, cx, top_y, font_sm, pill_bg, border, placed_pills, W, H,
-                            fallback_below_y=bot_y,
-                        )
+                        deferred_pills.append((lbl, cx, top_y, pill_bg, border, bot_y))
 
         # Draw individual obstacle cutouts (skylights, chimneys, vents, roof hatches, meter cabinets)
         cutout_types = {
@@ -273,10 +268,7 @@ def generate_photo_overlay(
                 cx = sum(p[0] for p in o_px) / len(o_px)
                 top_y = min(p[1] for p in o_px)
                 bot_y = max(p[1] for p in o_px)
-                _draw_pill_label(
-                    draw, f"Cutout: {obs.label}", cx, bot_y + 22, font_sm, c_pill, c_border, placed_pills, W, H,
-                    fallback_below_y=top_y - 24,
-                )
+                deferred_pills.append((obs.label, cx, top_y, c_pill, c_border, bot_y))
                 drawn_obstacle_labels.add(obs.label.strip().lower())
 
     # 2. Render explicit photo_boxes (perspective polygon when supplied, else axis-aligned rounded rect)
@@ -328,9 +320,13 @@ def generate_photo_overlay(
                     f"({dims['width']}×{dims['depth']}×{dims['height']} mm)"
                 )
 
+        deferred_pills.append((label_text, cx, top_y, pill_bg, border, bot_y))
+
+    # Draw all pills on top of every polygon so no shape obscures a label
+    for text, ax, ay, p_bg, p_border, fb_y in deferred_pills:
         _draw_pill_label(
-            draw, label_text, cx, top_y, font_sm, pill_bg, border, placed_pills, W, H,
-            fallback_below_y=bot_y,
+            draw, text, ax, ay, font_sm, p_bg, p_border, placed_pills, W, H,
+            fallback_below_y=fb_y,
         )
 
     # 3. Top-left status banner (drawn last so it always sits cleanly on top)

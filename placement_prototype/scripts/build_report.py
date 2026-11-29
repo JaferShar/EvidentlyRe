@@ -134,6 +134,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     .badge-possible { background: var(--green-bg); color: #34d399; border: 1px solid rgba(52, 211, 153, 0.45); }
     .badge-possible_with_prep { background: var(--amber-bg); color: #fbbf24; border: 1px solid rgba(251, 191, 36, 0.45); }
     .badge-not_possible { background: var(--red-bg); color: #f87171; border: 1px solid rgba(248, 113, 113, 0.45); }
+    .badge-needs_wider_photo { background: rgba(234, 88, 12, 0.18); color: #fb923c; border: 1px solid rgba(251, 146, 60, 0.55); }
     .badge-role { background: rgba(56, 189, 248, 0.12); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.35); }
     .badge-matched { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, 0.45); }
     .badge-choice { background: rgba(168, 85, 247, 0.16); color: #d8b4fe; border: 1px solid rgba(192, 132, 252, 0.45); }
@@ -180,6 +181,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     .selection-banner-matched { background: rgba(16, 185, 129, 0.10); border: 1px solid rgba(52, 211, 153, 0.35); color: #d1fae5; }
     .selection-banner-choice { background: rgba(168, 85, 247, 0.11); border: 1px solid rgba(192, 132, 252, 0.40); color: #f3e8ff; }
     .selection-banner-blocked { background: rgba(239, 68, 68, 0.10); border: 1px solid rgba(248, 113, 113, 0.40); color: #fee2e2; }
+    .selection-banner-wider { background: rgba(234, 88, 12, 0.14); border: 1px solid rgba(251, 146, 60, 0.48); color: #ffedd5; }
     .quote-chip {
       display: block;
       background: #0b1324;
@@ -520,6 +522,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       <button class="tab-btn active" data-filter="all">All Locations</button>
       <button class="tab-btn" data-filter="possible">Possible</button>
       <button class="tab-btn" data-filter="possible_with_prep">Possible with Prep</button>
+      <button class="tab-btn" data-filter="needs_wider_photo">Needs Wider Photo</button>
       <button class="tab-btn" data-filter="not_possible">Not Possible</button>
       <button class="tab-btn" data-filter="heat_pump">Heat Pumps</button>
       <button class="tab-btn" data-filter="roof_pv">Solar Roofs (PV)</button>
@@ -547,6 +550,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       const total = COLLECTION.length;
       const possible = COLLECTION.filter(r => r.feasibility.verdict === "possible").length;
       const prep = COLLECTION.filter(r => r.feasibility.verdict === "possible_with_prep").length;
+      const wider = COLLECTION.filter(r => r.feasibility.verdict === "needs_wider_photo").length;
       const nope = COLLECTION.filter(r => r.feasibility.verdict === "not_possible").length;
       const totalFlags = COLLECTION.reduce((acc, r) => acc + (r.feasibility.copilot_flags?.length || 0), 0);
       const needsChoice = COLLECTION.filter(r => r.feasibility.selection_mode === "needs_user_choice").length;
@@ -564,10 +568,10 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         `<span>Raw CEC PV inverters: <strong>${cecInvRows.toLocaleString()}</strong></span>`;
 
       const kpis = [
-        { label: "Locations Analyzed", val: total, sub: `${possible + prep} feasible · ${nope} blocked` },
+        { label: "Locations Analyzed", val: total, sub: `${possible + prep} feasible · ${nope} blocked · ${wider} retake` },
         { label: "Copilot Flags Raised", val: totalFlags, sub: "Missing · Conflicting · Overlooked", color: "#fbbf24" },
         { label: "User Choice Required", val: needsChoice, sub: "Ambiguous/missing specs (no guessing)", color: "#d8b4fe" },
-        { label: "Not Possible", val: nope, sub: "Hard terrain, asbestos or safety block", color: "#f87171" },
+        { label: "Not Possible / Retake", val: `${nope} / ${wider}`, sub: "Hard blockers vs. insufficient framing", color: "#f87171" },
         { label: "Curated Placement Models", val: `${hpCount} HP · ${pvCount} Solar · ${invCount + batCount} PV`, sub: "Heat pumps, solar panels, inverters & batteries", color: "#38bdf8" },
       ];
       document.getElementById("kpi-grid").innerHTML = kpis.map(k => `
@@ -606,7 +610,8 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
       const hasPlacedRender = Boolean(a.placed_render);
       const afterSrc = a.placed_render || a.overlay_image;
-      const isFeasible = f.verdict !== "not_possible";
+      const isFeasible = f.verdict === "possible" || f.verdict === "possible_with_prep";
+      const isWiderNeeded = f.verdict === "needs_wider_photo";
       let photoBlock = "";
       let photoBarRight = "";
 
@@ -615,19 +620,31 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           ? (mode === "needs_user_choice"
             ? "Drag slider · Nano Banana Preview (click any option below to switch)"
             : "Drag slider · Original vs. Nano Banana 2.1")
-          : "Drag slider · Spatial Target Overlay";
+          : "Drag slider · Perspective Spatial Overlay";
         const pillText = hasPlacedRender
           ? `${mode === "needs_user_choice" ? "Nano Banana Option Preview" : "Nano Banana Placement"} (${esc(primary.manufacturer)} ${esc(primary.model)})`
           : `Target Zone Overlay (${esc(primary.manufacturer)} ${esc(primary.model)})`;
         photoBlock = `
           <div class="compare-wrap" data-compare>
             <img src="${esc(a.original_image)}" alt="Original site photo" />
-            <img id="after-img-${idx}" src="${esc(afterSrc)}" alt="Heat pump placement preview" class="compare-after" />
+            <img id="after-img-${idx}" src="${esc(afterSrc)}" alt="Equipment placement preview" class="compare-after" />
             <div class="compare-divider"></div>
             <div class="compare-handle">⇆</div>
             <span class="img-pill pill-left">Original Photo</span>
             <span id="after-pill-${idx}" class="img-pill pill-right">${pillText}</span>
             <input type="range" min="0" max="100" value="${hasPlacedRender ? 50 : 35}" class="compare-range" aria-label="Before and after comparison slider" />
+          </div>
+        `;
+      } else if (isWiderNeeded) {
+        photoBarRight = "Insufficient photo framing — wider shot needed";
+        photoBlock = `
+          <div class="compare-wrap">
+            <img src="${esc(afterSrc || a.original_image)}" alt="Insufficient framing diagnostic overlay" style="object-fit:contain;background:#020617;" />
+            <div class="rejected-overlay" style="background:linear-gradient(180deg, rgba(154,52,18,0.08), rgba(124,45,18,0.68));">
+              <div class="rejected-banner" style="background:rgba(124,45,18,0.92);border-color:#fb923c;color:#ffedd5;">
+                <strong>Photo Adequacy Gate Triggered (Needs Wider Photo):</strong> ${esc(f.verdict_headline)}
+              </div>
+            </div>
           </div>
         `;
       } else {
@@ -648,11 +665,15 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         ? `<span class="badge badge-matched">Matched from Transcript</span>`
         : (mode === "needs_user_choice"
           ? `<span class="badge badge-choice">User Choice Required</span>`
-          : `<span class="badge badge-not_possible">Blocked</span>`);
+          : (mode === "needs_wider_photo"
+            ? `<span class="badge badge-needs_wider_photo">Retake Wide Photo</span>`
+            : `<span class="badge badge-not_possible">Blocked</span>`));
 
       const bannerClass = mode === "matched_from_transcript"
         ? "selection-banner-matched"
-        : (mode === "needs_user_choice" ? "selection-banner-choice" : "selection-banner-blocked");
+        : (mode === "needs_user_choice"
+          ? "selection-banner-choice"
+          : (mode === "needs_wider_photo" ? "selection-banner-wider" : "selection-banner-blocked"));
 
       const transcriptTag = t
         ? `Transcript: <strong>${esc(t.transcript_filename)}</strong>` +
@@ -804,6 +825,12 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
                   <div id="tech-prompt-box-${idx}" class="prompt-box">${esc(rec.technical_drawing_prompt)}</div>
                 </details>
               ` : ""}
+              ${rec.visual_critic ? `
+                <details>
+                  <summary>Inspect Pass-2 Visual Critic Verification Report</summary>
+                  <div class="prompt-box">${esc(JSON.stringify(rec.visual_critic, null, 2))}</div>
+                </details>
+              ` : ""}
               ${rec.scene_spec ? `
                 <details>
                   <summary>Inspect Step 1 scene.json (Single Source of Truth) &amp; Self-Check Issues</summary>
@@ -828,8 +855,10 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
                   <tbody id="models-tbody-${idx}">${modelsTableRows}</tbody>
                 </table>
               ` : `
-                <p style="font-size:0.85rem;color:#fca5a5;margin:0;">
-                  No catalog model recommended due to site blockers. Address civil/terrain blockers first or choose an alternative exterior wall.
+                <p style="font-size:0.85rem;color:${isWiderNeeded ? "#fdba74" : "#fca5a5"};margin:0;">
+                  ${isWiderNeeded
+                    ? "Photo framing is too tight to verify mounting wall and floor space. Step back ~2 m and re-shoot wide to evaluate compatible models."
+                    : "No catalog model recommended due to site blockers. Address civil/terrain blockers first or choose an alternative exterior wall."}
                 </p>
               `}
             </div>

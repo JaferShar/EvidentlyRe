@@ -13,6 +13,7 @@ from schemas import (
     Obstacle,
     Opening,
     PhotoBox,
+    Point2D,
     ScaleAnchor,
     SceneAnalysis,
     WallSegment,
@@ -552,29 +553,62 @@ def get_demo_scenes() -> list[SceneAnalysis]:
                 Obstacle(
                     label="Left Skylight",
                     obstacle_type="skylight",
-                    x_m=2.7,
-                    y_m=2.3,
-                    width_m=1.0,
-                    depth_m=1.2,
+                    x_m=4.8,
+                    y_m=3.7,
+                    width_m=1.15,
+                    depth_m=1.10,
                     removable=False,
+                    photo_polygon=[
+                        Point2D(x=0.600, y=0.313),
+                        Point2D(x=0.640, y=0.324),
+                        Point2D(x=0.659, y=0.371),
+                        Point2D(x=0.620, y=0.362),
+                    ],
                 ),
                 Obstacle(
                     label="Right Skylight",
                     obstacle_type="skylight",
-                    x_m=5.8,
-                    y_m=2.3,
-                    width_m=1.0,
-                    depth_m=1.2,
+                    x_m=6.9,
+                    y_m=3.7,
+                    width_m=1.25,
+                    depth_m=1.10,
                     removable=False,
+                    photo_polygon=[
+                        Point2D(x=0.680, y=0.330),
+                        Point2D(x=0.718, y=0.341),
+                        Point2D(x=0.740, y=0.388),
+                        Point2D(x=0.701, y=0.378),
+                    ],
                 ),
                 Obstacle(
                     label="Brick Chimney",
                     obstacle_type="chimney",
-                    x_m=7.7,
+                    x_m=5.6,
                     y_m=0.5,
-                    width_m=0.75,
-                    depth_m=0.75,
+                    width_m=1.2,
+                    depth_m=1.0,
                     removable=False,
+                    photo_polygon=[
+                        Point2D(x=0.568, y=0.190),
+                        Point2D(x=0.610, y=0.203),
+                        Point2D(x=0.620, y=0.242),
+                        Point2D(x=0.578, y=0.229),
+                    ],
+                ),
+                Obstacle(
+                    label="Roof Hatch",
+                    obstacle_type="roof_hatch",
+                    x_m=4.9,
+                    y_m=0.8,
+                    width_m=0.75,
+                    depth_m=0.65,
+                    removable=False,
+                    photo_polygon=[
+                        Point2D(x=0.544, y=0.194),
+                        Point2D(x=0.568, y=0.202),
+                        Point2D(x=0.575, y=0.224),
+                        Point2D(x=0.551, y=0.216),
+                    ],
                 ),
             ],
             candidate_zones=[
@@ -593,15 +627,29 @@ def get_demo_scenes() -> list[SceneAnalysis]:
                     ],
                     photo_placement_description=(
                         "Flush-mounted black monocrystalline solar PV panels arranged cleanly across the dark concrete "
-                        "tiled front roof slope around the two white skylights and brick chimney, maintaining neat "
+                        "tiled front roof slope around the two white skylights, roof hatch, and brick chimney, maintaining neat "
                         "margins from the roof ridge, gutter eave, and gable edges"
                     ),
                 )
             ],
             hard_blockers=[],
+            plane_quad=[
+                Point2D(x=0.319, y=0.098),
+                Point2D(x=0.701, y=0.223),
+                Point2D(x=0.873, y=0.468),
+                Point2D(x=0.422, y=0.402),
+            ],
             photo_boxes=[
-                PhotoBox(label="Target PV Roof Plane", kind="target_placement", x=0.16, y=0.15, w=0.64, h=0.33),
-                PhotoBox(label="Skylights & Chimney Cutouts", kind="reference", x=0.34, y=0.22, w=0.32, h=0.18),
+                PhotoBox(
+                    label="Target PV Roof Plane",
+                    kind="target_placement",
+                    polygon=[
+                        Point2D(x=0.319, y=0.098),
+                        Point2D(x=0.701, y=0.223),
+                        Point2D(x=0.873, y=0.468),
+                        Point2D(x=0.422, y=0.402),
+                    ],
+                ),
             ],
         ),
         # 6. Gravel-Ballasted Flat Roof (Kiesflachdach) -> East-West Ballast PV Array (Possible with Prep)
@@ -750,87 +798,69 @@ def get_demo_scenes() -> list[SceneAnalysis]:
                 PhotoBox(label="BLOCKER: Suspected Asbestos (TRGS 519)", kind="blocker", x=0.06, y=0.22, w=0.88, h=0.68),
             ],
         ),
-        # 8. Indoor Utility Wall -> PV Hybrid Inverter Placement (Possible)
+        # 8. Close-up Open Meter Cabinet -> Triggers Photo Adequacy Gate (Needs Wider Photo)
         SceneAnalysis(
             site_id="basement_pv_inverter_wall",
             image_filename="Gemini_Generated_Image_qej4l7qej4l7qej4.jpeg",
-            title="Utility Wall Beside Meter Cabinet — PV Inverter",
-            scene_category="indoor_technical_room",
+            title="Meter Cabinet Close-Up — PV Inverter Wall Check",
+            photo_adequacy="insufficient_framing",
+            missing_context=[
+                "Adjacent mounting wall and floor space not visible — step back ~2 m and re-shoot wide",
+                "Open meter cabinet door on the right and cropped window on the left obscure wall clearance spans",
+            ],
+            scene_category="electrical_cabinet",
             target_unit_role="pv_inverter",
             summary=(
-                "Clean white plastered masonry utility wall with a modern VDE-compliant white meter cabinet and "
-                "ample adjacent clear wall width (~1.6 m) and 2.30 m ceiling height. Ideal short AC/DC wiring path "
-                "for wall-mounting a 3-phase 8–10 kW hybrid PV inverter with full top/bottom convection clearances."
+                "Tight vertical close-up of an open modern 2-bay German DIN meter cabinet (Zählerschrank) "
+                "with a cropped window frame on the far left and the open cabinet door blocking the right side. "
+                "No adjacent clear mounting wall or floor space is visible in frame — Photo Adequacy Gate "
+                "short-circuits placement to NEEDS_WIDER_PHOTO instead of overlaying equipment over live breakers."
             ),
-            area_width_m=3.6,
-            area_depth_m=2.8,
+            area_width_m=1.6,
+            area_depth_m=1.5,
             ceiling_height_m=2.30,
-            measurement_confidence="high",
-            measurement_uncertainty_pct=12,
+            measurement_confidence="low",
+            measurement_uncertainty_pct=30,
             ground_slope_deg=0.0,
             neighbor_boundary_distance_m=None,
-            camera_pose_2d=CameraPose2D(x_m=1.8, y_m=2.6, look_at_x_m=1.8, look_at_y_m=0.2),
+            camera_pose_2d=CameraPose2D(x_m=0.8, y_m=1.4, look_at_x_m=0.8, look_at_y_m=0.1),
             scale_anchors=[
                 ScaleAnchor(
-                    object_name="Modern 2-bay German meter cabinet",
+                    object_name="Open 2-bay DIN meter cabinet",
                     estimated_size_m=0.80,
-                    rationale="Standard ~80 cm wide × 110 cm tall DIN meter cabinet anchors wall span and ceiling (~2.30 m).",
-                ),
-                ScaleAnchor(
-                    object_name="Adjacent basement window",
-                    estimated_size_m=0.75,
-                    rationale="Standard ~75 cm utility window confirms right wall clearance.",
+                    rationale="Standard ~80 × 110 cm German meter cabinet fills nearly the entire vertical frame.",
                 ),
             ],
             walls=[
-                WallSegment(label="Plastered Utility Wall", x1_m=0.0, y1_m=0.0, x2_m=3.6, y2_m=0.0, wall_type="interior"),
-                WallSegment(label="Left Utility Wall", x1_m=0.0, y1_m=0.0, x2_m=0.0, y2_m=2.8, wall_type="interior"),
-                WallSegment(label="Right Utility Wall", x1_m=3.6, y1_m=0.0, x2_m=3.6, y2_m=2.8, wall_type="interior"),
+                WallSegment(label="Utility Wall (Cropped)", x1_m=0.0, y1_m=0.0, x2_m=1.6, y2_m=0.0, wall_type="interior"),
             ],
             openings=[
                 Opening(
-                    label="Utility Window",
+                    label="Left Window Edge",
                     opening_type="window",
-                    x_m=3.1,
+                    x_m=0.12,
                     y_m=0.0,
-                    width_m=0.75,
+                    width_m=0.25,
                     wall_side="top",
                     triggers_r290_exclusion=False,
                 ),
             ],
             obstacles=[
                 Obstacle(
-                    label="Modern Meter Cabinet",
+                    label="Open Meter Cabinet",
                     obstacle_type="meter_cabinet",
                     x_m=0.35,
                     y_m=0.0,
                     width_m=0.80,
-                    depth_m=0.24,
+                    depth_m=0.28,
                     removable=False,
                 ),
             ],
-            candidate_zones=[
-                CandidateZone(
-                    label="Clear Masonry Wall Beside Meter Cabinet",
-                    x_m=1.40,
-                    y_m=0.0,
-                    width_m=1.35,
-                    depth_m=1.20,
-                    surface_type="masonry_wall",
-                    unit_facing_deg=90,
-                    needs_concrete_pad=False,
-                    prep_required=[],
-                    photo_placement_description=(
-                        "Wall-mounted at eye level (~1.15 m above floor) on the clean white plastered wall "
-                        "immediately to the right of the modern white meter cabinet, with neat surface-mounted "
-                        "conduit linking directly to the cabinet's AC/DC breaker bay"
-                    ),
-                )
-            ],
+            candidate_zones=[],
             hard_blockers=[],
             photo_boxes=[
-                PhotoBox(label="Existing Modern Meter Cabinet", kind="reference", x=0.14, y=0.16, w=0.42, h=0.58),
-                PhotoBox(label="Target PV Inverter Wall Zone", kind="target_placement", x=0.60, y=0.24, w=0.30, h=0.36),
+                PhotoBox(label="Open Meter Cabinet (Live Breakers — No Mount)", kind="blocker", x=0.11, y=0.14, w=0.69, h=0.73),
+                PhotoBox(label="Cropped Window Edge", kind="reference", x=0.00, y=0.19, w=0.06, h=0.25),
             ],
         ),
         # 9. Indoor Tiled Basement Corner -> PV Home Battery Storage (Heimspeicher) (Possible)
